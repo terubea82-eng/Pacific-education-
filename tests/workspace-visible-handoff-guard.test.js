@@ -53,5 +53,5 @@ test("sequential workspace navigation controls are resolved inside their own she
       id + " must be resolved from the active workspace shell, not the document"
     );
   }
-  assert.match(source, /var focusTitle=shell\\.querySelector\\("#peSequentialTitle"\\)/);
+  assert.ok(source.includes('var focusTitle=shell.querySelector("#peSequentialTitle");'));
 });
