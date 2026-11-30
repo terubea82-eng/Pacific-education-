@@ -145,6 +145,8 @@ test("Welcome Next stays in the single-page app and reveals Vision, Rules, then 
   await page.locator("#paceduRulesAgreement").check();
   await expect(page.locator("#paceduRulesContinue")).toBeEnabled();
   await page.locator("#paceduRulesContinue").click();
+  expect(new URL(page.url()).searchParams.get("entry")).toBe("registration");
+  expect(await page.evaluate(() => sessionStorage.getItem("pacificEducationRulesAccepted"))).toBe("yes");
   await expect(page.locator("#pacificEducationIdentityRegistration")).toBeVisible();
   await expect(page.locator("#paceduPageRules")).toBeHidden();
   expect(new URL(page.url()).pathname).toMatch(/\/src\/index\.html$/);
@@ -491,7 +493,8 @@ test("device speaker diagnostic invokes speech and presents an honest result", a
   await expect(page.getByRole("heading", { name: "Test this phone or computer" })).toBeVisible();
   await expect(page.locator("#deviceFacts")).toContainText("Speech API: available");
   await page.getByRole("button", { name: "Test this device's speaker" }).click();
-  await expect.poll(() => page.evaluate(() => window.__paceduSpeechCalls.length)).toBe(1);
+  /* The first and second speech requests can both finish before Playwright polls. */
+  await expect.poll(() => page.evaluate(() => window.__paceduSpeechCalls.length)).toBeGreaterThanOrEqual(1);
   await expect(page.locator("#status")).toContainText("Pacedu voice engine request sent");
   await expect(page.locator("#speechFacts")).toContainText("Yes, I heard the sound");
   await expect(page.locator("#speechFacts")).toContainText("No sound heard");
@@ -1061,7 +1064,7 @@ test("Page 4 registration guidance has one clear green-step banner and no inject
 
 
 
-test("save confirmation then Next opens the selected role workspace for every registration role", async ({ page }) => {
+test("save confirmation then Next opens the selected role workspace for every public registration role", async ({ page }) => {
   test.setTimeout(90000);
   await installSpeechHarness(page);
   await page.setViewportSize({ width: 390, height: 844 });
@@ -1074,9 +1077,7 @@ test("save confirmation then Next opens the selected role workspace for every re
     ["Professional Reviewer", "professional"],
     ["NGO/Organization", "ngo"],
     ["Education/Government", "education"],
-    ["Community/Partner", "community"],
-    ["Technician", "technician"],
-    ["Owner/Control", "owner"]
+    ["Community/Partner", "community"]
   ];
 
   await page.goto(baseURL, { waitUntil: "domcontentloaded" });
@@ -1184,6 +1185,43 @@ test("save confirmation then Next opens the selected role workspace for every re
       await expect(title).toContainText("Day 2 of 365");
       await expect.poll(() => page.evaluate(() => localStorage.getItem("pacificEducationCurrentDay"))).toBe("2");
     }
+  }
+});
+
+
+test("Technician and Owner/Control require an invitation and cannot self-register", async ({ page }) => {
+  test.setTimeout(90000);
+  await installSpeechHarness(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+
+  for (const role of ["Technician — restricted approval", "Owner/Control — invitation only"]) {
+    await page.goto(baseURL, { waitUntil: "domcontentloaded" });
+    await page.evaluate(() => {
+      sessionStorage.clear();
+      sessionStorage.setItem("pacificEducationRulesAccepted", "yes");
+    });
+    await page.goto(baseURL + "?entry=registration", { waitUntil: "domcontentloaded" });
+    await page.locator("#pacificEducationCountrySelect").selectOption("FJ");
+    await page.locator("#registrationNextButton").click();
+    await page.locator("#pacificEducationLanguageSelect").selectOption("en-AU");
+    await page.locator("#registrationNextButton").click();
+
+    const roleCard = page.locator("#pilotUserRoleCards .pe-user-role-card[data-role=\"" + role + "\"]");
+    await expect(roleCard).toHaveCount(1);
+    await roleCard.click();
+    await expect(page.locator("#pilotRoleRegistrationFields")).toBeVisible();
+    await expect(page.locator("#pilotRegistrationRole")).toHaveValue(role);
+    await page.locator("#registrationNextButton").click();
+    await page.locator("#pilotRegistrationName").fill("Restricted Role Test");
+
+    const save = page.locator("#pilotRegistrationSaveButton");
+    const next = page.locator("#registrationNextButton");
+    await expect(save).toBeEnabled();
+    await expect(next).toBeDisabled();
+    await save.click();
+    await expect(page.locator("#pilotRegistrationStatus")).toContainText(/cannot be self-registered|invitation|authorization/i);
+    await expect(next).toBeDisabled();
+    expect(await page.evaluate(() => sessionStorage.getItem("pacificEducationPilotRegistration"))).toBeNull();
   }
 });
 

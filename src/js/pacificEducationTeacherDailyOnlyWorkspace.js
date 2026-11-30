@@ -21,16 +21,67 @@
   function selectSubject(subject){
     var grid=document.getElementById("paceduTeacherSubjectGrid");
     var list=document.getElementById("paceduTeacherClassList");
+    var planPanel=document.getElementById("pacificEducationLinkedTeacherPlans");
     if(!grid||!list)return;
-    grid.querySelectorAll("button").forEach(function(b){
+    grid.querySelectorAll("[data-pacedu-teacher-subject]").forEach(function(b){
       var active=b.getAttribute("data-pacedu-teacher-subject")===subject;
+      /* Restore the stable box name before a class-specific display label is applied. */
+      b.textContent=b.getAttribute("data-pacedu-teacher-subject")||b.textContent;
       b.setAttribute("aria-pressed",active?"true":"false");
+      b.setAttribute("aria-expanded",active?"true":"false");
       b.style.background=active?"#d8efff":"#f7fcff";
       b.style.borderColor=active?"#1877b7":"#7bb9e8";
     });
+    var selectedButton=grid.querySelector('[data-pacedu-teacher-subject="'+subject+'"]');
+    var selectedCard=selectedButton&&selectedButton.parentNode;
+    if(selectedCard){
+      selectedCard.appendChild(list);
+      if(planPanel)selectedCard.appendChild(planPanel);
+    }
+    if(planPanel){planPanel.hidden=true;planPanel.setAttribute("aria-hidden","true");}
+    list.hidden=false;
     list.textContent="";
     var title=node("h3",subject+" — Choose a Class");
     list.appendChild(title);
+    var resourceGuide=node("p","Choose the matching class to open its daily activities, lesson/workplan and approved teacher resources. Worksheets and teaching aids must match the same subject, class, term and learning objective.");
+    resourceGuide.setAttribute("role","note");
+    list.appendChild(resourceGuide);
+    /* Keep English daily packs inside the English subject box. These links
+       use the current branch so the draft can be reviewed without changing main. */
+    if(subject==="English"){
+      var eceCard=node("section");
+      eceCard.id="paceduECEDailyEnglishPackLink";
+      eceCard.style.cssText="margin:12px 0;padding:12px;border:2px solid #b7791f;border-radius:9px;background:#fffaf0;";
+      eceCard.appendChild(node("h4","ECE English — 115 Daily Activities (Copper–Gold)"));
+      eceCard.appendChild(node("p","Original play-based activity draft. PENDING_TEACHER_REVIEW — exact current Fiji ECE outcomes and indicators must be verified before learner release."));
+      var eceLink=node("a","Open ECE English Days 1–115");
+      eceLink.href="https://github.com/terubea82-eng/Pacific-education-/blob/pacedu/english-ece-form7-staging-20261119/docs/curriculum/english-ece-daily-activities-days-1-115.md";
+      eceLink.setAttribute("aria-label","Open ECE English daily activities from Day 1 to Day 115");
+      eceLink.target="_blank";
+      eceLink.rel="noopener noreferrer";
+      eceLink.style.cssText="display:inline-block;min-height:44px;padding:10px 12px;border:1px solid #7b5b25;border-radius:7px;font-weight:700;";
+      eceCard.appendChild(eceLink);
+      list.appendChild(eceCard);
+
+      var packCard=node("section");
+      packCard.id="paceduClass1EnglishWorksheetPackLink";
+      packCard.style.cssText="margin:12px 0;padding:12px;border:2px solid #b7791f;border-radius:9px;background:#fffaf0;";
+      var packTitle=node("h4","Class 1 English — 115 Daily Activities (Copper–Gold)");
+      var packStatus=node("p","Original 23-week practice programme with four differentiated pathways. PENDING_TEACHER_REVIEW — verify exact current Fiji English outcomes and the school's approved teaching sequence before learner release.");
+      var packLink=node("a","Open Class 1 English Days 1–115");
+      packLink.href="https://github.com/terubea82-eng/Pacific-education-/blob/pacedu/english-ece-form7-staging-20261119/docs/curriculum/english-class-1-daily-activities-days-1-115.md";
+      packLink.setAttribute("aria-label","Open Class 1 English daily activities from Day 1 to Day 115");
+      packLink.target="_blank";
+      packLink.rel="noopener noreferrer";
+      packLink.style.cssText="display:inline-block;min-height:44px;padding:10px 12px;border:1px solid #7b5b25;border-radius:7px;font-weight:700;";
+      packCard.appendChild(packTitle);
+      packCard.appendChild(packStatus);
+      packCard.appendChild(packLink);
+      list.appendChild(packCard);
+
+      var starterNote=node("p","Existing Class 1 five-day diagnostic starter pack remains available for comparison; the new 115-day draft is the expanded programme.");
+      packCard.appendChild(starterNote);
+    }
     var classes=rosterClasses(),items=[];
     Object.keys(classes).forEach(function(id){
       var c=classes[id]||{};
@@ -82,6 +133,10 @@
         if(planningClass)planningClass.value=item.level;
         var mappingApi=window.PacEduFijiSubjectMapping||window.PacEduFijiNineSubjectMapping;
         var mapping=mappingApi&&typeof mappingApi.resolve==="function"?mappingApi.resolve(subject,item.level):null;
+        var displaySubject=mapping&&mapping.label?mapping.label:subject;
+        if(selectedButton)selectedButton.textContent=displaySubject;
+        var listTitle=list.querySelector("h3");
+        if(listTitle)listTitle.textContent=displaySubject+" — Choose a Class";
         if(mappingNotice){
           mappingNotice.textContent=mapping?mapping.note:"Subject mapping status is unavailable. Ask the curriculum reviewer before using generated content.";
         }
@@ -97,6 +152,19 @@
         }
         if(mapping&&mapping.status==="partial"&&mappingNotice){
           mappingNotice.textContent="PARTIAL CONTENT — teacher review required. "+mapping.note;
+        }
+        /* Keep the selected class's daily learning inside its own subject box.
+           The shared learner activity keeps the selected subject/class context above. */
+        var dailySection=document.getElementById("dailyLesson");
+        if(dailySection&&selectedCard){
+          var oldDailyHeading=document.getElementById("paceduTeacherSelectedDailyHeading");
+          if(oldDailyHeading)oldDailyHeading.remove();
+          dailySection.hidden=false;
+          dailySection.setAttribute("aria-label",displaySubject+" — "+item.level+" Daily Activities");
+          var dailyHeading=node("h3",displaySubject+" — "+item.level+" Daily Activities");
+          dailyHeading.id="paceduTeacherSelectedDailyHeading";
+          selectedCard.appendChild(dailyHeading);
+          selectedCard.appendChild(dailySection);
         }
         if(panel){
           panel.hidden=false;
@@ -117,35 +185,58 @@
   }
   function init(){
     var host=document.getElementById(hostId),grid=document.getElementById("paceduTeacherSubjectGrid"),list=document.getElementById("paceduTeacherClassList");
-    if(!host||!grid||!list)return;
-    /*
-     * The teacher workspace can be inserted or rebuilt by the sequential-role
-     * router after the page's first DOM-ready pass. Treat an empty/replaced
-     * subject grid as not initialised, rather than trusting a stale marker.
-     */
-    if(grid.getAttribute("data-ready")==="true" &&
-       grid.querySelector('[data-pacedu-teacher-subject]') &&
-       list.isConnected)return;
-    grid.removeAttribute("data-ready");
+    if(!host)return;
+    if(!grid){
+      grid=node("div");
+      grid.id="paceduTeacherSubjectGrid";
+      var existingShell=document.getElementById("paceduTeacherDailyLearningOnlyShell");
+      (existingShell||host).appendChild(grid);
+    }
+    if(!list){
+      list=node("div");
+      list.id="paceduTeacherClassList";
+    }
+    var existingButtons=grid.querySelectorAll("[data-pacedu-teacher-subject]");
+    var completeGrid=existingButtons.length===SUBJECTS.length&&SUBJECTS.every(function(subject){
+      return Array.prototype.some.call(existingButtons,function(button){
+        return button.getAttribute("data-pacedu-teacher-subject")===subject;
+      });
+    });
+    /* A stale data-ready flag is not proof that the subject grid still exists.
+       Recover an empty/partial grid instead of leaving Teacher Step 2 blank. */
+    if(grid.getAttribute("data-ready")==="true"&&completeGrid&&
+       host.contains(list)&&grid.contains(list))return;
     grid.textContent="";
-    list.textContent="";
+    grid.removeAttribute("data-ready");
     grid.setAttribute("data-ready","true");
     grid.style.cssText="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:14px 0;";
     SUBJECTS.forEach(function(subject){
+      var card=node("section");
+      card.className="pacedu-teacher-subject-card";
+      card.style.cssText="min-width:0;padding:10px;border:1px solid #c8d7e2;border-radius:11px;background:#fff;box-sizing:border-box;";
       var b=makeButton(subject,"subject",subject);
+      b.style.width="100%";
+      b.setAttribute("aria-expanded","false");
       b.addEventListener("click",function(){selectSubject(subject);});
-      grid.appendChild(b);
+      card.appendChild(b);
+      grid.appendChild(card);
     });
+    /* Keep the class/resource panel in the subject-box area from initial load.
+       It starts hidden inside the first card, then moves into the selected card. */
+    list.hidden=true;
+    if(grid.firstElementChild)grid.firstElementChild.appendChild(list);
     list.style.cssText="margin:12px 0;";
     var planSubject=document.getElementById("paceduLinkedPlanSubject");
     if(planSubject&&planSubject.parentElement)planSubject.parentElement.style.display="none";
     var planLevel=document.getElementById("paceduLinkedPlanLevel");
     if(planLevel&&planLevel.parentElement)planLevel.parentElement.style.display="none";
     var planPanel=document.getElementById("pacificEducationLinkedTeacherPlans");
+    if(!planPanel&&window.PacificEducationLinkedTeacherPlans&&
+       typeof window.PacificEducationLinkedTeacherPlans.render==="function"){
+      try{window.PacificEducationLinkedTeacherPlans.render();}catch(e){}
+      planPanel=document.getElementById("pacificEducationLinkedTeacherPlans");
+    }
     if(planPanel){planPanel.hidden=true;planPanel.setAttribute("aria-hidden","true");}
-    var hint=node("p","Choose a subject, then a class. The selected class opens its student activities, teacher lesson plans, four ability worksheets, revision and practice exams together. All generated content requires teacher review.");
-    hint.setAttribute("role","note");
-    grid.parentNode.insertBefore(hint,grid.nextSibling);
     renderDailyLearningOnly(host,grid,list,planPanel);
   }
   /* Keep the teacher step focused on learner activities and their matching
@@ -154,91 +245,100 @@
      without touching registration, role routing, global mailbox, or voice code. */
   function renderDailyLearningOnly(host,grid,list,planPanel){
     if(!host||!grid||!list)return;
-    var oldShell=document.getElementById("paceduTeacherDailyLearningOnlyShell");
-    if(oldShell)return;
-    var shell=node("section");
-    shell.id="paceduTeacherDailyLearningOnlyShell";
-    shell.setAttribute("aria-label","Student daily activities and matching workplans");
-    shell.style.cssText="margin:12px 0;padding:14px;border:1px solid #c8d7e2;border-radius:12px;box-sizing:border-box;";
-    var heading=node("h2","Student Daily Activities & Workplans");
-    heading.style.cssText="margin-top:0;";
-    shell.appendChild(heading);
-    var intro=node("p","Choose a subject, then a class, to open the matching student daily activity, teacher workplan and lesson plan. Review before teaching; print or download the matching plan when ready.");
-    intro.setAttribute("role","note");
-    shell.appendChild(intro);
-    shell.appendChild(node("h3","1. Choose a Subject"));
-    shell.appendChild(grid);
-    shell.appendChild(node("h3","2. Choose a Class"));
-    shell.appendChild(list);
-    host.textContent="";
-    host.appendChild(shell);
+    var shell=document.getElementById("paceduTeacherDailyLearningOnlyShell");
+    if(!shell){
+      shell=node("section");
+      shell.id="paceduTeacherDailyLearningOnlyShell";
+      shell.setAttribute("data-pacedu-step-two-clean","true");
+      shell.setAttribute("aria-label","Student daily activities and matching workplans");
+      shell.style.cssText="margin:12px 0;padding:14px;border:1px solid #c8d7e2;border-radius:12px;box-sizing:border-box;";
+      var heading=node("h2","My Teaching Workspace — Subject Boxes, Daily Activities & Teacher Resources");
+      heading.style.cssText="margin-top:0;";
+      shell.appendChild(heading);
+      shell.appendChild(node("h2","My Teaching Subject Boxes"));
+      shell.appendChild(grid);
+      host.textContent="";
+      host.appendChild(shell);
+    }else if(!shell.contains(grid)){
+      shell.appendChild(grid);
+    }
+    /* Keep the linked-plan/resource panel inside the subject boxes even when
+       a dashboard renderer has replaced the grid and the original panel. */
     if(planPanel){
       planPanel.hidden=true;
       planPanel.setAttribute("aria-hidden","true");
-      planPanel.style.removeProperty("display");
-      shell.appendChild(planPanel);
+      if(grid.firstElementChild)grid.firstElementChild.appendChild(planPanel);
     }
+    list.textContent="";
   }
-  var initQueued=false;
-  function scheduleInit(){
-    if(initQueued)return;
-    initQueued=true;
-    window.setTimeout(function(){initQueued=false;init();},0);
+  /* STEP 2 clean view: keep the subject boxes and their class selector only.
+     Suppress the extra assessment, planning, library, role-task and resource
+     panels named in the pilot review. Other app pages and shared modules remain intact. */
+  function cleanTeacherStepTwo(){
+    var host=document.getElementById(hostId);
+    var shell=document.getElementById("paceduTeacherDailyLearningOnlyShell");
+    var grid=document.getElementById("paceduTeacherSubjectGrid");
+    if(!host||!shell||!grid)return;
+    /* Only remove explicitly identified extra panels. Never remove an ancestor
+       section based on its text: it may contain the subject grid itself. */
+    [
+      "paceduAssessmentBlueprintPanel","paceduFijiWeeklyCurriculumPanel",
+      "paceduFijiWeeklyCurriculumPreview","paceduWorldLibraryToggle",
+      "paceduWorldLibraryPanel","paceduRoleActivityPack",
+      "paceduRoleActivityResponse","paceduRoleActivityDone",
+      "paceduRoleActivityStatus"
+    ].forEach(function(id){
+      var el=document.getElementById(id);
+      if(el&&host.contains(el)&&!el.contains(grid)&&!el.contains(shell))el.remove();
+    });
+    host.querySelectorAll('[id*="paceduRoleActivity"],[id*="paceduAssessment"],[id*="paceduFijiWeekly"],[id*="paceduWorldLibrary"],[id*="paceduSeparateDaily"],[id*="paceduDailyResource"]').forEach(function(el){
+      if(el!==grid&&el!==shell&&!el.contains(grid)&&!el.contains(shell))el.remove();
+    });
   }
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",scheduleInit,{once:true});
-  else scheduleInit();
-  window.addEventListener("load",scheduleInit,{once:true});
-
-  /*
-   * Observe only the Teacher Dashboard and its immediate parent. The dashboard
-   * is a static page section; role navigation hides/shows it, while a local
-   * observer handles replacement of its subject/class containers. A parent
-   * observer handles the dashboard node itself being replaced. This avoids
-   * reacting to unrelated app-wide DOM changes (the source of runaway calls).
-   */
-  if(window.MutationObserver){
-    var dashboardObserver=null;
-    var parentObserver=null;
-    var observedHost=null;
-    var observedParent=null;
-    var observerQueued=false;
-    function checkTeacherDashboard(){
-      observerQueued=false;
+  var teacherStepTwoObserver=null;
+  var teacherStepTwoInitQueued=false;
+  function queueTeacherStepTwoInit(){
+    if(teacherStepTwoInitQueued)return;
+    teacherStepTwoInitQueued=true;
+    window.setTimeout(function(){
+      teacherStepTwoInitQueued=false;
       var host=document.getElementById(hostId);
-      if(!host)return;
-      if(host!==observedHost){
-        if(dashboardObserver)dashboardObserver.disconnect();
-        if(parentObserver)parentObserver.disconnect();
-        observedHost=host;
-        observedParent=host.parentNode;
-        dashboardObserver=new MutationObserver(function(){
-          var current=document.getElementById(hostId);
-          var grid=current&&current.querySelector("#paceduTeacherSubjectGrid");
-          var list=current&&current.querySelector("#paceduTeacherClassList");
-          if(current&&grid&&list&&
-             (!grid.querySelector('[data-pacedu-teacher-subject]') ||
-              grid.getAttribute("data-ready")!=="true"))queueTeacherCheck();
-        });
-        dashboardObserver.observe(host,{childList:true,subtree:true});
-        if(observedParent){
-          parentObserver=new MutationObserver(function(){
-            if(document.getElementById(hostId)!==observedHost)queueTeacherCheck();
-          });
-          parentObserver.observe(observedParent,{childList:true});
-        }
-      }
       var grid=document.getElementById("paceduTeacherSubjectGrid");
       var list=document.getElementById("paceduTeacherClassList");
-      if(grid&&list&&
-         (!grid.querySelector('[data-pacedu-teacher-subject]') ||
-          grid.getAttribute("data-ready")!=="true" || !list.isConnected))scheduleInit();
-    }
-    function queueTeacherCheck(){
-      if(observerQueued)return;
-      observerQueued=true;
-      window.setTimeout(checkTeacherDashboard,40);
-    }
-    checkTeacherDashboard();
+      if(!host)return;
+      var buttons=grid?grid.querySelectorAll("[data-pacedu-teacher-subject]"):[];
+      var complete=!!grid&&buttons.length===SUBJECTS.length&&SUBJECTS.every(function(subject){
+        return Array.prototype.some.call(buttons,function(button){
+          return button.getAttribute("data-pacedu-teacher-subject")===subject;
+        });
+      });
+      /* Re-run the existing builder when the dashboard replaces either
+         control, including when the class selector has been detached. */
+      if(!grid||!list||grid.getAttribute("data-ready")!=="true"||!complete||
+         !host.contains(list)||!grid.contains(list))init();
+      cleanTeacherStepTwo();
+    },0);
   }
-  window.PacEduTeacherDailyOnlyWorkspace=Object.freeze({refresh:init});
+  function observeCleanTeacherStepTwo(){
+    cleanTeacherStepTwo();
+    if(!window.MutationObserver||!document.body||teacherStepTwoObserver)return;
+    var cleaning=false;
+    teacherStepTwoObserver=new MutationObserver(function(){
+      if(cleaning)return;
+      cleaning=true;
+      cleanTeacherStepTwo();
+      cleaning=false;
+      queueTeacherStepTwoInit();
+    });
+    /* Observe the body so a replaced Teacher Dashboard host is detected too.
+       The queued check is bounded: a rebuild is followed by one validation
+       pass, and no rebuild occurs once all subject buttons and the class
+       selector are back in their required locations. */
+    teacherStepTwoObserver.observe(document.body,{childList:true,subtree:true});
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);
+  else init();
+  window.addEventListener("load",function(){init();observeCleanTeacherStepTwo();});
+  if(document.readyState!=="loading")observeCleanTeacherStepTwo();
+  else document.addEventListener("DOMContentLoaded",observeCleanTeacherStepTwo);
 })(window,document);

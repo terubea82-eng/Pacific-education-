@@ -1,5 +1,5 @@
 /* PacEdu — two-resource teacher subject/class workspace.
- * Keeps teacher instructions and ability worksheets together after subject -> class selection.
+ * Keeps teacher instructions, ability worksheets and activity-linked teaching aids together after subject -> class selection.
  * Learner evidence is used only when an explicit reviewed mark exists for the same roster learner.
  * Camera photos remain pending until reviewed; no AI-marking claim is made.
  */
@@ -8,10 +8,10 @@
   var PANEL_ID = "paceduTeacherTwoResourcePanel";
   var RESPONSE_KEY = "pacificEducationActivityResponses";
   var BANDS = [
-    { id: "support", label: "Foundation" },
-    { id: "developing", label: "Developing" },
-    { id: "expected", label: "Expected" },
-    { id: "extension", label: "Advanced" }
+    { id: "support", label: "Copper" },
+    { id: "developing", label: "Bronze" },
+    { id: "expected", label: "Silver" },
+    { id: "extension", label: "Gold" }
   ];
   function node(tag, value) {
     var el = document.createElement(tag);
@@ -69,7 +69,7 @@
     panel.setAttribute("aria-label", "Teacher instructions and student ability worksheets");
     panel.style.cssText = "margin:14px 0;padding:14px;border:2px solid #7bb9e8;border-radius:12px;";
     panel.appendChild(node("h3", subject + " — " + selectedClass.textContent.trim()));
-    panel.appendChild(node("p", "Only two resource types are provided here. Use a learner's latest reviewed evidence when available; missing or pending work does not mean low ability."));
+    panel.appendChild(node("p", "Use the learner's latest reviewed evidence when available; missing or pending work does not mean low ability. Daily downloads and teaching aids stay linked to the selected subject and class."));
     /* Keep the visible workspace to the two requested resource types.
        Existing linked-plan actions remain callable by the resource-1 buttons. */
     Array.prototype.forEach.call(planPanel.querySelectorAll("button"), function (b) {
@@ -115,7 +115,11 @@
     worksheets.setAttribute("aria-label", "Resource type 2: student ability worksheets");
     worksheets.style.cssText = "margin-top:14px;padding-top:12px;border-top:1px solid #c8d7e2;";
     worksheets.appendChild(node("h4", "2. Daily Activities + Revision + Practice Exam — By Ability"));
-    worksheets.appendChild(node("p", "Choose a term, then prepare a separate printable pack for any of the four ability groups. Each pack includes daily activities, term revision practice and a mock practice examination for this selected class and subject. Class-wide files never include learner IDs."));
+    worksheets.appendChild(node("p", "Choose a term, then prepare a separate printable pack for Copper, Bronze, Silver or Gold. Each pack includes daily activities, term revision practice and a mock practice examination for this selected class and subject. Class-wide files never include learner IDs."));
+    var alignmentGate = node("p", "INDICATOR ALIGNMENT: PENDING SUBJECT-SPECIFIC SOURCE VERIFICATION. The PacEdu Indicators Master File currently contains framework-level NCF outcomes for this class, not verified class-and-subject syllabus indicators. These worksheets are PacEdu planning drafts; do not label them officially curriculum-aligned or assign as verified until the exact subject indicator, source edition and page are linked and reviewed.");
+    alignmentGate.setAttribute("role", "note");
+    alignmentGate.setAttribute("data-curriculum-status", "PENDING_SUBJECT_SPECIFIC_INDICATOR");
+    worksheets.appendChild(alignmentGate);
     var evidence = node("div");
     evidence.setAttribute("aria-label", "Learner roster and previous-day reviewed evidence");
     var students = classInfo && Array.isArray(classInfo.studentRefs) ? classInfo.studentRefs : [];
@@ -175,7 +179,7 @@
         button.addEventListener("click", function () {
           try {
             var pack = api.download({ level: levelValue, subject: subject, term: termSelect.value, ability: band.id });
-            groupStatus.textContent = "Prepared " + pack.dailyActivities + " daily activities plus term revision practice and a mock practice examination for " + band.label + ". " + (pack.missingSlots ? pack.missingSlots + " daily slots were unavailable. " : "") + "Review the answer guidance and verify current Fiji syllabus mapping before assigning.";
+            groupStatus.textContent = "Prepared " + pack.dailyActivities + " daily activities plus term revision practice and a mock practice examination for " + band.label + ". " + (pack.missingSlots ? pack.missingSlots + " daily slots were unavailable. " : "") + "DRAFT — PENDING_SUBJECT_SPECIFIC_INDICATOR and PENDING_TEACHER_REVIEW. Review answer guidance and attach the exact Fiji syllabus indicator before assigning as curriculum-aligned.";
           } catch (error) {
             groupStatus.textContent = "Could not prepare this worksheet pack: " + String(error && error.message || error);
           }
@@ -192,6 +196,66 @@
       }
     } else worksheets.appendChild(node("p", "The worksheet download builder is not available in this session."));
     panel.appendChild(worksheets);
+
+    var aids = node("section");
+    aids.setAttribute("aria-label", "Teacher resource library and teaching aid builder");
+    aids.style.cssText = "margin-top:14px;padding-top:12px;border-top:1px solid #c8d7e2;";
+    aids.appendChild(node("h4", "3. Teacher Resource & Teaching Aid Builder"));
+    aids.appendChild(node("p", "Prepare a resource brief linked to this subject, class and learning objective: teaching cards, charts, diagrams, worked examples or visual prompts. Use verified curriculum content only. Every draft is marked PENDING_TEACHER_REVIEW until checked."));
+    var dailyDownloadsHost=node("div");
+    var dailyDownloadsApi=window.PacEduSeparateDailyResourceDownloads;
+    if(dailyDownloadsApi&&typeof dailyDownloadsApi.renderControls==="function"){
+      var dailyDownloadTerm="T1";
+      try{dailyDownloadTerm=String(window.localStorage.getItem("pacificEducationTerm")||"T1");}catch(_){}
+      dailyDownloadsApi.renderControls(dailyDownloadsHost,{level:levelValue,subject:subject,term:dailyDownloadTerm,useSelectedContext:true});
+      aids.appendChild(dailyDownloadsHost);
+    }else{
+      aids.appendChild(node("p","Activity-linked daily downloads are not available in this session."));
+    }
+    var aidTypeLabel = node("label", "Choose a teaching aid");
+    var aidType = node("select");
+    [["card","Teaching card"],["chart","Chart"],["diagram","Diagram"],["worked-example","Worked example"],["visual-prompt","Visual prompt"]].forEach(function (item) {
+      var option=node("option",item[1]); option.value=item[0]; aidType.appendChild(option);
+    });
+    aidTypeLabel.appendChild(aidType);
+    aids.appendChild(aidTypeLabel);
+    var indicatorLabel=node("label","Verified achievement indicator / curriculum reference");
+    var indicator=node("input"); indicator.type="text"; indicator.maxLength=240; indicator.placeholder="Enter the official indicator reference";
+    indicatorLabel.appendChild(indicator); aids.appendChild(indicatorLabel);
+    var objectiveLabel=node("label","Learning objective and resource notes");
+    var objective=node("textarea"); objective.rows=4; objective.maxLength=1800; objective.placeholder="Enter the approved learning objective, key facts, worked steps or visual description. Do not invent curriculum content.";
+    objectiveLabel.appendChild(objective); aids.appendChild(objectiveLabel);
+    var aidStatus=node("p","Draft only — PENDING_TEACHER_REVIEW. This builder does not verify the curriculum source or publish the resource.");
+    aidStatus.setAttribute("role","status"); aidStatus.setAttribute("aria-live","polite"); aids.appendChild(aidStatus);
+    var aidDownload=node("button","Download teaching aid brief (.txt)"); aidDownload.type="button";
+    aidDownload.addEventListener("click",function(){
+      if(!indicator.value.trim()||!objective.value.trim()){
+        aidStatus.textContent="Enter the verified curriculum reference and learning objective before downloading.";
+        return;
+      }
+      var term=String(window.localStorage.getItem("pacificEducationTerm")||"T1");
+      var content=[
+        "PACEDU TEACHER RESOURCE BRIEF",
+        "Status: PENDING_TEACHER_REVIEW",
+        "Subject: "+subject,
+        "Class: "+levelValue,
+        "Term: "+term,
+        "Resource type: "+aidType.options[aidType.selectedIndex].text,
+        "Curriculum reference: "+indicator.value.trim(),
+        "Learning objective and resource notes:",
+        objective.value.trim(),
+        "",
+        "Teacher check: verify the official source, class, term, week, day and objective before use."
+      ].join("\n");
+      var blob=new Blob([content],{type:"text/plain;charset=utf-8"});
+      var url=window.URL.createObjectURL(blob);
+      var link=node("a","Download resource brief"); link.href=url; link.download="PacEdu-"+subject.replace(/[^a-z0-9]+/gi,"-")+"-"+String(levelValue).replace(/[^a-z0-9]+/gi,"-")+"-teaching-aid.txt";
+      aids.appendChild(link); link.click(); link.remove();
+      window.setTimeout(function(){window.URL.revokeObjectURL(url);},1000);
+      aidStatus.textContent="Teaching aid brief downloaded. Status remains PENDING_TEACHER_REVIEW until checked.";
+    });
+    aids.appendChild(aidDownload);
+    panel.appendChild(aids);
     planPanel.appendChild(panel);
   }
   function reset() {

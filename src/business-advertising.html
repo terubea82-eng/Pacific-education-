@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b5d7a">
+<script>
+(function(){try{var u=new URL(window.location.href);if(!u.searchParams.has("pacedu_refresh")){u.searchParams.set("pacedu_refresh",String(Date.now()));window.location.replace(u.toString());}else{u.searchParams.delete("pacedu_refresh");window.history.replaceState(null,"",u.pathname+u.search+u.hash);}}catch(e){}})();
+</script>
   <title>PacEdu Business Advertising</title>
   <meta name="description" content="PacEdu business and product advertising directory prototype.">
   <style>
@@ -14,18 +17,74 @@
     .ad-card{margin:0}.tag{display:inline-block;border:1px solid #6d8790;border-radius:20px;padding:2px 9px;font-size:.85rem}
     label{display:block;font-weight:700;margin:12px 0 4px}input,select,textarea{width:100%;font:inherit;padding:11px;border:1px solid #879da5;border-radius:7px}
     button,.link-button{display:inline-block;background:#0b5d7a;color:#fff;border:0;border-radius:7px;padding:11px 14px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+    .pacedu-business-flow{max-width:980px;margin:14px auto 0;padding:10px 16px;background:#eaf4f7;border:1px solid #b9d4dc;border-radius:10px}.pacedu-business-flow p{margin:0 0 6px;font-weight:700;color:#174f63}.pacedu-business-flow .actions{margin:0}.pacedu-business-flow a{display:inline-block}
+    main>section[aria-labelledby="directoryHeading"],main>section[aria-labelledby="sponsorsHeading"],main>section[aria-labelledby="revenueHeading"]{display:none!important}
+    .video-ad-panel{border:2px solid #0b5d7a;border-radius:12px;padding:14px;margin:16px 0;background:#f1f8fb}
+    .video-ad-panel video{display:block;width:100%;max-height:360px;background:#102b35;border-radius:8px;margin-top:10px}
+    .video-ad-panel .muted{font-size:.94rem}
     button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f2b544;outline-offset:2px}
     .muted{color:#4d6269}.notice{border-left:4px solid #b77b00;padding:10px 12px;background:#fff7e5}
+
+    .pacedu-catalogue{background:#fff;border:2px solid #0b5d7a;border-radius:12px;padding:16px;margin:16px 0}
+    .pacedu-catalogue-card{border:1px solid #b9cbd1;border-radius:10px;padding:14px;background:#f7fbfc}
+    .pacedu-catalogue-card a{display:inline-block;margin:6px 8px 0 0}
+    .verification-note{border-left:4px solid #b77b00;background:#fff7e5;padding:10px 12px}
+    .pacedu-live-screen{margin:16px auto;padding:16px;background:#092f40;color:#fff;border-radius:14px;overflow:hidden}
+    .pacedu-live-screen h2{margin:0 0 6px}.pacedu-live-screen p{margin:4px 0}
+    .pacedu-ad-track{display:flex;gap:14px;overflow-x:auto;padding:12px 2px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+    .pacedu-ad-slide{flex:0 0 min(78vw,300px);min-height:150px;border-radius:12px;padding:14px;background:linear-gradient(135deg,#e4f6ff,#d9f1e3);color:#17313a;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between}
+    .pacedu-ad-slide strong{font-size:1.1rem}.pacedu-ad-slide small{color:#405c65}
+    .pacedu-live-screen .screen-note{font-size:.9rem;color:#e4f4f8}
+    .package-panel{border:2px solid #0b5d7a;background:#f1f8fb;border-radius:12px;padding:14px;margin:14px 0}
+    .package-panel .payment-state{font-weight:700;color:#8a4b00}
+    #paceduLiveVideo{display:none;width:100%;max-height:250px;object-fit:contain;background:#071d26;border-radius:8px}
+    @keyframes paceduSlideHint{0%,100%{transform:translateX(0)}50%{transform:translateX(-8px)}}
+    .pacedu-slide-hint{animation:paceduSlideHint 2.8s ease-in-out infinite}
+
     .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.status{min-height:1.5em}footer{padding:20px;text-align:center}
+    .business-registration-box{border:2px solid #0b5d7a;border-radius:12px;padding:14px;margin:12px 0}.business-registration-box legend{padding:0 8px;color:#0b5d7a;font-size:1.08rem}.business-registration-box select[multiple]{min-height:190px}
   </style>
 </head>
 <body>
 <header>
   <p><strong>Pacific Education · PacEdu</strong></p>
-  <h1>Business & Product Advertising</h1>
-  <p>Discover useful local services, products and education-related offers.</p>
+  <h1>Global Business Registration & Product Video Ads</h1>
+  <h2>Business &amp; Product Advertising</h2>
+  <p>Register your business and submit product videos for review and advertising on PacEdu.</p>
+  <p><strong>Page 1 · Business registration and product video advertisements only</strong></p>
 </header>
+<nav class="pacedu-business-flow" aria-label="PacEdu entry navigation">
+  <p><strong>PacEdu entry · Page 1 of 5 · Business advertisements</strong></p>
+  <div class="actions">
+    <button type="button" id="paceduBusinessRefresh">↻ Refresh page</button>
+    <a class="link-button" href="./index.html?entry=welcome">Next: Welcome →</a>
+  </div>
+</nav>
+<section class="pacedu-live-screen" aria-labelledby="paceduLiveHeading">
+  <h2 id="paceduLiveHeading">PacEdu Global Product Advertising Screen</h2>
+  <p>Business adverts are displayed in a horizontal moving gallery after registration, payment confirmation and PacEdu approval.</p>
+  <div class="ad-track" id="paceduAdTrack" aria-label="Side-moving product advert preview" style="display:flex;gap:14px;overflow-x:auto;padding:12px 2px;scroll-snap-type:x mandatory">
+    <article class="pacedu-ad-slide" style="flex:0 0 min(78vw,300px);scroll-snap-align:start"><strong>Your product advert appears here</strong><small>Register your business and submit a product video to start review. Approved adverts will have a separate product catalogue link.</small><a class="link-button" href="#advertiseHeading">Business registration →</a></article>
+    <article class="pacedu-ad-slide" style="flex:0 0 min(78vw,300px);scroll-snap-align:start"><strong>Clear product display</strong><small>Approved product video, original language and English interpretation.</small><span>PacEdu reviewed advert</span></article>
+    <article class="pacedu-ad-slide" style="flex:0 0 min(78vw,300px);scroll-snap-align:start"><strong>Global business reach</strong><small>Choose the country and advertising package that fits your business.</small><a href="#packagePayment">View advertising packages →</a></article>
+  </div>
+  <video id="paceduLiveVideo" controls playsinline></video>
+  <p class="screen-note">Preview only: this pilot screen does not yet publish adverts to other visitors or stream live broadcasts. Only fictional AI-generated people may be used in PacEdu promotional imagery.</p>
+  <p class="pacedu-slide-hint">Swipe sideways to view each advert panel →</p>
+  <a class="link-button" href="#advertiseHeading">Register your business</a>
+</section>
 <main>
+<section class="pacedu-catalogue" id="paceduBusinessCatalogues" aria-labelledby="catalogueHeading">
+  <h2 id="catalogueHeading">Business product catalogues</h2>
+  <p>Choose a business advert to open that business's separate product catalogue. Customers can read product descriptions, options, prices, delivery details and the shop's own checkout information.</p>
+  <div class="pacedu-catalogue-card" id="paceduCatalogueEmptyState">
+    <strong>Business catalogues will appear here after approval.</strong>
+    <p>No verified business catalogue is connected to this pilot page yet. We will not display invented shops, products, prices or payment links.</p>
+    <a class="link-button" href="#advertiseHeading">Register a business catalogue</a>
+  </div>
+  <p class="verification-note"><strong>Customer payment safety:</strong> Pay the shop or business through its own verified checkout—not through an advertiser's typed bank details or an unverified link. PacEdu must check the business identity, catalogue ownership and payment destination before showing a “Verified business” label. A verified listing is not a guarantee that every product or transaction is risk-free.</p>
+</section>
+
   <section aria-labelledby="directoryHeading">
     <h2 id="directoryHeading">Explore the directory</h2>
     <p class="muted">Listings will appear here after owner review. The examples below explain the types of businesses PacEdu intends to support; they are not real offers.</p>
@@ -61,48 +120,114 @@
     <p>Send a listing draft for review. Include a working website, product page or checkout/payment link if you have one.</p>
     <div class="notice"><strong>Pilot protection:</strong> This form saves a draft on this device only. It does not publish an advert, send your details to PacEdu, collect money or verify a payment link. Do not enter bank passwords, card details or sensitive personal information.</div>
     <form id="paceduBusinessAdvertForm">
+      <fieldset class="business-registration-box"><legend><strong>ONE MANDATORY BUSINESS REGISTRATION BOX</strong></legend><p class="muted">Complete this one form to register your business, choose advertising languages and submit your advertisement for review. You do not need a separate registration for each language.</p>
+
+      <div class="package-panel" id="packagePayment" aria-labelledby="packagePaymentHeading">
+        <h3 id="packagePaymentHeading">Choose an advertising package for PacEdu</h3>
+        <p>Select a proposed package and billing period. The amount is shown in US dollars.</p>
+        <label for="paceduAdPackage">Advertising package *</label>
+        <select id="paceduAdPackage" name="paceduAdPackage"><option value="starter">Starter — US$5/month or US$50/year</option><option value="growth">Growth — US$15/month or US$150/year</option><option value="professional">Professional — US$39/month or US$390/year</option><option value="enterprise">Enterprise — US$99/month or US$990/year</option></select>
+        <label for="paceduBillingPeriod">Billing period *</label>
+        <select id="paceduBillingPeriod" name="paceduBillingPeriod"><option value="monthly">Monthly</option><option value="annual">Annual (12 months)</option></select>
+        <p><strong>Selected PacEdu advertising fee:</strong> <output id="paceduSelectedFee">US$5.00 per month</output></p>
+        <p class="payment-state" id="paceduPaymentState" role="status" aria-live="polite">Payment is not connected yet. No payment will be taken.</p>
+        <p class="muted">After secure payment integration is activated, this selection will connect to PacEdu's own checkout. Advertiser product checkout links are separate and pay the business, not PacEdu. Never enter card or bank details into this form.</p>
+      </div>
       <label for="businessName">Business or seller name *</label><input id="businessName" name="businessName" required maxlength="100" autocomplete="organization">
       <label for="contactName">Contact person (optional)</label><input id="contactName" name="contactName" maxlength="100" autocomplete="name">
       <label for="businessCategory">Category *</label>
       <select id="businessCategory" name="category" required>
         <option value="">Choose a category</option><option>Education and training</option><option>Books and school supplies</option><option>Technology and connectivity</option><option>Uniforms and equipment</option><option>Food and local products</option><option>Professional services</option><option>Community and nonprofit</option><option>Other</option>
       </select>
-      <label for="businessLocation">Country / town or service area *</label><input id="businessLocation" name="location" required maxlength="120" placeholder="e.g. Suva, Fiji">
-      <label for="businessDescription">Short advert / product description *</label><textarea id="businessDescription" name="description" required maxlength="600" rows="4" placeholder="Describe what you offer, price if known, and how customers can contact you."></textarea>
-      <label for="businessWebsite">Website or product link (optional)</label><input id="businessWebsite" name="website" type="url" inputmode="url" placeholder="https://example.com">
-      <label for="businessPaymentLink">Checkout or payment link (optional)</label><input id="businessPaymentLink" name="paymentLink" type="url" inputmode="url" placeholder="https://…">
+      <label for="advertTargetCountry">Country where this advert will appear *</label>
+      <select id="advertTargetCountry" name="targetCountry" required>
+        <option value="">Choose target country</option>
+        <optgroup label="Africa">
+          <option>Algeria</option><option>Angola</option><option>Benin</option><option>Botswana</option><option>Burkina Faso</option><option>Burundi</option><option>Cabo Verde</option><option>Cameroon</option><option>Central African Republic</option><option>Chad</option><option>Comoros</option><option>Democratic Republic of the Congo</option><option>Republic of the Congo</option><option>Côte d’Ivoire</option><option>Djibouti</option><option>Egypt</option><option>Equatorial Guinea</option><option>Eritrea</option><option>Eswatini</option><option>Ethiopia</option><option>Gabon</option><option>Gambia</option><option>Ghana</option><option>Guinea</option><option>Guinea-Bissau</option><option>Kenya</option><option>Lesotho</option><option>Liberia</option><option>Libya</option><option>Madagascar</option><option>Malawi</option><option>Mali</option><option>Mauritania</option><option>Mauritius</option><option>Morocco</option><option>Mozambique</option><option>Namibia</option><option>Niger</option><option>Nigeria</option><option>Rwanda</option><option>Senegal</option><option>Seychelles</option><option>Sierra Leone</option><option>Somalia</option><option>South Africa</option><option>South Sudan</option><option>Sudan</option><option>Tanzania</option><option>Togo</option><option>Tunisia</option><option>Uganda</option><option>Zambia</option><option>Zimbabwe</option>
+        </optgroup>
+        <optgroup label="Asia & Middle East">
+          <option>Afghanistan</option><option>Armenia</option><option>Azerbaijan</option><option>Bahrain</option><option>Bangladesh</option><option>Bhutan</option><option>Brunei</option><option>Cambodia</option><option>China</option><option>Cyprus</option><option>Georgia</option><option>India</option><option>Indonesia</option><option>Iran</option><option>Iraq</option><option>Israel</option><option>Japan</option><option>Jordan</option><option>Kazakhstan</option><option>Kuwait</option><option>Kyrgyzstan</option><option>Laos</option><option>Lebanon</option><option>Malaysia</option><option>Maldives</option><option>Mongolia</option><option>Myanmar</option><option>Nepal</option><option>North Korea</option><option>Oman</option><option>Pakistan</option><option>Palestine</option><option>Philippines</option><option>Qatar</option><option>Saudi Arabia</option><option>Singapore</option><option>South Korea</option><option>Sri Lanka</option><option>Syria</option><option>Taiwan</option><option>Tajikistan</option><option>Thailand</option><option>Timor-Leste</option><option>Turkey</option><option>Turkmenistan</option><option>United Arab Emirates</option><option>Uzbekistan</option><option>Vietnam</option><option>Yemen</option>
+        </optgroup>
+        <optgroup label="Europe">
+          <option>Albania</option><option>Andorra</option><option>Austria</option><option>Belarus</option><option>Belgium</option><option>Bosnia and Herzegovina</option><option>Bulgaria</option><option>Croatia</option><option>Czechia</option><option>Denmark</option><option>Estonia</option><option>Finland</option><option>France</option><option>Germany</option><option>Greece</option><option>Hungary</option><option>Iceland</option><option>Ireland</option><option>Italy</option><option>Latvia</option><option>Liechtenstein</option><option>Lithuania</option><option>Luxembourg</option><option>Malta</option><option>Moldova</option><option>Monaco</option><option>Montenegro</option><option>Netherlands</option><option>North Macedonia</option><option>Norway</option><option>Poland</option><option>Portugal</option><option>Romania</option><option>Russia</option><option>San Marino</option><option>Serbia</option><option>Slovakia</option><option>Slovenia</option><option>Spain</option><option>Sweden</option><option>Switzerland</option><option>Ukraine</option><option>United Kingdom</option><option>Vatican City</option>
+        </optgroup>
+        <optgroup label="North America, Central America & Caribbean">
+          <option>Antigua and Barbuda</option><option>Bahamas</option><option>Barbados</option><option>Belize</option><option>Canada</option><option>Costa Rica</option><option>Cuba</option><option>Dominica</option><option>Dominican Republic</option><option>El Salvador</option><option>Grenada</option><option>Guatemala</option><option>Haiti</option><option>Honduras</option><option>Jamaica</option><option>Mexico</option><option>Nicaragua</option><option>Panama</option><option>Saint Kitts and Nevis</option><option>Saint Lucia</option><option>Saint Vincent and the Grenadines</option><option>Trinidad and Tobago</option><option>United States</option>
+        </optgroup>
+        <optgroup label="South America">
+          <option>Argentina</option><option>Bolivia</option><option>Brazil</option><option>Chile</option><option>Colombia</option><option>Ecuador</option><option>Guyana</option><option>Paraguay</option><option>Peru</option><option>Suriname</option><option>Uruguay</option><option>Venezuela</option>
+        </optgroup>
+        <optgroup label="Oceania & Pacific">
+          <option>Australia</option><option>Fiji</option><option>Kiribati</option><option>Marshall Islands</option><option>Micronesia</option><option>Nauru</option><option>New Zealand</option><option>Palau</option><option>Papua New Guinea</option><option>Samoa</option><option>Solomon Islands</option><option>Tonga</option><option>Tuvalu</option><option>Vanuatu</option>
+        </optgroup>
+        <option value="Other country or territory">Other country or territory — enter below</option>
+      </select>
+      <label for="otherTargetCountry">Other country / territory (if not listed)</label><input id="otherTargetCountry" name="otherTargetCountry" maxlength="100" placeholder="Enter country or territory">
+      <label for="requiredAdLanguages">Languages to use for this advertisement * (select all that apply)</label>
+      <select id="requiredAdLanguages" name="requiredAdLanguages" multiple required size="12" aria-describedby="paceduLanguageTranslationRule"><option>English</option><option>Fijian / iTaukei</option><option>Fiji Hindi</option><option>Hindi</option><option>Urdu</option><option>Rotuman</option><option>Tok Pisin</option><option>Hiri Motu</option><option>Bislama</option><option>Samoan</option><option>Tongan</option><option>Tuvaluan</option><option>Kiribati / Gilbertese</option><option>Maori</option><option>Australian English</option><option>New Zealand English</option><option>French</option><option>German</option><option>Spanish</option><option>Portuguese</option><option>Italian</option><option>Dutch</option><option>Swedish</option><option>Norwegian</option><option>Polish</option><option>Ukrainian</option><option>Russian</option><option>Arabic</option><option>Persian / Farsi</option><option>Turkish</option><option>Mandarin Chinese</option><option>Cantonese</option><option>Japanese</option><option>Korean</option><option>Thai</option><option>Vietnamese</option><option>Indonesian</option><option>Malay</option><option>Filipino / Tagalog</option><option>Bengali</option><option>Tamil</option><option>Telugu</option><option>Punjabi</option><option>Nepali</option><option>Swahili</option><option>Amharic</option><option>Yoruba</option><option>Hausa</option><option>Zulu</option><option>Other — specify below</option></select>
+      <p class="muted">On a phone, tap each language you want to include. Select more than one where needed.</p>
+      <label for="otherAdLanguages">Other language(s) not listed (optional)</label><input id="otherAdLanguages" name="otherAdLanguages" maxlength="250" placeholder="Enter language names">
+      <label for="legalAdLanguages">Additional language(s) required by law for this advert (if applicable)</label>
+      <input id="legalAdLanguages" name="legalAdLanguages" maxlength="250" placeholder="Enter the languages required by the applicable law, or write 'To be verified'">
+      <p class="muted">Enter every language required for the selected target market. Requirements vary by country, product category and advert type. The advertiser must verify current local law and provide accurate translations. PacEdu review is not legal certification.</p>
+      <div class="notice" id="paceduLanguageGuidance" role="status" aria-live="polite">Choose a target country to view PacEdu's currently verified language notes. A country's official languages are not automatically mandatory for every private advertisement. If your advert targets a province, state, emirate or region, enter that area in the business location and check its local rules.</div>
+      <label><input id="languageRespectConfirmation" name="languageRespectConfirmation" type="checkbox" required style="width:auto;margin-right:8px">I confirm that this advert respects the target community's language identity and includes the applicable official, recognised or legally protected local-language version(s), as well as any language version required by law. I will provide accurate translations and comply with local rules. *</label>
+      <label for="additionalLanguageVersions">Advertisement text in each additional selected language (if different from the original) *</label><textarea id="additionalLanguageVersions" name="additionalLanguageVersions" rows="5" maxlength="5000" placeholder="Label each version with its language name, then provide the complete advert text. If you selected only one language, write “No additional version”."></textarea>
+      <p class="muted">PacEdu keeps the original wording and every submitted language version together. Each version must have a matching English translation below before it can be approved for international display.</p>
+      <label for="businessLocation">Business location / town or service area *</label><input id="businessLocation" name="location" required maxlength="120" placeholder="e.g. Suva, Fiji">
+      <div class="video-ad-panel" aria-labelledby="videoAdHeading">
+<h3 id="videoAdHeading">🎥 Product video advertisement</h3>
+<p>Choose a short video showing your real product or service. PacEdu must review and approve it before public display.</p>
+<label for="businessProductVideo">Select product video (MP4 or WebM, up to 50 MB)</label>
+<input id="businessProductVideo" name="productVideo" type="file" accept="video/mp4,video/webm" aria-describedby="businessVideoHelp">
+<p id="businessVideoHelp" class="muted">This prototype previews the video on this device only. It does not upload, publish, livestream or charge for the advert.</p>
+<video id="businessProductVideoPreview" controls playsinline hidden></video>
+<p id="businessVideoStatus" class="status" role="status" aria-live="polite">No product video selected.</p>
+</div>
+<label for="businessDescription">Original advert text in the target community's language *</label><textarea id="businessDescription" name="description" required maxlength="2000" rows="5" placeholder="Write the advert in the original local or required language, preserving its script and wording."></textarea>
+      <label for="englishInterpretation">English translation of the complete advertisement and all selected language versions *</label><textarea id="englishInterpretation" name="englishInterpretation" required maxlength="5000" rows="7" placeholder="Provide the full, accurate English meaning of the original advert and every additional language version, including product details, prices, conditions and calls to action. Label sections if needed."></textarea>
+      <p class="notice" id="paceduLanguageTranslationRule">MANDATORY PACEDU LANGUAGE RULE: Keep the advertisement in the selected original/local languages and provide its complete English translation. PacEdu’s pilot form collects the translations from the advertiser; automatic translation and independent translation verification are not connected yet. Do not publish until the English meaning has been checked.</p>
+      <label for="translationMethod">How was the English interpretation prepared? *</label>
+      <select id="translationMethod" name="translationMethod" required>
+        <option value="">Choose one</option><option value="qualified-human">Qualified human translator</option><option value="native-speaker-reviewed">Reviewed by a fluent/native speaker</option><option value="machine-human-reviewed">Machine translation, then human reviewed</option><option value="machine-unreviewed">Machine translation, not yet human reviewed</option>
+      </select>
+      <p class="muted">PacEdu must preserve the original-language advert and display its English interpretation alongside it. Machine translation must be labelled and should not be treated as certified or legally accurate. Where meaning, safety, pricing, health claims or legal conditions matter, require competent human review before publication.</p>
+      <label for="businessWebsite">Official business website (optional)</label><input id="businessWebsite" name="website" type="url" inputmode="url" placeholder="https://example.com"><label for="businessCatalogueLink">Business product catalogue link (optional)</label><input id="businessCatalogueLink" name="catalogueLink" type="url" inputmode="url" placeholder="https://yourshop.example/catalogue"><p class="muted">This link will be shown as a separate “View product catalogue” link on your approved advert after PacEdu verifies the business and catalogue.</p>
+      <label for="businessPaymentLink">Official shop checkout / customer payment link (optional)</label><input id="businessPaymentLink" name="paymentLink" type="url" inputmode="url" placeholder="https://…"><p class="muted">This is where customers pay your business for its products. It is separate from PacEdu advertising fees. PacEdu will only display it after checking the destination and business ownership.</p>
       <label for="advertiserEmail">Business contact email (optional)</label><input id="advertiserEmail" name="email" type="email" maxlength="160" autocomplete="email">
       <div class="actions"><button type="submit">Save listing draft</button><button type="button" id="paceduBusinessClearDraft" style="background:#465b63">Clear this device's draft</button></div>
       <p id="paceduBusinessFormStatus" class="status" role="status" aria-live="polite"></p>
+          </fieldset>
     </form>
   </section>
 
   <section aria-labelledby="revenueHeading">
     <h2 id="revenueHeading">PacEdu advertising packages</h2>
     <p>Proposed international prices in US dollars (USD). These are recommendations for owner review, not live offers. No advertiser is charged until PacEdu approves the prices, terms and payment setup.</p>
+    <p><strong>How billing works:</strong> Monthly means you pay once each month while your advert runs; annual means you pay once for 12 months and receive the lower yearly price shown.</p>
     <div class="grid" aria-label="Proposed monthly advertising packages">
-      <article class="ad-card"><span class="tag">Proposed</span><h3>Starter · $5/month</h3><p>For microbusinesses, individual sellers and new businesses.</p><ul><li>One business or product listing</li><li>Contact details and website or checkout link</li><li>Standard directory placement</li></ul></article>
-      <article class="ad-card"><span class="tag">Proposed</span><h3>Growth · $15/month</h3><p>For shops, service providers and small online stores.</p><ul><li>Up to five listings</li><li>Logo or product photos</li><li>Website and customer payment links</li></ul></article>
-      <article class="ad-card"><span class="tag">Proposed</span><h3>Professional · $39/month</h3><p>For established businesses with several products or services.</p><ul><li>Up to 20 listings</li><li>Rotating featured placement</li><li>Basic campaign summary</li></ul></article>
-      <article class="ad-card"><span class="tag">Proposed</span><h3>Enterprise · $99/month</h3><p>For larger brands, distributors and multi-location businesses.</p><ul><li>Larger listing portfolio</li><li>Priority campaign placement</li><li>Multiple locations or markets</li><li>Monthly campaign report</li></ul></article>
+      <article class="ad-card"><span class="tag">Proposed</span><h3>Starter · US$5/month</h3><p>For microbusinesses, individual sellers and new businesses.</p><ul><li>One business or product listing</li><li>Contact details and website or checkout link</li><li>Standard directory placement</li></ul></article>
+      <article class="ad-card"><span class="tag">Proposed</span><h3>Growth · US$15/month</h3><p>For shops, service providers and small online stores.</p><ul><li>Up to five listings</li><li>Logo or product photos</li><li>Website and customer payment links</li></ul></article>
+      <article class="ad-card"><span class="tag">Proposed</span><h3>Professional · US$39/month</h3><p>For established businesses with several products or services.</p><ul><li>Up to 20 listings</li><li>Rotating featured placement</li><li>Basic campaign summary</li></ul></article>
+      <article class="ad-card"><span class="tag">Proposed</span><h3>Enterprise · US$99/month</h3><p>For larger brands, distributors and multi-location businesses.</p><ul><li>Larger listing portfolio</li><li>Priority campaign placement</li><li>Multiple locations or markets</li><li>Monthly campaign report</li></ul></article>
     </div>
     <h3>Proposed annual prices</h3>
-    <p>Starter $50/year · Growth $150/year · Professional $390/year · Enterprise $990/year. These equal ten monthly payments, subject to final approval and clear renewal/cancellation terms.</p>
+    <p>Starter US$50/year · Growth US$150/year · Professional US$390/year · Enterprise US$990/year. These equal ten monthly payments, subject to final approval and clear renewal/cancellation terms.</p>
     <section aria-labelledby="revenueEstimateHeading">
       <h3 id="revenueEstimateHeading">Estimate possible subscription income</h3>
       <p>Enter how many paying advertisers you might have in each package. This is a planning estimate only, not actual revenue or a forecast guarantee. All values start at zero.</p>
       <div class="grid">
-        <div><label for="estimateStarter">Starter subscribers ($5/month)</label><input id="estimateStarter" type="number" min="0" max="1000000" step="1" value="0" inputmode="numeric"></div>
-        <div><label for="estimateGrowth">Growth subscribers ($15/month)</label><input id="estimateGrowth" type="number" min="0" max="1000000" step="1" value="0" inputmode="numeric"></div>
-        <div><label for="estimateProfessional">Professional subscribers ($39/month)</label><input id="estimateProfessional" type="number" min="0" max="1000000" step="1" value="0" inputmode="numeric"></div>
-        <div><label for="estimateEnterprise">Enterprise subscribers ($99/month)</label><input id="estimateEnterprise" type="number" min="0" max="1000000" step="1" value="0" inputmode="numeric"></div>
+        <div><label for="estimateStarter">Starter subscribers (US$5/month)</label><input id="estimateStarter" type="number" min="0" max="1000000" step="1" value="0" inputmode="numeric"></div>
+        <div><label for="estimateGrowth">Growth subscribers (US$15/month)</label><input id="estimateGrowth" type="number" min="0" max="1000000" step="1" value="0" inputmode="numeric"></div>
+        <div><label for="estimateProfessional">Professional subscribers (US$39/month)</label><input id="estimateProfessional" type="number" min="0" max="1000000" step="1" value="0" inputmode="numeric"></div>
+        <div><label for="estimateEnterprise">Enterprise subscribers (US$99/month)</label><input id="estimateEnterprise" type="number" min="0" max="1000000" step="1" value="0" inputmode="numeric"></div>
       </div>
-      <p><strong>Estimated monthly gross subscription revenue:</strong> <output id="estimateMonthlyRevenue" aria-live="polite">$0.00</output></p>
-      <p><strong>Simple 12-month gross equivalent:</strong> <output id="estimateAnnualRevenue">$0.00</output></p>
+      <p><strong>Estimated monthly gross subscription revenue:</strong> <output id="estimateMonthlyRevenue" aria-live="polite">US$0.00</output></p>
+      <p><strong>Simple 12-month gross equivalent:</strong> <output id="estimateAnnualRevenue">US$0.00</output></p>
       <p class="muted">Gross estimates before discounts, unpaid invoices, cancellations, taxes, refunds and payment-provider fees. Promotions and annual plans are not included. This calculator does not collect data or process payments.</p>
     </section>
     <h3>Optional promotions</h3>
-    <ul><li>Featured advert for 7 days: $10</li><li>Featured advert for 30 days: $25</li><li>Promote one product for 7 days: $5</li><li>Sponsored category for 7 days: $49</li><li>International campaign for 30 days: $99–$299, depending on scope</li><li>National or regional campaigns: quote after scope is agreed</li></ul>
+    <ul><li>Featured advert for 7 days: US$10</li><li>Featured advert for 30 days: US$25</li><li>Promote one product for 7 days: US$5</li><li>Sponsored category for 7 days: US$49</li><li>International campaign for 30 days: US$99–US$299, depending on scope</li><li>National or regional campaigns: quote after scope is agreed</li></ul>
     <h3>Education and community access</h3>
     <p>Consider free basic listings for eligible schools, scholarships, registered charities and public-interest education programmes. Sponsored placements must be labelled clearly and must not influence educational assessment or student results.</p>
     <p><strong>Advertising fee:</strong> All prices above are proposed only and require PacEdu owner approval before sales begin.</p>
@@ -112,6 +237,47 @@
   <p><a href="./index.html">Return to PacEdu</a></p>
 </main>
 <footer><small>PacEdu controlled pilot · Advertisements require review · No endorsement or payment guarantee is implied.</small></footer>
-<script src="./js/paceduBusinessAdvertising.js?v=20261026-business-advertising"></script>
+<script>
+  (function(){
+    var refresh=document.getElementById("paceduBusinessRefresh");
+    if(refresh)refresh.addEventListener("click",function(){
+      var url=new URL(window.location.href);
+      url.searchParams.set("pacedu_refresh",String(Date.now()));
+      window.location.assign(url.toString());
+    });
+  })();
+  </script>
+  <script>
+(function(){
+var picker=document.getElementById("businessProductVideo");
+var preview=document.getElementById("businessProductVideoPreview");
+var status=document.getElementById("businessVideoStatus");
+var currentUrl="";
+if(!picker||!preview||!status)return;
+picker.addEventListener("change",function(){
+var file=picker.files&&picker.files[0];
+if(currentUrl){URL.revokeObjectURL(currentUrl);currentUrl="";}
+preview.pause();preview.removeAttribute("src");preview.load();preview.hidden=true;
+if(!file){status.textContent="No product video selected.";return;}
+if(!["video/mp4","video/webm"].includes(file.type)){picker.value="";status.textContent="Please select an MP4 or WebM video.";return;}
+if(file.size>50*1024*1024){picker.value="";status.textContent="The video is larger than 50 MB. Choose a smaller video.";return;}
+currentUrl=URL.createObjectURL(file);preview.src=currentUrl;preview.hidden=false;
+status.textContent="Video ready for local preview: "+file.name+". It has not been uploaded or published.";
+});
+window.addEventListener("beforeunload",function(){if(currentUrl)URL.revokeObjectURL(currentUrl);});
+})();
+</script>
+<script src="./js/paceduBusinessAdvertising.js?v=20261105-usd-fees"></script>
+
+<script>
+(function(){
+ var packageSelect=document.getElementById("paceduAdPackage"),period=document.getElementById("paceduBillingPeriod"),fee=document.getElementById("paceduSelectedFee");
+ var amounts={starter:{monthly:5,annual:50},growth:{monthly:15,annual:150},professional:{monthly:39,annual:390},enterprise:{monthly:99,annual:990}};
+ function updateFee(){if(!packageSelect||!period||!fee)return;var p=period.value;fee.textContent="US$"+amounts[packageSelect.value][p].toFixed(2)+" per "+(p==="annual"?"12 months":"month");}
+ if(packageSelect&&period){packageSelect.addEventListener("change",updateFee);period.addEventListener("change",updateFee);updateFee();}
+ var picker=document.getElementById("businessProductVideo"),screenVideo=document.getElementById("paceduLiveVideo");
+ if(picker&&screenVideo)picker.addEventListener("change",function(){var f=picker.files&&picker.files[0];if(!f)return;if(screenVideo.dataset.objectUrl)URL.revokeObjectURL(screenVideo.dataset.objectUrl);var u=URL.createObjectURL(f);screenVideo.dataset.objectUrl=u;screenVideo.src=u;screenVideo.style.display="block";screenVideo.load();});
+})();
+</script>
 </body>
 </html>

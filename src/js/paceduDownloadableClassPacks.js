@@ -21,18 +21,29 @@ var SUBJECT_SOURCE=Object.freeze({
 function resolveSubject(subject,level){
  var source=SUBJECT_SOURCE[subject]||"";
  var note=source?"Subject-specific pilot worksheet content is available as a draft; verify the exact Fiji syllabus outcome before teaching.":"No separate worksheet bank is available for this subject yet. Do not substitute another subject's worksheet.";
- if(subject==="Science" && /^Form [5-7]$/.test(String(level||""))){
-   source="";
-   note="Form 5–7 require the selected Biology, Chemistry or other approved science syllabus. The generic Science worksheet bank is not a valid substitute.";
+ if(subject==="Vosa Vakaviti (iTaukei)") note="A candidate iTaukei-language bank exists, but a fluent Vosa Vakaviti educator must verify vocabulary, orthography and curriculum outcomes before a student worksheet pack can be generated. No other subject will be substituted.";
+ if(subject==="Science"){
+   if(/^Class [1-6]$/.test(String(level||""))){
+     note="Elementary Science practice draft. Confirm the exact current school syllabus and achievement indicator before teaching.";
+   }else if(level==="Class 7" || /^Form [3-4]$/.test(String(level||""))){
+     note="Basic Science practice draft. Confirm the exact current school syllabus and achievement indicator before teaching.";
+   }else{
+     source="";
+     note=level==="Class 8"
+       ?"Class 8 Science course naming and syllabus mapping require school/Ministry confirmation. Do not substitute a generic Science worksheet."
+       :/^Form [5-7]$/.test(String(level||""))
+         ?"Select the senior science course actually offered (for example Biology or Chemistry where prescribed). The generic Science worksheet bank is not a valid substitute."
+         :"ECE requires play-based discovery and observation activities, not this generic written Science worksheet bank.";
+   }
  }
  return {subject:subject,sourceSubject:source,available:!!source,note:note};
 }
 var LEVELS=["ECE"];for(var c=1;c<=8;c++)LEVELS.push("Class "+c);for(var f=3;f<=7;f++)LEVELS.push("Form "+f);
 var ABILITIES=[
- {id:"support",label:"Support",guidance:"Use short instructions, concrete objects or pictures, model one step, allow oral/sign/point/draw responses and record prompts used."},
- {id:"developing",label:"Developing",guidance:"Show one model, provide limited prompts, then ask for an independent attempt."},
- {id:"expected",label:"Expected",guidance:"Complete the class-level task independently and explain or check the method."},
- {id:"extension",label:"Extension",guidance:"Add transfer to an unfamiliar example, comparison, justification or second method."}
+ {id:"support",label:"Copper",guidance:"Use short instructions, concrete objects or pictures, model one step, allow oral/sign/point/draw responses and record prompts used."},
+ {id:"developing",label:"Bronze",guidance:"Show one model, provide limited prompts, then ask for an independent attempt."},
+ {id:"expected",label:"Silver",guidance:"Complete the class-level task independently and explain or check the method."},
+ {id:"extension",label:"Gold",guidance:"Add transfer to an unfamiliar example, comparison, justification or second method."}
 ];
 var SUBJECT_CRITERIA={
  "English":[["Meaning and comprehension","Understand the text, question or spoken prompt."],["Vocabulary and language","Use suitable words, sentence structure and language features."],["Evidence and task completion","Use relevant details and complete the requested task."],["Communication","Communicate clearly in an appropriate spoken, signed, written or accessible form."]],
@@ -123,6 +134,9 @@ function renderControls(container,context){
  subject.addEventListener("change",refreshAvailability);level.addEventListener("change",refreshAvailability);refreshAvailability();
  button.addEventListener("click",function(){try{if(!resolveSubject(subject.value,level.value).available){refreshAvailability();return;}var p=download({level:level.value,subject:subject.value,term:term.value,ability:ability.value});status.textContent="Pack prepared "+p.preparedDate+": "+p.dailyActivities+" daily activities; "+p.missingSlots+" unavailable slots. Check the downloaded file. Official syllabus mapping and marking criteria still require teacher review.";}catch(e){status.textContent="Could not prepare the pack: "+String(e&&e.message||e);}});
  container.appendChild(panel);
+ if(global.PacEduSeparateDailyResourceDownloads&&typeof global.PacEduSeparateDailyResourceDownloads.renderControls==="function"){
+  global.PacEduSeparateDailyResourceDownloads.renderControls(panel,context||{});
+ }
  if(global.PacEduAbilityPackLinks&&typeof global.PacEduAbilityPackLinks.renderControls==="function"){
   global.PacEduAbilityPackLinks.renderControls(panel,{level:level,subject:subject});
  }

@@ -17,8 +17,12 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+/* Request a fresh entry page once whenever this page is opened; remove the cache-bypass marker after the response arrives. */
+(function(){try{var u=new URL(window.location.href);if(!u.searchParams.has("pacedu_refresh")){u.searchParams.set("pacedu_refresh",String(Date.now()));window.location.replace(u.toString());}else{u.searchParams.delete("pacedu_refresh");window.history.replaceState(null,"",u.pathname+u.search+u.hash);}}catch(e){}})();
+</script>
 <title>Pacific Education — Learn • Discover • Practise • Grow</title>
-<meta name="pacific-education-pilot-build" content="856-voice5-next-left-20261005">
+<meta name="pacific-education-pilot-build" content="865-mobile-click-target-recovery-20261105">
 <meta name="description" content="Pacific Education supports accessible, structured learning for learners, teachers, parents and education communities across the Pacific.">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#0b5d7a">
@@ -174,8 +178,12 @@ body.pacedu-registration-mode #pacificEducationIdentityRegistration{display:bloc
 body.pacedu-registration-mode #pacificEducationAccountRecovery{display:none!important}
 body.pacedu-registration-mode #guidedFlowEndWrapper{display:none!important}
 body.pacedu-registration-mode #pacificEducationAppMenu,body.pacedu-registration-mode #pe856AllPilotBoxesMenu,body.pacedu-entry-mode #pacificEducationAppMenu,body.pacedu-entry-mode #pe856AllPilotBoxesMenu{display:none!important}
-body.pacedu-registration-mode > #pacificEducationMailbox,body.pacedu-registration-mode > #pacificEducationAppMenu,body.pacedu-registration-mode > #pacificEducationAccessibilityControls,body.pacedu-registration-mode > #pilotBanner,body.pacedu-registration-mode > header,body.pacedu-registration-mode > #pacificEducationRefreshNotice{display:none!important}
-body.pacedu-entry-mode > #pacificEducationMailbox,body.pacedu-entry-mode > #pacificEducationAppMenu,body.pacedu-entry-mode > #pacificEducationAccessibilityControls,body.pacedu-entry-mode > #pilotBanner,body.pacedu-entry-mode > header,body.pacedu-entry-mode > #pacificEducationRefreshNotice{display:none!important}
+body.pacedu-registration-mode > #pacificEducationMailbox,body.pacedu-registration-mode > #pacificEducationAppMenu,body.pacedu-registration-mode > #pacificEducationAccessibilityControls,body.pacedu-registration-mode > #pilotBanner,body.pacedu-registration-mode > header{display:none!important}
+body.pacedu-entry-mode > #pacificEducationMailbox,body.pacedu-entry-mode > #pacificEducationAppMenu,body.pacedu-entry-mode > #pacificEducationAccessibilityControls,body.pacedu-entry-mode > #pilotBanner,body.pacedu-entry-mode > header{display:none!important}
+body.pacedu-entry-mode > #pacificEducationRefreshNotice,body.pacedu-registration-mode > #pacificEducationRefreshNotice{display:block!important;visibility:visible!important}
+/* Keep the manual refresh control visible even while entry-flow isolation hides later page sections. */
+body.pacedu-entry-mode #pacificEducationPilotPages ~ #pacificEducationRefreshNotice,body.pacedu-registration-mode #pacificEducationRefreshNotice{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+.pacedu-flow-progress{margin:0 0 10px;padding:8px 12px;border-radius:8px;background:#eaf4f7;color:#174f63;font-weight:700}
 .pacedu-entry-card{max-width:980px;margin:0 auto;padding:20px;border:2px solid #174f63;border-radius:18px;background:#fff;box-shadow:0 8px 28px rgba(0,0,0,.08)}
 .pacedu-entry-illustration{margin:-4px -4px 18px;overflow:hidden;border-radius:14px}
 .pacedu-entry-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -428,8 +436,71 @@ body.pe-guided-flow.pe-pilot-all-features[data-pe-flow-step="13"] #teacherCalend
   display: none !important;
 }
 
+
+/* Simple opening-page refresh and business-advertising strip. */
+.pacedu-opening-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:12px auto 18px;padding:12px 14px;max-width:1040px;border:2px solid #17627a;border-radius:14px;background:#eef9fc;color:#123b49}
+.pacedu-opening-tools p{margin:0;flex:1 1 230px;font-size:.95rem}
+.pacedu-opening-tools strong{display:block}
+.pacedu-opening-tools .pacedu-opening-actions{display:flex;flex-wrap:wrap;gap:8px}
+.pacedu-opening-tools button,.pacedu-opening-tools a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 15px;border:2px solid #14566b;border-radius:10px;background:#fff;color:#123b49;font-weight:700;text-decoration:none;cursor:pointer;touch-action:manipulation}
+.pacedu-opening-tools a{background:#14566b;color:#fff}
+.pacedu-opening-tools button:focus-visible,.pacedu-opening-tools a:focus-visible{outline:4px solid #f2bd42;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.pacedu-opening-tools button{animation:paceduRefreshBreath 3.2s ease-in-out infinite}@keyframes paceduRefreshBreath{0%,100%{box-shadow:0 0 0 0 rgba(20,86,107,.08)}50%{box-shadow:0 0 0 5px rgba(20,86,107,.13)}}}
 </style>
-<script>(function(){function register(){if("serviceWorker"in navigator)navigator.serviceWorker.register("../service-worker.js").catch(function(){});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",register);else register();})();</script><style id="pacedu-clean-role-aware-screens">
+<script id="pacedu-automatic-refresh-manager">
+(function(){
+  "use strict";
+  var registration=null;
+  var reloadPending=false;
+  var initialController=null;
+  function refreshWhenNewVersionControlsPage(){
+    if(reloadPending)return;
+    reloadPending=true;
+    /* A service-worker update keeps the same scriptURL. Detect the new
+       controller object, not a URL change, and reload only after the first
+       controller has already claimed this page. */
+    try{
+      var current=navigator.serviceWorker&&navigator.serviceWorker.controller;
+      if(initialController&&current&&current!==initialController){
+        window.location.reload();
+        return;
+      }
+    }catch(e){}
+    reloadPending=false;
+  }
+  function checkForUpdate(){
+    if(!registration||!navigator.onLine)return;
+    try{registration.update().catch(function(){});}catch(e){}
+  }
+  function register(){
+    if(!("serviceWorker"in navigator))return;
+    initialController=navigator.serviceWorker.controller||null;
+    navigator.serviceWorker.addEventListener("controllerchange",function(){
+      var current=navigator.serviceWorker.controller||null;
+      if(!initialController&&current){
+        /* First install/first claim: the network-loaded page is already current. */
+        initialController=current;
+        return;
+      }
+      if(initialController&&current&&current!==initialController){
+        initialController=current;
+        refreshWhenNewVersionControlsPage();
+      }
+    });
+    navigator.serviceWorker.register("../service-worker.js",{updateViaCache:"none"}).then(function(reg){
+      registration=reg;
+      checkForUpdate();
+      window.setInterval(checkForUpdate,60000);
+      document.addEventListener("visibilitychange",function(){
+        if(document.visibilityState==="visible")checkForUpdate();
+      });
+      window.addEventListener("online",checkForUpdate);
+    }).catch(function(){});
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",register,{once:true});
+  else register();
+})();
+</script><style id="pacedu-clean-role-aware-screens">
 /* Pacedu clean guided screens — role workspaces reveal only their active target. */
 /* Keep pilot/governance/technical surfaces out of the ordinary user flow by default. */
 #systemStatus,
@@ -529,6 +600,234 @@ body.pe-pilot-all-features #pacificEducationAppMenu {
 @keyframes paceduRegistrationBoxPulse{0%,100%{box-shadow:0 0 0 0 rgba(37,99,235,.12)}50%{box-shadow:0 0 0 5px rgba(37,99,235,.22)}}
 @media(prefers-reduced-motion:reduce){#pacificEducationRegistrationBox.pacedu-user-registration-box.pacific-breathing-focus,#pacificEducationRegistrationBox.pacedu-user-registration-box[data-pe-breathing-active="true"]{animation:none;box-shadow:0 0 0 2px rgba(37,99,235,.16)}}
 </style>
+<script id="pacedu-head-first-page-emergency-recovery">
+/* Early entry bootstrap: reveal Welcome as soon as its markup exists, without
+   waiting for the many legacy scripts at the end of the page. Also keep the
+   visible Refresh control and the first two Next actions independently usable. */
+(function(window, document) {
+  "use strict";
+  var started = false;
+  var observer = null;
+  function stopObserver() {
+    if (!observer) return;
+    observer.disconnect();
+    observer = null;
+  }
+  function isDirectRegistration() {
+    try {
+      return new URLSearchParams(window.location.search).get("entry") === "registration" &&
+        window.sessionStorage.getItem("pacificEducationRulesAccepted") === "yes";
+    } catch (e) { return false; }
+  }
+  function showPage(id, pageNumber) {
+    var body = document.body, root = document.documentElement;
+    if (!body || !root) return false;
+    var target = document.getElementById(id);
+    if (!target) return false;
+    body.classList.remove("pe-guided-flow", "pe-guided-flow-ended", "pacedu-registration-mode");
+    body.classList.add("pacedu-entry-mode");
+    body.setAttribute("data-pac-edu-entry-page", String(pageNumber));
+    body.setAttribute("data-pe-navigation-owner", "single");
+    body.setAttribute("data-pe-single-navigation-started", "true");
+    body.removeAttribute("data-pe-flow-step");
+    body.removeAttribute("data-pe-active-guided-page");
+    root.setAttribute("data-pacedu-navigation-ready", "true");
+    root.removeAttribute("data-pacedu-registration-entry");
+    var welcome = document.getElementById("pacificEducationWelcome");
+    var pilot = document.getElementById("pacificEducationPilotPages");
+    [welcome, document.getElementById("paceduPageVision"), document.getElementById("paceduPageRules")].forEach(function(node) {
+      if (!node) return;
+      var active = node === target;
+      node.hidden = !active;
+      if (active) node.removeAttribute("aria-hidden"); else node.setAttribute("aria-hidden", "true");
+      node.style.setProperty("display", active ? "block" : "none", "important");
+      if (active) node.style.setProperty("visibility", "visible", "important");
+    });
+    if (pilot) {
+      pilot.hidden = pageNumber === 1;
+      pilot.style.setProperty("display", pageNumber === 1 ? "none" : "block", "important");
+    }
+    body.setAttribute("data-pe-initial-entry-fallback", "early-head-entry-bootstrap");
+    return true;
+  }
+  function bindRefresh() {
+    var button = document.getElementById("pacificEducationRefreshButton");
+    /* Opening-page refresh buttons are handled by the independent document
+       delegate, even when the legacy footer button is not present yet. */
+    if (!button) return;
+    button.disabled = false;
+    button.removeAttribute("aria-disabled");
+    button.style.pointerEvents = "auto";
+    button.style.touchAction = "manipulation";
+    button.style.position = "relative";
+    button.style.zIndex = "100";
+    /* Also bind refresh controls placed directly on Welcome, Vision and Rules. */
+    if (document.documentElement.getAttribute("data-pe-opening-refresh-bound") !== "true") {
+      document.documentElement.setAttribute("data-pe-opening-refresh-bound", "true");
+      document.addEventListener("click", function(event) {
+        var node = event.target;
+        while (node && node !== document && !(node.getAttribute && node.hasAttribute("data-pacedu-opening-refresh"))) node = node.parentNode;
+        if (!node || node === document) return;
+        event.preventDefault();
+        try {
+          var refreshUrl = new URL(window.location.href);
+          refreshUrl.searchParams.set("pacedu_refresh", String(Date.now()));
+          window.location.replace(refreshUrl.toString());
+        } catch (error) { window.location.reload(); }
+      }, true);
+    }
+    if (button.getAttribute("data-pe-refresh-bound") === "true") return;
+    button.setAttribute("data-pe-refresh-bound", "true");
+    button.addEventListener("click", function(event) {
+      event.preventDefault();
+      /* Explicitly ask the service worker for a fresh network copy.
+         A normal reload can otherwise fall back to the saved HTML shell. */
+      try {
+        var refreshUrl = new URL(window.location.href);
+        refreshUrl.searchParams.set("pacedu_refresh", String(Date.now()));
+        window.location.replace(refreshUrl.toString());
+      } catch (error) {
+        window.location.reload();
+      }
+    }, true);
+  }
+  function openEntryPage(page) {
+    var ids = ["pacificEducationWelcome", "paceduPageVision", "paceduPageRules"];
+    var pilot = document.getElementById("pacificEducationPilotPages");
+    var body = document.body;
+    if (!body) return false;
+    try {
+      var nav = window.PacificEducationSingleNavigation;
+      if (nav && typeof nav.gateway === "function") nav.gateway(page);
+    } catch (error) {}
+    body.classList.remove("pe-guided-flow", "pe-guided-flow-ended", "pacedu-registration-mode");
+    body.classList.add("pacedu-entry-mode");
+    body.setAttribute("data-pac-edu-entry-page", String(page));
+    body.setAttribute("data-pe-navigation-owner", "single");
+    body.removeAttribute("data-pe-flow-step");
+    body.removeAttribute("data-pe-active-guided-page");
+    if (pilot) { pilot.hidden = false; pilot.style.display = "block"; }
+    ids.forEach(function(id, index) {
+      var section = document.getElementById(id);
+      if (!section) return;
+      var active = index + 1 === page;
+      section.hidden = !active;
+      if (active) section.removeAttribute("aria-hidden");
+      else section.setAttribute("aria-hidden", "true");
+      section.style.setProperty("display", active ? "block" : "none", "important");
+      section.style.setProperty("visibility", active ? "visible" : "hidden", "important");
+    });
+    var activePage = document.getElementById(ids[page - 1]);
+    if (activePage) {
+      activePage.scrollIntoView({ behavior: "auto", block: "start" });
+      return true;
+    }
+    return false;
+  }
+  function bindEarlyNext() {
+    var welcomeNext = document.getElementById("welcomeNextButton");
+    var visionNext = document.getElementById("paceduVisionNext");
+    if (welcomeNext) {
+      welcomeNext.disabled = false;
+      welcomeNext.removeAttribute("aria-disabled");
+      welcomeNext.style.pointerEvents = "auto";
+      welcomeNext.style.touchAction = "manipulation";
+    }
+    if (visionNext) {
+      visionNext.disabled = false;
+      visionNext.removeAttribute("aria-disabled");
+      visionNext.style.pointerEvents = "auto";
+      visionNext.style.touchAction = "manipulation";
+      visionNext.style.position = "relative";
+      visionNext.style.zIndex = "100";
+      if (window.MutationObserver && visionNext.getAttribute("data-pe-next-unlock-observer") !== "true") {
+        visionNext.setAttribute("data-pe-next-unlock-observer", "true");
+        new MutationObserver(function() {
+          if (visionNext.disabled || visionNext.hasAttribute("aria-disabled")) {
+            visionNext.disabled = false;
+            visionNext.removeAttribute("aria-disabled");
+          }
+        }).observe(visionNext, { attributes: true, attributeFilter: ["disabled", "aria-disabled"] });
+      }
+    }
+    if (welcomeNext && welcomeNext.getAttribute("data-pe-early-next-bound") !== "true") {
+      welcomeNext.setAttribute("data-pe-early-next-bound", "true");
+      welcomeNext.addEventListener("click", function(event) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        var navigation=window.PacificEducationSingleNavigation;if(navigation&&typeof navigation.gateway==="function"){navigation.gateway(2);}else{openEntryPage(2);}
+      }, true);
+    }
+    if (visionNext && visionNext.getAttribute("data-pe-early-next-bound") !== "true") {
+      visionNext.setAttribute("data-pe-early-next-bound", "true");
+      visionNext.addEventListener("click", function(event) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        openEntryPage(3);
+      }, true);
+    }
+  }
+  function bindOpeningDelegation() {
+    if (document.documentElement.getAttribute("data-pe-opening-delegation-bound") === "true") return;
+    document.documentElement.setAttribute("data-pe-opening-delegation-bound", "true");
+    document.addEventListener("click", function(event) {
+      var node = event.target;
+      /* Some mobile browsers report a text node or nested icon as the target.
+         Normalize it before walking up to the actual control. */
+      if (node && node.nodeType !== 1) node = node.parentElement || node.parentNode;
+      while (node && node !== document &&
+        !(node.hasAttribute && (node.hasAttribute("data-pacedu-opening-refresh") ||
+          node.id === "welcomeNextButton" || node.id === "paceduVisionNext"))) {
+        node = node.parentElement || node.parentNode;
+      }
+      if (!node || node === document) return;
+      if (node.hasAttribute("data-pacedu-opening-refresh")) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        try {
+          var refreshUrl = new URL(window.location.href);
+          refreshUrl.searchParams.set("pacedu_refresh", String(Date.now()));
+          window.location.assign(refreshUrl.toString());
+        } catch (error) { window.location.reload(); }
+        return;
+      }
+      if (node.id === "welcomeNextButton") {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        var navigation=window.PacificEducationSingleNavigation;if(navigation&&typeof navigation.gateway==="function"){navigation.gateway(2);}else{openEntryPage(2);}
+        return;
+      }
+      if (node.id === "paceduVisionNext") {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        openEntryPage(3);
+      }
+    }, true);
+  }
+  function boot() {
+    bindOpeningDelegation();
+    if (isDirectRegistration()) {
+      stopObserver();
+      return;
+    }
+    bindRefresh();
+    if (!started && document.getElementById("pacificEducationWelcome")) {
+      started = showPage("pacificEducationWelcome", 1);
+      if (started) stopObserver();
+    }
+    bindEarlyNext();
+  }
+  boot();
+  if (!started && !isDirectRegistration() && window.MutationObserver && document.documentElement) {
+    observer = new MutationObserver(boot);
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+  }
+  document.addEventListener("DOMContentLoaded", function() {
+    boot();
+    stopObserver();
+  }, { once: true });
+})(window, document);
+</script>
 </head>
 <body>
 <script>
@@ -545,7 +844,15 @@ body.pe-pilot-all-features #pacificEducationAppMenu {
   } catch (e) {}
 })();
 </script>
-<section id="pacificEducationWelcome" aria-label="Pacific Education welcome">
+<section id="pacificEducationWelcome" aria-label="Pacific Education welcome"><div class="pacedu-opening-tools" aria-label="PacEdu page refresh and business advertisements">
+<p class="pacedu-flow-progress" role="status">PacEdu entry · Page 2 of 5 · Welcome</p>
+  <p><strong>🔄 Refresh PacEdu</strong>Reload this opening page to check for the latest version. <span>📢 Business advertising is open to approved global businesses.</span></p>
+  <div class="pacedu-opening-actions">
+    <button type="button" data-pacedu-opening-refresh>↻ Refresh page</button>
+    <a href="./business-advertising.html">Explore business ads</a>
+  </div>
+</div>
+
 <div id="pacificEducationWelcomeContent" class="pacedu-welcome-only">
 <div class="pacedu-welcome-hero" role="img" aria-label="A Pacific island student reading a book on a beach while facing the sea under a bright sun">
 <svg viewBox="0 0 900 520" aria-hidden="true">
@@ -570,7 +877,7 @@ body.pe-pilot-all-features #pacificEducationAppMenu {
 </div>
 <h1>Welcome to Pacific Education</h1>
 <p><strong>Learn • Discover • Practise • Grow</strong></p>
-<p>Welcome to Pacedu — a modern education platform created to support learners, teachers, families and education communities across the Pacific and beyond.</p>
+<p>One PacEdu account for learning, teaching, family support and business opportunities.</p>
 <section id="pacificEducationOwnerExperience" class="pacedu-entry-card" aria-labelledby="pacificEducationOwnerExperienceTitle" style="margin:18px 0 0;padding:16px;border:2px solid #174f63;border-radius:14px;background:#fff;">
 <h2 id="pacificEducationOwnerExperienceTitle">👨‍🏫 Owner's Experience</h2>
 <p><strong>Pacific Education was created by Tion Terubea, with 21 years of classroom teaching experience in Fiji — a tiny island located in the middle of the South Pacific.</strong></p>
@@ -595,83 +902,83 @@ body.pe-pilot-all-features #pacificEducationAppMenu {
 
 <section id="pacificEducationPilotPages" aria-label="Pacific Education pilot welcome pages" hidden>
   <article id="paceduPageVision" class="pacedu-entry-page" aria-labelledby="paceduVisionTitle">
-    <div class="pacedu-entry-card">
-      <div class="pacedu-entry-illustration" role="img" aria-label="Pacific island, ocean, school and learning technology illustration">
-        <svg viewBox="0 0 900 300" aria-hidden="true">
-          <rect width="900" height="300" rx="24" fill="#dff4ff"/>
-          <circle cx="760" cy="70" r="42" fill="#fff4b8"/>
-          <path d="M0 190 Q160 135 320 190 T640 190 T900 185 V300 H0Z" fill="#67c7df"/>
-          <path d="M0 225 Q180 175 360 225 T720 220 T900 225 V300 H0Z" fill="#1683a1"/>
-          <path d="M80 205 Q180 135 285 205Z" fill="#4b9b62"/>
-          <path d="M125 205 Q180 155 235 205Z" fill="#7bbf69"/>
-          <rect x="500" y="145" width="180" height="85" rx="8" fill="#ffffff" stroke="#174f63" stroke-width="5"/>
-          <path d="M535 145 V105 H645 V145" fill="#f2b84b" stroke="#174f63" stroke-width="5"/>
-          <circle cx="560" cy="175" r="10" fill="#174f63"/><circle cx="620" cy="175" r="10" fill="#174f63"/>
-          <path d="M545 205 H635" stroke="#174f63" stroke-width="5" stroke-linecap="round"/>
-          <path d="M350 220 C380 170 425 170 455 220" fill="none" stroke="#174f63" stroke-width="8" stroke-linecap="round"/>
-          <circle cx="402" cy="150" r="25" fill="#f0c8a0"/>
-          <path d="M370 230 Q402 195 434 230" fill="#ef8f42"/>
-          <text x="40" y="55" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#174f63">Pacific Education</text>
-          <text x="40" y="88" font-family="Arial,sans-serif" font-size="18" fill="#174f63">Learning • Inclusion • Connection • Progress</text>
-        </svg>
-      </div>
-      <h1 id="paceduVisionTitle">Vision • Mission • Purpose</h1>
-      <div class="pacedu-entry-grid">
-        <section><h2>🌊 Vision</h2><p>Accessible, inclusive and meaningful education for learners across the Pacific and beyond.</p></section>
-        <section><h2>🎓 Mission</h2><p>Use modern education technology to connect learners, teachers, families and education partners with learning, assessment, evidence and progress.</p></section>
-        <section><h2>💡 Purpose</h2><p>Support learning step by step, reduce unnecessary teacher workload, help identify learner strengths and needs, and keep learning connected when circumstances or connectivity are difficult.</p></section>
-      </div>
-      <div class="pacedu-entry-actions">
-        <button type="button" id="paceduVisionBack">⬅️ Back</button>
-        <button type="button" id="paceduVisionVoice">🔊 Hear Vision, Mission & Purpose</button>
-        <button type="button" id="paceduVisionNext">➡️ Next — Rules & Conditions</button>
-        <button type="button" class="pe-audio-command" data-audio-command-for="paceduVisionNext" aria-label="Audio command for vision page">🎙️ Say Next</button>
-      </div>
-    </div>
-  </article>
+<div class="pacedu-opening-tools" aria-label="PacEdu refresh">
+<p class="pacedu-flow-progress" role="status">PacEdu entry · Page 2 of 5 · Welcome, country and language</p>
+<div class="pacedu-opening-actions"><button type="button" data-pacedu-opening-refresh>↻ Refresh page</button><a href="./business-advertising.html">Business advertisements</a></div>
+</div>
+<div class="pacedu-entry-card">
+<h1 id="paceduVisionTitle">Welcome to PacEdu — Welcome to your country and language</h1>
+<p>PacEdu welcomes learners, teachers, families and education communities. Choose your country and preferred language, then continue to the rules and registration.</p>
+<div class="pacedu-entry-grid">
+<section><h2>🌍 Country and telephone code</h2>
+<label for="paceduWelcomeCountry"><strong>Your country</strong></label>
+<select id="paceduWelcomeCountry" style="width:100%;padding:12px" onchange="var p=this.value.split('|');document.getElementById('paceduWelcomeCountryCode').textContent=p[0]?p[0]+' country calling code: '+(p[1]||'check local code')+' — confirm again during registration.':'Country code will appear here.'">
+<option value="">Choose your country</option>
+<option value="Fiji|+679">Fiji (+679)</option><option value="Papua New Guinea|+675">Papua New Guinea (+675)</option><option value="Solomon Islands|+677">Solomon Islands (+677)</option><option value="Vanuatu|+678">Vanuatu (+678)</option><option value="Samoa|+685">Samoa (+685)</option><option value="Tonga|+676">Tonga (+676)</option><option value="Tuvalu|+688">Tuvalu (+688)</option><option value="Kiribati|+686">Kiribati (+686)</option><option value="Australia|+61">Australia (+61)</option><option value="New Zealand|+64">New Zealand (+64)</option><option value="France|+33">France (+33)</option><option value="United Kingdom|+44">United Kingdom (+44)</option><option value="United States|+1">United States (+1)</option><option value="India|+91">India (+91)</option><option value="Other|">Other country</option>
+</select><p id="paceduWelcomeCountryCode" role="status" aria-live="polite">Country code will appear here. Confirm your country during registration.</p>
+</section>
+<section><h2>🗣️ Language and identity</h2>
+<label for="paceduWelcomeLanguage"><strong>Your preferred language</strong></label>
+<select id="paceduWelcomeLanguage" style="width:100%;padding:12px">
+<option value="">Choose your language</option><option>English</option><option>Vosa Vakaviti / iTaukei</option><option>Hindi</option><option>Urdu</option><option>Rotuman</option><option>French</option><option>Fijian Hindi</option><option>Tok Pisin</option><option>Hiri Motu</option><option>Bislama</option><option>Samoan</option><option>Tongan</option><option>Tuvaluan</option><option>Kiribati / Gilbertese</option><option>Mandarin Chinese</option><option>Arabic</option><option>Spanish</option><option>Other language</option>
+</select><p>Respect each country's official, recognised and community languages. English is the reference language for the pilot. Full automatic translation of every page and speech output is not yet connected; language and voice availability may differ by device.</p>
+</section>
+<section><h2>📋 Before registration</h2><ul><li>Use accurate details and your genuine user role.</li><li>Respect other users and protect children's privacy.</li><li>Only access your authorised workspace.</li><li>Do not share passwords or payment details.</li><li>PacEdu is a controlled pilot; some services are not yet active.</li></ul><p>Full Rules &amp; Conditions and agreement are on Page 3.</p></section>
+</div>
+<div class="pacedu-entry-actions">
+<button type="button" id="paceduVisionBack" onclick="window.location.href='./business-advertising.html'">⬅️ Back to Page 1</button>
+<button type="button" id="paceduVisionVoice">🔊 Hear Welcome</button>
+<button type="button" id="paceduVisionNext">➡️ Next — Workspaces</button>
+<button type="button" class="pe-audio-command" data-audio-command-for="paceduVisionNext" aria-label="Say Next">🎙️ Say Next</button>
+</div>
+</div>
+</article>
 
   <article id="paceduPageRules" class="pacedu-entry-page" aria-labelledby="paceduRulesTitle" hidden>
-    <div class="pacedu-entry-card">
-      <h1 id="paceduRulesTitle">🔐 Pacedu Rules & Conditions</h1>
-      <p><strong>Registration cannot be completed until the required agreement is confirmed.</strong></p>
-      <p>These controls protect learners, families, teachers and the integrity of the controlled pilot.</p>
-      <details>
-        <summary><strong>Read the mandatory rules</strong></summary>
-        <ol class="pacedu-rules-list">
-          <li><strong>Educational use:</strong> Use Pacedu for lawful educational, assessment, support and pilot activities.</li>
-          <li><strong>Respect and safety:</strong> Do not harass, threaten, impersonate, abuse or deliberately disrupt other users.</li>
-          <li><strong>Accurate registration:</strong> Provide information that is truthful and appropriate for the role selected.</li>
-          <li><strong>Role protection:</strong> Select your genuine primary role. Privileged Owner/Technician controls are restricted.</li>
-          <li><strong>Privacy:</strong> Do not enter unnecessary sensitive child information, passwords, payment credentials or exact child-location data during this prototype pilot.</li>
-          <li><strong>Workspace protection:</strong> Do not attempt to access another person's workspace or bypass role permissions.</li>
-          <li><strong>Learning evidence:</strong> Do not falsify learner responses, assessments, progress or teacher-review evidence.</li>
-          <li><strong>Payments:</strong> Buy Plans and real purchasing are inactive during this controlled pilot.</li>
-          <li><strong>Pilot status:</strong> Pacedu is a controlled pilot, not a fully approved production education service.</li>
-          <li><strong>Connectivity:</strong> Offline-first features may be available, but local/offline operation does not guarantee permanent data storage or synchronization.</li>
-          <li><strong>Accessibility:</strong> Use available voice, text, speaker and accessibility controls responsibly. The protected #856 voice architecture is part of the pilot baseline.</li>
-          <li><strong>Safety controls:</strong> Pacedu may restrict, suspend or disable access when necessary for safety, testing, maintenance or pilot governance.</li>
-          <li><strong>Changes:</strong> Pilot features, curriculum mappings and technical controls may be improved under documented change control.</li>
-          <li><strong>Pilot evidence:</strong> Authorized testing and feedback may be recorded for pilot verification and improvement.</li>
-        </ol>
-      </details>
-      <label class="pacedu-agreement">
-        <input type="checkbox" id="paceduRulesAgreement">
-        <span>I have read and agree to the Pacedu Rules & Conditions and understand that this is a controlled pilot.</span>
-      </label>
-      <p id="paceduRulesStatus" role="status" aria-live="polite">Agreement required before registration can continue.</p>
-      <div class="pacedu-entry-actions">
-        <button type="button" id="paceduRulesVoice">🔊 Hear Rules & Conditions</button>
-        <button type="button" id="paceduRulesBack">⬅️ Back</button>
-        <button type="button" id="paceduRulesContinue" disabled>➡️ Next — Registration</button>
-        <button type="button" class="pe-audio-command" data-audio-command-for="paceduRulesContinue" aria-label="Audio command for rules confirmation">🎙️ Say Next</button>
-      </div>
-    </div>
-  </article>
+<div class="pacedu-opening-tools" aria-label="PacEdu refresh">
+<p class="pacedu-flow-progress" role="status">PacEdu entry · Page 3 of 5 · Workspaces and rules</p>
+<div class="pacedu-opening-actions"><button type="button" data-pacedu-opening-refresh>↻ Refresh page</button><a href="./business-advertising.html">Business advertisements</a></div>
+</div>
+<div class="pacedu-entry-card">
+<h1 id="paceduRulesTitle">Your PacEdu workspace begins here</h1>
+<p>Choose the correct role during registration. PacEdu will open the workspace permitted for your approved account.</p>
+<div class="pacedu-entry-grid">
+<section><h2>🎓 Student Workspace</h2><p>Your own learning area for your class, subjects, daily activities, worksheets, practice, assessments and progress.</p><p><small>Opens after approved Student registration.</small></p></section>
+<section><h2>🧑‍🏫 Personal Professional Teacher Workspace</h2><p>Your own professional teaching area for your classes, subject boxes, daily teaching, lesson planning, worksheets, marking and learner progress.</p><p><small>Opens after approved Teacher registration.</small></p></section>
+<section><h2>🏛️ Education Officer Workspace</h2><p>For approved Education Officers and Ministry accounts: authorized subject and class curriculum views, evidence traceability and school coverage oversight.</p><p><small>Opens after Education Officer / Ministry approval.</small></p></section>
+<section><h2>👨‍👩‍👧 Parent and Family Workspace</h2><p>Your own family area for approved learner progress, school updates and learning support. Parents do not enter the protected subject boxes.</p><p><small>Opens after approved Parent / Caregiver registration.</small></p></section>
+</div>
+<details open>
+<summary><strong>Read PacEdu Rules &amp; Conditions</strong></summary>
+<ol class="pacedu-rules-list">
+<li><strong>Educational use:</strong> Use PacEdu for lawful educational, assessment, support and pilot activities.</li>
+<li><strong>Respect and safety:</strong> Do not harass, threaten, impersonate, abuse or deliberately disrupt other users.</li>
+<li><strong>Accurate registration:</strong> Provide truthful details and select your genuine primary role.</li>
+<li><strong>Role protection:</strong> Owner and Technician controls are restricted to authorised people.</li>
+<li><strong>Privacy:</strong> Do not enter unnecessary sensitive child information, passwords or payment credentials.</li>
+<li><strong>Workspace protection:</strong> Do not access another person's workspace or bypass role permissions.</li>
+<li><strong>Learning evidence:</strong> Do not falsify learner responses, assessments or progress.</li>
+<li><strong>Payments and pilot:</strong> Buying plans and payment collection are inactive; PacEdu remains a controlled pilot.</li>
+<li><strong>Connectivity:</strong> Offline use does not guarantee permanent storage or successful synchronisation.</li>
+<li><strong>Accessibility:</strong> Use available text, voice and accessibility controls responsibly.</li>
+<li><strong>Education subject access:</strong> English, Mathematics, Phonics and other subject boxes are restricted to approved Students, Teachers and Education Officers. Parents, businesses, NGOs, community users and other roles cannot enter these subject areas.</li>
+</ol>
+</details>
+<label class="pacedu-agreement"><input type="checkbox" id="paceduRulesAgreement"><span>I have read and agree to the PacEdu Rules &amp; Conditions and understand this is a controlled pilot.</span></label>
+<p id="paceduRulesStatus" role="status" aria-live="polite">Please agree before continuing to registration.</p>
+<div class="pacedu-entry-actions">
+<button type="button" id="paceduRulesVoice">🔊 Hear Rules</button>
+<button type="button" id="paceduRulesBack">⬅️ Back</button>
+<button type="button" class="pacedu-real-next" id="paceduRulesContinue" disabled>➡️ Next — Registration</button>
+</div>
+<p>After registration and any required approval, PacEdu opens your authorised workspace. Workspace access is not activated by this information page alone.</p>
+</div>
+</article>
 </section>
 
 <section id="pacificEducationMailbox" aria-label="Pacific Education Mail Box">
 <h2>📬 Pacific Education Mail Box</h2>
-<p>In-app pilot mailbox for Pacific Education notices, authorized communications and feedback. It is separate from personal email.</p>
+<p>PacEdu messages and feedback — separate from personal email.</p>
 <div id="pacificEducationMailboxStatus" aria-live="polite"></div>
 <div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0">
 <button type="button" id="pacificEducationMailboxRefresh">Refresh Mail Box</button>
@@ -806,17 +1113,18 @@ git status</pre>
 </ul>
 <p role="status">Privileged in-app controls remain locked until server authentication and authorization are verified. This does not change the protected #856 voice baseline or the pilot/payment release gates.</p>
 </section>
-<section id="pacificEducationSchoolIdentitySection"><div id="pacificEducationSchoolIdentity"></div></section><section id="learningPlatform"><h2>Learning Tools</h2><p><strong>Let’s learn!</strong></p><p><strong>1. Choose your class.</strong></p><p><strong>2. Choose your subject.</strong></p><p><strong>3. Choose your term.</strong></p><p><strong>4. Press 📚 Daily Activities.</strong></p><nav aria-label="Learning tools" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;"><a href="#dailyLesson" style="font-size:1.15em;font-weight:bold;">📚 Daily Activities</a></nav><p><strong>That is where you start learning.</strong></p><p><small>Then follow the steps: Daily Activities → Practice → Assessment → Coverage.</small></p></section>
+<section id="pacificEducationSchoolIdentitySection"><div id="pacificEducationSchoolIdentity"></div></section><section id="learningPlatform" aria-label="Restricted Education Subject Area"><p class="pacedu-flow-progress" role="status">PacEdu entry · Page 5 of 5 · Education workspaces and learning</p><h2>🎓 Education Subject Area</h2><p><strong>Restricted access:</strong> approved Students, Teachers and Education Officers only. Each account sees only the learning, teaching or curriculum records allowed for its role.</p><p><strong>Student Workspace:</strong> your personal learning space. Your assigned class, subjects, daily activities, practice, assessment and progress are organised here.</p><p><strong>Let’s learn!</strong></p><p><strong>1. Choose your class.</strong></p><p><strong>2. Choose your subject.</strong></p><p><strong>3. Choose your term.</strong></p><p><strong>4. Press 📚 Daily Activities.</strong></p><nav aria-label="Learning tools" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;"><a href="#dailyLesson" style="font-size:1.15em;font-weight:bold;">📚 Daily Activities</a></nav><p><strong>That is where you start learning.</strong></p><p><small>Then follow the steps: Daily Activities → Practice → Assessment → Coverage.</small></p></section>
 
 <section id="pacificEducationAppTools"><h2>Pacific Education App Tools</h2><p>Shared app-level tools. World Clock and school calendars are managed here and are not embedded inside individual role platforms.</p><div id="pacificEducationAppWorldClock"></div><div id="pacificEducationAppTeacherCalendar"></div><div id="pacificEducationAppTeacherSchoolCalendarLink"></div><div id="pacificEducationAppStudentSchoolCalendar"></div></section>
 <div id="pacificEducationCoverageDashboard"></div><section id="teacherCalendarSection"><div id="pacificEducationTeacherClassRoster"></div><div id="pacificEducationTeacherClassDashboard"></div><div id="pacificEducationStudentProgressDashboard"></div><div id="pacificEducationRemainingAchievementScheduler"></div><div id="pacificEducationRevisionExamRedistribution"></div><div id="pacificEducationTermProgressionGate"></div><div id="pacificEducationCurriculumDependencyValidator"></div><div id="pacificEducationCurriculumMasterControlStatus"></div><div id="pacificEducationCurriculumSourceVerification"></div><div id="pacificEducationCurriculumSourceMapping"></div><div id="pacificEducationCurriculumDocumentReferences"></div><div id="pacificEducationCurriculumEvidenceRegistry"></div><div id="pacificEducationCurriculumVerificationWorkflow"></div><div id="pacificEducationCurriculumEvidenceTraceability"></div><div id="pacificEducationCurriculumVerificationApprovalController"></div><div id="pacificEducationCurriculumAlignmentImportWorkspace"></div><div id="pacificEducationCurriculumAlignmentAutoLinkBridge"></div><div id="pacificEducationCurriculumBulkImportValidation"></div><div id="pacificEducationCurriculumMasterAlignmentWorkspace"></div><div id="pacificEducationCurriculumMasterAlignmentWorkflowController"></div><div id="pacificEducationCurriculumAlignmentCompleteness"></div><div id="pacificEducationCurriculumAlignmentReviewQueue"></div><div id="pacificEducationCurriculumAlignmentReviewActions"></div><div id="pacificEducationCurriculumAlignmentReviewActionLog"></div><div id="pacificEducationCurriculumAlignmentReviewDecisions"></div><div id="pacificEducationCurriculumAlignmentReviewDecisionLog"></div><div id="pacificEducationCurriculumOwnerReviewGate"></div><div id="pacificEducationCurriculumOwnerApprovalRequests"></div><div id="pacificEducationCurriculumOwnerApprovalDecisions"></div><div id="pacificEducationCurriculumOwnerApprovalDecisionLog"></div><div id="pacificEducationCurriculumProductionApprovalGate"></div><div id="pacificEducationProductionRequirementRegistry"></div><div id="pacificEducationProductionFinalGate"></div><div id="pacificEducationExternalApprovalRegistry"></div><div id="pacificEducationProductionExternalApprovalBridge"></div><div id="pacificEducationProductionGateSynchronizer"></div><div id="pacificEducationProductionGateAudit"></div><div id="pacificEducationProductionReleasePacket"></div><div id="pacificEducationProductionReleaseChecklist"></div><div id="pacificEducationProductionReleaseEvidenceRegistry"></div><div id="pacificEducationProductionReleaseEvidenceGate"></div><div id="pacificEducationProductionReleaseReviewBoard"></div><div id="pacificEducationProductionReleaseReviewDecision"></div><div id="pacificEducationProductionReleaseReviewDecisionLog"></div><div id="pacificEducationProductionReleaseIssueRegister"></div><div id="pacificEducationProductionIndependentReviewRequest"></div><div id="pacificEducationProductionIndependentReviewLog"></div><div id="pacificEducationProductionReleaseHandoffPacket"></div><div id="pacificEducationProductionReleaseHandoffVerificationGate"></div><div id="pacificEducationExternalSpecialistReviewEvidenceRegistry"></div><div id="pacificEducationExternalSpecialistReviewEvidenceLog"></div><div id="pacificEducationExternalSpecialistReviewFindingsGate"></div><div id="pacificEducationExternalSpecialistReviewCompletionRecord"></div><div id="pacificEducationExternalSpecialistReviewCompletionLog"></div><div id="pacificEducationExternalReviewClosureGate"></div><div id="pacificEducationFinalReleaseControlReconciliation"></div><div id="pacificEducationFinalProductionAuthorizationEvidenceRegistry"></div><div id="pacificEducationFinalAuthorizationReconciliationGate"></div><div id="pacificEducationExternalAuthorizationCheckRequest"></div><div id="pacificEducationExternalAuthorizationResponseRegistry"></div><div id="pacificEducationExternalAuthorizationResponseValidationGate"></div><div id="pacificEducationFinalReleaseDecisionPackage"></div><div id="pacificEducationFinalReleaseDecisionAcknowledgement"></div><div id="pacificEducationFinalReleaseDecisionVerificationGate"></div><div id="pacificEducationOwnerFinalReviewPage"></div><div id="pacificEducationNextStageControl"></div><div id="pacificEducationCurriculumProductionReadinessGate"></div><div id="pacificEducationCurriculumVerificationAudit"></div><div id="pacificEducationStudentCoverageContext"></div><div id="pacificEducationTeacherEvidence"></div><div id="guidedFlowEndWrapper" class="pacific-flow-end"><button type="button" id="guidedFlowEndButton" aria-label="End guided Pacific Education flow" onclick="document.body.classList.add('pe-guided-flow-ended');document.body.classList.remove('pe-guided-flow');document.body.removeAttribute('data-pe-flow-step');if(window.PacificEducationAccessibilityRuntime&&typeof window.PacificEducationAccessibilityRuntime.announce==='function'){window.PacificEducationAccessibilityRuntime.announce('Pacific Education guided flow ended.');}else if(window.speakText){window.speakText('Pacific Education guided flow ended.');}">⏹️ End</button></div></section>
 <section id="pacificEducationAccountRecovery"><h2>Account Recovery</h2><p>Recovery restores the existing Pacific Education account and does not create a second account.</p></section><section id="pacificEducationIdentityRegistration">
+<p class="pacedu-flow-progress" role="status">PacEdu entry · Page 4 of 5 · One user registration</p>
 <h2>User Registration</h2>
-<p id="pacificEducationRegistrationSequenceGuide" role="note" aria-live="polite"><strong>Blue sequence guide:</strong> Follow the blue-highlighted user-entry boxes in order. Complete the current entry before moving to the next step. The selected role is highlighted in blue; use the green Next button to continue through the guided pages until sign-out.</p>
+<p id="pacificEducationRegistrationSequenceGuide" role="note" aria-live="polite">Page 4 of 5: choose your country, language and one user type in this single registration box. Business advertisers use the separate Page 1 business registration.</p>
 <div id="pacificEducationSetupBoxes" aria-label="Country, language and user registration setup" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0;">
 <div id="pacificEducationCountriesBox" style="border:2px solid #15803d;border-radius:10px;padding:14px;"><h3 style="margin-top:0;">🌏 Countries</h3><label for="pacificEducationCountrySelect"><strong>Choose your country</strong></label><select id="pacificEducationCountrySelect" style="width:100%;margin-top:8px;padding:10px;"><option value="">Select country</option><option value="FJ">🇫🇯 Fiji</option><option value="PG">🇵🇬 Papua New Guinea</option><option value="SB">🇸🇧 Solomon Islands</option><option value="VU">🇻🇺 Vanuatu</option><option value="NC">🇳🇨 New Caledonia</option><option value="PF">🇵🇫 French Polynesia</option><option value="WS">🇼🇸 Samoa</option><option value="TO">🇹🇴 Tonga</option><option value="TV">🇹🇻 Tuvalu</option><option value="KI">🇰🇮 Kiribati</option><option value="NR">🇳🇷 Nauru</option><option value="FM">🇫🇲 Federated States of Micronesia</option><option value="MH">🇲🇭 Marshall Islands</option><option value="PW">🇵🇼 Palau</option><option value="GU">🇬🇺 Guam</option><option value="AS">🇦🇸 American Samoa</option><option value="CK">🇨🇰 Cook Islands</option><option value="NU">🇳🇺 Niue</option><option value="TK">🇹🇰 Tokelau</option><option value="AU">🇦🇺 Australia</option><option value="NZ">🇳🇿 New Zealand</option><option value="OTHER">🌐 Other</option></select><p id="pacificEducationCountryStatus" role="status" aria-live="polite" style="margin-bottom:0;">Country not selected.</p></div>
 <div id="pacificEducationLanguageBox" style="border:2px solid #15803d;border-radius:10px;padding:14px;"><h3 style="margin-top:0;">🌐 Language</h3><label for="pacificEducationLanguageSelect"><strong>Choose your language</strong></label><select id="pacificEducationLanguageSelect" style="width:100%;margin-top:8px;padding:10px;"><option value="">Select language</option><option value="en-AU">English — Australia (pilot voice)</option><option value="en-FJ">English — Fiji</option><option value="fj">Vosa Vakaviti</option><option value="hi">Hindi</option><option value="ur">Urdu</option><option value="fr">French</option><option value="sm">Samoan</option><option value="to">Tongan</option><option value="tvl">Tuvaluan</option><option value="gil">Kiribati / Gilbertese</option><option value="bi">Bislama</option><option value="ho">Hiri Motu</option><option value="tpi">Tok Pisin</option><option value="other">Other</option></select><p id="pacificEducationLanguageStatus" role="status" aria-live="polite" style="margin-bottom:0;">Language not selected.</p></div>
-<div id="pacificEducationRegistrationBox" class="pacedu-user-registration-box" style="border:2px solid #2563eb;border-radius:10px;padding:14px;grid-column:1 / -1;"><h3 style="margin-top:0;">👤 User Registration</h3><p style="margin-bottom:8px;">Tap your user type below. Your registration fields will open inside this same box.</p>
+<div id="pacificEducationRegistrationBox" class="pacedu-user-registration-box" style="border:2px solid #2563eb;border-radius:10px;padding:14px;grid-column:1 / -1;"><h3 style="margin-top:0;">👤 MANDATORY — ONE PACEDU USER REGISTRATION BOX</h3><p style="margin-bottom:8px;">Everyone using the education platform registers here. Select one user type; the same registration fields open below. Business advertisers register on Page 1. Technician and Owner/Control access is restricted and requires separate authorisation.</p>
 <div id="userRegistrationForm">
 <p><strong>One person → one Pacific Education ID → one account.</strong></p>
 <p>Pilot registration creates a synthetic test profile only. Production identity verification must be completed by the secure server; the browser must not store or expose the underlying identification number.</p>
@@ -826,13 +1134,18 @@ git status</pre>
 <button type="button" class="pe-user-role-card" data-role="Blind Learner" aria-pressed="false">🔊 <strong>Blind Learner</strong><span>Dedicated voice-first accessible learner registration</span></button>
 <button type="button" class="pe-user-role-card" data-role="Deaf Learner" aria-pressed="false">🤟 <strong>Deaf Learner</strong><span>Visual-first accessible learner registration with captions and sign-language preferences</span></button>
 <button type="button" class="pe-user-role-card" data-role="Teacher" aria-pressed="false">👩‍🏫 <strong>Teacher</strong><span>Teacher registration</span></button>
+<button type="button" class="pe-user-role-card" data-role="School Administrator/Principal" aria-pressed="false">🏫 <strong>School Administrator / Principal</strong><span>School leadership and administration</span></button>
+<button type="button" class="pe-user-role-card" data-role="Education Officer/Ministry" aria-pressed="false">🏛️ <strong>Education Officer / Ministry</strong><span>Authorised education department access</span></button>
+<button type="button" class="pe-user-role-card" data-role="Learning Support Assistant" aria-pressed="false">🧩 <strong>Learning Support Assistant</strong><span>Inclusive learning and learner support</span></button>
+<button type="button" class="pe-user-role-card" data-role="Curriculum/Content Contributor" aria-pressed="false">📚 <strong>Curriculum / Content Contributor</strong><span>Submit learning resources for review</span></button>
+<button type="button" class="pe-user-role-card" data-role="Education Researcher/Auditor" aria-pressed="false">🔬 <strong>Education Researcher / Auditor</strong><span>Approved research and quality review</span></button>
 <button type="button" class="pe-user-role-card" data-role="Parent/Caregiver" aria-pressed="false">👨‍👩‍👧 <strong>Parent / Caregiver</strong><span>Family registration</span></button>
 <button type="button" class="pe-user-role-card" data-role="Professional Reviewer" aria-pressed="false">🔎 <strong>Professional Reviewer</strong><span>Reviewer registration</span></button>
 <button type="button" class="pe-user-role-card" data-role="NGO/Organization" aria-pressed="false">🏢 <strong>NGO / Organization</strong><span>Organisation registration</span></button>
 <button type="button" class="pe-user-role-card" data-role="Education/Government" aria-pressed="false">🏛️ <strong>Education / Government</strong><span>Education partner registration</span></button>
 <button type="button" class="pe-user-role-card" data-role="Community/Partner" aria-pressed="false">🤝 <strong>Community / Partner</strong><span>Community registration</span></button>
-<button type="button" class="pe-user-role-card" data-role="Technician" aria-pressed="false">🛠️ <strong>Technician</strong><span>Technical pilot registration</span></button>
-<button type="button" class="pe-user-role-card" data-role="Owner/Control" aria-pressed="false">👤 <strong>Owner / Control</strong><span>Owner control registration</span></button>
+<button type="button" class="pe-user-role-card" data-role="Technician — restricted approval" aria-pressed="false">🛠️ <strong>Technician — restricted approval</strong><span>Requires separate technical authorisation</span></button>
+<button type="button" class="pe-user-role-card" data-role="Owner/Control — invitation only" aria-pressed="false">🔐 <strong>Owner / Control — invitation only</strong><span>Never open public self-registration</span></button>
 </div>
 <div id="pilotRoleRegistrationFields" hidden>
 <p id="pilotSelectedRole" role="status" aria-live="polite"><strong>Selected role:</strong> none</p>
@@ -841,7 +1154,7 @@ git status</pre>
 <input id="pilotRegistrationName" type="text" autocomplete="name" maxlength="100" placeholder="Enter your full name" aria-describedby="pilotRegistrationNameHelp" style="display:block;width:100%;max-width:100%;min-height:64px;padding:14px 16px;font-size:1.25rem;line-height:1.4;border:2px solid #174f63;border-radius:10px;background:#fff;color:#173b49;box-sizing:border-box" /><br><br><div id="pilotLearnerIdentityFields" hidden style="border:2px solid #0f766e;border-radius:10px;padding:12px;margin:8px 0 16px"><label for="pilotLearnerOfficialId"><strong id="pilotLearnerOfficialIdLabel">Official student registration ID</strong></label><p id="pilotLearnerOfficialIdHelp">Use the official learner ID required by your country or school. This pilot does not verify or store the entered ID.</p><input id="pilotLearnerOfficialId" type="text" autocomplete="off" maxlength="80" placeholder="Enter official student ID" aria-describedby="pilotLearnerOfficialIdHelp" style="display:block;width:100%;min-height:56px;padding:12px;font-size:1.1rem;border:2px solid #174f63;border-radius:8px" /><label style="display:flex;gap:10px;align-items:flex-start;margin-top:12px"><input id="pilotLearnerPendingVerification" type="checkbox" style="width:24px;height:24px;flex:0 0 auto" /><span><strong>My school must confirm my ID / I cannot provide it yet.</strong><br><small>This requests authorized school verification; it does not confirm identity.</small></span></label><p id="pilotLearnerIdentityStatus" role="status" aria-live="polite">Select your country and learner role to see the ID requirement.</p></div>
 <label for="pilotRegistrationRole"><strong>Selected user role</strong></label><br>
 <select id="pilotRegistrationRole" aria-label="Selected user role" style="width:100%;max-width:520px" disabled>
-<option value="">Select role</option><option>Student</option><option>Blind Learner</option><option>Deaf Learner</option><option>Teacher</option><option>Parent/Caregiver</option><option>Professional Reviewer</option><option>NGO/Organization</option><option>Education/Government</option><option>Community/Partner</option><option>Technician</option><option>Owner/Control</option>
+<option value="">Select role</option><option>Student</option><option>Blind Learner</option><option>Deaf Learner</option><option>Teacher</option><option>School Administrator/Principal</option><option>Education Officer/Ministry</option><option>Learning Support Assistant</option><option>Curriculum/Content Contributor</option><option>Education Researcher/Auditor</option><option>Parent/Caregiver</option><option>Professional Reviewer</option><option>NGO/Organization</option><option value="Education/Government">Education/Government partner (no subject-box access)</option><option>Community/Partner</option><option>Technician — restricted approval</option><option>Owner/Control — invitation only</option>
 </select><br><br>
 <p><strong>Pilot safety:</strong> Use a display name only. Do not enter sensitive child information, passwords, payment details or exact location.</p>
 <button type="button" id="pilotRegistrationSaveButton">Save Pilot Registration</button>
@@ -857,8 +1170,22 @@ git status</pre>
 <section id="dailyLesson"><h2>📚 Daily Activities</h2><p><strong>Stage 1 — Daily Activities:</strong> Start with the Achievement Indicator / Concept and complete today's assigned activity.</p><p>Practice and Assessment are separate stages and are not embedded in this Daily Activities section.</p><button type="button" id="dailyActivitiesStartButton">Open Daily Activity</button><p><strong>Day:</strong> <span id="dailyLessonDay">1</span></p><h3 id="dailyLessonTitle">Daily Activity</h3><div id="dailyLessonActivity"><p>Loading today's learning activity...</p></div><div id="dailyLessonNavigation" aria-label="Daily lesson navigation"><button type="button" id="previousLessonButton">Previous Day</button><button type="button" id="nextLessonButton">Next Day</button><span id="dailyLessonProgress" aria-live="polite">Day 1 of 365 daily activities (school calendar controls teaching, revision and examination)</span></div><button type="button" onclick="completeLesson()">Complete Daily Activity</button><button type="button" id="dailyActivitiesContinuePracticeButton">Continue to Practice</button></section><div id="dailyNextWrapper" class="pacific-flow-next"><button type="button" id="dailyNextButton">➡️ Next</button><button type="button" class="pe-audio-command" data-audio-command-for="dailyNextButton" aria-label="Audio command for Next">🎙️ Audio Command</button><span class="pe-audio-command-status" data-audio-status-for="dailyNextButton" role="status" aria-live="polite">Ready</span></div><section id="dailyLessonPracticeStage" aria-label="Practice stage"><h2>✏️ Practice</h2><p><strong>Stage 2 — Practice:</strong> Practise the concept from the completed Daily Activity.</p><p><strong>Pilot response formats:</strong> Matching questions with answer spaces • Short-answer space • Long-answer space • Text response or recorded audio response. Questions, responses and curriculum context remain linked to the same class, subject, term and achievement indicator/concept.</p><div id="dailyLessonPractice"></div><button type="button" id="practiceContinueAssessmentButton">Continue to Assessment</button></section><div id="practiceNextWrapper" class="pacific-flow-next"><button type="button" id="practiceNextButton">➡️ Next</button><button type="button" class="pe-audio-command" data-audio-command-for="practiceNextButton" aria-label="Audio command for Next">🎙️ Audio Command</button><span class="pe-audio-command-status" data-audio-status-for="practiceNextButton" role="status" aria-live="polite">Ready</span></div>
 <section id="pacificEducationHomeSubmission"><div id="pacificEducationHomeSubmissionContent"></div></section><section id="pacificEducationTermBaseline"><h2>Term Baseline Assessment</h2></section><section id="pacificEducationTransferIntake"><h2>School Transfer</h2></section><section id="assessments"><h2>📝 Assessment</h2><p><strong>Stage 3 — Assessment:</strong> Assessment comes after the relevant Daily Activity and Practice. It remains linked to the same Class Reference, Subject, Term and Achievement Indicator / Concept.</p><div id="assessmentDashboard"></div><p>Complete the appropriate assessment for the concept, then continue to Curriculum Coverage / Progress.</p><button type="button" onclick="startAlphabetAssessment()">Alphabet Assessment</button><button type="button" onclick="startPhonicsAssessment()">Phonics Assessment</button> <button type="button" id="assessmentContinueCoverageButton">Continue to Coverage</button></section><div id="assessmentNextWrapper" class="pacific-flow-next"><button type="button" id="assessmentNextButton">➡️ Next</button><button type="button" class="pe-audio-command" data-audio-command-for="assessmentNextButton" aria-label="Audio command for Next">🎙️ Audio Command</button><span class="pe-audio-command-status" data-audio-status-for="assessmentNextButton" role="status" aria-live="polite">Ready</span></div>
 <section id="specialEducationDashboard"><h2>Special Education / Inclusion Dashboard</h2><p><strong>Learning pathway:</strong> <span id="specialEducationLearningPathway">Loading...</span></p><p><strong>Mandatory review queue:</strong> <span id="specialEducationReviewQueueStatus">Checking...</span></p><div id="specialEducationReviewEvidence"></div><p><small>Prototype pilot only. Audio/home evidence requires authorized Special Education review and teacher authorization before it is treated as approved assessment evidence.</small></p></section>
-<section id="teacherDashboard" aria-label="Teacher Daily Activities"><h2>Teacher Daily Activities</h2><p>Choose a subject, then choose the class to open its daily activity. Review the activity before teaching.</p><div id="paceduTeacherSubjectGrid" aria-label="Daily activity subjects"></div><div id="paceduTeacherClassList" aria-live="polite" aria-label="Classes for selected subject"></div></section>
-<section id="parentDashboard"><h2>Parent Dashboard</h2><p><strong>Student:</strong> <span id="parentStudentName">Student</span></p><p><strong>Current Day:</strong> <span id="parentCurrentDay">1</span></p><p><strong>Lessons Completed:</strong> <span id="parentLessonsCompleted">0</span></p><p><strong>Alphabet Assessment:</strong> <span id="parentAlphabetAssessment">Not completed</span></p><p><strong>Phonics Assessment:</strong> <span id="parentPhonicsAssessment">Not completed</span></p><p><strong>Learning Status:</strong> <span id="parentLearningStatus">Monitoring</span></p><p><strong>Teacher-reviewed pathway:</strong> <span id="parentReviewedPathway">No teacher-reviewed pathway recorded yet.</span></p><p><small>Parent/Caregiver view shows learning direction only; teacher guidance and private review details remain protected.</small></p><p><strong>Achievement Indicator Stages Recorded:</strong> <span id="parentIndicatorStages">0</span></p><p><small>Stages are pilot learning evidence: Teach, Guided Practice, Independent Practice, Application, Check, and Remedial / Extension.</small></p></section>
+<section id="teacherDashboard" aria-label="Personal Professional Teacher Workspace">
+<h2>🧑‍🏫 My Professional Teacher Workspace</h2>
+<p><strong>This is the teacher's own professional work area.</strong> Each teacher should see their own approved profile, assigned classes, teaching subjects, plans, worksheets, marking and learner progress after secure account sign-in.</p>
+<div id="paceduTeacherProfessionalHome" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px 0;">
+<article style="border:1px solid #c8d7e2;border-radius:10px;padding:12px;"><h3>My Teacher Profile</h3><p id="paceduTeacherProfileStatus" role="status">Teacher profile will appear after secure account connection and approval.</p></article>
+<article style="border:1px solid #c8d7e2;border-radius:10px;padding:12px;"><h3>My Classes</h3><p>Open your assigned class list and select the class you are teaching today.</p></article>
+<article style="border:1px solid #c8d7e2;border-radius:10px;padding:12px;"><h3>My Teaching Plan</h3><p>Keep daily plans and lesson preparation connected to the selected class, subject and curriculum objective.</p></article>
+<article style="border:1px solid #c8d7e2;border-radius:10px;padding:12px;"><h3>My Marking &amp; Progress</h3><p>Review learner work, record marks and follow progress with appropriate privacy controls.</p></article>
+</div>
+<h3>My Classes &amp; Subject Boxes</h3>
+<p>Choose one of your teaching subjects, then choose the class. Only matching subject and class resources should open. Unverified content must remain marked for teacher review.</p>
+<div id="paceduTeacherSubjectGrid" aria-label="Teacher's own subject boxes"></div>
+<div id="paceduTeacherClassList" aria-live="polite" aria-label="Classes for selected subject"></div>
+</section>
+<section id="educationOfficerDashboard" aria-label="Education Officer curriculum workspace"><h2>🏛️ Education Officer Workspace</h2><p><strong>Authorized curriculum and education oversight.</strong> Review approved country curriculum, subject/class coverage, evidence traceability and outstanding verification. This role does not automatically open a teacher's private profile or unrestricted student records.</p><nav aria-label="Education Officer workspace links" style="display:flex;flex-wrap:wrap;gap:10px"><a href="#learningPlatform">Education Subject Area</a><a href="#levelSelection">Class / Level</a><a href="#subjectSelection">Subject Boxes</a><a href="#termSelection">Term &amp; Teaching Day</a><a href="#pacificEducationCoverageDashboard">Curriculum Coverage</a></nav><p><strong>Approval boundary:</strong> curriculum material remains pending until the required source verification and authorized review are recorded.</p></section>
+<section id="parentDashboard" aria-label="Parent and Family Workspace"><h2>👨‍👩‍👧 Parent &amp; Family Workspace</h2><p>Your own family space for approved learner progress and school learning updates.</p><p><strong>Student:</strong> <span id="parentStudentName">Student</span></p><p><strong>Current Day:</strong> <span id="parentCurrentDay">1</span></p><p><strong>Lessons Completed:</strong> <span id="parentLessonsCompleted">0</span></p><p><strong>Alphabet Assessment:</strong> <span id="parentAlphabetAssessment">Not completed</span></p><p><strong>Phonics Assessment:</strong> <span id="parentPhonicsAssessment">Not completed</span></p><p><strong>Learning Status:</strong> <span id="parentLearningStatus">Monitoring</span></p><p><strong>Teacher-reviewed pathway:</strong> <span id="parentReviewedPathway">No teacher-reviewed pathway recorded yet.</span></p><p><small>Parent/Caregiver view shows learning direction only; teacher guidance and private review details remain protected.</small></p><p><strong>Achievement Indicator Stages Recorded:</strong> <span id="parentIndicatorStages">0</span></p><p><small>Stages are pilot learning evidence: Teach, Guided Practice, Independent Practice, Application, Check, and Remedial / Extension.</small></p></section>
 <section id="pacificEducationAccessEntitlement"><div id="pacificEducationAccessEntitlementUI"></div></section><section id="pacificEducationInstitutionFees"><div id="pacificEducationInstitutionFeeRegistryUI"></div></section><section id="pacificEducationUniversityFeeWorkflow"><div id="pacificEducationUniversityFeeWorkflowUI"></div></section><section id="pacificEducationPaymentLinksAlways"><div id="pacificEducationPaymentLinksUIAlways"></div></section><section id="buyPlans" aria-label="Pacific Education Buy Plans preview"><h2>Pacific Education Plans — Coming Soon</h2><p><strong>Pilot preview only:</strong> Buy Plans will be activated after the controlled pilot, required verification, final assessment and Owner authorization. No pilot purchase is available here.</p><button type="button" id="financeOpenButton" onclick="openPacificEducationFinance()">Open Finance</button><p><strong>Fiji annual pricing:</strong> Student/Child FJ$5 • Teacher FJ$10 • Parent/Caregiver FJ$10.</p><p><strong>Owner-controlled pricing:</strong> prices can only be changed through authorized Owner/Control processes. Checkout must use the currently approved price and customer local currency.</p><p><strong>Payment status:</strong> Payment is not confirmed by the browser. Production checkout, provider verification, receipt issuance and subscription activation must be completed by the approved server/payment provider.</p><p id="pacificEducationPaymentGatewayStatus" aria-live="polite">Payment gateway boundary loading...</p></section><section id="connectivityBoundary"><strong>Connectivity boundary:</strong> The Android pilot wrapper loads GitHub Pages over HTTPS. First launch and uncached content require network access. Offline behavior is prototype-only.</section><section id="publicationStatus"><h2>Publication Status</h2><p><strong>Controlled pilot only.</strong> Production remains blocked until required authentication, backend/database, payment, cybersecurity, privacy, safeguarding, accessibility/device testing, official curriculum validation and authorized independent review are completed.</p></section><section id="pacificEducationAIConversation" aria-label="Pacific Education AI conversation"><h2>🤖 Pacific Education AI</h2><p><strong>Talk with Pacific Education AI.</strong> You can type or use your voice. Pacific Guardian is not the user-facing conversational assistant; Guardian remains the owner-accountable governance and oversight layer.</p><div id="pacificEducationAIConversationMessages" aria-live="polite" style="border:1px solid #ccc;border-radius:8px;padding:12px;max-height:320px;overflow:auto"></div><label for="pacificEducationAIMessage">Your message</label><br><textarea id="pacificEducationAIMessage" rows="4" maxlength="2000" style="width:100%;max-width:760px"></textarea><br><button type="button" id="pacificEducationAISend">Send to Pacific Education AI</button><button type="button" id="pacificEducationAIVoice">🎙️ Talk by Voice</button><button type="button" id="pacificEducationAIStopVoice">🔇 Stop Voice</button><div id="pacificEducationAIStatus" aria-live="polite"></div></section><section id="pacificGuardianCommentSection" aria-label="Pacific Guardian oversight"><h2>🛡️ Pacific Guardian — Owner Oversight</h2><p>Pacific Guardian is responsible to the Pacific Education Owner. This area is for authorized Guardian review, governance evidence and owner oversight; users do not converse directly with Guardian.</p><div id="pacificGuardianCommentStatus" aria-live="polite"></div></section><section id="pacificEducationStudentExternalIdRegistry"></section><section id="pacificEducationIdentityIntegrity"></section><section id="systemStatus"><h2>System Status</h2><div class="status">Pacific Education pilot application shell loaded.</div><div id="pacificEducationPilotConnectionReadiness"></div><div id="pacificEducationOwnerHeadcount"></div><div id="pacificEducationPrototypeRuntimeDiagnostics"></div><div id="pacificEducationPrototypeTestRunner"></div><div id="pacificEducationPrototypeVerificationReconciliation"></div><div id="pacificEducationOfflineSyncStatus"></div></section>
 <script>
 (function(){
@@ -883,6 +1210,8 @@ git status</pre>
     var identityLabel=document.getElementById("pilotLearnerOfficialIdLabel");
     var countrySelect=document.getElementById("pacificEducationCountrySelect");
     function isLearner(value){return /^(student|blind learner|deaf learner)$/i.test(String(value||"").trim());}
+    function isRestrictedRole(value){return /^(?:technician|owner\/control)\b/i.test(String(value||"").trim());}
+    function restrictedRoleMessage(value){return String(value||"This role").trim()+" is restricted and cannot be self-registered. An invitation and separate authorization are required; no registration was saved.";}
     function refreshLearnerIdentity(){
       var learner=isLearner(role.value), country=String(countrySelect&&countrySelect.value||"");
       if(identityFields)identityFields.hidden=!learner;
@@ -911,9 +1240,10 @@ git status</pre>
         var active=card.getAttribute("data-role")===value;
         card.setAttribute("aria-pressed",String(active));
       });
-      status.textContent=value+" registration selected. Complete the registration boxes below.";
-      if(window.PacificEducationSpeech&&typeof window.PacificEducationSpeech.speakText==="function")window.PacificEducationSpeech.speakText("You selected "+value+" registration. Complete the registration boxes below.");
-      else if(window.speakText)window.speakText("You selected "+value+" registration. Complete the registration boxes below.");
+      var selectionMessage=isRestrictedRole(value)?restrictedRoleMessage(value):value+" registration selected. Complete the registration boxes below.";
+      status.textContent=selectionMessage;
+      if(window.PacificEducationSpeech&&typeof window.PacificEducationSpeech.speakText==="function")window.PacificEducationSpeech.speakText(selectionMessage);
+      else if(window.speakText)window.speakText(selectionMessage);
     }
     cards.forEach(function(card){card.addEventListener("click",function(){selectRole(card.getAttribute("data-role")||"");});});
     try{
@@ -930,6 +1260,7 @@ git status</pre>
       var languageCode=String(language&&language.value||"");
       var learner=isLearner(r), enteredId=String(learnerId&&learnerId.value||"").trim();
       if(!r){status.textContent="Choose your user role first.";return;}
+      if(isRestrictedRole(r)){status.textContent=restrictedRoleMessage(r);return;}
       if(!n&&!(learner&&country!=="FJ")){status.textContent="Enter your name, or use the pending school-verification route if your required learner identity is unavailable.";name.focus();return;}
       try{
         if(!country)country=localStorage.getItem("pacificEducationRegistrationCountryCode")||"";
@@ -971,6 +1302,11 @@ git status</pre>
       save.addEventListener("click",function(event){
         if(event && event.defaultPrevented) return;
         var n=String(name.value||"").trim(), r=String(role.value||"").trim();
+        if(isRestrictedRole(r)){
+          status.textContent=restrictedRoleMessage(r);
+          if(event){event.preventDefault();event.stopImmediatePropagation();}
+          return;
+        }
         var country=document.getElementById("pacificEducationCountrySelect");
         var language=document.getElementById("pacificEducationLanguageSelect");
         var countryCode=String(country&&country.value||"");
@@ -1167,13 +1503,14 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <script src="./js/pacificEducationNativeAndroidVoiceRepair.js?v=20261010-tts-ready-queue"></script>
 <script src="../js/pacificEducationExternalReviewerPortal.js?v=20261006-external-reviewer"></script>
 <script src="./js/pacificEducationFutureSafeFeatureRepair.js?v=20261026-advertising-visibility"></script>
-<script src="./js/paceduTermLearningPlan.js?v=20261031-four-ability-labels"></script><script src="./js/paceduPracticeExamPaper.js?v=20261027-practice-exam-v2"></script><script src="./js/pacificEducationSequentialRoleWorkspaces.js?v=20261025-child-workspace-simple-v5"></script><script src="./js/pacificEducationRoleActivityPacks.js?v=20261027-class-packs-linked-v4"></script><script src="./js/pacificEducationEnglishWorksheetLibrary.js?v=20261031-four-ability-labels"></script><script src="./js/paceduFijiNineSubjectMapping.js?v=20261104-four-subject-banks"></script><script src="./js/paceduFijiCurriculumWeeklyActivities.js?v=20261104-four-subject-banks"></script><script src="./js/paceduAssessmentBlueprints.js?v=20261031-four-ability-labels"></script><script src="./js/paceduDailyWorksheetContent.js?v=20261104-four-subject-banks"></script><script src="./js/paceduAbilityDifferentiation.js?v=20261031-four-ability-labels"></script><script src="./js/paceduDownloadableClassPacks.js?v=20261104-four-subject-banks"></script>
+<script src="./js/paceduTermLearningPlan.js?v=20261031-four-ability-labels"></script><script src="./js/paceduPracticeExamPaper.js?v=20261027-practice-exam-v2"></script><script src="./js/pacificEducationSequentialRoleWorkspaces.js?v=20261025-child-workspace-simple-v5"></script><script src="./js/pacificEducationRoleActivityPacks.js?v=20261027-class-packs-linked-v4"></script><script src="./js/pacificEducationEnglishWorksheetLibrary.js?v=20261031-four-ability-labels"></script><script src="./js/paceduFijiNineSubjectMapping.js?v=20261105-curriculum-mapping-v2"></script><script src="./js/paceduFijiCurriculumWeeklyActivities.js?v=20261104-four-subject-banks"></script><script src="./js/paceduAssessmentBlueprints.js?v=20261031-four-ability-labels"></script><script src="./js/paceduDailyWorksheetContent.js?v=20261104-four-subject-banks"></script><script src="./js/paceduAbilityDifferentiation.js?v=20261031-four-ability-labels"></script><script src="./js/paceduDownloadableClassPacks.js?v=20261105-science-course-guard-v1"></script>
+<script src="./js/paceduSeparateDailyResourceDownloads.js?v=20261108-selected-context-v1"></script>
 <script src="./js/paceduAbilityPackLinks.js?v=20261028-differentiated-pack-links-v2"></script><script src="./js/pacificEducationLinkedTeacherPlans.js?v=20261023-paired-activity-workplan-v1"></script>
-<script src="./js/pacificEducationTeacherDailyOnlyWorkspace.js?v=20261103-subject-content-gate-v1"></script><script src="./js/paceduTeacherTwoResourceWorkspace.js?v=20261103-subject-content-gate-v1"></script><script src="./js/paceduCountrySchoolTeacherClassList.js?v=20261028-country-school-class-list"></script><script src="./js/pacificEducationCurriculumQualityRegister.js?v=20261021-auto-repeat-indicator-review-v1"></script><script src="./js/paceduTeachingAidQualityGate.js?v=20261105-gate-test-v1"></script><script src="./js/paceduTeachingAidQualityGateTestUI.js?v=20261105-gate-test-v1"></script>
+<script src="./js/pacificEducationTeacherDailyOnlyWorkspace.js?v=20261107-preserve-linked-workplans-v3"></script><script src="./js/paceduTeacherTwoResourceWorkspace.js?v=20261108-selected-context-v1"></script><script src="./js/paceduCountrySchoolTeacherClassList.js?v=20261028-country-school-class-list"></script><script src="./js/pacificEducationCurriculumQualityRegister.js?v=20261021-auto-repeat-indicator-review-v1"></script><script src="./js/paceduTeachingAidQualityGate.js?v=20261105-gate-test-v1"></script><script src="./js/paceduTeachingAidQualityGateTestUI.js?v=20261105-gate-test-v1"></script>
 <script src="./js/pacificEducationMandatoryBoxSequence.js?v=20261018-registration-handoff-shell-release-v1"></script>
 <script src="./js/pacificEducationBreathingFocusGuide.js?v=20261016-final-signout-scroll-stable-v8"></script>
 <script src="./js/pacificEducationConversationContract.js?v=20261009-conversation-contract-v1"></script>
-<script src="./js/pacificEducationSingleNavigationController.js?v=20261025-zero-area-recovery-v2"></script>
+<script src="./js/pacificEducationSingleNavigationController.js?v=20261105-entry-navigation-recovery-v4"></script>
 <script src="./js/pacificEducationAutoFeatureActivation.js?v=20261006-auto-feature-activation-v1"></script>
 <script src="./js/pacificEducationCurriculumCoverageEngine.js?v=20261006-protected-wiring"></script>
 <script src="./js/pacificEducationDailyProgressRecorder.js?v=20261006-protected-wiring"></script>
@@ -1598,7 +1935,11 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
      * Emergency DOM fallback mirrors gateway(1)'s state. Do not set
      * pe-guided-flow/data-pe-flow-step here: that is a separate navigation
      * mode and can conflict with the active-page isolation controller.
+     * Crucially, release the first-paint guard before restoring Welcome;
+     * otherwise the body remains hidden when the navigation controller failed.
      */
+    document.documentElement.setAttribute("data-pacedu-navigation-ready", "true");
+    document.documentElement.removeAttribute("data-pacedu-registration-entry");
     body.classList.remove("pe-guided-flow", "pe-guided-flow-ended", "pacedu-registration-mode");
     body.classList.add("pacedu-entry-mode");
     body.setAttribute("data-pac-edu-entry-page", "1");
