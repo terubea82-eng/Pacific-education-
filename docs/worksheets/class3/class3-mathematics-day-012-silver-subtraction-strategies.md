@@ -14,8 +14,7 @@ Calculate and show your method using expanded form, a place-value chart, a numbe
 
 ## Worked example
 432 − 156
-Regroup 432 as 3 hundreds, 12 tens and 2 ones.
-Subtract: 2 − 6 requires regrouping; use the place-value method to find 276.
+Exchange 1 ten for 10 ones: 12 − 6 = 6. There are now 2 tens, so exchange 1 hundred for 10 tens: 12 − 5 = 7. Then 3 hundreds − 1 hundred = 2 hundreds.
 Answer: 276.
 
 ## Learner tasks
