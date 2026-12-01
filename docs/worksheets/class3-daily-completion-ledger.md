@@ -1,7 +1,14 @@
-# Class 3 Daily Worksheet Completion Ledger
+# PacEdu All-Subjects Daily Worksheet Completion Ledger
 
 **Tracking only — not a claim that worksheets are complete or released.**  
+Programme standard: [All-Subjects Bulk Worksheet Production Standard](all-subjects-bulk-production-standard.md).  
 Related work: [Issue #405](https://github.com/terubea82-eng/Pacific-education-/issues/405)
+
+## Programme scope update — 2026-12-02
+
+The production mandate is now one coordinated bulk programme covering **all applicable subjects across ECE, Classes 1–8 and Forms 3–7**, with Day 1 baseline assessment plus Days 2–115, and four separate ability pathways. Mathematics is not the only subject in scope and must not be treated as a prerequisite that blocks other subjects from entering the same production pipeline.
+
+The Class 3 inventory below remains a prototype audit only. It must not be extrapolated to other levels or treated as an official Fiji subject list. Build the level-by-level subject applicability register from current authorized sources and actual school offerings before calculating the full programme total. Target per applicable subject-level pairing: 460 worksheet-day versions (115 × 4).
 
 ## Completion standard
 
