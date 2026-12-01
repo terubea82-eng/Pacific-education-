@@ -54,6 +54,7 @@ This list is a **project prototype inventory**, not an official Fiji subject lis
 - Day 10 addition strategies: four separate Copper/Bronze/Silver/Gold learner drafts created and connected to the content bank; regression test added for all pathways. Official curriculum mapping and teacher review remain pending.
 - Day 11 addition strategies — apply and explain: four separate Copper/Bronze/Silver/Gold printable drafts added with differentiated tasks, answer/marking guides, accessible response alternatives, suggested timing and pending source/review status. These are draft files only; subject-box connection and official curriculum mapping are not yet verified.
 - Day 12 subtraction strategies — regrouping and compensation: four separate Copper/Bronze/Silver/Gold learner drafts added with differentiated tasks, answer/marking guides, accessible response alternatives, suggested timing and pending source/review status. Subject-box connection and official curriculum mapping remain unverified.
+- Day 13 multiplication strategies — use equal groups and repeated addition (Copper/Bronze), partition two-digit factors and use partial products (Silver/Gold): four separate learner drafts added with differentiated tasks, worked examples, answer/marking guides, accessible response alternatives and suggested timing. Arithmetic checked; official curriculum mapping, teacher review and subject-box connection remain pending/unverified.
 
 ## Current release status
 
