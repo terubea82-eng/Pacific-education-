@@ -40,7 +40,8 @@ This list is a **project prototype inventory**, not an official Fiji subject lis
 - Day 2 place value: four pathway drafts and content-bank connection present.
 - Day 3 compare/order: four pathway drafts and content-bank connection present.
 - Day 4 three-digit addition without regrouping: four pathway drafts and content-bank connection present.
-- Day 2–4 tests cover all four pathways; CI has not yet been confirmed for the current branch head.
+- Day 5 three-digit addition with regrouping: four pathway drafts and content-bank connection present.
+- Day 2–5 tests cover all four pathways; CI has not yet been confirmed for the current branch head.
 - Subject-box UI wiring for the complete library is still incomplete; selected content is connected through the daily content bank only for the stated days.
 
 ## Current release status
