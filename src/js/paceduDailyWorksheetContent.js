@@ -672,7 +672,7 @@
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===4) return makeClass3MathDay4(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===3) return makeClass3MathDay3(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===2) return makeClass3MathDay2(ability);
-    if(subject==="Mathematics" && Number(day)>=11) return makeMathematicsBulkDraft(level,day,ability);
+    if(subject==="Mathematics" && Number(day)>=2) return makeMathematicsBulkDraft(level,day,ability);
     level=levels.indexOf(level)>=0?level:"Class 1";
     var pack=(packs[subject]||packs.English);
     var index=Math.max(0,(Math.floor((Number(day)||2)-2))%pack.length);
@@ -998,9 +998,6 @@
     // Day 1 is the baseline assessment; the remaining slots are Days 2–115.
     var termOffset = block === "T2" ? 45 : block === "T3" ? 90 : 0;
     var scheduledDay = 1 + termOffset + ((week - 1) * 5) + (day - 1);
-    if (scheduledDay === 1) {
-      return { status: "NOT_FOUND", message: "Day 1 is the subject-specific baseline assessment. Use the existing Day 1 assessment flow; daily practice begins on Day 2." };
-    }
     var worksheet = make(level, subject, scheduledDay, ability);
     if (subject === "Mathematics") worksheet.status = "PENDING_TEACHER_REVIEW";
     if (subject === "English") {
