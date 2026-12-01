@@ -502,6 +502,145 @@
       sourceNote:"PACEDU_SUGGESTED_DRAFT. source mapping pending: current Fiji Ministry syllabus, edition/page and exact achievement indicator not yet verified; confirm number range, regrouping expectations and map the official source before learner release."
     };
   }
+  function makeMathematicsBulkDraft(level, day, ability) {
+    var grade = levels.indexOf(level);
+    if (grade < 0) grade = 1;
+    var bands = ["support","developing","expected","extension"];
+    var bandIndex = bands.indexOf(ability);
+    if (bandIndex < 0) bandIndex = 1;
+    var week = Math.max(0, Math.floor((Number(day) - 2) / 5));
+    var lessonDay = Math.max(0, (Number(day) - 2) % 5);
+    var early = grade <= 2;
+    var primary = grade >= 3 && grade <= 8;
+    var earlyWeeks = [
+      ["Counting and matching", "count"],["Number names and order","count"],["Joining groups","addition"],
+      ["Taking away","subtraction"],["Repeating patterns","pattern"],["2D and 3D shapes","geometry"],
+      ["Length and comparison","measurement"],["Daily routines and time","time"],["Coins and simple money","money"],
+      ["Equal groups","multiplication"],["Sharing fairly","division"],["Fractions of sets","fraction"],
+      ["Mass and capacity","measurement"],["Position and direction","pattern"],["Sorting and simple data","data"],
+      ["Number facts","addition"],["Addition strategies","addition"],["Subtraction strategies","subtraction"],
+      ["Shape and pattern investigation","geometry"],["Measure and compare","measurement"],
+      ["Everyday problem solving","money"],["Review and explain","mixed"],["Mathematics mini-project","mixed"]
+    ];
+    var primaryWeeks = [
+      ["Place value and number sense","count"],["Addition strategies","addition"],["Subtraction strategies","subtraction"],
+      ["Multiplication facts and groups","multiplication"],["Division and sharing","division"],["Patterns and rules","pattern"],
+      ["Fractions and equivalence","fraction"],["Decimals and money","money"],["Length and unit conversion","measurement"],
+      ["Mass and capacity","measurement"],["Time and elapsed time","time"],["Perimeter and area","geometry"],
+      ["Shapes and angles","geometry"],["Position and coordinates","pattern"],["Data tables and graphs","data"],
+      ["Averages and data interpretation","data"],["Factors and multiples","multiplication"],["Ratio and proportion","ratio"],
+      ["Multi-step problem solving","mixed"],["Geometry in real life","geometry"],["Operations and estimation","mixed"],
+      ["Review and explain","mixed"],["Mathematics investigation","mixed"]
+    ];
+    var secondaryWeeks = [
+      ["Number systems and estimation","count"],["Indices and standard form","multiplication"],["Ratio, rate and percentage","ratio"],
+      ["Algebraic expressions","algebra"],["Linear equations","algebra"],["Sequences and patterns","pattern"],
+      ["Functions and graphs","algebra"],["Measurement and units","measurement"],["Angle facts and geometry","geometry"],
+      ["Area, surface area and volume","geometry"],["Transformations and coordinates","geometry"],["Trigonometry foundations","geometry"],
+      ["Statistics and data analysis","data"],["Probability","probability"],["Financial mathematics","percent"],
+      ["Sets and logical reasoning","pattern"],["Inequalities","algebra"],["Simultaneous equations","algebra"],
+      ["Quadratic relationships","algebra"],["Coordinate geometry","geometry"],["Vectors and matrices","algebra"],
+      ["Review and mathematical reasoning","mixed"],["Mathematical investigation","mixed"]
+    ];
+    var weeks = early ? earlyWeeks : primary ? primaryWeeks : secondaryWeeks;
+    var entry = weeks[week % weeks.length];
+    var topic = entry[0], kind = entry[1];
+    if (lessonDay === 1) topic += " — represent and model";
+    else if (lessonDay === 2) topic += " — guided practice";
+    else if (lessonDay === 3) topic += " — independent practice";
+    else if (lessonDay === 4) topic += " — apply and explain";
+    var difficulty = Math.max(1, grade + bandIndex - 1);
+    var seed = Math.max(1, Number(day) || 2) * 13 + grade * 17 + bandIndex * 19;
+    var items = [];
+    function addItem(prompt, answer, explanation, numeric) {
+      var a = String(answer);
+      var opts = [a];
+      var base = numeric === undefined ? Number(answer) : numeric;
+      if (isFinite(base)) {
+        [1,2,3].forEach(function(delta){var v=String(base+delta);if(opts.indexOf(v)<0)opts.push(v);});
+        var delta=1;
+        while(opts.length<4){var v=String(base-delta);if(opts.indexOf(v)<0)opts.push(v);delta+=1;}
+      } else {
+        ["Not enough information","The opposite operation","A different value"].forEach(function(v){if(opts.indexOf(v)<0&&opts.length<4)opts.push(v);});
+      }
+      items.push({prompt:prompt,answer:a,options:opts.slice(0,4),correctOption:0,why:explanation});
+    }
+    for (var q=0;q<4;q++) {
+      var x=2+((seed+q*7)%Math.max(6,5+difficulty*4));
+      var y=2+((seed+q*11+3)%Math.max(5,4+difficulty*3));
+      if (kind==="count") {
+        var n=10+((seed+q*5)%Math.max(10,grade*grade*4+10));
+        addItem("What is "+(q===0?"one more than ":q===1?"one less than ":"the value of ")+n+"?",q===0?n+1:q===1?n-1:n,"Use the number sequence and place value.",q===0?n+1:q===1?n-1:n);
+      } else if (kind==="addition" || kind==="mixed") {
+        var sum=x+y;
+        addItem("Calculate "+x+" + "+y+".",sum,x+" + "+y+" = "+sum+".",sum);
+      } else if (kind==="subtraction") {
+        var larger=x+y, diff=larger-x;
+        addItem("Calculate "+larger+" − "+x+".",diff,larger+" − "+x+" = "+diff+".",diff);
+      } else if (kind==="multiplication") {
+        var product=x*y;
+        addItem("Calculate "+x+" × "+y+".",product,x+" groups of "+y+" make "+product+".",product);
+      } else if (kind==="division") {
+        var quotient=x, divisor=y, dividend=quotient*divisor;
+        addItem("Calculate "+dividend+" ÷ "+divisor+".",quotient,divisor+" × "+quotient+" = "+dividend+".",quotient);
+      } else if (kind==="pattern") {
+        var step=1+(seed%5), start=x;
+        addItem("The pattern is "+start+", "+(start+step)+", "+(start+2*step)+", __. What comes next?",start+3*step,"Add "+step+" each time.",start+3*step);
+      } else if (kind==="geometry") {
+        var length=x+2, width=y, area=length*width;
+        if(q%2===0) addItem("A rectangle is "+length+" units long and "+width+" units wide. What is its area?",area,"Area = length × width = "+area+".",area);
+        else addItem("A rectangle has sides "+length+" and "+width+" units. What is its perimeter?",2*(length+width),"Perimeter = 2 × ("+length+" + "+width+") = "+(2*(length+width))+".",2*(length+width));
+      } else if (kind==="measurement") {
+        var cm=(x+1)*10;
+        addItem("Convert "+cm+" centimetres to metres.",cm/100,"100 centimetres make 1 metre.",cm/100);
+      } else if (kind==="money") {
+        var cost=x, quantity=y, total=cost*quantity;
+        addItem("One item costs $"+cost+". What is the cost of "+quantity+" items?",total,quantity+" × $"+cost+" = $"+total+".",total);
+      } else if (kind==="fraction") {
+        var even=2*(x+y);
+        addItem("What is one half of "+even+"?",even/2,"One half means divide by 2.",even/2);
+      } else if (kind==="data") {
+        var d1=x,d2=x+2,d3=x+4,d4=x+6,mean=d1+d2+d3+d4;
+        addItem("Find the mean of "+d1+", "+d2+", "+d3+" and "+d4+".",mean/4,"Add the values and divide by 4.",mean/4);
+      } else if (kind==="algebra") {
+        var solution=x, constant=y, total=solution+constant;
+        addItem("Solve for n: n + "+constant+" = "+total+".",solution,"Subtract "+constant+" from both sides.",solution);
+      } else if (kind==="ratio") {
+        var r=x*2, ratio=x+":"+r;
+        addItem("Simplify the ratio "+r+":"+ (r*2)+".", "1:2","Divide both parts by the same common factor.");
+      } else if (kind==="percent") {
+        var base=4*x, percent=base/4;
+        addItem("Find 25% of "+base+".",percent,"25% is one quarter.",percent);
+      } else if (kind==="probability") {
+        addItem("A bag has "+x+" red counters and "+y+" blue counters. What is the probability of choosing red?",x+"/"+(x+y),"Favourable outcomes divided by total outcomes.");
+      } else if (kind==="time") {
+        var mins=(x%5+1)*5;
+        addItem("How many minutes are in "+(mins/5)+" groups of 5 minutes?",mins,"Multiply the number of groups by 5.",mins);
+      } else {
+        var val=x+y; addItem("Calculate "+x+" + "+y+".",val,"Add the two numbers.",val);
+      }
+    }
+    var questions=items.map(function(item,index){return {number:index+1,type:"Multiple choice",prompt:item.prompt,options:item.options,answer:item.answer,correctOption:item.correctOption,why:item.why};});
+    var abilityTasks={
+      support:["COPPER: use counters, a number line, shapes or a worked example. Teacher may model Question 1.","Point, say, sign, use AAC, dictate or write; show the steps with objects or drawings."],
+      developing:["BRONZE: try each question independently; use one hint or model if needed.","Show your working and check one answer with a second method."],
+      expected:["SILVER: complete independently and explain the strategy used.","Show working for all calculations and check the reasonableness of answers."],
+      extension:["GOLD: solve independently, compare strategies and create a related challenge.","Explain why a possible incorrect answer is wrong and justify your method."]
+    };
+    return {
+      title:"Day "+day+" — Mathematics — "+level+" — "+(bands[bandIndex]||"developing"),
+      level:level,subject:"Mathematics",ability:bands[bandIndex],day:Number(day),topic:topic,
+      readingText:"PacEdu Mathematics daily draft. Focus: "+topic+". Use the worked example, practice the questions and explain or show your strategy.",
+      instructions:"This is a PACEDU_SUGGESTED_DRAFT generated from the shared Mathematics template. Check the class scope, number range and current school sequence before learner use.",
+      tasks:abilityTasks[bands[bandIndex]].concat(["Teacher check: review the learner's working and use the separate answer key."]),
+      questions:questions,answerKey:questions.map(function(q){return {number:q.number,answer:q.answer,explanation:q.why};}),
+      responseLines:bandIndex===0?4:bandIndex===1?5:bandIndex===2?6:8,
+      teacherCheck:"Mark the response and working; record independent / with support / not yet demonstrated / not observed.",
+      differentiationNote:"Four pathways keep the same daily focus with scaffolds or extension; ability is flexible and evidence-based.",
+      status:"PENDING_TEACHER_REVIEW",
+      sourceNote:"PACEDU_SUGGESTED_DRAFT. official Fiji Mathematics syllabus, edition/page and exact achievement indicator are not yet mapped for this generated slot; verify before learner release."
+    };
+  }
   function make(level, subject, day, ability) {
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===6) return makeClass3MathDay6(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===7) return makeClass3MathDay7(ability);
@@ -512,6 +651,7 @@
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===4) return makeClass3MathDay4(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===3) return makeClass3MathDay3(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===2) return makeClass3MathDay2(ability);
+    if(subject==="Mathematics" && Number(day)>=2) return makeMathematicsBulkDraft(level,day,ability);
     level=levels.indexOf(level)>=0?level:"Class 1";
     var pack=(packs[subject]||packs.English);
     var index=Math.max(0,(Math.floor((Number(day)||2)-2))%pack.length);
