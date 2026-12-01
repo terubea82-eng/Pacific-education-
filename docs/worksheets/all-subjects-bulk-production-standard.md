@@ -33,6 +33,10 @@ Every learner worksheet uses the same metadata and quality framework:
 10. Teacher administration, safety, adjustment and follow-up notes.
 11. Explicit source, review, quality and release statuses.
 
+## Fiji level-structure alignment
+
+The level and subject mapping must reflect the authorized framework: pre-primary/ECE is not interchangeable with Years 1–8 primary; the official 2025 PPE policy describes one pre-primary year for five-year-olds and primary Years 1–8. The 2009 *Na Noda Mataniciva* guidelines describe FALD as informing Classes 1–2 and linking to KLAs from Class 3 onwards. Apply those distinctions while retaining PacEdu's required `ECE` display label. Do not invent a class-level subject list from the six FALD headings.
+
 ## Subject-specific alignment
 
 The common structure must not flatten differences between subjects. The task design, evidence and marking criteria must fit the discipline:
