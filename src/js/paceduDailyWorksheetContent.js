@@ -242,7 +242,36 @@
     if(/^Form/.test(level)) return n<=4?"junior":"senior";
     return n<=2?"foundation":n<=5?"middle":"upper";
   }
+  function makeClass3MathDay2(ability) {
+    var band=["support","developing","expected","extension"].indexOf(ability)>=0?ability:"developing";
+    var items=[
+      ["What is the value of the 7 in 472?","70",["7","700","72"],0,"The 7 is in the tens place, so its value is 70."],
+      ["Which number shows 3 hundreds, 0 tens and 5 ones?","305",["350","35","503"],0,"Three hundreds and five ones make 305."],
+      ["Write 506 in expanded form.","500 + 0 + 6",["50 + 6","500 + 60","5 + 6"],0,"The digits represent 5 hundreds, 0 tens and 6 ones."],
+      ["Which number is greater?","608",["680","Both are equal","Neither can be compared"],0,"608 is greater than 580 because 6 hundreds is more than 5 hundreds."]
+    ];
+    var questions=items.map(function(q,i){return {number:i+1,type:"Multiple choice",prompt:q[0],options:[q[1]].concat(q[2]),answer:q[1],correctOption:q[3],why:q[4]};});
+    var tasks={
+      support:["COPPER: use place-value cards or bundles. Teacher models the hundreds, tens and ones for Question 1; complete the remaining questions with objects or pictures.","Say, point, sign, select or write each answer. A helper may read the question aloud."],
+      developing:["BRONZE: complete the four questions independently first. Use a place-value chart if needed.","Write one number in hundreds, tens and ones and check it."],
+      expected:["SILVER: complete all questions independently and show place-value working.","Explain why a zero in the tens place matters in 305 or 506."],
+      extension:["GOLD: complete all questions and justify each answer using place value.","Create a three-digit number riddle with a zero in one place; give the answer and explain why it is unique."]
+    };
+    return {
+      title:"Day 2 — Mathematics — Class 3 — "+band,
+      level:"Class 3",subject:"Mathematics",ability:band,day:2,topic:"Place value: hundreds, tens and ones",
+      readingText:"Place value tells the value of each digit. In 472, 4 means 400, 7 means 70 and 2 means 2. A zero holds a place: 305 has 3 hundreds, 0 tens and 5 ones.",
+      instructions:"Original PacEdu place-value practice. Verify that this content matches the current class teaching sequence before use.",
+      tasks:tasks[band],questions:questions,answerKey:questions.map(function(q){return {number:q.number,answer:q.answer,explanation:q.why};}),
+      responseLines:band==="support"?3:band==="developing"?4:6,
+      teacherCheck:"Mark the actual response. Note independent / with support / not yet demonstrated / not observed. Keep answer key in teacher view.",
+      differentiationNote:"Ability pathways are flexible supports, not fixed learner labels. Reassess using fresh evidence.",
+      status:"PENDING_TEACHER_REVIEW",
+      sourceNote:"PACEDU_SUGGESTED_DRAFT. Current Fiji Ministry syllabus, edition/page and exact achievement indicator not yet verified; teacher must confirm taught range and map the official source before learner release."
+    };
+  }
   function make(level, subject, day, ability) {
+    if(level==="Class 3" && subject==="Mathematics" && Number(day)===2) return makeClass3MathDay2(ability);
     level=levels.indexOf(level)>=0?level:"Class 1";
     var pack=(packs[subject]||packs.English);
     var index=Math.max(0,(Math.floor((Number(day)||2)-2))%pack.length);
