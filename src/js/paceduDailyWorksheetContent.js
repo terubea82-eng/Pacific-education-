@@ -587,12 +587,25 @@
         var step=1+(seed%5), start=x;
         addItem("The pattern is "+start+", "+(start+step)+", "+(start+2*step)+", __. What comes next?",start+3*step,"Add "+step+" each time.",start+3*step);
       } else if (kind==="geometry") {
-        var length=x+2, width=y, area=length*width;
-        if(q%2===0) addItem("A rectangle is "+length+" units long and "+width+" units wide. What is its area?",area,"Area = length × width = "+area+".",area);
-        else addItem("A rectangle has sides "+length+" and "+width+" units. What is its perimeter?",2*(length+width),"Perimeter = 2 × ("+length+" + "+width+") = "+(2*(length+width))+".",2*(length+width));
+        if (early) {
+          var sides=q%2===0?3:4, shape=q%2===0?"triangle":"square";
+          addItem("How many sides does a "+shape+" have?",sides,"A "+shape+" has "+sides+" sides.",sides);
+        } else {
+          var length=x+2, width=y, area=length*width;
+          if(q%2===0) addItem("A rectangle is "+length+" units long and "+width+" units wide. What is its area?",area,"Area = length × width = "+area+".",area);
+          else addItem("A rectangle has sides "+length+" and "+width+" units. What is its perimeter?",2*(length+width),"Perimeter = 2 × ("+length+" + "+width+") = "+(2*(length+width))+".",2*(length+width));
+        }
       } else if (kind==="measurement") {
-        var cm=(x+1)*10;
-        addItem("Convert "+cm+" centimetres to metres.",cm/100,"100 centimetres make 1 metre.",cm/100);
+        if (early) {
+          var combined=x+y;
+          addItem("A ribbon is "+x+" units long and another is "+y+" units long. What is their total length?",combined,"Add the two lengths.",combined);
+        } else if (primary && grade<=5) {
+          var cm=(x+1)*10, mm=cm*10;
+          addItem("Convert "+cm+" centimetres to millimetres.",mm,"1 centimetre equals 10 millimetres.",mm);
+        } else {
+          var cm=(x+1)*10;
+          addItem("Convert "+cm+" centimetres to metres.",cm/100,"100 centimetres make 1 metre.",cm/100);
+        }
       } else if (kind==="money") {
         var cost=x, quantity=y, total=cost*quantity;
         addItem("One item costs $"+cost+". What is the cost of "+quantity+" items?",total,quantity+" × $"+cost+" = $"+total+".",total);
@@ -600,8 +613,16 @@
         var even=2*(x+y);
         addItem("What is one half of "+even+"?",even/2,"One half means divide by 2.",even/2);
       } else if (kind==="data") {
-        var d1=x,d2=x+2,d3=x+4,d4=x+6,mean=d1+d2+d3+d4;
-        addItem("Find the mean of "+d1+", "+d2+", "+d3+" and "+d4+".",mean/4,"Add the values and divide by 4.",mean/4);
+        if (early) {
+          var totalCount=x+y;
+          addItem("A class sorts "+x+" red counters and "+y+" blue counters. How many counters are there altogether?",totalCount,"Add the two groups.",totalCount);
+        } else if (primary && grade<=5) {
+          var d1=x,d2=x+2,d3=x+4,d4=x+6,totalData=d1+d2+d3+d4;
+          addItem("Add the four data values "+d1+", "+d2+", "+d3+" and "+d4+".",totalData,"Add each recorded value.",totalData);
+        } else {
+          var d1=x,d2=x+2,d3=x+4,d4=x+6,mean=d1+d2+d3+d4;
+          addItem("Find the mean of "+d1+", "+d2+", "+d3+" and "+d4+".",mean/4,"Add the values and divide by 4.",mean/4);
+        }
       } else if (kind==="algebra") {
         var solution=x, constant=y, total=solution+constant;
         addItem("Solve for n: n + "+constant+" = "+total+".",solution,"Subtract "+constant+" from both sides.",solution);
