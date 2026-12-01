@@ -102,3 +102,24 @@ for (const boxId of ["Phonics", "Agriculture", "Home Economics", "Computer Studi
     boxId + " must not claim a daily worksheet bank until an exact bank exists");
 }
 console.log("PASS: all 15 subject boxes × 14 levels checked against exact daily bank keys; missing banks remain blocked.");
+
+
+assert.equal(api.resolveDailyWorksheetRoute("Mathematics", "Class 3", dailyBankKeys).status, "READY");
+assert.equal(api.resolveDailyWorksheetRoute("Mathematics", "Class 3", dailyBankKeys).source, "Mathematics");
+assert.equal(api.resolveDailyWorksheetRoute("Social Science", "Class 3", dailyBankKeys).source, "Social Studies");
+assert.equal(api.resolveDailyWorksheetRoute("Vosa Vakaviti (iTaukei)", "Class 3", dailyBankKeys).source, "iTaukei Language");
+assert.equal(api.resolveDailyWorksheetRoute("Technology", "Class 3", dailyBankKeys).source, "Digital Literacy");
+for (const subject of ["Health", "Arts"]) {
+  const route = api.resolveDailyWorksheetRoute(subject, "Class 3", dailyBankKeys);
+  assert.equal(route.status, "SOURCE_SELECTION_REQUIRED", subject + " must not silently choose its first strand");
+  assert.equal(route.sources.length, 2);
+}
+for (const subject of ["Phonics", "Agriculture", "Home Economics", "Computer Studies", "Fiji Hindi", "Urdu", "Rotuman"]) {
+  assert.equal(api.resolveDailyWorksheetRoute(subject, "Class 3", dailyBankKeys).status, "UNAVAILABLE", subject + " must remain blocked");
+}
+assert.equal(api.resolveDailyWorksheetRoute("Science", "Class 8", dailyBankKeys).status, "UNAVAILABLE");
+const learnerRouteSource = fs.readFileSync("src/js/pacificEducationRoleActivityPacks.js", "utf8");
+assert.match(learnerRouteSource, /resolveDailyWorksheetRoute\(requestedLessonSubject, lessonLevel/);
+assert.match(learnerRouteSource, /lessonRoute\.status === "SOURCE_SELECTION_REQUIRED"/);
+assert.match(learnerRouteSource, /will not substitute another subject's worksheet/);
+console.log("PASS: learner daily routing uses exact registry sources; multi-strand Health/Arts require explicit selection; unsupported subject/level pairs remain blocked.");
