@@ -473,11 +473,41 @@
       sourceNote:"PACEDU_SUGGESTED_DRAFT. source mapping pending: current Fiji Ministry syllabus, edition/page and exact achievement indicator not yet verified; confirm taught range and map the official source before learner release."
     };
   }
+  function makeClass3MathDay10(ability) {
+    var band=["support","developing","expected","extension"].indexOf(ability)>=0?ability:"developing";
+    var items=[
+      ["8 + 3 = ?","11",["10","12","13"],0,"Count on three from 8: 9, 10, 11."],
+      ["24 + 5 = ?","29",["28","30","35"],0,"24 + 5 = 29."],
+      ["23 + 14 = ?","37",["27","36","38"],0,"20 + 10 = 30 and 3 + 4 = 7; total 37."],
+      ["36 + 42 = ?","78",["68","77","88"],0,"30 + 40 = 70 and 6 + 2 = 8; total 78."]
+    ];
+    var questions=items.map(function(q,i){return {number:i+1,type:"Multiple choice",prompt:q[0],options:[q[1]].concat(q[2]),answer:q[1],correctOption:q[3],why:q[4]};});
+    var tasks={
+      support:["COPPER: use counters or drawn objects. Teacher reads and models counting on from the larger number.","Use a number line or ten-frame; show, point to, say, sign, dictate or write the answer."],
+      developing:["BRONZE: circle the starting number and underline how many more. Use a number line or split the added number into tens and ones.","Solve 24 + 5 and 32 + 6, showing the jumps or place value."],
+      expected:["SILVER: add two-digit numbers without regrouping. Show tens and ones or write a vertical calculation.","Solve 23 + 14 and 42 + 25; check with a different method."],
+      extension:["GOLD: solve, represent and explain. Check with a second strategy and estimate reasonableness.","Solve 36 + 42 in two ways and create two different problems with a total of 78."]
+    };
+    return {
+      title:"Day 10 — Mathematics — Class 3 — "+band,
+      level:"Class 3",subject:"Mathematics",ability:band,day:10,topic:"Addition strategies using counting on and tens and ones",
+      readingText:"You can add by counting on, using a number line, or splitting numbers into tens and ones. For example, 23 + 14 = (20 + 10) + (3 + 4) = 30 + 7 = 37.",
+      instructions:"Original PacEdu practice draft. Confirm the number range and regrouping boundary in the current approved Class 3 sequence before use. Accept accessible response methods.",
+      tasks:tasks[band].concat(["Teacher marking guide: 1 mark per core question (4 marks). Check calculation and representation or explanation."]),
+      questions:questions,answerKey:questions.map(function(q){return {number:q.number,answer:q.answer,explanation:q.why};}),
+      responseLines:band==="support"?4:band==="developing"?5:band==="expected"?6:8,
+      teacherCheck:"Mark the actual response. Record independent / with support / not yet demonstrated / not observed. Keep answer key in teacher view.",
+      differentiationNote:"Ability pathways are flexible supports, not permanent learner labels.",
+      status:"PENDING_TEACHER_REVIEW",
+      sourceNote:"PACEDU_SUGGESTED_DRAFT. source mapping pending: current Fiji Ministry syllabus, edition/page and exact achievement indicator not yet verified; confirm number range, regrouping expectations and map the official source before learner release."
+    };
+  }
   function make(level, subject, day, ability) {
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===6) return makeClass3MathDay6(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===7) return makeClass3MathDay7(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===8) return makeClass3MathDay8(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===9) return makeClass3MathDay9(ability);
+    if(level==="Class 3" && subject==="Mathematics" && Number(day)===10) return makeClass3MathDay10(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===5) return makeClass3MathDay5(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===4) return makeClass3MathDay4(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===3) return makeClass3MathDay3(ability);
