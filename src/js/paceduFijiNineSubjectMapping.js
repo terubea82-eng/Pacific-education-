@@ -11,7 +11,7 @@
   var SUBJECTS = [
     { id:"English", label:"English", worksheet:["English"], weekly:["English"], status:"partial", note:"Original English practice content is available; exact current Fiji syllabus outcomes, school adoption and daily sequence remain pending teacher verification." },
     { id:"Mathematics", label:"Mathematics", worksheet:["Mathematics"], weekly:["Mathematics"], status:"partial", note:"Original Mathematics practice content is available; verify the current Years 1–4 revised curriculum adoption and exact outcomes for each level." },
-    { id:"Phonics", label:"Phonics", worksheet:[], weekly:["Phonics"], status:"partial", note:"A distinct original Phonics practice bank exists; verify the adopted literacy programme, sound sequence and exact syllabus outcomes with a qualified Fiji literacy teacher." },
+    { id:"Phonics", label:"Phonics", worksheet:[], weekly:["Phonics"], status:"partial", note:"A weekly Phonics activity label exists, but no exact Phonics daily worksheet bank is connected yet. Keep the daily worksheet route unavailable until a dedicated bank and reviewed sound sequence are added." },
     { id:"Science", label:"Science", worksheet:["Science"], weekly:["Science"], status:"partial", note:"Course naming rule for review: Class 1–6 Elementary Science; Class 7–Form 4 Basic Science; Forms 5–7 only the selected, currently approved senior science courses (such as Biology or Chemistry where offered). Each level still needs its exact authorized syllabus and outcome mapping." },
     { id:"Social Science", label:"Social Science", worksheet:["Social Studies"], weekly:["Social Studies"], status:"partial", note:"Social Studies is an internal source-content label displayed inside the PacEdu Social Science box. Confirm the actual school subject and current syllabus for each level; no KLA or outcome mapping is certified." },
     { id:"Health", label:"Health", worksheet:["Healthy Living","Physical Education"], weekly:["Healthy Living","Physical Education"], status:"partial", note:"Healthy Living and Physical Education are separate internal source banks under the requested PacEdu Health box. Confirm the school's actual subject structure and applicable outcomes before formal alignment." },
@@ -78,6 +78,23 @@
       note:note,
       curriculumVerification:"NOT_YET_MAPPED"
     };
+  }
+  function resolveDailyWorksheetRoute(subjectId, level, availableBanks) {
+    var resolved = resolve(subjectId, level);
+    var available = Array.isArray(availableBanks) ? availableBanks : [];
+    var declared = resolved.worksheetSourceSubjects || [];
+    var missing = declared.filter(function (name) { return available.indexOf(name) < 0; });
+    if (resolved.status === "level-gap" || resolved.contentStatus === "CONTENT_NOT_AVAILABLE" ||
+        declared.length === 0 || missing.length) {
+      return { status:"UNAVAILABLE", subject:resolved.subject || subjectId, level:level,
+        sources:[], missingSources:missing, note:resolved.note || "No exact daily worksheet bank is connected." };
+    }
+    if (declared.length > 1) {
+      return { status:"SOURCE_SELECTION_REQUIRED", subject:resolved.subject, level:level,
+        sources:declared.slice(), note:"This subject box contains separate daily worksheet strands. Select the intended strand before opening a worksheet; none is chosen automatically." };
+    }
+    return { status:"READY", subject:resolved.subject, level:level,
+      source:declared[0], sources:declared.slice(), note:resolved.note };
   }
   function getSubjectBoxes() {
     return SUBJECTS.map(function (item) {
