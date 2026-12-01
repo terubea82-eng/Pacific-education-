@@ -544,9 +544,14 @@
       if (yearMatch) rawLessonLevel = "Class " + yearMatch[1];
       var lessonLevel = global.PacEduDailyWorksheetContent.levels.indexOf(rawLessonLevel) >= 0 ? rawLessonLevel : "Class 1";
       var requestedLessonSubject = String(context.subject || "English");
-      var lessonSubjectAliases = {"Maths":"Mathematics","Social Science":"Social Studies","Health":"Healthy Living","Arts":"Arts and Crafts"};
-      var lessonSubject = lessonSubjectAliases[requestedLessonSubject] || requestedLessonSubject;
-      if (global.PacEduDailyWorksheetContent.subjects.indexOf(lessonSubject) < 0) lessonSubject = "";
+      var lessonMapping = global.PacEduFijiSubjectMapping || global.PacEduFijiNineSubjectMapping;
+      var lessonRoute = lessonMapping && typeof lessonMapping.resolveDailyWorksheetRoute === "function"
+        ? lessonMapping.resolveDailyWorksheetRoute(requestedLessonSubject, lessonLevel, global.PacEduDailyWorksheetContent.subjects)
+        : null;
+      var lessonSubject = lessonRoute && lessonRoute.status === "READY" ? lessonRoute.source : "";
+      if (!lessonRoute && global.PacEduDailyWorksheetContent.subjects.indexOf(requestedLessonSubject) >= 0) {
+        lessonSubject = requestedLessonSubject;
+      }
       if (lessonSubject) {
       var lessonTermRaw = String(context.term || global.localStorage.getItem("pacificEducationTerm") || "T1").toUpperCase();
       var lessonTerm = /^(T1|T2|T3|ASSESSMENT|INTERVENTION|REVISION|EXAMS)$/.test(lessonTermRaw) ? lessonTermRaw :
@@ -694,7 +699,11 @@
       } else {
         var unsupportedLesson = document.createElement("p");
         unsupportedLesson.setAttribute("role","note");
-        unsupportedLesson.textContent="A dedicated see-read-hear lesson template is not available yet for "+requestedLessonSubject+". PacEdu will not substitute an English lesson. The approved activity above remains available; the teacher must supply and verify this subject's example and syllabus indicator.";
+        if (lessonRoute && lessonRoute.status === "SOURCE_SELECTION_REQUIRED") {
+          unsupportedLesson.textContent="The "+requestedLessonSubject+" box has separate daily strands: "+lessonRoute.sources.join(" and ")+". A strand must be selected before its worksheet can open. PacEdu will not choose one automatically.";
+        } else {
+          unsupportedLesson.textContent="A dedicated daily worksheet bank is not connected for "+requestedLessonSubject+" at "+lessonLevel+". PacEdu will not substitute another subject's worksheet. The activity above remains a general practice prompt, not a daily worksheet or verified curriculum lesson.";
+        }
         card.appendChild(unsupportedLesson);
       }
     }
