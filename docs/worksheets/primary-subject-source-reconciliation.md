@@ -39,3 +39,29 @@
 2. Fiji Ministry of Education, Curriculum Development Unit, *Teachers Guide for Y6 & Y8 Teachers — Term 3* (first edition 2015), title/edition pp. i–ii; PE and English Reading Skills sections in the extracted guide. [Official Ministry PDF](https://www.education.gov.fj/wp-content/uploads/2022/07/Y6_Y8_Guideline_2-Teachers_Guide.pdf). Limited term guide, not full syllabus.
 3. Fiji Ministry of Education, *National Pre-Primary Education Policy* (2025), clauses 4.1.6–4.1.8. [Official Ministry PDF](https://www.education.gov.fj/wp-content/uploads/2025/04/PPE_Policy_WEB.pdf). Stage structure only.
 4. Fiji Ministry of Education, *Annual Report 2020–2021*, curriculum section “Review of the Literacy and Numeracy Curriculum at the Y1–Y8 Levels”. [Official Ministry PDF](https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2020%E2%80%932021.pdf). Revision lead only; retrieve current syllabus copies before mapping.
+
+## English and Mathematics curriculum-version reconciliation
+
+**Additional Ministry evidence located:** Fiji Ministry of Education, *Annual Report 2022–2023*, Chapter 5, “Implementation of the Revised Y1–Y4 Literacy and Numeracy (English and Mathematics) Curriculum”, report pp. 107–110 (PDF pages around 108–111).
+
+The report states that:
+- The Ministry and Fiji Program Support Facility developed scope-and-sequence documents for Primary Years 1–8 Literacy and Numeracy.
+- The revised curriculum is intended to articulate progression vertically and horizontally, sequence increasingly rigorous learning, and support implementation of the core curriculum.
+- The review process included reviewing ECE–Year 8 curriculum, revising syllabi and teacher guides, developing year-level scope-and-sequence documents, consulting stakeholders and trialling revised Years 1–4 materials in 90 selected schools.
+- The report says Years 1–4 implementation began in all primary schools in 2023.
+- In the same report, Phase 2 trial of revised Years 5–8 materials was still in progress.
+- The revised curriculum describes when curriculum learning outcomes (CLOs) are introduced and consolidated, unpacks CLOs into sequential teaching elaborations, includes guidance for out-of-phase learners, and has a formative-assessment focus. The report also refers to a Numeracy Progress Tracker and Reading Progress Tracker.
+
+**PacEdu decision:**
+1. Treat revised English and Mathematics as a curriculum-version-sensitive mapping stream, not one assumed syllabus for every primary year.
+2. For Years 1–4, use the revised curriculum as the leading candidate framework, but retrieve the exact current authorized FEMIS/Ministry syllabus, year-level scope-and-sequence and teacher guide before attaching CLOs or exact indicators to worksheets.
+3. For Years 5–8, do not assume the Phase 2 trial version was finalized or universally adopted. Obtain the current school/FEMIS version and confirm the applicable implementation cohort.
+4. Do not copy CLO wording or infer an indicator code from a concept. Record exact source wording and page/section only after checking the authorized document.
+5. The 2022–2023 annual report is an official historical implementation record, not proof of the curriculum status in December 2026. A current Ministry circular or school-authorized FEMIS copy is still required.
+
+**Source:** Fiji Ministry of Education, *Annual Report 2022–2023*, pp. 107–110, especially the implementation steps and rollout statements. [Official report hosted by the Parliament of Fiji](https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-Education-Annual-Report-2022%E2%80%932023.pdf).
+
+## English source lead — Year 1
+
+A third-party-hosted copy of *Year 1 English — Language, Literacy and Communication* identifies the Curriculum Development Unit, Ministry of Education, Fiji; first published 2013, revised 2019 and reprinted 2020. Its contents include eight units and a phonics activity section. This is a useful candidate title to request from the authorized Ministry/FEMIS source, but the third-party copy is not accepted as proof of current adoption or as a source for other year levels. No official outcome/indicator mapping is marked verified from this copy.
+
