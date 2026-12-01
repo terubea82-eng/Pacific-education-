@@ -299,7 +299,37 @@
       sourceNote:"PACEDU_SUGGESTED_DRAFT. Source mapping pending: current Fiji Ministry syllabus, edition/page and exact achievement indicator not yet verified; teacher must confirm taught range and map the official source before learner release."
     };
   }
+  function makeClass3MathDay4(ability) {
+    var band=["support","developing","expected","extension"].indexOf(ability)>=0?ability:"developing";
+    var items=[
+      ["112 + 235 = ?","347",["337","357","347"],0,"112 + 200 + 30 + 5 = 347."],
+      ["321 + 146 = ?","467",["457","477","467"],0,"321 + 100 + 40 + 6 = 467."],
+      ["204 + 135 = ?","339",["329","349","339"],0,"204 + 100 + 30 + 5 = 339."],
+      ["Which total is correct for 431 + 128?","559",["549","569","559"],0,"431 + 100 + 20 + 8 = 559."]
+    ];
+    var questions=items.map(function(q,i){return {number:i+1,type:"Multiple choice",prompt:q[0],options:[q[1]].concat(q[2]),answer:q[1],correctOption:q[3],why:q[4]};});
+    var tasks={
+      support:["COPPER: use hundreds, tens and ones blocks or drawings. Teacher models Question 1; combine each place separately.","Point, say, sign, dictate or write the total. Show the hundreds, tens and ones."],
+      developing:["BRONZE: solve all four additions using a place-value chart if helpful.","Explain how you added the tens and ones without regrouping."],
+      expected:["SILVER: solve independently and show place-value working for each sum.","Create a 3-digit addition story with no regrouping and solve it."],
+      extension:["GOLD: solve and justify each total using place value.","Create a real-life addition problem with a total above 700 and below 900; solve and verify by reversing the addends."]
+    };
+    return {
+      title:"Day 4 — Mathematics — Class 3 — "+band,
+      level:"Class 3",subject:"Mathematics",ability:band,day:4,topic:"Add three-digit numbers without regrouping",
+      readingText:"Add hundreds to hundreds, tens to tens, and ones to ones. For example, 243 + 125 = 200 + 100 + 40 + 20 + 3 + 5 = 368. No column needs regrouping.",
+      instructions:"Original PacEdu practice draft. Confirm this skill is in the approved Class 3 sequence before use. Learners may use place-value blocks, drawings, speech, sign, pointing, AAC or writing.",
+      tasks:tasks[band].concat(["Teacher marking guide: 1 mark per core question (4 marks). Check place-value reasoning; accept accessible response modes."]),
+      questions:questions,answerKey:questions.map(function(q){return {number:q.number,answer:q.answer,explanation:q.why};}),
+      responseLines:band==="support"?3:band==="developing"?4:6,
+      teacherCheck:"Mark the actual response. Record independent / with support / not yet demonstrated / not observed. Keep the answer key in teacher view.",
+      differentiationNote:"Copper/Bronze/Silver/Gold pathways are flexible supports and challenge levels, not permanent learner labels.",
+      status:"PENDING_TEACHER_REVIEW",
+      sourceNote:"PACEDU_SUGGESTED_DRAFT. source mapping pending: current Fiji Ministry syllabus, edition/page and exact achievement indicator not yet verified; confirm taught range and map the official source before learner release."
+    };
+  }
   function make(level, subject, day, ability) {
+    if(level==="Class 3" && subject==="Mathematics" && Number(day)===4) return makeClass3MathDay4(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===3) return makeClass3MathDay3(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===2) return makeClass3MathDay2(ability);
     level=levels.indexOf(level)>=0?level:"Class 1";
