@@ -415,9 +415,39 @@
       sourceNote:"PACEDU_SUGGESTED_DRAFT. source mapping pending: current Fiji Ministry syllabus, edition/page and exact achievement indicator not yet verified; confirm taught range and map the official source before learner release."
     };
   }
+  function makeClass3MathDay8(ability) {
+    var band=["support","developing","expected","extension"].indexOf(ability)>=0?ability:"developing";
+    var items=[
+      ["3 rows of 4 counters make how many?","12",["10","11","13"],0,"There are 4 + 4 + 4 = 12 counters."],
+      ["4 rows of 3 counters make how many?","12",["9","10","15"],0,"There are 3 + 3 + 3 + 3 = 12 counters."],
+      ["Which sentence matches 5 rows of 2?","5 × 2 = 10",["5 + 2 = 7","5 × 3 = 15","2 × 2 = 4"],0,"Five equal rows of two make ten."],
+      ["An array has 3 rows and 6 in each row. How many?","18",["9","15","21"],0,"3 × 6 = 18."]
+    ];
+    var questions=items.map(function(q,i){return {number:i+1,type:"Multiple choice",prompt:q[0],options:[q[1]].concat(q[2]),answer:q[1],correctOption:q[3],why:q[4]};});
+    var tasks={
+      support:["COPPER: build or feel two arrays using counters. Count each row, then count all; teacher models one array.","Show, point to, say, sign, dictate or write the total."],
+      developing:["BRONZE: draw arrays and label rows and columns. Use repeated addition to check.","Complete 3 × 4 and 4 × 3 and describe what stays the same."],
+      expected:["SILVER: represent multiplication with rows × items per row. Compare a turned array and explain the total.","Draw arrays for 3 × 5 and 5 × 3 and write repeated addition."],
+      extension:["GOLD: use arrays to reason about factor order. Justify with a diagram or accessible model.","Show 4 × 6 and 6 × 4; explain equal products and different row/column descriptions."]
+    };
+    return {
+      title:"Day 8 — Mathematics — Class 3 — "+band,
+      level:"Class 3",subject:"Mathematics",ability:band,day:8,topic:"Use arrays to represent and compare multiplication",
+      readingText:"An array is an arrangement in equal rows and columns. Three rows of four counters show 3 × 4 = 12. Turning the array gives four rows of three, or 4 × 3 = 12. The total stays the same.",
+      instructions:"Original PacEdu practice draft. Confirm this skill and progression in the current approved Class 3 sequence before use. Accept accessible response methods and concrete materials.",
+      tasks:tasks[band].concat(["Teacher marking guide: 1 mark per core question (4 marks). Check array interpretation and correct products."]),
+      questions:questions,answerKey:questions.map(function(q){return {number:q.number,answer:q.answer,explanation:q.why};}),
+      responseLines:band==="support"?4:band==="developing"?5:band==="expected"?6:8,
+      teacherCheck:"Mark the actual response. Record independent / with support / not yet demonstrated / not observed. Keep answer key in teacher view.",
+      differentiationNote:"Ability pathways are flexible supports, not permanent learner labels.",
+      status:"PENDING_TEACHER_REVIEW",
+      sourceNote:"PACEDU_SUGGESTED_DRAFT. source mapping pending: current Fiji Ministry syllabus, edition/page and exact achievement indicator not yet verified; confirm taught range and map the official source before learner release."
+    };
+  }
   function make(level, subject, day, ability) {
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===6) return makeClass3MathDay6(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===7) return makeClass3MathDay7(ability);
+    if(level==="Class 3" && subject==="Mathematics" && Number(day)===8) return makeClass3MathDay8(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===5) return makeClass3MathDay5(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===4) return makeClass3MathDay4(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===3) return makeClass3MathDay3(ability);
