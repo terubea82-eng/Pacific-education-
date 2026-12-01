@@ -4,6 +4,7 @@ const vm = require("node:vm");
 
 const source = fs.readFileSync("src/js/paceduFijiNineSubjectMapping.js", "utf8");
 const teacherWorkspace = fs.readFileSync("src/js/pacificEducationTeacherDailyOnlyWorkspace.js", "utf8");
+const worksheetSource = fs.readFileSync("src/js/paceduDailyWorksheetContent.js", "utf8");
 const window = {};
 vm.runInNewContext(source, { window, Object, String, Array });
 const api = window.PacEduFijiSubjectMapping;
@@ -50,7 +51,7 @@ for (const level of ["Class 8", "Form 5", "Form 6", "Form 7"]) {
 }
 for (const subject of ["Agriculture", "Home Economics", "Computer Studies"]) {
   assert.equal(api.resolve(subject, "Class 3").contentStatus, "CONTENT_PARTIAL");
-  assert.deepEqual(Array.from(api.resolve(subject, "Class 3").worksheetSourceSubjects), [subject]);
+  assert.deepEqual(Array.from(api.resolve(subject, "Class 3").worksheetSourceSubjects), []);
 }
 for (const subject of ["Urdu", "Rotuman"]) {
   assert.equal(api.resolve(subject, "Class 3").contentStatus, "CONTENT_NOT_AVAILABLE");
@@ -67,3 +68,37 @@ assert.match(teacherWorkspace, /selectedButton\)selectedButton\.textContent=disp
 assert.match(teacherWorkspace, /displaySubject\+" — "\+item\.level\+" Daily Activities"/);
 console.log("PASS: teacher subject box uses level-specific Fiji science labels and keeps unsupported generic Science content blocked.");
 
+
+
+// Cross-check every visible box/level against the real daily content bank.
+// A registry claim is not enough: only exact keys in the generator's packs exist.
+const contentWindow = { PacEduFijiSubjectMapping: api };
+vm.runInNewContext(worksheetSource, { window: contentWindow, Object, String, Array, Number, Math, RegExp });
+const dailyApi = contentWindow.PacEduDailyWorksheetContent;
+assert.ok(dailyApi, "daily worksheet API is loaded for the route contract");
+const dailyBankKeys = Array.from(dailyApi.subjects);
+for (const level of api.levels) {
+  for (const box of api.subjectBoxes) {
+    const resolved = api.resolve(box.id, level);
+    for (const sourceSubject of resolved.worksheetSourceSubjects) {
+      assert.ok(dailyBankKeys.includes(sourceSubject),
+        box.id + " / " + level + " points to a missing daily bank: " + sourceSubject);
+      const worksheet = dailyApi.getCurriculumWorksheet({
+        level, subject: sourceSubject, term: "T1", week: 1, day: 2, ability: "developing"
+      });
+      assert.notEqual(worksheet.status, "NOT_FOUND",
+        box.id + " / " + level + " must resolve its declared exact source bank");
+    }
+    if (resolved.worksheetSourceSubjects.length === 0) {
+      assert.ok(["CONTENT_NOT_AVAILABLE", "level-gap"].includes(resolved.contentStatus) ||
+        resolved.status === "level-gap",
+        box.id + " / " + level + " must remain visibly unavailable, not imply daily worksheet coverage");
+    }
+  }
+}
+for (const boxId of ["Phonics", "Agriculture", "Home Economics", "Computer Studies", "Fiji Hindi", "Urdu", "Rotuman"]) {
+  const resolved = api.resolve(boxId, "Class 3");
+  assert.equal(resolved.worksheetSourceSubjects.length, 0,
+    boxId + " must not claim a daily worksheet bank until an exact bank exists");
+}
+console.log("PASS: all 15 subject boxes × 14 levels checked against exact daily bank keys; missing banks remain blocked.");
