@@ -53,7 +53,6 @@ for (const level of ["Class 8", "Form 5", "Form 6", "Form 7"]) {
 for (const subject of ["Agriculture", "Home Economics", "Computer Studies"]) {
   assert.equal(api.resolve(subject, "Class 3").contentStatus, "CONTENT_NOT_AVAILABLE");
   assert.deepEqual(Array.from(api.resolve(subject, "Class 3").worksheetSourceSubjects), []);
-  assert.equal(api.resolveDailyWorksheetRoute(subject, "Class 3", dailyBankKeys).status, "UNAVAILABLE");
 }
 for (const subject of ["Urdu", "Rotuman"]) {
   assert.equal(api.resolve(subject, "Class 3").contentStatus, "CONTENT_NOT_AVAILABLE");
@@ -79,6 +78,9 @@ vm.runInNewContext(worksheetSource, { window: contentWindow, Object, String, Arr
 const dailyApi = contentWindow.PacEduDailyWorksheetContent;
 assert.ok(dailyApi, "daily worksheet API is loaded for the route contract");
 const dailyBankKeys = Array.from(dailyApi.subjects);
+for (const subject of ["Agriculture", "Home Economics", "Computer Studies"]) {
+  assert.equal(api.resolveDailyWorksheetRoute(subject, "Class 3", dailyBankKeys).status, "UNAVAILABLE");
+}
 for (const level of api.levels) {
   for (const box of api.subjectBoxes) {
     const resolved = api.resolve(box.id, level);
