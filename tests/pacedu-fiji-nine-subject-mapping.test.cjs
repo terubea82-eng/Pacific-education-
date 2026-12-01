@@ -138,3 +138,12 @@ console.log("PASS: teacher daily preview resolves visible subject boxes to exact
 assert.match(learnerRouteSource, /levels\.indexOf\(rawLessonLevel\) >= 0 \? rawLessonLevel : ""/);
 assert.doesNotMatch(learnerRouteSource, /var lessonLevel = .*: "Class 1"/);
 console.log("PASS: unknown learner class levels are blocked rather than silently defaulted to Class 1.");
+
+assert.match(learnerRouteSource, /Choose .* strand/);
+assert.match(learnerRouteSource, /paceduDailyWorksheetStrand:/);
+assert.match(learnerRouteSource, /Open selected daily worksheet/);
+assert.match(learnerRouteSource, /lessonRoute\.sources\.indexOf\(strandSelect\.value\)/);
+assert.match(teacherPlannerSource, /Choose .* strand/);
+assert.match(teacherPlannerSource, /selectedStrand= strandSelect\.value|selectedStrand=strandSelect\.value/);
+assert.match(teacherPlannerSource, /route\.sources\.indexOf\(selectedStrand\)/);
+console.log("PASS: learner and teacher interfaces expose explicit Health/Arts strand selectors and validate the chosen source before opening a worksheet.");
