@@ -17,6 +17,7 @@ The mapping has important distinctions that must remain:
 - Health box → separate Healthy Living and Physical Education banks.
 - Arts box → separate Arts and Crafts and Music banks.
 - Technology box → Digital Literacy bank only; not a complete Technology curriculum.
+- Phonics, Agriculture, Home Economics and Computer Studies still have weekly-activity source labels in the registry, but no matching daily worksheet bank in the inspected `packs` object. The registry's daily worksheet source arrays have now been corrected to empty for these boxes, so the learner daily worksheet route must treat them as unavailable rather than promise content.
 - Fiji Hindi currently points to the generic Hindi weekly bank and has no daily worksheet source mapping.
 - Science naming is conditional; Class 8 and Forms 5–7 are deliberately blocked pending course-specific mapping.
 
@@ -57,7 +58,7 @@ The scheduled API checks for an exact key in `packs`. If no exact bank exists, i
 
 The content API's `subjects` array is `Object.keys(packs)`, i.e. the 11 bank keys above — not the 15 subject-box IDs. A supported level in the API does not prove subject applicability, level-specific syllabus alignment, or a complete 115-day unique lesson sequence.
 
-The current tests exercise the 11 bank keys across all 14 levels and test fail-closed handling in selected cases. They do **not** prove:
+The mapping contract test has now been expanded to cross-check all 15 box IDs × 14 levels against the exact daily-bank keys, and to reject registry entries that point to absent banks. The current tests still do **not** prove:
 - all 15 subject boxes have daily worksheet content;
 - every box has a correct baseline assessment for every level;
 - each of the 11 banks has 115 unique, level-appropriate, subject-specific daily lessons;
@@ -67,7 +68,7 @@ The current tests exercise the 11 bank keys across all 14 levels and test fail-c
 
 ## 4. Required implementation work — do not mark complete yet
 
-1. Add an automated route contract test that iterates all 15 box IDs × 14 levels and compares registry resolution with the exact daily bank key. Expect `NOT_FOUND` where no approved bank exists; never substitute.
+1. Complete runtime/UI integration tests for learner and teacher subject-box selection across all 15 box IDs × 14 levels. The registry-to-bank contract test now exists; end-to-end UI route verification remains outstanding.
 2. Add explicit alias resolution at the boundary between the visible subject box and its source bank. Keep the visible box label unchanged in learner screens and exports.
 3. Add a level/course eligibility gate before any generic Science or other bank is rendered. Forms 5–7 Science must require the selected approved course; Class 8 Science remains blocked until mapped.
 4. Keep Fiji Hindi separate from generic Hindi; Urdu and Rotuman must remain unavailable until their own language-specific content and review exist.
@@ -78,7 +79,7 @@ The current tests exercise the 11 bank keys across all 14 levels and test fail-c
 
 ## 5. Safe boundary
 
-No subject-box navigation, selector, APK, Firebase data, learner records, protected voice/navigation, or production deployment was changed by this audit. No PR merge is authorised. The mapping remains provisional; all curriculum and teacher-review statuses remain pending.
+The non-activating subject registry and its tests were corrected so four boxes without an actual daily bank no longer advertise a daily worksheet source. No active subject-box navigation, selector, APK, Firebase data, learner records, protected voice/navigation, or production deployment was changed. No PR merge is authorised. The mapping remains provisional; all curriculum and teacher-review statuses remain pending.
 
 ## Evidence inspected
 
