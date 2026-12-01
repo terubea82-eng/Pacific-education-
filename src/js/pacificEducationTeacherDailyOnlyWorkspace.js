@@ -280,6 +280,8 @@
     /* Only remove explicitly identified extra panels. Never remove an ancestor
        section based on its text: it may contain the subject grid itself. */
     [
+      "pacificEducationTeacherQuickAnswer","teacherPerformancePanel",
+      "paceduDailyMarkingCriteriaPanel","paceduTeacherClassRegistrationPanel","paceduTeacherClassRegistrationLink",
       "paceduAssessmentBlueprintPanel","paceduFijiWeeklyCurriculumPanel",
       "paceduFijiWeeklyCurriculumPreview","paceduWorldLibraryToggle",
       "paceduWorldLibraryPanel","paceduRoleActivityPack",
