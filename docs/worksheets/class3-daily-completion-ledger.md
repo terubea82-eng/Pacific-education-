@@ -36,6 +36,8 @@ This list is a **project prototype inventory**, not an official Fiji subject lis
 
 ## Current batch — Class 3 Mathematics Days 1–10
 
+- Fixed the curriculum loader's term-local day reset: T1/T2/T3 now map continuously across 9/9/5 weeks, preserving baseline Day 1 and ending at Day 115. Added boundary regression checks. Staging change; CI verification pending.
+
 - Day 1 baseline: four separate pathway drafts exist; not yet connected to the existing baseline/diagnostic flow.
 - Day 2 place value: four pathway drafts and content-bank connection present.
 - Day 3 compare/order: four pathway drafts and content-bank connection present.
