@@ -34,6 +34,15 @@ This list is a **project prototype inventory**, not an official Fiji subject lis
 - Days 2–115: full daily learning activities per pathway.
 - Track source verification, user/teacher review, quality checks, answer-key separation, accessibility, and subject-box integration separately from file existence.
 
+## Current batch — Class 3 Mathematics Days 1–4
+
+- Day 1 baseline: four separate pathway drafts exist; not yet connected to the existing baseline/diagnostic flow.
+- Day 2 place value: four pathway drafts and content-bank connection present.
+- Day 3 compare/order: four pathway drafts and content-bank connection present.
+- Day 4 three-digit addition without regrouping: four pathway drafts and content-bank connection present.
+- Day 2–4 tests cover all four pathways; CI has not yet been confirmed for the current branch head.
+- Subject-box UI wiring for the complete library is still incomplete; selected content is connected through the daily content bank only for the stated days.
+
 ## Current release status
 
 - Overall Class 3 daily library: **NOT COMPLETE**.
