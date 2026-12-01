@@ -10,6 +10,7 @@ vm.runInNewContext(source, { window, Object, String, Array });
 const api = window.PacEduFijiSubjectMapping;
 
 assert.ok(api, "15-subject mapping API is exported");
+assert.equal(typeof api.resolveDailyWorksheetRoute, "function", "exact daily route resolver is exported for learner and teacher callers");
 assert.equal(window.PacEduFijiNineSubjectMapping, api, "legacy mapping API remains compatible");
 assert.equal(api.activeSelectorChanged, false, "the mapping does not replace the active navigation selector");
 assert.deepEqual(Array.from(api.subjectBoxes, item => item.label), [
@@ -50,8 +51,9 @@ for (const level of ["Class 8", "Form 5", "Form 6", "Form 7"]) {
   assert.equal(blocked.weeklyActivitySourceSubjects.length, 0, level + " must not substitute generic weekly activities");
 }
 for (const subject of ["Agriculture", "Home Economics", "Computer Studies"]) {
-  assert.equal(api.resolve(subject, "Class 3").contentStatus, "CONTENT_PARTIAL");
+  assert.equal(api.resolve(subject, "Class 3").contentStatus, "CONTENT_NOT_AVAILABLE");
   assert.deepEqual(Array.from(api.resolve(subject, "Class 3").worksheetSourceSubjects), []);
+  assert.equal(api.resolveDailyWorksheetRoute(subject, "Class 3", dailyBankKeys).status, "UNAVAILABLE");
 }
 for (const subject of ["Urdu", "Rotuman"]) {
   assert.equal(api.resolve(subject, "Class 3").contentStatus, "CONTENT_NOT_AVAILABLE");
