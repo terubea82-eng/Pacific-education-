@@ -2,6 +2,18 @@
 
 **Status:** STAGING PRODUCTION SPECIFICATION — NOT A COMPLETION OR RELEASE CLAIM
 
+## Existing PacEdu source-of-truth documents
+
+Use and reconcile the existing project documents rather than creating a parallel subject catalogue:
+
+- [All-level subject and concept activity blueprint](../../curriculum/fiji-all-level-subject-concept-activity-blueprint.md) — provisional stage-based subject catalogue and subject-specific concept/activity design.
+- [15-subject concept distribution draft](../../curriculum/fiji-15-subject-concept-distribution-draft.md) — separate subject-box concept progressions; explicitly a draft, not an official syllabus map.
+- [Curriculum coverage inventory](../../curriculum/coverage-inventory.md) — existing audit of implemented/prototype content and official mapping gaps.
+- [English curriculum mapping register](../../curriculum/english-curriculum-mapping-register.md) — existing English source and coverage register.
+- [Year 1 subject-box daily sequence](../../education/activities/fiji-year-1-subject-box-daily-sequence.md) — cross-subject routing and source-verification rules.
+
+The 15 subject-box document is a product/content architecture, not proof that all 15 subjects apply at every level. The all-level blueprint's stage-based catalogue is provisional and must be reconciled with official subject prescriptions and school offerings. Preserve separate subject boxes where applicable; never merge Basic Science with Social Science, Agriculture with Home Economics, or separate language subjects into English.
+
 ## Mandate
 
 Produce the complete daily worksheet programme as one coordinated, subject-by-subject and level-by-level bulk production effort. Do not treat Mathematics as the only subject in scope or require each subject to be finished before the others can enter the production pipeline. Work in validated batches while maintaining one master programme and one common worksheet structure.
