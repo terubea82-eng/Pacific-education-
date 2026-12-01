@@ -270,7 +270,37 @@
       sourceNote:"PACEDU_SUGGESTED_DRAFT. source mapping pending: current Fiji Ministry syllabus, edition/page and exact achievement indicator not yet verified; teacher must confirm taught range and map the official source before learner release."
     };
   }
+  function makeClass3MathDay3(ability) {
+    var band=["support","developing","expected","extension"].indexOf(ability)>=0?ability:"developing";
+    var items=[
+      ["Which number is greater: 326 or 362?","362",["326","They are equal","Cannot tell"],0,"Compare hundreds first; when hundreds match, compare tens."],
+      ["Put these in order from smallest to largest: 408, 480, 804.","408, 480, 804",["408, 804, 480","480, 408, 804","804, 480, 408"],0,"408 is less than 480, and both are less than 804."],
+      ["Choose the correct sign: 590 ___ 509.",">",["<","=","+"],0,"590 has 9 tens; 509 has 0 tens."],
+      ["Which number is between 671 and 679?","675",["681","670","689"],0,"675 is greater than 671 and less than 679."]
+    ];
+    var questions=items.map(function(q,i){return {number:i+1,type:"Multiple choice",prompt:q[0],options:[q[1]].concat(q[2]),answer:q[1],correctOption:q[3],why:q[4]};});
+    var tasks={
+      support:["COPPER: use number cards. Teacher models comparing the hundreds first, then tens, then ones. Point to or say the greater number.","Arrange 3 number cards from smallest to largest with support."],
+      developing:["BRONZE: answer all four comparison questions. Use a place-value chart if helpful.","Write one sentence explaining how you compared two numbers."],
+      expected:["SILVER: complete all questions independently. Show the place-value decision for each comparison.","Create two three-digit numbers with the same hundreds digit and compare them."],
+      extension:["GOLD: complete all questions and justify the ordering using place value.","Create a set of four three-digit numbers including one zero; order them and explain a reliable comparison method."]
+    };
+    return {
+      title:"Day 3 — Mathematics — Class 3 — "+band,
+      level:"Class 3",subject:"Mathematics",ability:band,day:3,topic:"Compare and order three-digit numbers",
+      readingText:"To compare three-digit numbers, compare the hundreds digits first. If they are equal, compare the tens digits. If those are equal too, compare the ones digits. The symbol > means greater than, < means less than, and = means equal.",
+      instructions:"Original PacEdu number-comparison practice. Verify that this content matches the current class teaching sequence before use.",
+      tasks:tasks[band].concat(["Use the teacher marking guide after completion; check reasoning as well as the selected answer."]),
+      questions:questions,answerKey:questions.map(function(q){return {number:q.number,answer:q.answer,explanation:q.why};}),
+      responseLines:band==="support"?3:band==="developing"?4:6,
+      teacherCheck:"Mark the actual response. Note independent / with support / not yet demonstrated / not observed. Keep answer key in teacher view.",
+      differentiationNote:"Ability pathways are flexible supports, not fixed learner labels. Reassess using fresh evidence.",
+      status:"PENDING_TEACHER_REVIEW",
+      sourceNote:"PACEDU_SUGGESTED_DRAFT. Source mapping pending: current Fiji Ministry syllabus, edition/page and exact achievement indicator not yet verified; teacher must confirm taught range and map the official source before learner release."
+    };
+  }
   function make(level, subject, day, ability) {
+    if(level==="Class 3" && subject==="Mathematics" && Number(day)===3) return makeClass3MathDay3(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===2) return makeClass3MathDay2(ability);
     level=levels.indexOf(level)>=0?level:"Class 1";
     var pack=(packs[subject]||packs.English);
