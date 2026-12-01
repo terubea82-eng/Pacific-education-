@@ -37,7 +37,7 @@ This list is a **project prototype inventory**, not an official Fiji subject lis
 ## Current batch — Class 3 Mathematics Days 1–10
 
 - Fixed the curriculum loader's term-local day reset: T1/T2/T3 now map continuously across 9/9/5 weeks, preserving baseline Day 1 and ending at Day 115. Added boundary regression checks. Staging change; CI verification pending.
-- Added the shared Mathematics bulk-draft generator for all 14 supported levels (ECE, Classes 1–8, Forms 3–7), Days 2–115, and four ability pathways: 6,384 runtime-generated variants. The learner Mathematics subject selection routes class/subject/term/week/day/ability through the worksheet content bank and renders its questions in the lesson card. This is runtime generation, not 6,384 separate Markdown files; all content remains teacher-review/source-mapping pending.
+- Added the shared Mathematics bulk-draft generator for all 14 supported levels (ECE, Classes 1–8, Forms 3–7), Days 11–115, and four ability pathways: 5,880 runtime-generated variants (105 days × 14 levels × 4 pathways). This count excludes the separately authored Class 3 Days 2–10 files and Day 1 baseline drafts. The learner Mathematics subject selection routes class/subject/term/week/day/ability through the worksheet content bank and renders selected questions in the lesson card. This is runtime generation, not 5,880 separate Markdown files; all generated content remains teacher-review/source-mapping pending.
 
 - Day 1 baseline: four separate pathway drafts exist; not yet connected to the existing baseline/diagnostic flow.
 - Day 2 place value: four pathway drafts and content-bank connection present.
@@ -45,8 +45,8 @@ This list is a **project prototype inventory**, not an official Fiji subject lis
 - Day 4 three-digit addition without regrouping: four pathway drafts and content-bank connection present.
 - Day 5 three-digit addition with regrouping: four pathway drafts and content-bank connection present.
 - Day 6 three-digit subtraction without regrouping: four separate Copper/Bronze/Silver/Gold learner drafts created and connected to the content bank; regression test added for all pathways.
-- Day 2–10 tests cover all four pathways; CI must rerun on the latest branch head after these additions.
-- Subject-box UI wiring for the complete library is still incomplete; selected content is connected through the daily content bank only for the stated days.
+- Class 3 Day 2–10 regression tests cover all four pathways. CI must rerun on the latest branch head after the ledger and follow-up commits.
+- Subject-box integration is not verified as complete for the full library. Class 3 Mathematics selection is wired through the daily content bank; the 14-level bulk draft generator is content generation and does not by itself prove every class/subject box is fully populated, source-verified, or release-ready.
 
 - Day 7 multiplication as equal groups: four separate Copper/Bronze/Silver/Gold learner drafts created and connected to the content bank; regression test added for all pathways. Official curriculum mapping and teacher review remain pending.
 - Day 8 arrays and multiplication: four separate Copper/Bronze/Silver/Gold learner drafts created and connected to the content bank; regression test added for all pathways. Official curriculum mapping and teacher review remain pending.
