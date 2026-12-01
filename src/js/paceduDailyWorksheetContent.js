@@ -328,7 +328,37 @@
       sourceNote:"PACEDU_SUGGESTED_DRAFT. source mapping pending: current Fiji Ministry syllabus, edition/page and exact achievement indicator not yet verified; confirm taught range and map the official source before learner release."
     };
   }
+  function makeClass3MathDay5(ability) {
+    var band=["support","developing","expected","extension"].indexOf(ability)>=0?ability:"developing";
+    var items=[
+      ["146 + 125 = ?","271",["261","281","271"],0,"146 + 100 + 20 + 5 = 271."],
+      ["238 + 146 = ?","384",["374","394","384"],0,"8 + 6 = 14 ones; regroup 10 ones as 1 ten. Total 384."],
+      ["257 + 168 = ?","425",["415","435","425"],0,"7 + 6 = 13 ones and 5 + 6 + 1 = 12 tens; total 425."],
+      ["468 + 275 = ?","743",["733","753","743"],0,"8 + 5 = 13 ones; 6 + 7 + 1 = 14 tens; total 743."]
+    ];
+    var questions=items.map(function(q,i){return {number:i+1,type:"Multiple choice",prompt:q[0],options:[q[1]].concat(q[2]),answer:q[1],correctOption:q[3],why:q[4]};});
+    var tasks={
+      support:["COPPER: use base-ten blocks or drawings. Teacher models Question 1; exchange 10 ones for 1 ten when needed.","Show, point to, say, sign, dictate or write the regrouping step."],
+      developing:["BRONZE: solve each addition with a place-value chart if helpful.","Explain one exchange from ones to tens or tens to hundreds."],
+      expected:["SILVER: complete independently and show all regrouping steps.","Create a 3-digit addition story requiring regrouping and solve it."],
+      extension:["GOLD: solve and justify the exchanges; check by reversing addends.","Create a story requiring regrouping in two columns, solve and verify."]
+    };
+    return {
+      title:"Day 5 — Mathematics — Class 3 — "+band,
+      level:"Class 3",subject:"Mathematics",ability:band,day:5,topic:"Add three-digit numbers with regrouping",
+      readingText:"When a place-value column totals 10 or more, regroup. Ten ones make one ten; ten tens make one hundred. The total value stays the same.",
+      instructions:"Original PacEdu practice draft. Confirm this skill is in the approved Class 3 sequence before use. Accept accessible response methods and concrete materials.",
+      tasks:tasks[band].concat(["Teacher marking guide: 1 mark per core question (4 marks). Check correct regrouping and total."]),
+      questions:questions,answerKey:questions.map(function(q){return {number:q.number,answer:q.answer,explanation:q.why};}),
+      responseLines:band==="support"?3:band==="developing"?4:6,
+      teacherCheck:"Mark the actual response. Record independent / with support / not yet demonstrated / not observed. Keep answer key in teacher view.",
+      differentiationNote:"Ability pathways are flexible supports, not permanent learner labels.",
+      status:"PENDING_TEACHER_REVIEW",
+      sourceNote:"PACEDU_SUGGESTED_DRAFT. source mapping pending: current Fiji Ministry syllabus, edition/page and exact achievement indicator not yet verified; confirm taught range and map the official source before learner release."
+    };
+  }
   function make(level, subject, day, ability) {
+    if(level==="Class 3" && subject==="Mathematics" && Number(day)===5) return makeClass3MathDay5(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===4) return makeClass3MathDay4(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===3) return makeClass3MathDay3(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===2) return makeClass3MathDay2(ability);
