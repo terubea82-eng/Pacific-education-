@@ -123,3 +123,10 @@ assert.match(learnerRouteSource, /resolveDailyWorksheetRoute\(requestedLessonSub
 assert.match(learnerRouteSource, /lessonRoute\.status === "SOURCE_SELECTION_REQUIRED"/);
 assert.match(learnerRouteSource, /will not substitute another subject's worksheet/);
 console.log("PASS: learner daily routing uses exact registry sources; multi-strand Health/Arts require explicit selection; unsupported subject/level pairs remain blocked.");
+
+const teacherPlannerSource = fs.readFileSync("src/js/paceduFijiCurriculumWeeklyActivities.js", "utf8");
+assert.match(teacherPlannerSource, /resolveDailyWorksheetRoute\(requestedSubject,level\.value/);
+assert.match(teacherPlannerSource, /route\.status==="SOURCE_SELECTION_REQUIRED"/);
+assert.match(teacherPlannerSource, /No other subject will be substituted/);
+assert.match(teacherPlannerSource, /subject:worksheetSubject/);
+console.log("PASS: teacher daily preview resolves visible subject boxes to exact source banks and blocks multi-strand or unsupported routes.");
