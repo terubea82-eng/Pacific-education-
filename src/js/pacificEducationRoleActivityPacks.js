@@ -542,7 +542,7 @@
       var rawLessonLevel = String(context.level || "");
       var yearMatch = rawLessonLevel.match(/^Year\\s+([1-8])$/i);
       if (yearMatch) rawLessonLevel = "Class " + yearMatch[1];
-      var lessonLevel = global.PacEduDailyWorksheetContent.levels.indexOf(rawLessonLevel) >= 0 ? rawLessonLevel : "Class 1";
+      var lessonLevel = global.PacEduDailyWorksheetContent.levels.indexOf(rawLessonLevel) >= 0 ? rawLessonLevel : "";
       var requestedLessonSubject = String(context.subject || "English");
       var lessonMapping = global.PacEduFijiSubjectMapping || global.PacEduFijiNineSubjectMapping;
       var lessonRoute = lessonMapping && typeof lessonMapping.resolveDailyWorksheetRoute === "function"
