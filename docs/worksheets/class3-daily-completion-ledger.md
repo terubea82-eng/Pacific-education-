@@ -34,7 +34,7 @@ This list is a **project prototype inventory**, not an official Fiji subject lis
 - Days 2–115: full daily learning activities per pathway.
 - Track source verification, user/teacher review, quality checks, answer-key separation, accessibility, and subject-box integration separately from file existence.
 
-## Current batch — Class 3 Mathematics Days 1–10
+## Current batch — Class 3 Mathematics Days 1–11
 
 - Fixed the curriculum loader's term-local day reset: T1/T2/T3 now map continuously across 9/9/5 weeks, preserving baseline Day 1 and ending at Day 115. Added boundary regression checks. Staging change; CI verification pending.
 - Added the shared Mathematics bulk-draft generator for all 14 supported levels (ECE, Classes 1–8, Forms 3–7), Days 11–115, and four ability pathways: 5,880 runtime-generated variants (105 days × 14 levels × 4 pathways). This count excludes the separately authored Class 3 Days 2–10 files and Day 1 baseline drafts. The learner Mathematics subject selection routes class/subject/term/week/day/ability through the worksheet content bank and renders selected questions in the lesson card. This is runtime generation, not 5,880 separate Markdown files; all generated content remains teacher-review/source-mapping pending.
@@ -52,6 +52,7 @@ This list is a **project prototype inventory**, not an official Fiji subject lis
 - Day 8 arrays and multiplication: four separate Copper/Bronze/Silver/Gold learner drafts created and connected to the content bank; regression test added for all pathways. Official curriculum mapping and teacher review remain pending.
 - Day 9 equal-group multiplication word problems: four separate Copper/Bronze/Silver/Gold learner drafts created and connected to the content bank; regression test added for all pathways. Official curriculum mapping and teacher review remain pending.
 - Day 10 addition strategies: four separate Copper/Bronze/Silver/Gold learner drafts created and connected to the content bank; regression test added for all pathways. Official curriculum mapping and teacher review remain pending.
+- Day 11 addition strategies — apply and explain: four separate Copper/Bronze/Silver/Gold printable drafts added with differentiated tasks, answer/marking guides, accessible response alternatives, suggested timing and pending source/review status. These are draft files only; subject-box connection and official curriculum mapping are not yet verified.
 
 ## Current release status
 
