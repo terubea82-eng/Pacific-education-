@@ -130,3 +130,7 @@ assert.match(teacherPlannerSource, /route\.status==="SOURCE_SELECTION_REQUIRED"/
 assert.match(teacherPlannerSource, /No other subject will be substituted/);
 assert.match(teacherPlannerSource, /subject:worksheetSubject/);
 console.log("PASS: teacher daily preview resolves visible subject boxes to exact source banks and blocks multi-strand or unsupported routes.");
+
+assert.match(learnerRouteSource, /levels\.indexOf\(rawLessonLevel\) >= 0 \? rawLessonLevel : ""/);
+assert.doesNotMatch(learnerRouteSource, /var lessonLevel = .*: "Class 1"/);
+console.log("PASS: unknown learner class levels are blocked rather than silently defaulted to Class 1.");
