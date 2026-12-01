@@ -43,9 +43,7 @@
     list.textContent="";
     var title=node("h3",subject+" — Choose a Class");
     list.appendChild(title);
-    var resourceGuide=node("p","Choose the matching class to open its daily activities, lesson/workplan and approved teacher resources. Worksheets and teaching aids must match the same subject, class, term and learning objective.");
-    resourceGuide.setAttribute("role","note");
-    list.appendChild(resourceGuide);
+    
     /* Keep English daily packs inside the English subject box. These links
        use the current branch so the draft can be reviewed without changing main. */
     if(subject==="English"){
@@ -97,7 +95,7 @@
       note.style.cssText="font-size:.9em;";
       list.appendChild(note);
     }
-    var mappingNotice=node("p","Select a class to check whether this subject has its own matching learning content.");
+    var mappingNotice=node("p","Choose your class to open matching daily worksheets.");
     mappingNotice.id="paceduTeacherSubjectMappingNotice";
     mappingNotice.setAttribute("role","status");
     list.appendChild(mappingNotice);
@@ -252,10 +250,10 @@
       shell.setAttribute("data-pacedu-step-two-clean","true");
       shell.setAttribute("aria-label","Student daily activities and matching workplans");
       shell.style.cssText="margin:12px 0;padding:14px;border:1px solid #c8d7e2;border-radius:12px;box-sizing:border-box;";
-      var heading=node("h2","My Teaching Workspace — Subject Boxes, Daily Activities & Teacher Resources");
+      var heading=node("h2","Daily Worksheets");
       heading.style.cssText="margin-top:0;";
       shell.appendChild(heading);
-      shell.appendChild(node("h2","My Teaching Subject Boxes"));
+      
       shell.appendChild(grid);
       host.textContent="";
       host.appendChild(shell);
@@ -282,6 +280,8 @@
     /* Only remove explicitly identified extra panels. Never remove an ancestor
        section based on its text: it may contain the subject grid itself. */
     [
+      "pacificEducationTeacherQuickAnswer","teacherPerformancePanel",
+      "paceduDailyMarkingCriteriaPanel",
       "paceduAssessmentBlueprintPanel","paceduFijiWeeklyCurriculumPanel",
       "paceduFijiWeeklyCurriculumPreview","paceduWorldLibraryToggle",
       "paceduWorldLibraryPanel","paceduRoleActivityPack",
