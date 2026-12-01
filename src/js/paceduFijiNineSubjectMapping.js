@@ -48,7 +48,7 @@
     var status = subject.status;
     var displayLabel = subject.label;
     var note = subject.note;
-    var contentStatus = subject.status === "missing" ? "CONTENT_NOT_AVAILABLE" :
+    var contentStatus = (subject.status === "missing" || subject.worksheet.length === 0) ? "CONTENT_NOT_AVAILABLE" :
       (subject.status === "partial" ? "CONTENT_PARTIAL" : "CONTENT_AVAILABLE_DRAFT");
     if (subject.id === "Science") {
       if (/^Class [1-6]$/.test(String(level || ""))) {
