@@ -462,3 +462,19 @@ test("Class 3 Mathematics Day 10 addition-strategies worksheet is connected for 
     for (const q of worksheet.questions) assert.equal(q.options[q.correctOption], q.answer);
   }
 });
+
+test("curriculum schedule maps the 9-9-5 calendar continuously from baseline Day 1 through Day 115", () => {
+  const api = load().PacEduDailyWorksheetContent;
+  const slot = (term, week, day) => api.getCurriculumWorksheet({
+    level: "Class 3", subject: "Mathematics", term, week, day,
+    ability: "expected", skipTermPlan: true
+  });
+  assert.equal(slot("T1", 1, 1).status, "NOT_FOUND", "first school day remains baseline Day 1");
+  assert.equal(slot("T1", 1, 2).day, 2);
+  assert.equal(slot("T1", 9, 5).day, 45);
+  assert.equal(slot("T2", 1, 1).day, 46);
+  assert.equal(slot("T2", 9, 5).day, 90);
+  assert.equal(slot("T3", 1, 1).day, 91);
+  assert.equal(slot("T3", 5, 5).day, 115);
+  assert.equal(slot("T3", 5, 5).curriculumSchedule.termId, "T3");
+});
