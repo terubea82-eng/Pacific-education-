@@ -478,3 +478,38 @@ test("curriculum schedule maps the 9-9-5 calendar continuously from baseline Day
   assert.equal(slot("T3", 5, 5).day, 115);
   assert.equal(slot("T3", 5, 5).curriculumSchedule.termId, "T3");
 });
+
+test("bulk Mathematics generator supplies every teaching day for all levels and four abilities", () => {
+  const api = load().PacEduDailyWorksheetContent;
+  const abilities = ["support", "developing", "expected", "extension"];
+  for (const level of api.levels) {
+    for (let day = 2; day <= 115; day++) {
+      for (const ability of abilities) {
+        const worksheet = api.getWorksheet(level, "Mathematics", day, ability);
+        assert.equal(worksheet.level, level, level + " day " + day + " " + ability);
+        assert.equal(worksheet.subject, "Mathematics");
+        assert.equal(worksheet.day, day);
+        assert.equal(worksheet.ability, ability);
+        assert.equal(worksheet.questions.length, 4);
+        assert.equal(worksheet.answerKey.length, 4);
+        assert.equal(worksheet.status, "PENDING_TEACHER_REVIEW");
+        assert.match(worksheet.sourceNote, /official Fiji Mathematics syllabus/i);
+        for (const q of worksheet.questions) {
+          assert.equal(q.options.length, 4);
+          assert.equal(q.options[q.correctOption], q.answer);
+        }
+      }
+    }
+  }
+});
+
+test("Class 3 Mathematics Day 11 onward uses the bulk draft bank while Day 2–10 hand-reviewed drafts remain routed", () => {
+  const api = load().PacEduDailyWorksheetContent;
+  assert.equal(api.getWorksheet("Class 3", "Mathematics", 10, "extension").topic,
+    "Addition strategies using counting on and tens and ones");
+  const day11 = api.getWorksheet("Class 3", "Mathematics", 11, "extension");
+  assert.equal(day11.day, 11);
+  assert.equal(day11.subject, "Mathematics");
+  assert.equal(day11.ability, "extension");
+  assert.equal(day11.status, "PENDING_TEACHER_REVIEW");
+});
