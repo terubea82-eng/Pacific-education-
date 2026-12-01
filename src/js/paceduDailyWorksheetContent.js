@@ -357,7 +357,37 @@
       sourceNote:"PACEDU_SUGGESTED_DRAFT. source mapping pending: current Fiji Ministry syllabus, edition/page and exact achievement indicator not yet verified; confirm taught range and map the official source before learner release."
     };
   }
+  function makeClass3MathDay6(ability) {
+    var band=["support","developing","expected","extension"].indexOf(ability)>=0?ability:"developing";
+    var items=[
+      ["486 − 123 = ?","363",["353","373","363"],0,"4 hundreds − 1 hundred = 3 hundreds; 8 tens − 2 tens = 6 tens; 6 ones − 3 ones = 3 ones."],
+      ["759 − 246 = ?","513",["503","523","513"],0,"7 − 2 hundreds = 5; 5 − 4 tens = 1; 9 − 6 ones = 3; total 513."],
+      ["638 − 215 = ?","423",["413","433","423"],0,"6 − 2 hundreds = 4; 3 − 1 tens = 2; 8 − 5 ones = 3."],
+      ["975 − 432 = ?","543",["533","553","543"],0,"9 − 4 hundreds = 5; 7 − 3 tens = 4; 5 − 2 ones = 3."]
+    ];
+    var questions=items.map(function(q,i){return {number:i+1,type:"Multiple choice",prompt:q[0],options:[q[1]].concat(q[2]),answer:q[1],correctOption:q[3],why:q[4]};});
+    var tasks={
+      support:["COPPER: use base-ten blocks or draw hundreds, tens and ones. Teacher models Question 1; subtract matching columns.","Show, point to, say, sign, dictate or write the place-value steps."],
+      developing:["BRONZE: use a place-value chart if helpful; solve each subtraction.","Explain one column and check one answer with addition."],
+      expected:["SILVER: solve independently and show hundreds, tens and ones.","Create a three-digit subtraction story with no regrouping and solve it."],
+      extension:["GOLD: solve independently and justify why regrouping is not needed.","Create a subtraction story, solve it, and verify by addition."]
+    };
+    return {
+      title:"Day 6 — Mathematics — Class 3 — "+band,
+      level:"Class 3",subject:"Mathematics",ability:band,day:6,topic:"Subtract three-digit numbers without regrouping",
+      readingText:"Subtract digits in matching place-value columns. When each top digit is at least as large as the digit below it, subtraction can be completed without regrouping.",
+      instructions:"Original PacEdu practice draft. Confirm this skill is in the approved Class 3 sequence before use. Accept accessible response methods and concrete materials.",
+      tasks:tasks[band].concat(["Teacher marking guide: 1 mark per core question (4 marks). Check correct place-value subtraction."]),
+      questions:questions,answerKey:questions.map(function(q){return {number:q.number,answer:q.answer,explanation:q.why};}),
+      responseLines:band==="support"?3:band==="developing"?4:6,
+      teacherCheck:"Mark the actual response. Record independent / with support / not yet demonstrated / not observed. Keep answer key in teacher view.",
+      differentiationNote:"Ability pathways are flexible supports, not permanent learner labels.",
+      status:"PENDING_TEACHER_REVIEW",
+      sourceNote:"PACEDU_SUGGESTED_DRAFT. source mapping pending: current Fiji Ministry syllabus, edition/page and exact achievement indicator not yet verified; confirm taught range and map the official source before learner release."
+    };
+  }
   function make(level, subject, day, ability) {
+    if(level==="Class 3" && subject==="Mathematics" && Number(day)===6) return makeClass3MathDay6(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===5) return makeClass3MathDay5(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===4) return makeClass3MathDay4(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===3) return makeClass3MathDay3(ability);
