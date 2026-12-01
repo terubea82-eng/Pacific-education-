@@ -448,3 +448,17 @@ test("Class 3 Mathematics Day 9 equal-group word-problem worksheet is connected 
     for (const q of worksheet.questions) assert.equal(q.options[q.correctOption], q.answer);
   }
 });
+
+test("Class 3 Mathematics Day 10 addition-strategies worksheet is connected for all four pathways", () => {
+  const api = load().PacEduDailyWorksheetContent;
+  for (const ability of ["support", "developing", "expected", "extension"]) {
+    const worksheet = api.getWorksheet("Class 3", "Mathematics", 10, ability);
+    assert.equal(worksheet.topic, "Addition strategies using counting on and tens and ones");
+    assert.equal(worksheet.day, 10);
+    assert.equal(worksheet.questions.length, 4);
+    assert.equal(worksheet.answerKey.length, 4);
+    assert.equal(worksheet.status, "PENDING_TEACHER_REVIEW");
+    assert.match(worksheet.sourceNote, /source mapping pending/i);
+    for (const q of worksheet.questions) assert.equal(q.options[q.correctOption], q.answer);
+  }
+});
