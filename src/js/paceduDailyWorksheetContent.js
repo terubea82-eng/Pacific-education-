@@ -833,7 +833,13 @@
     // Day 1 is reserved by the existing registration flow for baseline identification.
     // This API is for subsequent scheduled teaching worksheets, so the selected daily
     // worksheet remains separate and never overwrites that diagnostic.
-    var scheduledDay = 2 + ((week - 1) * 5) + (day - 1);
+    // Map the three teaching terms onto one continuous 115-day school year.
+    // Day 1 is the baseline assessment; the remaining slots are Days 2–115.
+    var termOffset = block === "T2" ? 45 : block === "T3" ? 90 : 0;
+    var scheduledDay = 1 + termOffset + ((week - 1) * 5) + (day - 1);
+    if (scheduledDay === 1) {
+      return { status: "NOT_FOUND", message: "Day 1 is the subject-specific baseline assessment. Use the existing Day 1 assessment flow; daily practice begins on Day 2." };
+    }
     var worksheet = make(level, subject, scheduledDay, ability);
     if (subject === "English") {
       var scheduledEnglish = makeScheduledEnglishContent(
