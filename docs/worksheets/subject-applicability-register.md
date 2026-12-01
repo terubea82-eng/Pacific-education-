@@ -24,6 +24,10 @@ The repository already contains a 15-subject concept-distribution draft and an a
 
 The product's subject boxes must remain separate for each subject that is verified as applicable. A subject may be unavailable at a level or school and should then be recorded `NOT_APPLICABLE` with evidence, rather than filled with another subject's content.
 
+## Primary-level source reconciliation
+
+See [Fiji Primary Subject Source Reconciliation](primary-subject-source-reconciliation.md). It records historical Ministry resource-list and teacher-guide evidence without treating these sources as a current complete subject catalogue. The Classes 1–8 applicability rows below remain pending until current authorized syllabuses and school offerings are checked.
+
 ## Level-by-level register
 
 | Level | Official curriculum subject list/source | School offering confirmed | Applicable subject IDs/names | Reviewer | Status |
