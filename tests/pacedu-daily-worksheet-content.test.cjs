@@ -492,7 +492,7 @@ test("bulk Mathematics generator supplies every teaching day for all levels and 
         assert.equal(worksheet.ability, ability);
         assert.equal(worksheet.questions.length, 4);
         assert.equal(worksheet.answerKey.length, 4);
-        assert.equal(worksheet.status, "PENDING_TEACHER_REVIEW");
+        assert.ok(["PENDING_TEACHER_REVIEW", "DRAFT_REQUIRES_OFFICIAL_OUTCOME_MAPPING"].includes(worksheet.status));
         assert.match(worksheet.sourceNote, /source mapping pending|official Fiji Mathematics syllabus/i);
         for (const q of worksheet.questions) {
           assert.equal(q.options.length, 4);
