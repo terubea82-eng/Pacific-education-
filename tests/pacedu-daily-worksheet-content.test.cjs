@@ -513,3 +513,17 @@ test("Class 3 Mathematics Day 11 onward uses the bulk draft bank while Day 2–1
   assert.equal(day11.ability, "extension");
   assert.equal(day11.status, "PENDING_TEACHER_REVIEW");
 });
+
+test("scheduled Mathematics subject view keeps its selected draft marked for teacher review", () => {
+  const api = load().PacEduDailyWorksheetContent;
+  const worksheet = api.getCurriculumWorksheet({
+    level: "Class 3", subject: "Mathematics", term: "T1",
+    week: 3, day: 1, ability: "extension", skipTermPlan: true
+  });
+  assert.equal(worksheet.day, 11);
+  assert.equal(worksheet.subject, "Mathematics");
+  assert.equal(worksheet.ability, "extension");
+  assert.equal(worksheet.status, "PENDING_TEACHER_REVIEW");
+  assert.equal(worksheet.curriculumSchedule.verificationStatus, "NOT_YET_MAPPED");
+  assert.equal(worksheet.questions.length, 4);
+});
