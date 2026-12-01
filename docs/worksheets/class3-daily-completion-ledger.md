@@ -1,0 +1,43 @@
+# Class 3 Daily Worksheet Completion Ledger
+
+**Tracking only — not a claim that worksheets are complete or released.**  
+Related work: [Issue #405](https://github.com/terubea82-eng/Pacific-education-/issues/405)
+
+## Completion standard
+
+A subject/day/ability cell is complete only when a distinct learner-ready worksheet exists for the selected ability group and contains learner/class/subject/term/week/day/date/group fields; a clear objective; complete directions and any passage; worked example where appropriate; meaningful questions/tasks and response space; a teacher-only answer/marking guide; accessible response alternatives; suggested timing labelled `PACEDU_SUGGESTED_TIME` unless an official source specifies time; and source/review status. Day 1 must be a subject-specific baseline/skill test. Days 2–115 must be authored from the verified or explicitly PacEdu-suggested learning sequence. Gold is the first production pathway, followed by Copper, Bronze and Silver. All remain draft until reviewed.
+
+## Existing file audit (main branch, 2026-12-02)
+
+| Subject prototype | Existing Class 3 file found | Existing material status | 115-day daily pack | Day 1 baseline | Gold/Copper/Bronze/Silver daily set |
+|---|---|---|---|---|---|
+| English | `docs/worksheets/class3-english-ability-pack.md` | One-off four-group practice pack; source mapping pending | MISSING | Needs baseline-specific validation | MISSING |
+| Mathematics | `docs/worksheets/class3-mathematics-ability-pack.md` | One-off four-group practice pack; source mapping pending | MISSING | Needs baseline-specific validation | MISSING |
+| Science / Elementary Science | No Class 3 daily pack found | Existing lower-class Science packs are not Class 3 evidence | MISSING | MISSING | MISSING |
+| Social Studies | No Class 3 daily pack found | No complete Class 3 daily pack verified | MISSING | MISSING | MISSING |
+| Healthy Living | No Class 3 daily pack found | No complete Class 3 daily pack verified | MISSING | MISSING | MISSING |
+| Physical Education | No Class 3 daily pack found | No complete Class 3 daily pack verified | MISSING | MISSING | MISSING |
+| Arts and Crafts | No Class 3 daily pack found | No complete Class 3 daily pack verified | MISSING | MISSING | MISSING |
+| Music | No Class 3 daily pack found | No complete Class 3 daily pack verified | MISSING | MISSING | MISSING |
+| Digital Literacy / Technology | No Class 3 daily pack found | No complete Class 3 daily pack verified | MISSING | MISSING | MISSING |
+| iTaukei Language | No Class 3 daily pack found | No complete Class 3 daily pack verified | MISSING | MISSING | MISSING |
+| Hindi / Fiji Hindi | No Class 3 daily pack found | No complete Class 3 daily pack verified | MISSING | MISSING | MISSING |
+
+This list is a **project prototype inventory**, not an official Fiji subject list. Confirm the current Ministry syllabus and the school's actual offered subjects before creating/releasing each subject pack. Do not treat a subject as required for every learner merely because it appears in the prototype list.
+
+## Class 3 daily coverage target
+
+- 115 approved teaching days per applicable subject.
+- 4 separate ability pathways per day: Copper, Bronze, Silver, Gold.
+- Expected worksheet cells per applicable subject: 460 (115 × 4).
+- Day 1: baseline/skill-test worksheet per subject and ability pathway.
+- Days 2–115: full daily learning activities per pathway.
+- Track source verification, user/teacher review, quality checks, answer-key separation, accessibility, and subject-box integration separately from file existence.
+
+## Current release status
+
+- Overall Class 3 daily library: **NOT COMPLETE**.
+- Current live subject-box availability: **NOT VERIFIED AS COMPLETE**.
+- No content in this ledger is approved for student release.
+- Do not mark a row complete based on a template, generic prompt, sample, or one-off pack.
+- Do not merge to main, deploy, or replace the APK as part of this audit branch.
