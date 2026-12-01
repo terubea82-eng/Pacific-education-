@@ -262,12 +262,12 @@
       level:"Class 3",subject:"Mathematics",ability:band,day:2,topic:"Place value: hundreds, tens and ones",
       readingText:"Place value tells the value of each digit. In 472, 4 means 400, 7 means 70 and 2 means 2. A zero holds a place: 305 has 3 hundreds, 0 tens and 5 ones.",
       instructions:"Original PacEdu place-value practice. Verify that this content matches the current class teaching sequence before use.",
-      tasks:tasks[band],questions:questions,answerKey:questions.map(function(q){return {number:q.number,answer:q.answer,explanation:q.why};}),
+      tasks:tasks[band].concat(["Use the teacher marking guide after completion; check place-value reasoning, not only the selected option."]),questions:questions,answerKey:questions.map(function(q){return {number:q.number,answer:q.answer,explanation:q.why};}),
       responseLines:band==="support"?3:band==="developing"?4:6,
       teacherCheck:"Mark the actual response. Note independent / with support / not yet demonstrated / not observed. Keep answer key in teacher view.",
       differentiationNote:"Ability pathways are flexible supports, not fixed learner labels. Reassess using fresh evidence.",
       status:"PENDING_TEACHER_REVIEW",
-      sourceNote:"PACEDU_SUGGESTED_DRAFT. Current Fiji Ministry syllabus, edition/page and exact achievement indicator not yet verified; teacher must confirm taught range and map the official source before learner release."
+      sourceNote:"PACEDU_SUGGESTED_DRAFT. source mapping pending: current Fiji Ministry syllabus, edition/page and exact achievement indicator not yet verified; teacher must confirm taught range and map the official source before learner release."
     };
   }
   function make(level, subject, day, ability) {
