@@ -281,7 +281,7 @@
        section based on its text: it may contain the subject grid itself. */
     [
       "pacificEducationTeacherQuickAnswer","teacherPerformancePanel",
-      "paceduDailyMarkingCriteriaPanel","paceduTeacherClassRegistrationPanel","paceduTeacherClassRegistrationLink",
+      "paceduDailyMarkingCriteriaPanel",
       "paceduAssessmentBlueprintPanel","paceduFijiWeeklyCurriculumPanel",
       "paceduFijiWeeklyCurriculumPreview","paceduWorldLibraryToggle",
       "paceduWorldLibraryPanel","paceduRoleActivityPack",
