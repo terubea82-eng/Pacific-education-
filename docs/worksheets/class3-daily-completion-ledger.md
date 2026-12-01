@@ -34,14 +34,15 @@ This list is a **project prototype inventory**, not an official Fiji subject lis
 - Days 2–115: full daily learning activities per pathway.
 - Track source verification, user/teacher review, quality checks, answer-key separation, accessibility, and subject-box integration separately from file existence.
 
-## Current batch — Class 3 Mathematics Days 1–4
+## Current batch — Class 3 Mathematics Days 1–6
 
 - Day 1 baseline: four separate pathway drafts exist; not yet connected to the existing baseline/diagnostic flow.
 - Day 2 place value: four pathway drafts and content-bank connection present.
 - Day 3 compare/order: four pathway drafts and content-bank connection present.
 - Day 4 three-digit addition without regrouping: four pathway drafts and content-bank connection present.
 - Day 5 three-digit addition with regrouping: four pathway drafts and content-bank connection present.
-- Day 2–5 tests cover all four pathways; CI has not yet been confirmed for the current branch head.
+- Day 6 three-digit subtraction without regrouping: four separate Copper/Bronze/Silver/Gold learner drafts created and connected to the content bank; regression test added for all pathways.
+- Day 2–6 tests cover all four pathways; CI is running on the current branch head and has not yet completed.
 - Subject-box UI wiring for the complete library is still incomplete; selected content is connected through the daily content bank only for the stated days.
 
 ## Current release status
@@ -51,3 +52,11 @@ This list is a **project prototype inventory**, not an official Fiji subject lis
 - No content in this ledger is approved for student release.
 - Do not mark a row complete based on a template, generic prompt, sample, or one-off pack.
 - Do not merge to main, deploy, or replace the APK as part of this audit branch.
+
+
+## Background workflow status — 2026-12-02
+
+- An existing daily PacEdu curriculum/worksheet automation is enabled in Pacific/Fiji time; a separate automation could not be added because the account is at its scheduled-task limit.
+- Immediate run was requested through that existing task.
+- Class 3 Mathematics Day 6 files, content-bank connection and regression test are now committed to this staging branch.
+- No merge, production release, Pages deployment or APK replacement was performed.
