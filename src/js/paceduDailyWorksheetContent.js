@@ -386,8 +386,38 @@
       sourceNote:"PACEDU_SUGGESTED_DRAFT. source mapping pending: current Fiji Ministry syllabus, edition/page and exact achievement indicator not yet verified; confirm taught range and map the official source before learner release."
     };
   }
+  function makeClass3MathDay7(ability) {
+    var band=["support","developing","expected","extension"].indexOf(ability)>=0?ability:"developing";
+    var items=[
+      ["3 groups of 4 make how many?","12",["10","11","13"],0,"4 + 4 + 4 = 12."],
+      ["5 groups of 3 make how many?","15",["12","14","18"],0,"3 + 3 + 3 + 3 + 3 = 15."],
+      ["4 × 6 = ?","24",["20","22","26"],0,"4 groups of 6 equal 24."],
+      ["7 groups of 2 make how many?","14",["12","16","18"],0,"2 + 2 + 2 + 2 + 2 + 2 + 2 = 14."]
+    ];
+    var questions=items.map(function(q,i){return {number:i+1,type:"Multiple choice",prompt:q[0],options:[q[1]].concat(q[2]),answer:q[1],correctOption:q[3],why:q[4]};});
+    var tasks={
+      support:["COPPER: use counters, bottle tops, drawings or an array. Teacher models one example; count equal groups.","Show, point to, say, sign, dictate or write the total for each group."],
+      developing:["BRONZE: draw equal groups or use repeated addition if helpful.","Write one multiplication sentence and explain what the factors represent."],
+      expected:["SILVER: solve independently using multiplication, arrays or repeated addition.","Create a real-life equal-group story and solve it."],
+      extension:["GOLD: represent multiplication with equal groups, an array and repeated addition.","Create two different equal-group stories with a product of 12 and justify both."]
+    };
+    return {
+      title:"Day 7 — Mathematics — Class 3 — "+band,
+      level:"Class 3",subject:"Mathematics",ability:band,day:7,topic:"Multiplication as equal groups and arrays",
+      readingText:"Multiplication can describe equal groups. Three groups of four means 4 + 4 + 4 = 12, so 3 × 4 = 12. An array arranges objects in equal rows and columns.",
+      instructions:"Original PacEdu practice draft. Confirm this skill and progression in the current approved Class 3 sequence before use. Accept accessible response methods and concrete materials.",
+      tasks:tasks[band].concat(["Teacher marking guide: 1 mark per core question (4 marks). Check equal groups and correct products."]),
+      questions:questions,answerKey:questions.map(function(q){return {number:q.number,answer:q.answer,explanation:q.why};}),
+      responseLines:band==="support"?4:band==="developing"?5:band==="expected"?6:8,
+      teacherCheck:"Mark the actual response. Record independent / with support / not yet demonstrated / not observed. Keep answer key in teacher view.",
+      differentiationNote:"Ability pathways are flexible supports, not permanent learner labels.",
+      status:"PENDING_TEACHER_REVIEW",
+      sourceNote:"PACEDU_SUGGESTED_DRAFT. source mapping pending: current Fiji Ministry syllabus, edition/page and exact achievement indicator not yet verified; confirm taught range and map the official source before learner release."
+    };
+  }
   function make(level, subject, day, ability) {
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===6) return makeClass3MathDay6(ability);
+    if(level==="Class 3" && subject==="Mathematics" && Number(day)===7) return makeClass3MathDay7(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===5) return makeClass3MathDay5(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===4) return makeClass3MathDay4(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===3) return makeClass3MathDay3(ability);
