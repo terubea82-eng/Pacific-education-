@@ -122,6 +122,7 @@
     subjectBoxes:getSubjectBoxes(),
     getSubjectBoxes:getSubjectBoxes,
     resolve:resolve,
+    resolveDailyWorksheetRoute:resolveDailyWorksheetRoute,
     getCoverage:getCoverage
   });
   global.PacEduFijiSubjectMapping = api;
