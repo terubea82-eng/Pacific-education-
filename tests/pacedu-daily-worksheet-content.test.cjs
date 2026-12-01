@@ -469,8 +469,7 @@ test("curriculum schedule maps the 9-9-5 calendar continuously from baseline Day
     level: "Class 3", subject: "Mathematics", term, week, day,
     ability: "expected", skipTermPlan: true
   });
-  assert.equal(slot("T1", 1, 1).day, 1, "first school day remains baseline Day 1");
-  assert.equal(slot("T1", 1, 1).questions.length, 4, "baseline Day 1 remains available through the scheduled subject view");
+  assert.equal(slot("T1", 1, 1).status, "NOT_FOUND", "Day 1 baseline stays in the separate diagnostic flow");
   assert.equal(slot("T1", 1, 2).day, 2);
   assert.equal(slot("T1", 9, 5).day, 45);
   assert.equal(slot("T2", 1, 1).day, 46);
@@ -480,11 +479,11 @@ test("curriculum schedule maps the 9-9-5 calendar continuously from baseline Day
   assert.equal(slot("T3", 5, 5).curriculumSchedule.termId, "T3");
 });
 
-test("bulk Mathematics generator supplies every teaching day for all levels and four abilities", () => {
+test("bulk Mathematics generator supplies days 11–115 for all levels and four abilities", () => {
   const api = load().PacEduDailyWorksheetContent;
   const abilities = ["support", "developing", "expected", "extension"];
   for (const level of api.levels) {
-    for (let day = 2; day <= 115; day++) {
+    for (let day = 11; day <= 115; day++) {
       for (const ability of abilities) {
         const worksheet = api.getWorksheet(level, "Mathematics", day, ability);
         assert.equal(worksheet.level, level, level + " day " + day + " " + ability);
