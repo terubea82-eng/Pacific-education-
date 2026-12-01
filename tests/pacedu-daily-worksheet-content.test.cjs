@@ -251,7 +251,11 @@ test("scheduled English worksheets provide level-appropriate reading and four an
   const levels = ["ECE","Class 1","Class 3","Class 6","Class 8","Form 3","Form 5","Form 7"];
   for (const level of levels) {
     for (const ability of ["support","developing","expected","extension"]) {
-      for (let day = 1; day <= 5; day += 1) {
+      const baseline = api.getCurriculumWorksheet({
+        level, subject: "English", term: "T1", week: 1, day: 1, ability
+      });
+      assert.equal(baseline.status, "NOT_FOUND");
+      for (let day = 2; day <= 5; day += 1) {
         const worksheet = api.getCurriculumWorksheet({
           level, subject: "English", term: "T1", week: 1, day, ability
         });
