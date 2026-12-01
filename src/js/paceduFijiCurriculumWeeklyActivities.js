@@ -216,12 +216,26 @@
     button.addEventListener("click",function(){
       output.textContent="";
       var dailyApi=global.PacEduDailyWorksheetContent;
+      var requestedSubject=subject.value;
+      var mappingApi=global.PacEduFijiSubjectMapping||global.PacEduFijiNineSubjectMapping;
+      var route=mappingApi && typeof mappingApi.resolveDailyWorksheetRoute==="function"
+        ? mappingApi.resolveDailyWorksheetRoute(requestedSubject,level.value,dailyApi && dailyApi.subjects)
+        : null;
+      if(route && route.status==="SOURCE_SELECTION_REQUIRED"){
+        el("p",requestedSubject+" has separate daily worksheet strands: "+route.sources.join(" and ")+". Select the intended strand before previewing. No strand is selected automatically.",output);
+        return;
+      }
+      if(route && route.status!=="READY"){
+        el("p","A matching daily worksheet is not available for "+requestedSubject+" — "+level.value+". No other subject will be substituted. "+(route.note||""),output);
+        return;
+      }
+      var worksheetSubject=route && route.status==="READY" ? route.source : requestedSubject;
       var daily=dailyApi && typeof dailyApi.getCurriculumWorksheet==="function"
-        ? dailyApi.getCurriculumWorksheet({level:level.value,subject:subject.value,term:term.value,week:week.value,day:day.value,ability:ability.value})
+        ? dailyApi.getCurriculumWorksheet({level:level.value,subject:worksheetSubject,term:term.value,week:week.value,day:day.value,ability:ability.value})
         : null;
       if(daily && daily.status==="NOT_FOUND"){el("p",daily.message,output);return;}
       if(daily){
-        el("h4",daily.title,output);
+        el("h4",requestedSubject+" — "+daily.title,output);
         el("p","Curriculum theme: "+daily.curriculumSchedule.teachingTheme,output);
         el("p","Practice example: "+daily.readingText,output);
         if (daily.dailyLesson) {
