@@ -2,6 +2,7 @@
 
 **Tracking only — not a claim that worksheets are complete or released.**  
 Programme standard: [All-Subjects Bulk Worksheet Production Standard](all-subjects-bulk-production-standard.md).  
+Subject applicability: [Level-by-Level Subject Applicability Register](subject-applicability-register.md).  
 Related work: [Issue #405](https://github.com/terubea82-eng/Pacific-education-/issues/405)
 
 ## Programme scope update — 2026-12-02
