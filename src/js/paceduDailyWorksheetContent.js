@@ -1045,7 +1045,7 @@
         /* Missing or unavailable indicator services must not break daily lessons. */
       }
     }
-    worksheet.status = "DRAFT_REQUIRES_OFFICIAL_OUTCOME_MAPPING";
+    worksheet.status = subject === "Mathematics" ? "PENDING_TEACHER_REVIEW" : "DRAFT_REQUIRES_OFFICIAL_OUTCOME_MAPPING";
     var candidateSource = null;
     if (level === "Class 1" && block === "T1" && week === 1) {
       candidateSource = {
