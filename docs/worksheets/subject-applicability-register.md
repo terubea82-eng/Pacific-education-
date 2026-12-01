@@ -18,6 +18,12 @@ This register prevents the programme from assuming that the same subjects apply 
 
 **Interpretation for PacEdu:** Keep the user-facing level label `ECE` if that is the product requirement, but map it to the correct officially described pre-primary/ECE programme and age/entry scope. Do not silently rename the PacEdu level to Kindergarten or assume every ECE centre follows the same subject-by-subject timetable. For Classes 1–2, map learning to the applicable FALD framework and the current authorized curriculum; from Class 3 onwards, verify the relevant KLAs and subject syllabuses. The sources above verify structural relationships only; they do not complete the subject applicability audit.
 
+## Existing project subject inventories — classification
+
+The repository already contains a 15-subject concept-distribution draft and an all-level stage-based subject blueprint. Treat both as **project planning inventories**, not approved official subject lists. The existing curriculum coverage inventory identifies an 11-area daily worksheet prototype bank (English, Mathematics, Science, Social Studies, Healthy Living, Physical Education, Arts and Crafts, Music, Digital Literacy, iTaukei Language and Hindi) and explicitly states that it is not the complete official Fiji catalogue. The 15-subject concept draft additionally separates Phonics, Agriculture, Home Economics, Computer Studies, Vosa Vakaviti, Fiji Hindi, Urdu and Rotuman. These are candidates to reconcile; do not assume all apply to every level.
+
+The product's subject boxes must remain separate for each subject that is verified as applicable. A subject may be unavailable at a level or school and should then be recorded `NOT_APPLICABLE` with evidence, rather than filled with another subject's content.
+
 ## Level-by-level register
 
 | Level | Official curriculum subject list/source | School offering confirmed | Applicable subject IDs/names | Reviewer | Status |
