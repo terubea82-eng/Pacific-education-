@@ -444,10 +444,40 @@
       sourceNote:"PACEDU_SUGGESTED_DRAFT. source mapping pending: current Fiji Ministry syllabus, edition/page and exact achievement indicator not yet verified; confirm taught range and map the official source before learner release."
     };
   }
+  function makeClass3MathDay9(ability) {
+    var band=["support","developing","expected","extension"].indexOf(ability)>=0?ability:"developing";
+    var items=[
+      ["Four bags hold 3 apples each. How many apples?","12",["7","9","16"],0,"4 × 3 = 12 apples."],
+      ["Six rows have 5 plants in each row. How many plants?","30",["11","25","35"],0,"6 × 5 = 30 plants."],
+      ["Three teams have 8 players each. How many players?","24",["11","21","32"],0,"3 × 8 = 24 players."],
+      ["Five packets hold 4 crayons each. How many crayons?","20",["9","15","25"],0,"5 × 4 = 20 crayons."]
+    ];
+    var questions=items.map(function(q,i){return {number:i+1,type:"Multiple choice",prompt:q[0],options:[q[1]].concat(q[2]),answer:q[1],correctOption:q[3],why:q[4]};});
+    var tasks={
+      support:["COPPER: use objects, counters or pictures for each group. Teacher reads each problem aloud and models finding groups and items per group.","Make equal groups and show, point to, say, sign, dictate or write the total."],
+      developing:["BRONZE: identify the number of groups and items in each group. Draw or use repeated addition.","Write a multiplication sentence for one word problem and solve it."],
+      expected:["SILVER: choose multiplication, an array or repeated addition. Label both factors and explain them.","Create an equal-group story, write the equation and solve it."],
+      extension:["GOLD: solve and justify why multiplication fits; check with an array or repeated addition.","Create two different equal-group problems with the same product and compare."]
+    };
+    return {
+      title:"Day 9 — Mathematics — Class 3 — "+band,
+      level:"Class 3",subject:"Mathematics",ability:band,day:9,topic:"Solve equal-group multiplication word problems",
+      readingText:"When a problem has equal groups, multiplication can help. Find how many groups and how many items in each group. Multiply to find the total. Check with an array or repeated addition.",
+      instructions:"Original PacEdu practice draft. Confirm this skill and sequence in the current approved Class 3 sequence before use. Accept accessible response methods and concrete materials.",
+      tasks:tasks[band].concat(["Teacher marking guide: 1 mark per core question (4 marks). Check correct total and interpretation of equal groups."]),
+      questions:questions,answerKey:questions.map(function(q){return {number:q.number,answer:q.answer,explanation:q.why};}),
+      responseLines:band==="support"?4:band==="developing"?5:band==="expected"?6:8,
+      teacherCheck:"Mark the actual response. Record independent / with support / not yet demonstrated / not observed. Keep answer key in teacher view.",
+      differentiationNote:"Ability pathways are flexible supports, not permanent learner labels.",
+      status:"PENDING_TEACHER_REVIEW",
+      sourceNote:"PACEDU_SUGGESTED_DRAFT. source mapping pending: current Fiji Ministry syllabus, edition/page and exact achievement indicator not yet verified; confirm taught range and map the official source before learner release."
+    };
+  }
   function make(level, subject, day, ability) {
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===6) return makeClass3MathDay6(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===7) return makeClass3MathDay7(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===8) return makeClass3MathDay8(ability);
+    if(level==="Class 3" && subject==="Mathematics" && Number(day)===9) return makeClass3MathDay9(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===5) return makeClass3MathDay5(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===4) return makeClass3MathDay4(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===3) return makeClass3MathDay3(ability);
