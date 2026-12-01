@@ -34,7 +34,7 @@ This list is a **project prototype inventory**, not an official Fiji subject lis
 - Days 2–115: full daily learning activities per pathway.
 - Track source verification, user/teacher review, quality checks, answer-key separation, accessibility, and subject-box integration separately from file existence.
 
-## Current batch — Class 3 Mathematics Days 1–9
+## Current batch — Class 3 Mathematics Days 1–10
 
 - Day 1 baseline: four separate pathway drafts exist; not yet connected to the existing baseline/diagnostic flow.
 - Day 2 place value: four pathway drafts and content-bank connection present.
@@ -42,12 +42,13 @@ This list is a **project prototype inventory**, not an official Fiji subject lis
 - Day 4 three-digit addition without regrouping: four pathway drafts and content-bank connection present.
 - Day 5 three-digit addition with regrouping: four pathway drafts and content-bank connection present.
 - Day 6 three-digit subtraction without regrouping: four separate Copper/Bronze/Silver/Gold learner drafts created and connected to the content bank; regression test added for all pathways.
-- Day 2–9 tests cover all four pathways; CI must rerun on the latest branch head after these additions.
+- Day 2–10 tests cover all four pathways; CI must rerun on the latest branch head after these additions.
 - Subject-box UI wiring for the complete library is still incomplete; selected content is connected through the daily content bank only for the stated days.
 
 - Day 7 multiplication as equal groups: four separate Copper/Bronze/Silver/Gold learner drafts created and connected to the content bank; regression test added for all pathways. Official curriculum mapping and teacher review remain pending.
 - Day 8 arrays and multiplication: four separate Copper/Bronze/Silver/Gold learner drafts created and connected to the content bank; regression test added for all pathways. Official curriculum mapping and teacher review remain pending.
 - Day 9 equal-group multiplication word problems: four separate Copper/Bronze/Silver/Gold learner drafts created and connected to the content bank; regression test added for all pathways. Official curriculum mapping and teacher review remain pending.
+- Day 10 addition strategies: four separate Copper/Bronze/Silver/Gold learner drafts created and connected to the content bank; regression test added for all pathways. Official curriculum mapping and teacher review remain pending.
 
 ## Current release status
 
@@ -62,5 +63,5 @@ This list is a **project prototype inventory**, not an official Fiji subject lis
 
 - An existing daily PacEdu curriculum/worksheet automation is enabled in Pacific/Fiji time; a separate automation could not be added because the account is at its scheduled-task limit.
 - Immediate run was requested through that existing task.
-- Class 3 Mathematics Day 6–9 files, content-bank connections and regression tests are committed to this staging branch.
+- Class 3 Mathematics Day 6–10 files, content-bank connections and regression tests are committed to this staging branch.
 - No merge, production release, Pages deployment or APK replacement was performed.
