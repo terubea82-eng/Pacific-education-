@@ -469,7 +469,8 @@ test("curriculum schedule maps the 9-9-5 calendar continuously from baseline Day
     level: "Class 3", subject: "Mathematics", term, week, day,
     ability: "expected", skipTermPlan: true
   });
-  assert.equal(slot("T1", 1, 1).status, "NOT_FOUND", "first school day remains baseline Day 1");
+  assert.equal(slot("T1", 1, 1).day, 1, "first school day remains baseline Day 1");
+  assert.equal(slot("T1", 1, 1).questions.length, 4, "baseline Day 1 remains available through the scheduled subject view");
   assert.equal(slot("T1", 1, 2).day, 2);
   assert.equal(slot("T1", 9, 5).day, 45);
   assert.equal(slot("T2", 1, 1).day, 46);
@@ -503,7 +504,7 @@ test("bulk Mathematics generator supplies every teaching day for all levels and 
   }
 });
 
-test("Class 3 Mathematics Day 11 onward uses the bulk draft bank while Day 2–10 hand-reviewed drafts remain routed", () => {
+test("Class 3 Mathematics Day 11 onward uses the bulk draft bank while curated Day 2–10 drafts remain routed", () => {
   const api = load().PacEduDailyWorksheetContent;
   assert.equal(api.getWorksheet("Class 3", "Mathematics", 10, "extension").topic,
     "Addition strategies using counting on and tens and ones");
