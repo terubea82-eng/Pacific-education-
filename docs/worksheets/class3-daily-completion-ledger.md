@@ -37,6 +37,7 @@ This list is a **project prototype inventory**, not an official Fiji subject lis
 ## Current batch — Class 3 Mathematics Days 1–10
 
 - Fixed the curriculum loader's term-local day reset: T1/T2/T3 now map continuously across 9/9/5 weeks, preserving baseline Day 1 and ending at Day 115. Added boundary regression checks. Staging change; CI verification pending.
+- Added the shared Mathematics bulk-draft generator for all 14 supported levels (ECE, Classes 1–8, Forms 3–7), Days 2–115, and four ability pathways: 6,384 runtime-generated variants. The learner Mathematics subject selection routes class/subject/term/week/day/ability through the worksheet content bank and renders its questions in the lesson card. This is runtime generation, not 6,384 separate Markdown files; all content remains teacher-review/source-mapping pending.
 
 - Day 1 baseline: four separate pathway drafts exist; not yet connected to the existing baseline/diagnostic flow.
 - Day 2 place value: four pathway drafts and content-bank connection present.
