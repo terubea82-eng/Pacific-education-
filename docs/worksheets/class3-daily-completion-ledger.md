@@ -1038,3 +1038,9 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - English: writing and punctuating questions; Mathematics: halves and quarters; Science: observing and recording daily weather.
 - All 12 back-fetched; required suggested-time, source/review, teacher-guide and NOT_FOR_RELEASE markers checked.
 - Fiji Ministry source/indicator mapping and teacher review remain pending. No merge or deployment authorized.
+
+## Class 2 Day 51 — 2026-12-03
+- 12 worksheets added: English, Mathematics and Science × four separate pathways.
+- English: alphabetical order; Mathematics: measuring and comparing length; Science: magnets and magnetic materials.
+- All 12 back-fetched; required suggested-time, source/review, teacher-guide and NOT_FOR_RELEASE markers checked.
+- Fiji Ministry source/indicator mapping and teacher review remain pending. No merge or deployment authorized.
