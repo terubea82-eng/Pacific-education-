@@ -838,3 +838,13 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - 12 separate Day 25 files were fetched back; required review/source/release markers, suggested timing and teacher-only marking guides passed structural checks.
 - USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE.
 - Exact Fiji Ministry Class 2 source/outcome/indicator/page and subject applicability remain pending. No official code claimed. No merge or release.
+
+
+## Class 2 Day 26 — 2026-12-03
+- Added 12 individual worksheets: English, Mathematics and Science × Copper, Bronze, Silver and Gold.
+- Topics: factual recount and event sequence; equal groups, arrays and repeated addition; living things and plant-growth needs/fair comparisons.
+- Structural fetch-back check: all 12 files present; each exceeds 1,500 characters and contains learner details, activities, answer space, `PACEDU_SUGGESTED_TIME`, teacher-only marking guide, release gates, `PENDING_TEACHER_REVIEW`, `NOT_FOR_RELEASE`, `USER_REVIEWED: NO` and `SOURCE_VERIFIED: NO`.
+- Curriculum source alignment: NOT VERIFIED. Each learning focus is explicitly labelled PacEdu-suggested; no official Fiji syllabus code or indicator is invented.
+- User review: NOT COMPLETED. All files remain drafts and are not approved for learner release.
+- Research/reference note: no external research used; Harvard references are not fabricated. Add author-date references if research is added in a later revision.
+- Merge/release: NOT AUTHORIZED. Keep PR #406 open and unmerged pending all worksheet completion, source verification, teacher/user review and QA gates.
