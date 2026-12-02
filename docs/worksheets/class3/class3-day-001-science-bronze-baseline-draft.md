@@ -16,7 +16,30 @@ This is a brief starting-point check, not a graded examination. It helps the tea
 Listen to or read each task. You may write, draw, point, use real objects, dictate to an approved adult, or use an approved communication method. Try each task. It is acceptable to say “I am not sure”.
 
 ## Baseline tasks
-### 1. Sort these into living and non-living: bird, sand, grass, spoon. Give one reason.\n\nResponse / drawing space:\n\n__________________________________________________\n\n__________________________________________________\n\n### 2. Name two things a seedling needs. Draw or describe how you would care for it.\n\nResponse / drawing space:\n\n__________________________________________________\n\n__________________________________________________\n\n### 3. Choose wood, plastic or metal for a raincoat button. Explain your choice.\n\nResponse / drawing space:\n\n__________________________________________________\n\n__________________________________________________\n
+### 1. Sort these into living and non-living: bird, sand, grass, spoon. Give one reason.
+
+Response / drawing space:
+
+__________________________________________________
+
+__________________________________________________
+
+### 2. Name two things a seedling needs. Draw or describe how you would care for it.
+
+Response / drawing space:
+
+__________________________________________________
+
+__________________________________________________
+
+### 3. Choose wood, plastic or metal for a raincoat button. Explain your choice.
+
+Response / drawing space:
+
+__________________________________________________
+
+__________________________________________________
+
 
 ## Quick reflection
 One thing I already know: __________________________________________
