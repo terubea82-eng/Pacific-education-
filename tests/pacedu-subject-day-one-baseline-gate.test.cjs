@@ -55,3 +55,19 @@ test("baseline provider must return matching level and subject with non-empty qu
   });
   assert.equal(invalidLevel.api.hasSubjectSpecificAssessment(), false);
 });
+
+test("baseline bank must include a marking guide and be production eligible", () => {
+  const missingGuide = load("Science", {
+    getAssessment() {
+      return { level: "Class 3", subjectId: "Science", questions: [{ skill: "x", q: "x" }], productionEligible: true };
+    }
+  });
+  assert.equal(missingGuide.api.hasSubjectSpecificAssessment(), false);
+
+  const notReleased = load("Science", {
+    getAssessment() {
+      return { level: "Class 3", subjectId: "Science", questions: [{ skill: "x", q: "x" }], markingGuide: ["review"], productionEligible: false };
+    }
+  });
+  assert.equal(notReleased.api.hasSubjectSpecificAssessment(), false);
+});
