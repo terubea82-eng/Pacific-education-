@@ -995,3 +995,10 @@ All 12 remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`
 - All 12 fetched back and required suggested-time, source/review, teacher-guide and NOT_FOR_RELEASE markers verified.
 - Official Fiji Ministry source/indicator mapping, subject applicability, teacher review and subject-box integration remain pending; SOURCE_VERIFIED: NO; USER_REVIEWED: NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE.
 - Staging only; no merge, deployment, APK replacement, Firebase learner-data change, or protected voice/navigation change.
+
+
+## Class 3 Day 1 — additional multi-subject baseline batch — 2026-12-03
+- Added 24 separate draft baselines: Physical Education, Arts and Crafts, Music, Digital Literacy/Technology, Vosa Vakaviti and Fiji Hindi × Copper/Bronze/Silver/Gold.
+- All 24 files fetched back and required suggested-time, source/review, teacher-guide and NOT_FOR_RELEASE markers checked; Fiji Hindi uses Devanagari and Vosa Vakaviti learner-facing content is in Vosa Vakaviti.
+- Official Fiji Ministry subject applicability/source/indicator mapping, teacher review and subject-box integration remain pending; SOURCE_VERIFIED: NO; USER_REVIEWED: NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE.
+- Staging only; no merge, deployment, APK replacement, Firebase learner-data change, or protected voice/navigation change.
