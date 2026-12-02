@@ -812,3 +812,11 @@ All 12 remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`
 - All 12 fetched back and structural/release markers verified.
 - Fiji Ministry primary-source alignment pending; `SOURCE_VERIFIED: NO`; `USER_REVIEWED: NO`; `PENDING_TEACHER_REVIEW`; `NOT_FOR_RELEASE`.
 - PR #406 remains unmerged; no deployment, APK replacement, Firebase learner-data or protected voice/navigation changes.
+
+
+## Class 2 Day 41 — 2026-12-03
+- Added 12 individual drafts: English, Mathematics and Science × Copper/Bronze/Silver/Gold.
+- Topics: English story setting and text evidence; Mathematics 2D shape properties/classification; Science light sources and how light helps us see, with light safety.
+- All 12 fetched back and structural/release markers verified.
+- Fiji Ministry primary-source alignment pending; `SOURCE_VERIFIED: NO`; `USER_REVIEWED: NO`; `PENDING_TEACHER_REVIEW`; `NOT_FOR_RELEASE`.
+- PR #406 remains unmerged; no deployment, APK replacement, Firebase learner-data or protected voice/navigation changes.
