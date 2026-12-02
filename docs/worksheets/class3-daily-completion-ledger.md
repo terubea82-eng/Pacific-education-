@@ -818,3 +818,13 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - 12 separate Day 23 files were fetched back; required review/source/release markers, suggested timing and teacher-only marking guides passed structural checks.
 - USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE.
 - Exact Fiji Ministry Class 2 source/outcome/indicator/page and subject applicability remain pending. No official code claimed. No merge or release.
+
+
+## Class 2 Day 24 daily draft batch — 2026-12-02
+
+- English: Copper, Bronze, Silver and Gold — reading notices, retrieving key information and writing clear instructions.
+- Mathematics: Copper, Bronze, Silver and Gold — elapsed time using hours and minutes.
+- Science: Copper, Bronze, Silver and Gold — shadow formation and safe fair-observation planning.
+- 12 separate Day 24 files were fetched back; required review/source/release markers, suggested timing and teacher-only marking guides passed structural checks.
+- USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE.
+- Exact Fiji Ministry Class 2 source/outcome/indicator/page and subject applicability remain pending. No official code claimed. No merge or release.
