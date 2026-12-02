@@ -483,3 +483,20 @@ The user confirmed **Reviewed** for Days 73–76. All 16 pathway files now recor
 16 separate learner pathway files were created, fetched back and passed structural checks for all seven subject sections, teacher guide, suggested timing, Harvard guidance, explicit Bloom progression and review/source/release flags. Days 77–80 remain USER_REVIEWED=NO, PENDING_TEACHER_REVIEW, SOURCE_VERIFIED=NO and NOT_FOR_RELEASE until separately reviewed and source-mapped. Structural checks are not curriculum-source verification or classroom approval. No merge or production deployment performed.
 
 **Release:** NOT_FOR_RELEASE. No merge or production deployment performed.
+
+
+## User review record — Class 3 Days 77–80
+- User explicitly confirmed: “Reviewed n continue”.
+- Days 77–80: Copper, Bronze, Silver and Gold files updated to USER_REVIEWED=YES (16 files).
+- SOURCE_VERIFIED remains NO; PENDING_TEACHER_REVIEW and NOT_FOR_RELEASE remain in place.
+
+
+## Class 3 daily pack — Days 81–84
+- Day 81: Water pathways — sources, uses and careful observation.
+- Day 82: Living things and habitats — needs, evidence and care.
+- Day 83: Materials, properties and responsible reuse.
+- Day 84: Weather observations, patterns and preparedness.
+- Four separate pathway files per day: Copper, Bronze, Silver and Gold (16 files).
+- Each file includes all seven sections: Science, Social Studies, Healthy Living, PE, Arts and Crafts, Music and Digital Literacy; learner response spaces; teacher guide and marking guidance; suggested time; access and safety notes; Bloom progression; Harvard research guidance.
+- Structural verification: 16/16 files fetched back and all required markers/sections passed.
+- Review/source status: USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE.
