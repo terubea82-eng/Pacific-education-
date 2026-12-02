@@ -16,7 +16,30 @@ A brief, low-pressure starting-point check for **Line, shape, texture, pattern a
 Complete each task by writing, drawing, demonstrating, pointing or using an approved communication method. A teacher may read instructions aloud. Use safe materials and follow teacher directions.
 
 ## Baseline tasks
-### 1. Design a repeating pattern inspired by a natural or community object. Explain your choices of line, shape and colour.\n\nResponse / demonstration notes:\n\n__________________________________________________\n\n__________________________________________________\n\n### 2. Compare two materials for making a durable collage. Give a reason for your selection.\n\nResponse / demonstration notes:\n\n__________________________________________________\n\n__________________________________________________\n\n### 3. Explain how you could improve a design after receiving feedback.\n\nResponse / demonstration notes:\n\n__________________________________________________\n\n__________________________________________________\n
+### 1. Design a repeating pattern inspired by a natural or community object. Explain your choices of line, shape and colour.
+
+Response / demonstration notes:
+
+__________________________________________________
+
+__________________________________________________
+
+### 2. Compare two materials for making a durable collage. Give a reason for your selection.
+
+Response / demonstration notes:
+
+__________________________________________________
+
+__________________________________________________
+
+### 3. Explain how you could improve a design after receiving feedback.
+
+Response / demonstration notes:
+
+__________________________________________________
+
+__________________________________________________
+
 
 ## Learner reflection
 One thing I can already do: ______________________________________
