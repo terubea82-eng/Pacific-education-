@@ -16,7 +16,30 @@ This is a brief starting-point check, not a graded examination. It helps the tea
 Listen to or read each task. You may write, draw, point, use real objects, dictate to an approved adult, or use an approved communication method. Try each task. It is acceptable to say “I am not sure”.
 
 ## Baseline tasks
-### 1. Classify: mould, shell, flame, seed, air. Explain any two difficult choices.\n\nResponse / drawing space:\n\n__________________________________________________\n\n__________________________________________________\n\n### 2. Describe one safe observation you could make about a material without tasting or touching an unknown substance.\n\nResponse / drawing space:\n\n__________________________________________________\n\n__________________________________________________\n\n### 3. A plant near a window bends towards the light. What might this suggest? What further observation would help?\n\nResponse / drawing space:\n\n__________________________________________________\n\n__________________________________________________\n
+### 1. Classify: mould, shell, flame, seed, air. Explain any two difficult choices.
+
+Response / drawing space:
+
+__________________________________________________
+
+__________________________________________________
+
+### 2. Describe one safe observation you could make about a material without tasting or touching an unknown substance.
+
+Response / drawing space:
+
+__________________________________________________
+
+__________________________________________________
+
+### 3. A plant near a window bends towards the light. What might this suggest? What further observation would help?
+
+Response / drawing space:
+
+__________________________________________________
+
+__________________________________________________
+
 
 ## Quick reflection
 One thing I already know: __________________________________________
