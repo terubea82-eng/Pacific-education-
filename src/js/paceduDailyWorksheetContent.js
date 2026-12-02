@@ -662,6 +662,114 @@
       sourceNote:"PACEDU_SUGGESTED_DRAFT. official Fiji Mathematics syllabus, edition/page and exact achievement indicator are not yet mapped for this generated slot; verify before learner release."
     };
   }
+
+  // Curated Class 3 Day 2 subject drafts. These are distinct from the legacy
+  // rotating sample packs and remain blocked from release pending source/review.
+  function makeClass3SubjectDay2(subject, ability) {
+    var band = ["support","developing","expected","extension"].indexOf(ability) >= 0 ? ability : "developing";
+    var bank = {
+      "Science": {
+        topic:"Living things: needs of a plant",
+        passage:"A young bean plant grows in soil. Its roots take in water. Its leaves receive light. The stem supports the plant. A class observes two similar plants and records what each one receives.",
+        items:[
+          ["Which part takes in water from the soil?","Roots",["Leaves","Flower","Fruit"],"Roots absorb water from the soil."],
+          ["What do leaves receive from the environment?","Light",["Stones","Plastic","Sand only"],"Leaves receive light."],
+          ["What is one job of the stem?","To support the plant",["To make soil","To collect stones","To become a root"],"The stem supports the plant."],
+          ["What should learners do to compare two plants fairly?","Keep other conditions the same when testing one change",["Change every condition at once","Stop recording observations","Use different plant types and different pots"],"A fair comparison changes one factor and keeps others consistent."]
+        ],
+        tasks:["COPPER: use a real plant or picture. Point to roots, stem and leaves; match each part to its job.","BRONZE: label a plant diagram and answer the four questions.","SILVER: explain how roots, stem and leaves help a plant survive.","GOLD: plan a fair test of one plant need. State what changes, what stays the same and what you will measure."]
+      },
+      "Social Studies": {
+        topic:"Community roles and shared services",
+        passage:"A community includes people who live and work in the same area. A nurse helps people stay healthy. A farmer grows food. A bus driver transports passengers. Community members can help keep shared places clean and safe.",
+        items:[
+          ["Who helps people stay healthy?","A nurse",["A bus driver","A farmer","A builder only"],"The passage says a nurse helps people stay healthy."],
+          ["What does a farmer grow?","Food",["Bus tickets","Road signs","School bells"],"The passage says a farmer grows food."],
+          ["Which is a shared place in a community?","A public park",["One person's locked cupboard","A private bedroom","A personal school bag"],"A public park is used by community members."],
+          ["How can learners care for a shared place?","Put rubbish in the correct bin and respect the space",["Damage equipment","Leave litter behind","Stop others from using it"],"Responsible care keeps shared places clean and safe."]
+        ],
+        tasks:["COPPER: match community helpers to picture cards and name one way each helps.","BRONZE: answer the questions and identify one shared place near your home or school.","SILVER: explain how two different community roles depend on one another.","GOLD: propose a simple community improvement. Identify who should be involved and explain why."]
+      },
+      "Healthy Living": {
+        topic:"Handwashing and preventing the spread of germs",
+        passage:"Germs can move from hands to food, faces and shared objects. Wash hands with clean running water and soap, rub all parts of the hands, rinse and dry them safely. Wash before eating and after using the toilet.",
+        items:[
+          ["What should be used with clean water to wash hands?","Soap",["Paint","Soil","Cooking oil"],"The passage says to use soap and clean water."],
+          ["When should hands be washed?","Before eating",["Only once a week","Only after sleeping","Never after using the toilet"],"The passage names before eating and after using the toilet."],
+          ["Which handwashing step comes after rubbing?","Rinse",["Touch food immediately","Wipe on a dirty surface","Play in the soil"],"The passage gives the sequence: rub, rinse and dry."],
+          ["Why is handwashing important?","It helps reduce the spread of germs",["It makes germs grow faster","It replaces safe food storage","It means clean water is unnecessary"],"Handwashing helps prevent germs spreading."]
+        ],
+        tasks:["COPPER: practise the handwashing actions using a picture sequence; name or point to soap and water.","BRONZE: put the handwashing steps in order and answer the questions.","SILVER: explain two times when handwashing is important and why.","GOLD: design a clear handwashing reminder for younger learners. Include the steps and two key times."]
+      },
+      "Physical Education": {
+        topic:"Movement skills: balance and safe space",
+        passage:"A balanced movement uses controlled body position. Learners can practise standing on one foot, walking along a marked line and stopping safely on a signal. They need enough space and should check that the floor is clear.",
+        items:[
+          ["What does balance involve?","Controlled body position",["Running without looking","Pushing another learner","Closing the eyes while moving quickly"],"Balance requires control of body position."],
+          ["Which activity practises balance?","Standing on one foot",["Throwing litter","Climbing an unsafe fence","Running into others"],"Standing on one foot challenges balance."],
+          ["What should learners check before moving?","That the floor and space are clear",["That bags block the path","That the floor is slippery","That others are in the way"],"A clear space helps prevent collisions and falls."],
+          ["What is a safe response to the stop signal?","Stop under control and keep personal space",["Keep running into the group","Push past others","Fall deliberately"],"Stopping under control protects everyone."]
+        ],
+        tasks:["COPPER: try a supported balance beside a safe wall or chair; stop when the signal is given.","BRONZE: practise two balance movements and describe one safety rule.","SILVER: compare two balance activities and explain which needs more control.","GOLD: create a short balance sequence with a safe start, movement and stop. Explain how to adapt it for different abilities."]
+      },
+      "Arts and Crafts": {
+        topic:"Line, shape and pattern in a local environment",
+        passage:"Artists can observe lines and shapes in the environment. A leaf may have curved edges and branching veins. A woven mat may show repeated shapes. Artists can make a pattern by repeating a line, shape or colour.",
+        items:[
+          ["Which feature can be seen in a leaf?","Curved edges and veins",["Only square corners","A metal handle","Printed numbers"],"Leaves commonly show curved edges and branching veins."],
+          ["What makes a repeated pattern?","Repeating a line, shape or colour",["Using unrelated marks only","Removing every shape","Making no repeated feature"],"A pattern repeats one or more visual features."],
+          ["Which is an example of a shape?","Circle",["Loud sound","Warm smell","Fast movement"],"A circle is a two-dimensional shape."],
+          ["How can learners make an original pattern respectfully?","Observe local designs and create their own arrangement",["Copy a sacred design without permission","Claim another artist's work","Damage a cultural object"],"Create original work and respect cultural ownership."]
+        ],
+        tasks:["COPPER: trace or feel simple lines and shapes; repeat one shape to make a pattern.","BRONZE: draw a repeating pattern inspired by a leaf, shell or woven object.","SILVER: label the repeated feature and explain how it creates rhythm.","GOLD: design an original pattern and explain the choices of line, shape and colour. Avoid copying restricted cultural designs."]
+      },
+      "Music": {
+        topic:"Beat, rhythm and listening",
+        passage:"A steady beat is a regular pulse in music. A rhythm is a pattern of long and short sounds or silences. Learners can tap a steady beat, listen for a repeated rhythm and take turns leading a safe body-percussion pattern.",
+        items:[
+          ["What is a steady beat?","A regular pulse",["A random loud noise","A written paragraph","A silent picture"],"A beat is a regular pulse."],
+          ["What can a rhythm include?","Long and short sounds or silences",["Only colours","Only numbers","Only pictures"],"Rhythm arranges sounds and silences over time."],
+          ["Which action can show a beat?","Tapping evenly",["Tapping at random without listening","Shouting over others","Ignoring the music"],"Even tapping can represent a steady pulse."],
+          ["How should a group take turns leading?","Listen, wait and follow the agreed signal",["All lead at once","Make unsafe loud sounds near ears","Refuse to let others participate"],"Turn-taking and listening support group music-making."]
+        ],
+        tasks:["COPPER: feel or hear a steady pulse and tap, sign or indicate each beat with support.","BRONZE: tap four even beats, then copy a short sound-and-silence pattern.","SILVER: create and perform a two-part rhythm; identify the steady beat beneath it.","GOLD: lead a short group rhythm using a clear start and stop signal. Explain how you kept the beat steady."]
+      },
+      "Digital Literacy": {
+        topic:"Digital safety: private information and trusted adults",
+        passage:"A device can store and share information. A password should be kept private. Learners should not share their home address, phone number or password with strangers online. If a message feels unsafe or confusing, stop and tell a trusted adult.",
+        items:[
+          ["What should be kept private?","A password",["A public class topic","A school subject name","A weather observation"],"Passwords protect access and should not be shared."],
+          ["Which detail is personal information?","A home address",["A general question about plants","The name of a subject","A public safety poster"],"A home address can identify where someone lives."],
+          ["What should a learner do about an unsafe message?","Stop and tell a trusted adult",["Reply with private details","Share the message with strangers","Arrange to meet the sender"],"A trusted adult can help respond safely."],
+          ["Why should a password be strong and private?","To help protect an account",["To make an account public","To let strangers sign in","To replace adult support"],"A private password helps prevent unauthorised access."]
+        ],
+        tasks:["COPPER: sort picture cards into private and safe-to-share information with adult support.","BRONZE: identify two private details and practise what to do if a message feels unsafe.","SILVER: explain why passwords and home addresses must be protected.","GOLD: create a simple three-step response plan for an unsafe online message. Include a trusted adult."]
+      }
+    };
+    var chosen = bank[subject];
+    if (!chosen) return null;
+    var questions = chosen.items.map(function(item, index) {
+      return {number:index+1,type:"Multiple choice",prompt:item[0],options:[item[1]].concat(item[2]),answer:item[1],correctOption:0,why:item[3]};
+    });
+    return {
+      title:"Day 2 — "+subject+" — Class 3 — "+band,
+      level:"Class 3",subject:subject,ability:band,day:2,topic:chosen.topic,
+      readingText:chosen.passage,
+      instructions:"Read or listen to the passage. Complete the four questions and the pathway task. You may respond by speaking, signing, pointing, using AAC, drawing or writing where suitable.",
+      tasks:[chosen.tasks[["support","developing","expected","extension"].indexOf(band)],"Complete the four questions. Show evidence, working or a practical demonstration where suitable.","Teacher: use the answer guide after the learner responds; record independent, supported, not yet demonstrated or not observed."],
+      questions:questions,
+      answerKey:questions.map(function(q){return {number:q.number,answer:q.answer,explanation:q.why};}),
+      responseLines:band==="support"?2:band==="developing"?4:band==="expected"?6:8,
+      teacherCheck:"Check the actual response and subject-specific evidence. Accept accessible response modes; keep the answer guide in teacher view.",
+      differentiationNote:"Copper, Bronze, Silver and Gold are flexible support/challenge pathways, not fixed learner labels.",
+      status:"PENDING_TEACHER_REVIEW",
+      contentCompleteness:"AUTHORED_SAMPLE",
+      uniqueDailyContentVerified:true,
+      releaseEligible:false,
+      sourceNote:"PACEDU_SUGGESTED_DRAFT. Original Class 3 Day 2 subject-specific sample; current Fiji Ministry syllabus, edition/page, subject applicability and exact achievement indicator are not yet verified. Map the official source and complete teacher review before learner release."
+    };
+  }
+
   function make(level, subject, day, ability) {
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===6) return makeClass3MathDay6(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===7) return makeClass3MathDay7(ability);
