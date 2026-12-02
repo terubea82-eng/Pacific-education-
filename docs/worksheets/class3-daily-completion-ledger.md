@@ -455,3 +455,15 @@ Each pathway file includes learner tasks/response spaces, teacher guidance and e
 16 separate learner worksheets (four pathways per day) were fetched back and passed structural checks for seven subject sections, teacher guide, suggested timing, review/source flags, release restriction and Harvard guidance. Draft only; exact Fiji Ministry source mapping, teacher review and QA remain outstanding.
 
 **Release:** NOT_FOR_RELEASE. No merge or production deployment performed.
+
+
+## Class 3 Days 73–76 production batch (2 December 2026)
+
+- Day 73: [Copper](class3-day-073-copper-pathway-draft.md) | [Bronze](class3-day-073-bronze-pathway-draft.md) | [Silver](class3-day-073-silver-pathway-draft.md) | [Gold](class3-day-073-gold-pathway-draft.md) — Energy around us: safe sources and uses.
+- Day 74: [Copper](class3-day-074-copper-pathway-draft.md) | [Bronze](class3-day-074-bronze-pathway-draft.md) | [Silver](class3-day-074-silver-pathway-draft.md) | [Gold](class3-day-074-gold-pathway-draft.md) — Community decisions and shared places.
+- Day 75: [Copper](class3-day-075-copper-pathway-draft.md) | [Bronze](class3-day-075-bronze-pathway-draft.md) | [Silver](class3-day-075-silver-pathway-draft.md) | [Gold](class3-day-075-gold-pathway-draft.md) — Food choices, labels and informed decisions.
+- Day 76: [Copper](class3-day-076-copper-pathway-draft.md) | [Bronze](class3-day-076-bronze-pathway-draft.md) | [Silver](class3-day-076-silver-pathway-draft.md) | [Gold](class3-day-076-gold-pathway-draft.md) — Weather evidence and community preparedness.
+
+16 separate pathway files were created and fetched back. Structural checks confirm all seven subject sections, teacher guide, suggested timing, review/source flags, release restriction, Harvard guidance and explicit Bloom progression. All remain **PENDING_TEACHER_REVIEW**, **SOURCE_VERIFIED=NO**, **USER_REVIEWED=NO**, and **NOT_FOR_RELEASE**. Structural verification is not curriculum-source verification or classroom approval. No merge or production deployment performed.
+
+**Release:** NOT_FOR_RELEASE. No merge or production deployment performed.
