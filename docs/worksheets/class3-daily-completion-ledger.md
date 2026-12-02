@@ -1420,3 +1420,13 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - All new Day 8 files include four separate ability pathways, learner details, suggested timing and teacher guidance. Drafts remain PENDING_TEACHER_REVIEW; curriculum sources and achievement indicators are not yet verified; release remains blocked.
 - Fiji Hindi requires fluent language review. Vosa Vakaviti remains held for fluent iTaukei/Vosa Vakaviti review; no Day 8 Vosa Vakaviti worksheet is counted.
 - Subject applicability at Class 3, official Fiji curriculum source/edition/page/indicator mapping, teacher approval, and subject-box/UI validation remain outstanding. This is a draft-production batch, not an approved or released pack.
+
+
+## Class 3 Day 9 bulk draft batch — 2026-12-03
+
+- Added four standalone pathway drafts for English, Mathematics, Elementary Science, Healthy Living, Social Studies, Physical Education, Arts and Crafts, Music, Digital Literacy / Technology and Fiji Hindi: 40 standalone files total.
+- Mathematics uses the established equal-group word-problem filenames; duplicate generic equal-groups drafts were removed. The four mathematics files were given explicit curriculum-source, teacher-review and release gates.
+- English develops story comprehension, sequencing, inference and evidence-based continuation. Mathematics develops equal groups, multiplication representations and word problems. Science explores shadows and changing light position with teacher-controlled torch safety. Healthy Living addresses clean food handling. Social Studies explores natural features and community care. PE develops stable balance with safe seated/standing alternatives. Arts and Crafts explores shapes, foreground/background and visual signs. Music develops repeated sound patterns and accessible sound maps. Digital Literacy uses fictional unknown-contact/meeting requests only. Fiji Hindi learner content is in Devanagari and covers shared places and inclusive access.
+- Re-fetched all 40 canonical standalone files. Learner metadata, suggested time, teacher guidance, source hold, PENDING_TEACHER_REVIEW and release hold were checked. Fiji Hindi metadata uses Devanagari labels and is reviewed separately from English-label templates.
+- Fiji Hindi still requires fluent language review. Vosa Vakaviti remains held for fluent iTaukei/Vosa Vakaviti review; no Day 9 Vosa Vakaviti worksheet is counted.
+- Official Fiji syllabus/edition/page/achievement-indicator mapping, Class 3 subject applicability, teacher approval, and subject-box/UI validation remain outstanding. Drafts are not approved or released to learners.
