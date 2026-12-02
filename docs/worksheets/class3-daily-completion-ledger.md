@@ -1206,3 +1206,13 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - Clarified that facilities and services differ by locality; acceptable local alternatives are recognised and the worksheets do not imply every community has every facility.
 - Re-fetched all four updated files. Required metadata and draft/release-hold markers are present in each.
 - Official Fiji syllabus/edition/page/achievement-indicator mapping, subject applicability, teacher review, approved answer guidance, and subject-box/UI validation remain outstanding. All four remain drafts and are not approved for learner release.
+
+
+## Class 3 Day 5 Physical Education quality revision — 2026-12-03
+
+- Audited and revised all four separate Physical Education pathway drafts (Copper, Bronze, Silver and Gold).
+- Added term/week/day/ability learner metadata and explicit safety guidance: teacher-supervised clear space, no jumping from heights, stop for pain/discomfort, and accessible non-jump alternatives.
+- Strengthened pathway progression: Copper recognises safe movement/stopping; Bronze practises or identifies a simple step-and-stop sequence; Silver compares controlled and uncontrolled movement from demonstrations/pictures without practising an unsafe landing; Gold designs an inclusive movement sequence with a spacing rule and adaptation.
+- Removed compulsory jumping and unsafe stiff-landing practice. Seated movement, step-and-stop, observation and picture/AAC responses are accepted where appropriate.
+- Re-fetched all four updated files. Required metadata and draft/release-hold markers are present in each.
+- Official Fiji syllabus/edition/page/achievement-indicator mapping, subject applicability, teacher review, approved safety guidance, and subject-box/UI validation remain outstanding. All four remain drafts and are not approved for learner release.
