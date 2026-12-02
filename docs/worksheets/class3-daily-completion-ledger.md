@@ -183,3 +183,11 @@ Class 3 Day 22: four separate Copper/Bronze/Silver/Gold pathway draft packs adde
 - Each pack includes learner instructions and response space, differentiated tasks, teacher-only expected evidence/marking guidance, accessibility options, suggested timing, safety/privacy controls, and Harvard author–date policy for any added research.
 - All files remain `PENDING_TEACHER_REVIEW`, `SOURCE_VERIFICATION_PENDING`, and `releaseEligible=false`; no official Fiji indicator/code is claimed. `USER_REVIEWED` remains distinct from `SOURCE_VERIFIED`.
 - Verification and release approval remain outstanding; no production release or merge is authorised.
+
+
+## Class 3 Day 24 batch — 2026-12-02
+- Added four separate pathway drafts: Copper, Bronze, Silver and Gold (`class3-day-024-all-subjects-*-pathway-draft.md`).
+- All seven subjects included: Science (pushes, pulls and movement), Social Studies (community skills and contributions), Healthy Living (feelings and helpful coping strategies), Physical Education (cooperative non-contact games), Arts and Crafts (purposeful design), Music (steady beat and tempo), Digital Literacy (labelled diagrams using shapes and text).
+- Each pack includes differentiated learner tasks, response space, teacher-only expected evidence and marking guidance, accessibility options, suggested timing, safety/privacy controls, and Harvard author–date policy for any added research.
+- Drafts remain `PENDING_TEACHER_REVIEW`, `SOURCE_VERIFICATION_PENDING`, and `releaseEligible=false`; no official Fiji indicator/code is claimed. `USER_REVIEWED` remains distinct from `SOURCE_VERIFIED`.
+- Official curriculum verification and release approval remain outstanding; no merge or production release authorised.
