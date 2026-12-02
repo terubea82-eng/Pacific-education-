@@ -1363,3 +1363,11 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - All scenarios are fictional. No actual accounts, devices, websites, links, messages or learner personal information are used or required.
 - Re-fetched all four exact files. Learner metadata, PACEDU_SUGGESTED_TIME, teacher-only suggested marking guidance, fictional-only safeguards, curriculum-source hold, PENDING_TEACHER_REVIEW and releaseEligible=false were verified.
 - Official Fiji syllabus/edition/page/achievement-indicator mapping, Class 3 subject applicability, teacher review, digital-safety review and subject-box/UI validation remain outstanding. These four files are draft-only and do not complete the Digital Literacy / Technology daily pack or authorize learner release.
+
+
+## Class 3 Fiji Hindi Day 6 standalone drafts — 2026-12-03
+
+- Created four separate Fiji Hindi pathway drafts for Copper, Bronze, Silver and Gold. Learner-facing worksheet content is written in Devanagari, with a plant-care context.
+- Pathway progression: Copper identifies a plant-care need; Bronze orders seed-planting steps; Silver sequences a short fictional growth example and uses a text clue; Gold plans plant care and reasons about avoiding excess watering.
+- Re-fetched all four exact files. Devanagari content, PACEDU_SUGGESTED_TIME, teacher-only suggested guidance, explicit language-review requirement, curriculum-source hold, PENDING_TEACHER_REVIEW and releaseEligible=false were verified.
+- A fluent Fiji Hindi reviewer must check idiom, spelling, grammar, register and Class 3 suitability before teacher approval. Official Fiji syllabus/edition/page/achievement-indicator mapping, subject applicability, answer guidance and subject-box/UI validation remain outstanding. These four files are draft-only and do not authorize learner release.
