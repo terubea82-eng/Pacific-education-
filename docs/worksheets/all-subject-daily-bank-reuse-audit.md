@@ -62,3 +62,11 @@ The following pull-request workflow runs completed successfully on this exact co
 - Pacific Education CodeQL Security Scan — run `46780773705`.
 
 These successful engineering checks establish that the current staged code passed those workflows. They do **not** resolve the content-completeness finding above, verify official curriculum alignment, establish school subject applicability, or approve learner-facing release. Keep the release decision blocked until those separate gates are satisfied.
+
+
+## Additional no-substitution safeguard — 2026-12-02
+
+A separate code-path review found that the generic daily generator used `packs[subject] || packs.English`. This could silently return English content for an unsupported subject identifier. The staging implementation now fails closed for subject IDs that have no content bank: it returns `status: NOT_FOUND`, empty question/answer arrays, `contentCompleteness: NOT_IMPLEMENTED`, and `releaseEligible: false`. It explicitly instructs the caller not to substitute another subject.
+
+Regression coverage checks unsupported subjects including Phonics, Agriculture, Home Economics, Computer Studies, Urdu, Rotuman and an unknown identifier. This is a routing/content-integrity safeguard only; it does not create the missing subject banks or complete the daily worksheet programme. Latest CI must validate the change before merge or release.
+
