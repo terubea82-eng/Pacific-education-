@@ -458,3 +458,13 @@ The user confirmed **Reviewed** for Days 73–76. All 16 pathway files now recor
 - Four separate pathway files per day: Copper, Bronze, Silver and Gold (16 files), each covering Science, Social Studies, Healthy Living, PE, Arts and Crafts, Music and Digital Literacy.
 - All 16 files fetched back after creation; all 15 required structural/control checks passed for every file.
 - All remain USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE. Official Fiji curriculum source mapping remains outstanding.
+
+
+## Class 3 daily pack — Days 105–108
+- Day 105: Water cycles, rainfall and responsible water use.
+- Day 106: Living things, adaptations and habitat protection.
+- Day 107: Local leadership, cooperation and community decisions.
+- Day 108: Energy use, conservation and safe everyday technology.
+- Four separate pathway files per day: Copper, Bronze, Silver and Gold (16 files), each covering Science, Social Studies, Healthy Living, PE, Arts and Crafts, Music and Digital Literacy.
+- All 16 files fetched back after creation; all 15 required structural/control checks passed for every file.
+- All remain USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE. Official Fiji curriculum source mapping remains outstanding.
