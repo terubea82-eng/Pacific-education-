@@ -8,7 +8,7 @@
     return String(value || "").trim().toLowerCase().replace(/\s+/g, " ");
   }
   function yearKey(value) {
-    var match = String(value == null ? "" : value).match(/\b(\d{4}|n\.d\.)\b/i);
+    var match = String(value == null ? "" : value).match(/\\b(\\d{4})\\b|\\bn\\.d\\.(?=$|\\s|[,;])/i);
     return match ? match[1].toLowerCase() : "";
   }
   function validate(record) {
