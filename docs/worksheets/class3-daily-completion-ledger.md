@@ -1440,3 +1440,13 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - Re-fetched all 8 files after creation. Checks passed for learner/class/subject/term/week/day/date/ability metadata, PACEDU_SUGGESTED_TIME, teacher-only marking guidance, explicit curriculum-source hold, PENDING_TEACHER_REVIEW, and releaseEligible=false.
 - These are draft files only. Fiji Ministry source/edition/indicator mapping and teacher review are not yet verified; subject applicability and subject-box/UI validation remain separate release gates.
 - Day 10 coverage is partial: other candidate subjects have not yet been added for this day. Vosa Vakaviti remains held for fluent iTaukei-language review; Fiji Hindi remains subject to fluent Fiji Hindi review.
+
+
+## Class 3 Day 10 additional bulk draft batch — 2026-12-03
+
+- Added 8 standalone drafts: Elementary Science × Copper/Bronze/Silver/Gold and Healthy Living × Copper/Bronze/Silver/Gold.
+- Elementary Science focus: observe how an object's position relates to its shadow, progressing from picture identification to a teacher-supervised fair-observation plan. Torch and sunlight safety controls are included.
+- Healthy Living focus: habits that help keep drinking water clean, progressing from picture selection to a safe school routine. Learners are not asked to taste unknown water, handle contaminated water or use chemicals.
+- Re-fetched all 8 files. Checks passed for learner metadata, PACEDU_SUGGESTED_TIME, teacher-only guidance, safety/access guidance, curriculum-source hold, PENDING_TEACHER_REVIEW and releaseEligible=false.
+- Day 10 cumulative standalone drafts now recorded: 16 across four candidate subjects (English, Mathematics, Elementary Science and Healthy Living). This is a partial day set, not a complete Class 3 daily pack or confirmed official subject list.
+- Fiji Ministry source/edition/indicator mapping, subject applicability, teacher approval and subject-box/UI validation remain outstanding release gates. Vosa Vakaviti remains held for fluent review; Fiji Hindi remains subject to fluent review.
