@@ -468,3 +468,15 @@ The user confirmed **Reviewed** for Days 73–76. All 16 pathway files now recor
 - Four separate pathway files per day: Copper, Bronze, Silver and Gold (16 files), each covering Science, Social Studies, Healthy Living, PE, Arts and Crafts, Music and Digital Literacy.
 - All 16 files fetched back after creation; all 15 required structural/control checks passed for every file.
 - All remain USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE. Official Fiji curriculum source mapping remains outstanding.
+
+
+## Class 3 daily pack — Days 109–112
+- Day 109: Shared resources, fair use and community stewardship.
+- Day 110: Local weather evidence and safe community preparation.
+- Day 111: Living things, habitats and respectful observation.
+- Day 112: Local foods, balanced meals and safe food handling.
+- Four separate pathway files per day: Copper, Bronze, Silver and Gold (16 files), each covering Science, Social Studies, Healthy Living, PE, Arts and Crafts, Music and Digital Literacy.
+- All 16 files were fetched back from the staging branch. All 15 required structural/control checks passed for every file, including the seven subject headings, teacher guide, suggested timing, Harvard guidance, Bloom progression and review/source/release flags.
+- Indicator-alignment improvement: added subject-level indicator notes. The located secondary Fiji curriculum crosswalk lists Year 3 Social Studies SS 3.3.2.1 (shared home/school resources), Healthy Living H 3.4.2.1 (local foods/healthy growth) and H 3.4.2.2 (safe food handling). These are provisional crosswalk leads only, not primary-source verification. The crosswalk did not expose a Year 3 Elementary Science indicator, and exact Year 3 PE, Arts and Crafts, Music and Digital Literacy indicators were not verified.
+- Official Fiji Ministry syllabi/textbook pages still need direct verification. Therefore all 16 remain USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE. Do not release or change source flags on the basis of structural checks or the secondary crosswalk.
+- Harvard-style reference entries and research-attribution guidance are included in each teacher guide. The Ministry free-resources policy is cited as evidence that Year 3 subject resources exist, not as an indicator syllabus.
