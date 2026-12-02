@@ -49,7 +49,7 @@ One thing I would like to learn: ____________________________________
 ## Teacher-only marking guide — do not show with learner copy
 Use diagnostic notes, not a pass/fail grade. Record evidence for each task: **0 = not yet observed; 1 = emerging / prompted; 2 = demonstrated independently**. Accept oral, visual, practical or AAC evidence where appropriate. Note misconceptions and any access support used. Do not use this short check alone to assign a permanent ability group.
 
-Suggested evidence: Task 1: look for a relevant response to the stated prompt; Task 2: look for a relevant response to the stated prompt; Task 3: look for a relevant response to the stated prompt.
+Suggested evidence: Task 1: orders wet, soap, rub, rinse and dry in a sensible handwashing sequence. Task 2: selects fresh pawpaw and clean water as healthy snack/drink choices and gives a simple reason. Task 3: names two relevant road or playground safety rules.
 
 ## Source and review controls
 - Curriculum alignment: **PACEDU_SUGGESTED** focus only; exact current Fiji Ministry syllabus/outcome/indicator and page reference not yet verified.
