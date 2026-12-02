@@ -1,39 +1,40 @@
 # Class 3 Social Studies — Day 005 — Silver
 
-**Topic:** Community places and how people use them  
+**Topic:** Community places and the services they provide  
 **Status:** PACEDU_SUGGESTED_DRAFT · PENDING_TEACHER_REVIEW · NOT FOR LEARNER RELEASE  
-**Curriculum mapping:** Fiji syllabus/edition/page and achievement indicator: NOT VERIFIED; record exact source before approval.  
+**Curriculum mapping:** Fiji syllabus/edition/page and achievement indicator: NOT VERIFIED.  
 **Suggested time:** 20 minutes total (PACEDU_SUGGESTED_TIME; teacher may adjust).  
-**Learner:** __________________  **Class:** 3  **Date:** __________
+**Learner:** __________________  **Class:** 3  **Subject:** Social Studies  **Term:** ____  **Week:** ____  **Day:** 5  **Date:** ____  **Ability:** Silver
 
 ## Learning intention
-Explore community places and how people use them and show understanding through a supported task.
+Explain how community places help people and identify a safe, respectful way to use them.
 
 ## Instructions
-1. Listen to or read the prompt. Ask for it to be repeated or presented in an accessible format.
-2. Complete the task below. You may respond in writing, orally with a scribe, by practical demonstration, picture/object choice, or AAC.
-3. Try the exit check. Your teacher will review your work.
+Read or listen to each situation. You may write, draw, speak with a scribe, or use picture/AAC choices.
 
 ## Explore
-Read the situations: a person is ill; a child needs a book; a family needs to post a letter; people need clean water.
+People use different community places to meet needs:
+- A person who is unwell may seek help at a clinic or health centre.
+- A child may borrow a book from a library or school reading area.
+- A family may send a letter at a post office or other available postal service.
+- People collect drinking water from a safe, approved water source.
 
 ## Your Silver task
-Explain how two community places help people and one way to use each safely.
+Choose two examples above. For each, complete:
 
-**Response space / evidence:**
-
-________________________________________________________________
-
-________________________________________________________________
+| Community place/service | How it helps people | One safe or respectful action |
+|---|---|---|
+| __________________ | __________________ | __________________ |
+| __________________ | __________________ | __________________ |
 
 ## Exit check
-Show or tell one thing you learned today and one safe/helpful action connected to the topic.
+Why should people look after places and services shared by the community?
 
 ## Teacher guide — not learner-facing
-**Expected evidence / marking guidance:** Illness—clinic; book—library; letter—post office; clean water—safe water point. Answers to improvement task vary; accept feasible, reasoned ideas.
+**Expected evidence / marking guidance:** Accept two accurate pairings and relevant actions, e.g. clinic/health centre—seek help when unwell; library/reading area—return borrowed books; postal service—address and handle letters carefully; safe water source—use clean containers and follow local guidance. Accept local service names and alternatives. Do not imply that every village has all listed facilities.
 
-Mark each: (1) task attempted; (2) subject understanding shown; (3) safe/access-appropriate method used. Record brief evidence, not just a score. Adapt materials and response mode without changing the learning goal. This draft is not an official Fiji curriculum indicator and has not been teacher-reviewed.
+Assess: (1) two suitable place/service-needs links; (2) explains their value; (3) gives safe/respectful action. This is suggested guidance, not an official indicator or approved answer key.
 
-**Source record:** Official Fiji curriculum source, edition, page and indicator: PENDING VERIFICATION. This lesson does not require external research; if a teacher or learner adds researched facts, apply Harvard author–date referencing in the teacher guide and learner example. Never invent bibliographic details.
+**Source record:** Official Fiji curriculum source, edition, page and indicator: PENDING VERIFICATION. Do not invent source details. Harvard author–date referencing is required only if research-derived content is later added.
 
 **Release gate:** source verified; applicability confirmed; teacher review recorded; answer guidance checked; subject-box route and learner/teacher display tested. Until then: releaseEligible=false.
