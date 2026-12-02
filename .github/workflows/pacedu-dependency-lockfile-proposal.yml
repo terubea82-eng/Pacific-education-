@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: pacedu-dependency-lockfile-proposal
@@ -39,6 +39,20 @@ jobs:
         run: npm ls websocket-driver --all
       - name: Run high-severity dependency audit
         run: npm audit --audit-level=high
+      - name: Commit npm-generated lockfile to this staging branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/pacedu/class3-daily-worksheet-completion-ledger-20261202"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          if git diff --cached --quiet; then
+            echo "Generated lockfile is already current."
+          else
+            git commit -m "Regenerate lockfile with patched websocket-driver"
+            git push origin HEAD:refs/heads/pacedu/class3-daily-worksheet-completion-ledger-20261202
+          fi
       - name: Upload generated candidate files for review
         if: always()
         uses: actions/upload-artifact@v4
