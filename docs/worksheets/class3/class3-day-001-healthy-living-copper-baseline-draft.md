@@ -16,7 +16,30 @@ This is a brief starting-point check, not a graded examination. It helps the tea
 Listen to or read each task. You may write, draw, point, use real objects, dictate to an approved adult, or use an approved communication method. Try each task. It is acceptable to say “I am not sure”.
 
 ## Baseline tasks
-### 1. Show or write when you should wash your hands: before eating, after using the toilet, after playing.\n\nResponse / drawing space:\n\n__________________________________________________\n\n__________________________________________________\n\n### 2. Draw or name one healthy food and one safe drinking choice.\n\nResponse / drawing space:\n\n__________________________________________________\n\n__________________________________________________\n\n### 3. If you feel unsafe, who is one trusted adult you can tell?\n\nResponse / drawing space:\n\n__________________________________________________\n\n__________________________________________________\n
+### 1. Show or write when you should wash your hands: before eating, after using the toilet, after playing.
+
+Response / drawing space:
+
+__________________________________________________
+
+__________________________________________________
+
+### 2. Draw or name one healthy food and one safe drinking choice.
+
+Response / drawing space:
+
+__________________________________________________
+
+__________________________________________________
+
+### 3. If you feel unsafe, who is one trusted adult you can tell?
+
+Response / drawing space:
+
+__________________________________________________
+
+__________________________________________________
+
 
 ## Quick reflection
 One thing I already know: __________________________________________
