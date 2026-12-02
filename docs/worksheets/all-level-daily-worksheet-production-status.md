@@ -501,3 +501,13 @@ The user confirmed **Reviewed** for Days 73–76. All 16 pathway files now recor
 - Status for all 12: `USER_REVIEWED=NO`; `SOURCE_VERIFIED=NO`; `PENDING_TEACHER_REVIEW`; `NOT_FOR_RELEASE`.
 - Class 2 subject applicability and exact current Fiji Ministry syllabus indicators/pages are still pending. These are candidate prototype subjects only; do not mark the class/subject baseline requirement complete until applicability and official source mapping are verified.
 - This batch does not complete Class 2 or the all-level programme.
+
+
+## Class 2 Day 2 daily draft batch — 2026-12-02
+
+**Authored and fetched back:** 12 distinct draft files for prototype candidate subjects English, Mathematics and Science, each with Copper, Bronze, Silver and Gold pathways.
+
+- Paths: `docs/worksheets/class2/class2-day-002-{english|mathematics|science}-{copper|bronze|silver|gold}-draft.md`.
+- Files contain daily learner tasks, response/working space, teacher-only marking guidance, access notes and suggested time.
+- All 12 remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `NOT_FOR_RELEASE`.
+- Subject applicability and exact current Fiji Ministry syllabus indicators/pages remain unverified. These are not a completed or release-approved Class 2 daily sequence.
