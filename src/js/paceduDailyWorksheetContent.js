@@ -770,10 +770,120 @@
     };
   }
 
+
+  function makeClass3SubjectDay3(subject, ability) {
+    var band = ["support","developing","expected","extension"].indexOf(ability) >= 0 ? ability : "developing";
+    var bank = {
+      "Science": {
+        topic:"Materials: observe and compare properties",
+        passage:"A class examines a wooden spoon, a metal spoon and a plastic spoon. Learners observe whether each object is hard or soft, smooth or rough, and whether it bends easily. They record observations before deciding which material suits a task.",
+        items:[
+          ["Which property describes how easily an object changes shape when pushed?","Flexibility",["Colour","Length","Smell"],"Flexibility describes how easily a material bends or changes shape."],
+          ["Which tool is useful for recording observations?","A labelled table",["A guess made later","An unrelated story","An empty container"],"A labelled table helps organise observations."],
+          ["Why should learners observe before choosing a material?","To use evidence about its properties",["To choose only by its name","To avoid comparing objects","To make every object identical"],"Material choice should be based on relevant observed properties."],
+          ["A spoon must safely hold hot soup. What should be considered?","Whether the material is suitable for heat and safe to hold",["Only whether it is brightly coloured","Whether it is the heaviest object","Whether it makes a loud sound"],"Heat suitability and safe handling matter when selecting a spoon."]
+        ],
+        tasks:["COPPER: touch or view safe material samples and match hard/soft or smooth/rough labels.","BRONZE: record two properties for each of two safe objects.","SILVER: compare three materials and recommend one for a stated use with evidence.","GOLD: design a fair comparison of two materials for one purpose. Identify the property, method and safety precautions."]
+      },
+      "Social Studies": {
+        topic:"Maps, symbols and directions",
+        passage:"A simple map shows places from above. A title tells what the map represents. Symbols stand for features such as a school, road or river. A key explains the symbols. Direction words such as north, south, east and west help people describe locations.",
+        items:[
+          ["What does a map key explain?","The meaning of map symbols",["The map's price","The weather tomorrow","The names of map makers only"],"A key explains what each symbol represents."],
+          ["What view does a simple map usually show?","A view from above",["A view from underground","A close-up of one person's face","A view inside a closed box"],"Maps commonly represent places as seen from above."],
+          ["Which direction is opposite east?","West",["North","South","Up"],"West is opposite east."],
+          ["Why should a map include a title?","So readers know what area or topic it shows",["To hide the map's purpose","To replace every symbol","To show the paper's weight"],"A title identifies the map's subject or area."]
+        ],
+        tasks:["COPPER: match three familiar place pictures to symbols on a simple map.","BRONZE: use a map key to identify a school, road and river symbol.","SILVER: describe a route between two places using direction words.","GOLD: draw a simple map of a familiar safe area, add a title and key, and explain one route."]
+      },
+      "Healthy Living": {
+        topic:"Food groups and a balanced meal",
+        passage:"Different foods provide different nutrients. A varied meal can include vegetables and fruit, staple foods such as root crops or rice, and protein foods such as beans, eggs or fish. Safe drinking water is important. Food choices should respect health needs, availability and culture.",
+        items:[
+          ["Which food is an example of a protein source?","Beans",["Sugar only","Cooking salt","Water"],"Beans provide protein."],
+          ["Why include different kinds of food?","Different foods provide different nutrients",["Every food has exactly the same nutrients","Variety removes the need for water","Only one food group is needed"],"A varied diet helps provide a range of nutrients."],
+          ["Which drink is important for hydration?","Safe drinking water",["Paint","Sea water without treatment","Cooking oil"],"Safe drinking water supports hydration."],
+          ["What is a sensible way to plan a meal?","Include a variety of available foods and consider health needs",["Choose only one food every day","Ignore allergies and health needs","Avoid all vegetables and fruit"],"Balanced planning considers variety, availability and individual needs."]
+        ],
+        tasks:["COPPER: sort food pictures into fruit/vegetables, staple foods and protein foods.","BRONZE: make a simple meal picture using at least three food groups.","SILVER: explain how the foods in a meal provide variety.","GOLD: plan a balanced meal using locally available foods; justify choices and note any health or cultural needs."]
+      },
+      "Physical Education": {
+        topic:"Locomotor movement and changing direction safely",
+        passage:"Locomotor movements carry the body from one place to another. Walking, jogging, hopping and skipping are examples. Learners practise in a clear space, look ahead, control their speed and keep a safe distance from others.",
+        items:[
+          ["Which is a locomotor movement?","Hopping",["Standing still","Sitting quietly","Holding a pencil"],"Hopping moves the body from place to place."],
+          ["What should learners check before moving?","That the activity area is clear",["That the path is blocked","That the floor is wet","That people are standing in the route"],"A clear area reduces the risk of collision or falls."],
+          ["What helps a learner change direction safely?","Slow down and look where they are going",["Close their eyes","Push another learner","Turn suddenly into a crowded space"],"Controlled speed and looking ahead support safe movement."],
+          ["Why keep a safe distance?","To reduce collisions and allow movement",["To stop everyone participating","To make the space unsafe","To prevent listening to instructions"],"Personal space helps prevent collisions."]
+        ],
+        tasks:["COPPER: practise walking between markers with support and stop at a signal.","BRONZE: show two locomotor movements while keeping safe space.","SILVER: combine three movements and change direction on a signal under control.","GOLD: create a short movement pathway with safe changes of direction; explain adaptations for different mobility needs."]
+      },
+      "Arts and Crafts": {
+        topic:"Texture: observe, describe and create",
+        passage:"Texture describes how a surface feels or appears to feel. A leaf may feel smooth or slightly rough. Sandpaper feels rough. A drawing can suggest texture through repeated lines, dots or shading. Artists should use safe materials and ask before handling objects that belong to others.",
+        items:[
+          ["What does texture describe?","How a surface feels or appears to feel",["How heavy a sound is","How far a place is","How quickly a person runs"],"Texture relates to the surface quality."],
+          ["Which mark-making method can suggest a rough surface?","Repeated short lines or dots",["A blank page only","One unrelated number","A spoken greeting"],"Repeated marks can create the appearance of roughness."],
+          ["What should learners do before handling someone else's object?","Ask permission",["Take it without asking","Hide it","Damage it to test the surface"],"Respectful making includes permission and care."],
+          ["How can a learner compare two textures safely?","Observe or touch safe samples and describe the difference",["Taste the samples","Touch unknown chemicals","Use sharp tools without guidance"],"Safe observation and description support comparison."]
+        ],
+        tasks:["COPPER: explore teacher-approved safe texture cards; match smooth and rough.","BRONZE: make a rubbing or drawing that shows two different textures.","SILVER: label and compare textures using clear descriptive words.","GOLD: create an artwork showing at least three textures and explain the techniques used."]
+      },
+      "Music": {
+        topic:"Pitch: high and low sounds",
+        passage:"Pitch describes how high or low a sound is. A short musical pattern may move from a low sound to a high sound and back again. Learners can listen, hum comfortably, use an instrument or show pitch direction with hand movements. No one should force their voice or play sounds at unsafe volume.",
+        items:[
+          ["What does pitch describe?","How high or low a sound is",["How long a story is","How bright a colour is","How heavy an object is"],"Pitch describes highness or lowness of sound."],
+          ["Which pair shows a pitch contrast?","A low note and a high note",["Two different colours","A long road and a short road","A heavy bag and a light bag"],"Low and high notes contrast in pitch."],
+          ["How can a learner show pitch direction without singing?","Move a hand up for higher and down for lower",["Close the book","Turn away from the group","Run around the room"],"Hand movement can represent rising and falling pitch."],
+          ["What is a safe sound-making rule?","Use comfortable volume and do not force the voice",["Shout close to someone's ear","Play as loudly as possible","Continue if someone signals discomfort"],"Comfortable volume protects hearing and voices."]
+        ],
+        tasks:["COPPER: listen to or feel safe high/low sound examples and point or move a hand up/down.","BRONZE: copy a two-sound high/low pattern using voice, instrument or gesture.","SILVER: create a four-sound pattern that rises and falls; show its pitch shape.","GOLD: compose and lead a short pitch pattern, then explain how another learner can represent it accessibly."]
+      },
+      "Digital Literacy": {
+        topic:"Digital devices: input, processing and output",
+        passage:"A digital device receives input, processes information and provides output. A keyboard or touchscreen can be used to enter information. The device processes the input using instructions. The screen or speaker can provide output. Different people may use different input and output methods.",
+        items:[
+          ["Which is an example of input?","Typing on a keyboard",["Reading a screen","Hearing a speaker","Looking at a printed page"],"Typing enters information into a device."],
+          ["What does processing mean in this simple model?","The device works with input using instructions",["The screen is cleaned","The device is switched off forever","A person walks away"],"Processing is the device working with information."],
+          ["Which is an output?","Sound from a speaker",["A key being pressed","A finger touching the screen","A button being clicked"],"A speaker provides output."],
+          ["Why might a touchscreen or voice input help different users?","It provides another way to enter information",["It removes the need for safe use","It guarantees every task is correct","It shares private details automatically"],"Alternative input methods can improve access for different users."]
+        ],
+        tasks:["COPPER: identify a safe input method and an output method on a familiar device or picture.","BRONZE: sort examples into input, processing or output.","SILVER: describe how information moves through a simple device task.","GOLD: diagram an accessible input-process-output sequence for a learning activity and explain one alternative access method."]
+      }
+    };
+    var chosen = bank[subject];
+    if (!chosen) return null;
+    var questions = chosen.items.map(function(item, index) {
+      return {number:index+1,type:"Multiple choice",prompt:item[0],options:[item[1]].concat(item[2]),answer:item[1],correctOption:0,why:item[3]};
+    });
+    return {
+      title:"Day 3 — "+subject+" — Class 3 — "+band,
+      level:"Class 3",subject:subject,ability:band,day:3,topic:chosen.topic,
+      readingText:chosen.passage,
+      instructions:"Read or listen to the passage. Complete the four questions and the pathway task. You may respond by speaking, signing, pointing, using AAC, drawing or writing where suitable.",
+      tasks:[chosen.tasks[["support","developing","expected","extension"].indexOf(band)],"Complete the four questions. Show evidence, working or a practical demonstration where suitable.","Teacher: use the answer guide after the learner responds; record independent, supported, not yet demonstrated or not observed."],
+      questions:questions,
+      answerKey:questions.map(function(q){return {number:q.number,answer:q.answer,explanation:q.why};}),
+      responseLines:band==="support"?2:band==="developing"?4:band==="expected"?6:8,
+      teacherCheck:"Check the actual response and subject-specific evidence. Accept accessible response modes; keep the answer guide in teacher view.",
+      differentiationNote:"Copper, Bronze, Silver and Gold are flexible support/challenge pathways, not fixed learner labels.",
+      status:"PENDING_TEACHER_REVIEW",
+      contentCompleteness:"AUTHORED_SAMPLE",
+      uniqueDailyContentVerified:true,
+      releaseEligible:false,
+      sourceNote:"PACEDU_SUGGESTED_DRAFT. Original Class 3 Day 3 subject-specific sample; current Fiji Ministry syllabus, edition/page, subject applicability and exact achievement indicator are not yet verified. Map the official source and complete teacher review before learner release."
+    };
+  }
+
   function make(level, subject, day, ability) {
     if (level === "Class 3" && Number(day) === 2 && subject !== "Mathematics") {
       var class3SubjectDraft = makeClass3SubjectDay2(subject, ability);
       if (class3SubjectDraft) return class3SubjectDraft;
+    }
+    if (level === "Class 3" && Number(day) === 3 && subject !== "Mathematics") {
+      var class3SubjectDay3 = makeClass3SubjectDay3(subject, ability);
+      if (class3SubjectDay3) return class3SubjectDay3;
     }
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===6) return makeClass3MathDay6(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===7) return makeClass3MathDay7(ability);
