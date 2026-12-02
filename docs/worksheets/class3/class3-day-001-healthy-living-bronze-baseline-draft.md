@@ -16,7 +16,30 @@ This is a brief starting-point check, not a graded examination. It helps the tea
 Listen to or read each task. You may write, draw, point, use real objects, dictate to an approved adult, or use an approved communication method. Try each task. It is acceptable to say “I am not sure”.
 
 ## Baseline tasks
-### 1. Put these in a healthy order: wet hands, use soap, rub, rinse, dry. Number them.\n\nResponse / drawing space:\n\n__________________________________________________\n\n__________________________________________________\n\n### 2. Choose a healthy snack from: fresh pawpaw, sweets, clean water, fizzy drink. Explain one choice.\n\nResponse / drawing space:\n\n__________________________________________________\n\n__________________________________________________\n\n### 3. Name two road or playground safety rules.\n\nResponse / drawing space:\n\n__________________________________________________\n\n__________________________________________________\n
+### 1. Put these in a healthy order: wet hands, use soap, rub, rinse, dry. Number them.
+
+Response / drawing space:
+
+__________________________________________________
+
+__________________________________________________
+
+### 2. Choose a healthy snack from: fresh pawpaw, sweets, clean water, fizzy drink. Explain one choice.
+
+Response / drawing space:
+
+__________________________________________________
+
+__________________________________________________
+
+### 3. Name two road or playground safety rules.
+
+Response / drawing space:
+
+__________________________________________________
+
+__________________________________________________
+
 
 ## Quick reflection
 One thing I already know: __________________________________________
