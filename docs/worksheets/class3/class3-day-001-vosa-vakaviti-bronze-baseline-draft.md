@@ -11,7 +11,29 @@ Na cakacaka lekaleka oqo e vukea na qasenivuli me kila na ka sa kila rawa na gon
 Wilika se vakarogoca na taro. E rawa ni volavola, droinitaka, tukuna, dusia, se vakayagataka na sala ni veitaratara sa vakadonuya na qasenivuli.
 
 ## Cakacaka
-### 1. Vakacuruma na vosa dodonu: “E tiko na ivola ___ dela ni teveli.”\n\nVanua ni isau se droini:\n\n__________________________________________________\n\n__________________________________________________\n\n### 2. Vola e rua na vosa e vakamacalataka na vanua.\n\nVanua ni isau se droini:\n\n__________________________________________________\n\n__________________________________________________\n\n### 3. Droinitaka e dua na rumu. Vola na vanua e tu kina e rua na iyaya.\n\nVanua ni isau se droini:\n\n__________________________________________________\n\n__________________________________________________
+### 1. Vakacuruma na vosa dodonu: “E tiko na ivola ___ dela ni teveli.”
+
+Vanua ni isau se droini:
+
+__________________________________________________
+
+__________________________________________________
+
+### 2. Vola e rua na vosa e vakamacalataka na vanua.
+
+Vanua ni isau se droini:
+
+__________________________________________________
+
+__________________________________________________
+
+### 3. Droinitaka e dua na rumu. Vola na vanua e tu kina e rua na iyaya.
+
+Vanua ni isau se droini:
+
+__________________________________________________
+
+__________________________________________________
 
 ## Vakasama ni gonevuli
 Na ka au sa kila rawa: __________________________________________
