@@ -682,3 +682,14 @@ All 12 remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`
 - User review: NOT COMPLETED. All files remain drafts and are not approved for learner release.
 - Research/reference note: no external research used; Harvard references are not fabricated. Add author-date references if research is added in a later revision.
 - Merge/release: NOT AUTHORIZED. Keep PR #406 open and unmerged pending all worksheet completion, source verification, teacher/user review and QA gates.
+
+
+## Class 2 Day 26 review and Day 27 production — 2026-12-03
+- User issued: “Reviewed n continue” for the preceding Class 2 Day 26 batch. Updated all 12 Day 26 worksheet files to `USER_REVIEWED: YES`; the change records the user's review instruction, not a separate subject-by-subject quality certification.
+- Day 26 remains `SOURCE_VERIFIED: NO`, `PENDING_TEACHER_REVIEW` and `NOT_FOR_RELEASE` until official curriculum/source verification and teacher approval are completed.
+- Created 12 separate Class 2 Day 27 drafts: English, Mathematics and Science × Copper, Bronze, Silver and Gold.
+- Day 27 topics: factual information reports and organising facts; tens/ones place value, partitioning, comparing and ordering two-digit numbers; plant parts and their functions.
+- Fetch-back check: all 12 Day 27 files present; required learner details, activity tasks, `PACEDU_SUGGESTED_TIME`, teacher-only marking guide, release gates, and pending review/source markers confirmed.
+- Day 27 status: `USER_REVIEWED: NO`, `SOURCE_VERIFIED: NO`, `PENDING_TEACHER_REVIEW`, `NOT_FOR_RELEASE`. Curriculum topics are labelled PacEdu-suggested; official Fiji Ministry indicator alignment has not been checked.
+- No external research was used; Harvard references have not been invented. If research is introduced later, add Harvard author-date references to teacher guidance and learner examples.
+- Merge/release: NOT AUTHORIZED. Keep PR #406 open and unmerged pending remaining worksheet completion, primary-source verification, review and QA gates.
