@@ -678,3 +678,13 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - 12 separate worksheet files created and fetched back; structural control markers passed.
 - USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE.
 - Exact Ministry Class 2 source/outcome/indicator/page and subject applicability remain pending. No official code claimed. No merge or release.
+
+
+## Class 2 Day 10 daily draft batch — 2026-12-02
+
+- English: Copper, Bronze, Silver and Gold — clear-message reading/writing.
+- Mathematics: Copper, Bronze, Silver and Gold — addition and subtraction story problems.
+- Science: Copper, Bronze, Silver and Gold — material properties and choosing materials for a purpose.
+- 12 separate Day 10 files were fetched back from the staging branch. Required review/source/release markers and teacher marking-guide presence passed structural checks.
+- USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE.
+- Exact Fiji Ministry Class 2 source/outcome/indicator/page and subject applicability remain pending. No official code claimed. No merge or release.
