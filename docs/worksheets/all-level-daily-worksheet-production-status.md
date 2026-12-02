@@ -202,3 +202,12 @@ Class 3 Day 22: four separate Copper/Bronze/Silver/Gold pathway draft packs adde
 - Day 30 topics: conductors/insulators (teacher-only sealed low-voltage demonstration); local maps and symbols; pedestrian safety; soft-ball catching; repeated printmaking patterns; timbre/sound sources; accessible response methods and privacy.
 - Day 30 status: **PENDING_TEACHER_REVIEW**; **SOURCE_VERIFIED=NO**; QA not run/passed; subject-box routing not verified; **NOT_FOR_RELEASE**.
 - Class 3 production remains partial. Other levels/subjects and Day 1 baselines remain incomplete; no whole-programme completion claim.
+
+
+## Class 3 Day 30–31 update — 2026-12-02
+
+- Day 30 (Copper, Bronze, Silver, Gold): user response recorded as **USER_REVIEWED**. This does not constitute official source verification, teacher moderation, QA, or release approval.
+- Day 31: four separate all-subject pathway drafts created. Each includes seven subject tasks (Science, Social Studies, Healthy Living, PE, Arts and Crafts, Music, Digital Literacy), differentiated learner work, response spaces, teacher-only expected evidence and marking guidance, accessibility and safety notes, suggested timing, Harvard author–date policy for any added research, and explicit release controls.
+- Day 31 topics: observing ice melting (no heating); fair participation in class meetings; safe response to minor playground incidents; movement pathways; paper weaving; call-and-response rhythm; accessible digital page titles and headings.
+- Day 31 status: **PENDING_TEACHER_REVIEW**; **SOURCE_VERIFIED=NO**; QA not run/passed; subject-box routing not verified; **NOT_FOR_RELEASE**.
+- Class 3 production remains partial. Other levels/subjects and Day 1 baselines remain incomplete; no whole-programme completion claim.
