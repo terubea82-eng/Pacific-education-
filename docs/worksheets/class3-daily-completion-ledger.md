@@ -85,3 +85,12 @@ This list is a **project prototype inventory**, not an official Fiji subject lis
 ## All-subject daily bank audit — 2026-12-02
 
 A code-level audit found that the generic non-Mathematics daily content path cycles a small set of subject examples by modulo index. A changing daily lesson wrapper does not make repeated passages and questions unique daily worksheets. See [All-Subject Daily Bank Reuse Audit](all-subject-daily-bank-reuse-audit.md). The 114-day unique-content requirement, Day 1 diagnostic wiring, source verification, teacher review and subject-box route validation remain open. No live release is approved.
+
+
+## Coordinated all-subject production update — 2026-12-02
+
+- Added distinct Class 3 Day 2 subject-specific sample worksheets to the runtime content API for Science, Social Studies, Healthy Living, Physical Education, Arts and Crafts, Music, and Digital Literacy.
+- Each subject has a unique passage/topic, four subject-specific multiple-choice questions with explanations, differentiated Copper/Bronze/Silver/Gold tasks, answer guidance, accessible response options, and explicit PENDING_TEACHER_REVIEW / releaseEligible: false status.
+- Added regression coverage for all seven subjects across all four ability pathways.
+- English remains on its separate scheduled-content path and is not counted in this seven-subject batch. Mathematics remains separately curated. iTaukei Language and Hindi have not been expanded in this batch because language-specific drafts require appropriate Vosa Vakaviti / Fiji Hindi review rather than English substitution.
+- This is a Class 3 Day 2 sample batch only, not completion of the 115-day banks. Official Fiji Ministry source mapping, class/subject applicability, teacher review, browser/subject-box route validation and CI results remain outstanding.
