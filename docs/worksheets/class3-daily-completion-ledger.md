@@ -1261,3 +1261,12 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - Added/retained full learner metadata, suggested-time labels, accessible response options, teacher-only guidance, and explicit release holds.
 - Re-fetched all four exact files. Metadata, PACEDU_SUGGESTED_TIME, teacher guide, PENDING_TEACHER_REVIEW and releaseEligible=false were verified.
 - Official Fiji source/edition/page/achievement-indicator mapping, taught-sequence confirmation, subject applicability, teacher review and subject-box/UI validation remain outstanding. Copper's two-digit prerequisite bridge must not be interpreted as confirmation of the official Class 3 scope or as a substitute for teacher readiness judgement.
+
+
+## Class 3 Day 5 English standalone drafts — 2026-12-03
+
+- Created four separate English learner drafts for Copper, Bronze, Silver and Gold; no standalone English Day 5 files were present in the audited PR filename inventory before this batch.
+- The common reading context is a school/community reading corner. Pathway progression moves from literal retrieval and a simple communicated idea (Copper), through event sequencing and vocabulary (Bronze), to evidence-based inference and connected sentences (Silver), and summary, text evidence, cautious inference and a purposeful recommendation (Gold).
+- Each file includes learner/class/subject/term/week/day/date/ability fields, a suggested-time label, response space, accessible response alternatives, and a teacher-only suggested marking guide.
+- Re-fetched all four exact files after creation. They remain PACEDU-suggested drafts with SOURCE_VERIFIED: NO, USER_REVIEWED: NO, PENDING_TEACHER_REVIEW and NOT_FOR_RELEASE.
+- Official Fiji syllabus/edition/page/achievement-indicator mapping, subject applicability, teacher review, approved answer guidance and subject-box/UI validation remain outstanding. These four files do not establish completion of the English daily pack or authorize release.
