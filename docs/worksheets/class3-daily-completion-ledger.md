@@ -94,3 +94,10 @@ A code-level audit found that the generic non-Mathematics daily content path cyc
 - Added regression coverage for all seven subjects across all four ability pathways.
 - English remains on its separate scheduled-content path and is not counted in this seven-subject batch. Mathematics remains separately curated. iTaukei Language and Hindi have not been expanded in this batch because language-specific drafts require appropriate Vosa Vakaviti / Fiji Hindi review rather than English substitution.
 - This is a Class 3 Day 2 sample batch only, not completion of the 115-day banks. Official Fiji Ministry source mapping, class/subject applicability, teacher review, browser/subject-box route validation and CI results remain outstanding.
+
+
+## Coordinated Class 3 Day 3 update — 2026-12-02
+
+- Added unique Day 3 content-bank drafts for Science (materials and properties), Social Studies (maps, symbols and directions), Healthy Living (food variety and balanced meals), Physical Education (locomotor movement and safe direction changes), Arts and Crafts (texture), Music (pitch), and Digital Literacy (input, processing and output).
+- Each draft has four questions with explanations and separate Copper/Bronze/Silver/Gold tasks; API routing and regression tests cover all seven subjects and four pathways.
+- Drafts remain PENDING_TEACHER_REVIEW and releaseEligible=false. Official Fiji Ministry outcome mapping, subject applicability, and live subject-box/browser validation remain outstanding. Language-specific Vosa Vakaviti and Fiji Hindi banks are not represented by English-language substitutes.
