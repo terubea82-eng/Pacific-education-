@@ -665,3 +665,10 @@ All 12 remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`
 12 separate Day 24 drafts were authored and fetched back for prototype candidate subjects English, Mathematics and Science (Copper, Bronze, Silver and Gold), under `docs/worksheets/class2/` using `class2-day-024-{subject}-{pathway}-draft.md`. Structural checks confirmed required draft/source/review/release markers, suggested timing and teacher-only marking guide in all 12 files. This is structural checking only, not curriculum-source verification.
 
 All 12 remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `NOT_FOR_RELEASE`. Exact Fiji syllabus indicator/page and subject applicability are pending. Class 2 and the overall programme remain incomplete.
+
+
+## Class 2 Day 25 daily draft batch — 2026-12-02
+
+12 separate Day 25 drafts were authored and fetched back for prototype candidate subjects English, Mathematics and Science (Copper, Bronze, Silver and Gold), under `docs/worksheets/class2/` using `class2-day-025-{subject}-{pathway}-draft.md`. Structural checks confirmed required draft/source/review/release markers, suggested timing and teacher-only marking guide in all 12 files. This is structural checking only, not curriculum-source verification.
+
+All 12 remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `NOT_FOR_RELEASE`. Exact Fiji syllabus indicator/page and subject applicability are pending. Class 2 and the overall programme remain incomplete.
