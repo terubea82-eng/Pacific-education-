@@ -106,6 +106,10 @@ Use explicit values such as `NOT_STARTED`, `DRAFTED`, `PENDING_SOURCE_VERIFICATI
 - Report actual generated coverage separately from planned coverage and runtime-generated variants separately from stored individual files.
 - If a check fails or has no result, report that honestly and keep the affected work in draft.
 
+## Additional blocking audit
+
+See [All-Subject Daily Bank Reuse Audit](all-subject-daily-bank-reuse-audit.md). The current generic non-Mathematics daily path reuses its small authored example bank across later days; therefore scheduler availability is not proof of a unique daily worksheet sequence. Replace this reuse with subject- and level-specific day content and test for duplication before activation.
+
 ## Current implementation boundary (2026-12-02)
 
 The repository has a Mathematics bulk-draft generator and a daily worksheet content bank containing other subject material. That does not yet prove that every applicable subject at all 14 levels has a complete Day 1–115 × four-ability programme, official source mapping, or verified subject-box routing. The master register must be populated from audited evidence; do not infer completion from the existence of a generic subject bank.
