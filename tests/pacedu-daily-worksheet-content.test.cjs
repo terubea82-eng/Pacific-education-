@@ -615,3 +615,25 @@ test("Class 3 Day 3 has distinct subject-specific drafts for seven English-deliv
     }
   }
 });
+
+test("Class 3 Day 4 has unique subject-specific drafts across four pathways", () => {
+  const api = load().PacEduDailyWorksheetContent;
+  const subjects = ["Science", "Social Studies", "Healthy Living", "Physical Education", "Arts and Crafts", "Music", "Digital Literacy"];
+  const abilities = ["support", "developing", "expected", "extension"];
+  for (const subject of subjects) for (const ability of abilities) {
+    const worksheet = api.getWorksheet("Class 3", subject, 4, ability);
+    assert.equal(worksheet.level, "Class 3");
+    assert.equal(worksheet.subject, subject);
+    assert.equal(worksheet.day, 4);
+    assert.equal(worksheet.ability, ability);
+    assert.equal(worksheet.contentCompleteness, "AUTHORED_SAMPLE");
+    assert.equal(worksheet.uniqueDailyContentVerified, true);
+    assert.equal(worksheet.releaseEligible, false);
+    assert.equal(worksheet.status, "PENDING_TEACHER_REVIEW");
+    assert.equal(worksheet.questions.length, 4);
+    assert.equal(worksheet.answerKey.length, 4);
+    assert.ok(worksheet.readingText.length > 80);
+    assert.ok(worksheet.tasks.length >= 3);
+    assert.ok(worksheet.questions.every(q => q.options.length === 4 && q.options[q.correctOption] === q.answer && q.why));
+  }
+});
