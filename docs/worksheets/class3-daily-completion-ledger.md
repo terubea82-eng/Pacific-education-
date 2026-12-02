@@ -421,3 +421,13 @@ Each pathway file includes learner tasks/response spaces, teacher guidance and e
 | 60 | [Draft](class3-day-060-all-subjects-copper-pathway-draft.md) | [Draft](class3-day-060-all-subjects-bronze-pathway-draft.md) | [Draft](class3-day-060-all-subjects-silver-pathway-draft.md) | [Draft](class3-day-060-all-subjects-gold-pathway-draft.md) | 7 | Pending review/source verification |
 
 Each pathway file includes learner tasks/response spaces, teacher guidance and expected evidence, marking record, suggested timings, accessibility/safety notes, Harvard author–date requirements for any added research, and release-control labels. These four days are not marked USER_REVIEWED.
+
+
+## Days 61–64 — production batch
+
+- Day 61: [Copper](class3/class3-day-061-copper-pathway-draft.md) | [Bronze](class3/class3-day-061-bronze-pathway-draft.md) | [Silver](class3/class3-day-061-silver-pathway-draft.md) | [Gold](class3/class3-day-061-gold-pathway-draft.md) — Light and materials; pending teacher review and official source verification.
+- Day 62: [Copper](class3/class3-day-062-copper-pathway-draft.md) | [Bronze](class3/class3-day-062-bronze-pathway-draft.md) | [Silver](class3/class3-day-062-silver-pathway-draft.md) | [Gold](class3/class3-day-062-gold-pathway-draft.md) — Magnets and forces; pending teacher review and official source verification.
+- Day 63: [Copper](class3/class3-day-063-copper-pathway-draft.md) | [Bronze](class3/class3-day-063-bronze-pathway-draft.md) | [Silver](class3/class3-day-063-silver-pathway-draft.md) | [Gold](class3/class3-day-063-gold-pathway-draft.md) — Water use and conservation; pending teacher review and official source verification.
+- Day 64: [Copper](class3/class3-day-064-copper-pathway-draft.md) | [Bronze](class3/class3-day-064-bronze-pathway-draft.md) | [Silver](class3/class3-day-064-silver-pathway-draft.md) | [Gold](class3/class3-day-064-gold-pathway-draft.md) — Healthy habitats and care; pending teacher review and official source verification.
+
+**Verification:** 16/16 files fetched back; structural checks passed. **Review:** PENDING_TEACHER_REVIEW. **Official curriculum:** SOURCE_VERIFIED=NO pending exact Fiji Ministry source mapping. **Release:** NOT_FOR_RELEASE. No merge or production deployment performed.
