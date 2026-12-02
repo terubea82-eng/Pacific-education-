@@ -1,39 +1,39 @@
 # Class 3 Arts and Crafts — Day 005 — Bronze
 
-**Topic:** Shape, form and simple 3D construction  
+**Topic:** Combine paper shapes to make a picture or model  
 **Status:** PACEDU_SUGGESTED_DRAFT · PENDING_TEACHER_REVIEW · NOT FOR LEARNER RELEASE  
-**Curriculum mapping:** Fiji syllabus/edition/page and achievement indicator: NOT VERIFIED; record exact source before approval.  
+**Curriculum mapping:** Fiji syllabus/edition/page and achievement indicator: NOT VERIFIED.  
 **Suggested time:** 20 minutes total (PACEDU_SUGGESTED_TIME; teacher may adjust).  
-**Learner:** __________________  **Class:** 3  **Date:** __________
+**Learner:** __________________  **Class:** 3  **Subject:** Arts and Crafts  **Term:** ____  **Week:** ____  **Day:** 5  **Date:** ____  **Ability:** Bronze
 
 ## Learning intention
-Explore shape, form and simple 3d construction and show understanding through a supported task.
+Recognise and combine at least two shapes to make a picture or simple paper model.
 
-## Instructions
-1. Listen to or read the prompt. Ask for it to be repeated or presented in an accessible format.
-2. Complete the task below. You may respond in writing, orally with a scribe, by practical demonstration, picture/object choice, or AAC.
-3. Try the exit check. Your teacher will review your work.
+## Instructions and safety
+Use large pre-cut paper shapes or tear paper with help. Glue sticks only if provided by the teacher. Do not use blades, sharp tools or small pieces that may be put in the mouth.
 
 ## Explore
-Use paper or safe reusable materials. Build a small model using shapes; no sharp tools.
+Look at a circle, square, rectangle and triangle. Point to or name their shapes.
 
 ## Your Bronze task
-Make a simple paper model using at least two shapes; name them.
+Choose at least two shapes and arrange them to make a picture or simple model. You may draw the shapes instead of cutting or gluing them.
 
-**Response space / evidence:**
+Draw or show your design here:
+
+________________________________________________________________
 
 ________________________________________________________________
 
-________________________________________________________________
+Name or point to the shapes you used: ____________________________
 
 ## Exit check
-Show or tell one thing you learned today and one safe/helpful action connected to the topic.
+Which shape did you use first?
 
 ## Teacher guide — not learner-facing
-**Expected evidence / marking guidance:** Answers depend on construction; assess identified shapes, safe material use, stability and explanation appropriate to pathway.
+**Expected evidence / marking guidance:** Accept any coherent picture/model made from at least two recognisable shapes, or a drawn/arranged alternative. Shape names may be spoken, pointed to, matched or selected using AAC. Do not assess cutting skill or neatness as a proxy for shape understanding.
 
-Mark each: (1) task attempted; (2) subject understanding shown; (3) safe/access-appropriate method used. Record brief evidence, not just a score. Adapt materials and response mode without changing the learning goal. This draft is not an official Fiji curriculum indicator and has not been teacher-reviewed.
+Assess: (1) selects/recognises two shapes; (2) combines them intentionally; (3) communicates the shapes used. This is suggested guidance, not an official indicator or approved answer key.
 
-**Source record:** Official Fiji curriculum source, edition, page and indicator: PENDING VERIFICATION. This lesson does not require external research; if a teacher or learner adds researched facts, apply Harvard author–date referencing in the teacher guide and learner example. Never invent bibliographic details.
+**Source record:** Official Fiji curriculum source, edition, page and indicator: PENDING VERIFICATION. Do not invent source details. Harvard author–date referencing is required only if research-derived content is later added.
 
-**Release gate:** source verified; applicability confirmed; teacher review recorded; answer guidance checked; subject-box route and learner/teacher display tested. Until then: releaseEligible=false.
+**Release gate:** source verified; applicability confirmed; teacher review recorded; safety and assessment guidance checked; subject-box route and learner/teacher display tested. Until then: releaseEligible=false.
