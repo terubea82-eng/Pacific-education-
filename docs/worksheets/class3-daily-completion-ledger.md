@@ -1120,3 +1120,12 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - English: adverbs; Mathematics: reading and using simple timetables; Science: water uses, sources and conservation.
 - All 12 back-fetched; required suggested-time, source/review, teacher-guide and NOT_FOR_RELEASE markers checked.
 - Fiji Ministry source/indicator mapping and teacher review remain pending. No merge or deployment authorized.
+
+
+## Class 3 Day 1 baseline batch — 2026-12-03
+
+- Added 12 separate subject-specific baseline drafts across three priority prototype subjects: Elementary Science, Healthy Living and Social Studies × Copper/Bronze/Silver/Gold.
+- Each file includes learner metadata, accessible response options, differentiated baseline tasks, a teacher-only diagnostic guide, suggested timing and explicit source/review/release controls.
+- All 12 files were fetched back and checked: `PACEDU_SUGGESTED_TIME`, `SOURCE_VERIFIED: NO`, `USER_REVIEWED: NO`, `PENDING_TEACHER_REVIEW`, `NOT_FOR_RELEASE`, and `Teacher-only marking guide` are present in every file.
+- This is baseline-draft production only. The official Class 3 subject list/applicability, current Fiji Ministry syllabus/indicators, teacher review and subject-box integration remain pending. Do not count these prototype subjects as universally required or source-verified.
+- No merge, deployment, APK replacement or learner-data change authorized.
