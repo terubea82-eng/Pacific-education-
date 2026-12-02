@@ -80,3 +80,8 @@ This list is a **project prototype inventory**, not an official Fiji subject lis
 - Immediate run was requested through that existing task.
 - Class 3 Mathematics Day 6–10 files, content-bank connections and regression tests are committed to this staging branch.
 - No merge, production release, Pages deployment or APK replacement was performed.
+
+
+## All-subject daily bank audit — 2026-12-02
+
+A code-level audit found that the generic non-Mathematics daily content path cycles a small set of subject examples by modulo index. A changing daily lesson wrapper does not make repeated passages and questions unique daily worksheets. See [All-Subject Daily Bank Reuse Audit](all-subject-daily-bank-reuse-audit.md). The 114-day unique-content requirement, Day 1 diagnostic wiring, source verification, teacher review and subject-box route validation remain open. No live release is approved.
