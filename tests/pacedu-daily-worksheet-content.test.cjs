@@ -535,3 +535,15 @@ test("scheduled Mathematics subject view keeps its selected draft marked for tea
   assert.equal(worksheet.curriculumSchedule.verificationStatus, "NOT_YET_MAPPED");
   assert.equal(worksheet.questions.length, 4);
 });
+
+test("non-Mathematics repeated sample rotation is explicitly marked incomplete and never release-eligible", () => {
+  const api = load().PacEduDailyWorksheetContent;
+  for (const subject of api.subjects.filter(name => name !== "Mathematics")) {
+    const first = api.getWorksheet("Class 1", subject, 2, "developing");
+    assert.equal(first.contentCompleteness, "AUTHORED_SAMPLE", subject);
+    const later = api.getWorksheet("Class 1", subject, 40, "developing");
+    assert.equal(later.contentCompleteness, "REUSED_SAMPLE_NOT_UNIQUE_DAILY_CONTENT", subject);
+    assert.equal(later.uniqueDailyContentVerified, false, subject);
+    assert.equal(later.releaseEligible, false, subject);
+  }
+});
