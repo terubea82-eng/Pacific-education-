@@ -1099,3 +1099,10 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - English: conjunctions; Mathematics: mass using grams and kilograms; Science: materials and observable properties.
 - All 12 back-fetched; required suggested-time, source/review, teacher-guide and NOT_FOR_RELEASE markers checked.
 - Fiji Ministry source/indicator mapping and teacher review remain pending. No merge or deployment authorized.
+
+
+## Class 2 Day 59 — 2026-12-03
+- 12 worksheets added: English, Mathematics and Science × four separate pathways.
+- English: verb tenses; Mathematics: capacity using litres and millilitres; Science: plant parts and functions.
+- All 12 back-fetched; required suggested-time, source/review, teacher-guide and NOT_FOR_RELEASE markers checked.
+- Fiji Ministry source/indicator mapping and teacher review remain pending. No merge or deployment authorized.
