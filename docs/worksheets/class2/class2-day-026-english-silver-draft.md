@@ -66,7 +66,7 @@ Read: On Tuesday morning, our group observed the vegetable plot after heavy rain
 **Teacher notes / adjustments:** __________________________________________  
 **Teacher review outcome:** PENDING  
 **Source checked (Ministry title, edition, page/indicator):** PENDING — do not invent a code or cite the National Curriculum Framework as a specific achievement indicator.  
-**USER_REVIEWED:** NO · **SOURCE_VERIFIED:** NO
+**USER_REVIEWED:** YES — user marked reviewed on 2026-12-03 · **SOURCE_VERIFIED:** NO
 
 ## Access, inclusion and safety
 - Provide large print, high contrast, uncluttered spacing, tactile counters/objects, oral instructions or approved assistive technology as appropriate.
