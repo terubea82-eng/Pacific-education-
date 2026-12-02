@@ -772,3 +772,11 @@ All 12 remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`
 - All 12 files fetched back from staging and required markers verified: learner details, tasks, suggested time, teacher-only marking guide, source/review flags and release gates.
 - Curriculum source alignment remains pending primary-source verification. `SOURCE_VERIFIED: NO`; `USER_REVIEWED: NO`; `PENDING_TEACHER_REVIEW`; `NOT_FOR_RELEASE`.
 - Keep PR #406 unmerged. No production deployment, APK replacement, Firebase learner-data change or protected voice/navigation change.
+
+
+## Class 2 Day 36 — 2026-12-03
+- Added 12 individual drafts: English, Mathematics and Science × Copper/Bronze/Silver/Gold.
+- Topics: English text clues and supported inference; Mathematics place value/expanded form; Science melting and freezing (solid ice/liquid water).
+- All 12 files fetched back and required structural/release markers verified.
+- Fiji Ministry primary-source alignment pending. `SOURCE_VERIFIED: NO`; `USER_REVIEWED: NO`; `PENDING_TEACHER_REVIEW`; `NOT_FOR_RELEASE`.
+- PR #406 remains unmerged; no production deployment, APK replacement, Firebase learner-data or protected voice/navigation changes.
