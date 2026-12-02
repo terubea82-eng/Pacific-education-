@@ -988,3 +988,10 @@ All 12 remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`
 - All 12 fetched back; suggested-time, source/review, teacher-guide and NOT_FOR_RELEASE markers verified.
 - Fiji Ministry source/indicator mapping remains unverified; SOURCE_VERIFIED: NO; USER_REVIEWED: NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE.
 - Staging only; no merge, deployment, APK replacement, Firebase learner-data change, or protected voice/navigation change.
+
+
+## Class 3 Day 1 — multi-subject baseline batch — 2026-12-03
+- Added 12 separate draft baselines: Elementary Science, Healthy Living and Social Studies × Copper/Bronze/Silver/Gold.
+- All 12 fetched back and required suggested-time, source/review, teacher-guide and NOT_FOR_RELEASE markers verified.
+- Official Fiji Ministry source/indicator mapping, subject applicability, teacher review and subject-box integration remain pending; SOURCE_VERIFIED: NO; USER_REVIEWED: NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE.
+- Staging only; no merge, deployment, APK replacement, Firebase learner-data change, or protected voice/navigation change.
