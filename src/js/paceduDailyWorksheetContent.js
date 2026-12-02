@@ -771,6 +771,10 @@
   }
 
   function make(level, subject, day, ability) {
+    if (level === "Class 3" && Number(day) === 2 && subject !== "Mathematics") {
+      var class3SubjectDraft = makeClass3SubjectDay2(subject, ability);
+      if (class3SubjectDraft) return class3SubjectDraft;
+    }
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===6) return makeClass3MathDay6(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===7) return makeClass3MathDay7(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===8) return makeClass3MathDay8(ability);
