@@ -16,7 +16,30 @@ A brief, low-pressure starting-point check for **Beat, rhythm, sound and careful
 Complete each task by writing, drawing, demonstrating, pointing or using an approved communication method. A teacher may read instructions aloud. Use safe materials and follow teacher directions.
 
 ## Baseline tasks
-### 1. Create a four-beat rhythm using claps, taps or spoken syllables. Record the pattern with symbols and teach it to someone.\n\nResponse / demonstration notes:\n\n__________________________________________________\n\n__________________________________________________\n\n### 2. Compare a steady beat with a changing rhythm. Describe what you hear.\n\nResponse / demonstration notes:\n\n__________________________________________________\n\n__________________________________________________\n\n### 3. Explain how to make sound safely without making the volume uncomfortable.\n\nResponse / demonstration notes:\n\n__________________________________________________\n\n__________________________________________________\n
+### 1. Create a four-beat rhythm using claps, taps or spoken syllables. Record the pattern with symbols and teach it to someone.
+
+Response / demonstration notes:
+
+__________________________________________________
+
+__________________________________________________
+
+### 2. Compare a steady beat with a changing rhythm. Describe what you hear.
+
+Response / demonstration notes:
+
+__________________________________________________
+
+__________________________________________________
+
+### 3. Explain how to make sound safely without making the volume uncomfortable.
+
+Response / demonstration notes:
+
+__________________________________________________
+
+__________________________________________________
+
 
 ## Learner reflection
 One thing I can already do: ______________________________________
