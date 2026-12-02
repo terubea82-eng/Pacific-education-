@@ -948,3 +948,11 @@ All 12 remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`
 - All 12 fetched back; required suggested-time, source/review, teacher-guide and NOT_FOR_RELEASE markers verified.
 - Fiji Ministry source/indicator mapping remains unverified; SOURCE_VERIFIED: NO; USER_REVIEWED: NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE.
 - Staging only; no merge, deployment, APK replacement, Firebase learner-data change, or protected voice/navigation change.
+
+
+## Class 2 Day 57 — 2026-12-03
+- Added 12 separate draft worksheets: English, Mathematics and Science × Copper/Bronze/Silver/Gold.
+- Topics: English common contractions; Mathematics fractions of collections (halves, thirds and quarters); Science simple food chains and interdependence.
+- All 12 fetched back; suggested-time, source/review, teacher-guide and NOT_FOR_RELEASE markers verified.
+- Fiji Ministry source/indicator mapping remains unverified; SOURCE_VERIFIED: NO; USER_REVIEWED: NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE.
+- Staging only; no merge, deployment, APK replacement, Firebase learner-data change, or protected voice/navigation change.
