@@ -1005,3 +1005,10 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - English: action verbs/present and past tense; Mathematics: hour and half-hour clock times; Science: soil properties and safe observation.
 - All 12 back-fetched and required markers checked. Curriculum source verification and teacher review pending; NOT_FOR_RELEASE.
 - No merge or deployment authorized.
+
+
+## Class 2 Day 46 — 2026-12-03
+- 12 worksheets added: English, Mathematics and Science × four separate ability pathways.
+- English: punctuating dialogue/speech marks; Mathematics: comparing mass and using suitable units; Science: seed germination and plant life cycle.
+- All 12 back-fetched and required markers checked. Curriculum source verification and teacher review pending; NOT_FOR_RELEASE.
+- No merge or deployment authorized.
