@@ -80,3 +80,6 @@ Related controls:
 - [Subject Applicability Register](subject-applicability-register.md)
 - [All-Subject Daily Bank Reuse Audit](all-subject-daily-bank-reuse-audit.md)
 - [Completion Ledger](class3-daily-completion-ledger.md)
+
+
+Class 3 Day 8: four separate Copper/Bronze/Silver/Gold pathway draft packs added. Each covers Science (material properties), Social Studies (needs/wants and responsible choices), Healthy Living (safe food handling), Physical Education (throwing/catching control), Arts and Crafts (texture/pattern), Music (high/low pitch), and Digital Literacy (paraphrasing and source attribution). Drafts include differentiated tasks, response/evidence space, teacher expected-evidence guidance, safety/accessibility notes and a release gate. Official Fiji source mapping, applicability, teacher review and subject-box/UI routing remain pending; releaseEligible=false.
