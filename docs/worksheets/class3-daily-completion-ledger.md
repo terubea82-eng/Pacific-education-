@@ -1169,3 +1169,11 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - Repaired literal escaped newline sequences in all 20 files and fetched them back. Each now has zero escaped-newline sequences, three separately rendered task headings, response space and retained pending-review/not-for-release controls.
 - Together with the earlier 12 repaired Science/Healthy Living/Social Studies files and the 12 English/Mathematics/Fiji Hindi files that were already clean, all 44 Class 3 Day 1 candidate baseline drafts have now been checked for this formatting defect. No remaining escaped-newline defect was found in the 44-file set.
 - This sweep does not establish that all 11 candidate subjects are required in every Class 3 school, or that tasks are officially aligned, age/level validated, teacher-approved or ready for release. Fiji Hindi learner content remains in Devanagari; Vosa Vakaviti content remains in Vosa Vakaviti.
+
+
+## Class 3 Day 5 filename correction — 2026-12-03
+
+- Identified 20 Day 5 draft files whose filenames incorrectly contained teacher-guide answer/marking text rather than subject identifiers.
+- Recreated each file under a stable subject-based path, fetched the new path back and confirmed its contents exactly matched the original before deleting the malformed path.
+- Corrected subject/path groups (four ability pathways each): Healthy Living (`class3-healthy-living-day-005-{ability}-draft.md`), Arts and Crafts (`class3-arts-and-crafts-day-005-{ability}-draft.md`), Social Studies (`class3-social-studies-day-005-{ability}-draft.md`), Physical Education (`class3-physical-education-day-005-{ability}-draft.md`) and Science (`class3-science-day-005-{ability}-draft.md`).
+- This was a path-only correction; worksheet text and review/release status were preserved. All remain drafts pending source verification and teacher review.
