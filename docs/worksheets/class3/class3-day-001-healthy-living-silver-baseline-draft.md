@@ -16,7 +16,30 @@ This is a brief starting-point check, not a graded examination. It helps the tea
 Listen to or read each task. You may write, draw, point, use real objects, dictate to an approved adult, or use an approved communication method. Try each task. It is acceptable to say “I am not sure”.
 
 ## Baseline tasks
-### 1. Explain why washing hands with soap is important at key times during the day.\n\nResponse / drawing space:\n\n__________________________________________________\n\n__________________________________________________\n\n### 2. Sort these choices into often/sometimes: vegetables, water, sugary drinks, fruit. Explain that foods can fit into a balanced diet in different amounts.\n\nResponse / drawing space:\n\n__________________________________________________\n\n__________________________________________________\n\n### 3. A friend is hurt during play. Describe safe steps to get help without putting yourself at risk.\n\nResponse / drawing space:\n\n__________________________________________________\n\n__________________________________________________\n
+### 1. Explain why washing hands with soap is important at key times during the day.
+
+Response / drawing space:
+
+__________________________________________________
+
+__________________________________________________
+
+### 2. Sort these choices into often/sometimes: vegetables, water, sugary drinks, fruit. Explain that foods can fit into a balanced diet in different amounts.
+
+Response / drawing space:
+
+__________________________________________________
+
+__________________________________________________
+
+### 3. A friend is hurt during play. Describe safe steps to get help without putting yourself at risk.
+
+Response / drawing space:
+
+__________________________________________________
+
+__________________________________________________
+
 
 ## Quick reflection
 One thing I already know: __________________________________________
