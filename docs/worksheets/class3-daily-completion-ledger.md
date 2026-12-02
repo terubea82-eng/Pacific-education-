@@ -935,3 +935,10 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - All 12 fetched back; required structural and review/release markers verified.
 - Official Fiji curriculum alignment and primary-source check pending; no official indicator code claimed. User/teacher review pending; NOT_FOR_RELEASE.
 - PR #406 remains staging-only and unmerged; no deployment, APK/Firebase learner data, or protected voice/navigation edits.
+
+
+## Class 2 Day 36 — 2026-12-03
+- 12 worksheets added: English, Mathematics and Science × four differentiated pathways.
+- English: infer from text clues; Mathematics: place value and expanded form; Science: melting/freezing and safe observation.
+- Back-fetch check passed for all 12; source verification and user/teacher review pending; NOT_FOR_RELEASE.
+- No official indicator code claimed; no merge or deployment authorized.
