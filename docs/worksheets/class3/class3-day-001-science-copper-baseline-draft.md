@@ -16,7 +16,30 @@ This is a brief starting-point check, not a graded examination. It helps the tea
 Listen to or read each task. You may write, draw, point, use real objects, dictate to an approved adult, or use an approved communication method. Try each task. It is acceptable to say “I am not sure”.
 
 ## Baseline tasks
-### 1. Circle the living things: dog, rock, tree, cup.\n\nResponse / drawing space:\n\n__________________________________________________\n\n__________________________________________________\n\n### 2. Draw one living thing and label one part that helps it live.\n\nResponse / drawing space:\n\n__________________________________________________\n\n__________________________________________________\n\n### 3. Write or tell one thing a plant needs to grow.\n\nResponse / drawing space:\n\n__________________________________________________\n\n__________________________________________________\n
+### 1. Circle the living things: dog, rock, tree, cup.
+
+Response / drawing space:
+
+__________________________________________________
+
+__________________________________________________
+
+### 2. Draw one living thing and label one part that helps it live.
+
+Response / drawing space:
+
+__________________________________________________
+
+__________________________________________________
+
+### 3. Write or tell one thing a plant needs to grow.
+
+Response / drawing space:
+
+__________________________________________________
+
+__________________________________________________
+
 
 ## Quick reflection
 One thing I already know: __________________________________________
