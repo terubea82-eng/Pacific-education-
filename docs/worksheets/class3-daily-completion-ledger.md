@@ -1430,3 +1430,13 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - Re-fetched all 40 canonical standalone files. Learner metadata, suggested time, teacher guidance, source hold, PENDING_TEACHER_REVIEW and release hold were checked. Fiji Hindi metadata uses Devanagari labels and is reviewed separately from English-label templates.
 - Fiji Hindi still requires fluent language review. Vosa Vakaviti remains held for fluent iTaukei/Vosa Vakaviti review; no Day 9 Vosa Vakaviti worksheet is counted.
 - Official Fiji syllabus/edition/page/achievement-indicator mapping, Class 3 subject applicability, teacher approval, and subject-box/UI validation remain outstanding. Drafts are not approved or released to learners.
+
+
+## Class 3 Day 10 bulk draft batch — 2026-12-03
+
+- Added 8 standalone learner drafts: English × Copper/Bronze/Silver/Gold and Mathematics × Copper/Bronze/Silver/Gold.
+- English focus: reading an information text about a class weather chart, identifying details, explaining a decision with evidence and improving the chart.
+- Mathematics focus: two-step addition/subtraction story problems, with increasing complexity across the four pathways.
+- Re-fetched all 8 files after creation. Checks passed for learner/class/subject/term/week/day/date/ability metadata, PACEDU_SUGGESTED_TIME, teacher-only marking guidance, explicit curriculum-source hold, PENDING_TEACHER_REVIEW, and releaseEligible=false.
+- These are draft files only. Fiji Ministry source/edition/indicator mapping and teacher review are not yet verified; subject applicability and subject-box/UI validation remain separate release gates.
+- Day 10 coverage is partial: other candidate subjects have not yet been added for this day. Vosa Vakaviti remains held for fluent iTaukei-language review; Fiji Hindi remains subject to fluent Fiji Hindi review.
