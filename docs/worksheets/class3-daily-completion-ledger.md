@@ -1177,3 +1177,12 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - Recreated each file under a stable subject-based path, fetched the new path back and confirmed its contents exactly matched the original before deleting the malformed path.
 - Corrected subject/path groups (four ability pathways each): Healthy Living (`class3-healthy-living-day-005-{ability}-draft.md`), Arts and Crafts (`class3-arts-and-crafts-day-005-{ability}-draft.md`), Social Studies (`class3-social-studies-day-005-{ability}-draft.md`), Physical Education (`class3-physical-education-day-005-{ability}-draft.md`) and Science (`class3-science-day-005-{ability}-draft.md`).
 - This was a path-only correction; worksheet text and review/release status were preserved. All remain drafts pending source verification and teacher review.
+
+
+## Class 3 Day 5 Science quality revision — 2026-12-03
+
+- Audited all four separate Science pathway drafts (Copper, Bronze, Silver and Gold) after identifying ambiguity in the original comparison activity and missing term/week/day/ability learner metadata.
+- Revised the four drafts with explicit learner metadata, a safer teacher-supervised ruler investigation, and a clearer progression: Copper recognises movement using accessible choice; Bronze identifies vibration; Silver compares pitch for longer/shorter free ruler lengths; Gold plans a fair test with changed, observed and controlled variables and repeat observations.
+- Clarified the expected science relationship: a ruler vibrates to produce sound; with the same ruler and gentle tapping method, a shorter free length generally produces a higher pitch and a longer free length a lower pitch. No precise frequency measurement is required.
+- Re-fetched all four updated files. Required metadata and draft/release-hold markers are present in each.
+- These are content-quality revisions only. Official Fiji syllabus/edition/page/achievement-indicator mapping, subject applicability, teacher review, approved answer guidance, and subject-box/UI validation remain outstanding. All four files remain PENDING_TEACHER_REVIEW and releaseEligible=false; do not publish or count them as approved completion.
