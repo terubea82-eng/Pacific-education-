@@ -325,3 +325,15 @@ Seven coordinated subjects: Science (conductors/insulators), Social Studies (loc
 Seven coordinated subjects: Science (solids/liquids), Social Studies (community needs/services), Healthy Living (food hygiene), PE (locomotor pathways/stopping), Arts and Crafts (shape/size/pattern collage), Music (duration), and Digital Literacy (private versus non-personal information). Packs include differentiated learner tasks, response spaces, teacher-only evidence and marking, accessibility/safety, suggested timings, Harvard policy for added research, and release controls.
 
 **Day 34 state:** PENDING_TEACHER_REVIEW; SOURCE_VERIFIED=NO; QA not run/passed; NOT_FOR_RELEASE.
+
+
+## Day 35 — four pathway drafts created
+
+- Copper: [Day 35 Copper](class3/class3-day-035-all-subjects-copper-pathway-draft.md)
+- Bronze: [Day 35 Bronze](class3/class3-day-035-all-subjects-bronze-pathway-draft.md)
+- Silver: [Day 35 Silver](class3/class3-day-035-all-subjects-silver-pathway-draft.md)
+- Gold: [Day 35 Gold](class3/class3-day-035-all-subjects-gold-pathway-draft.md)
+
+Seven coordinated subjects: Science (plant parts/functions), Social Studies (school roles/responsibilities), Healthy Living (rest/sleep routines), PE (balance), Arts and Crafts (warm/cool colours), Music (steady beat/pulse), and Digital Literacy (respectful online communication). Packs include differentiated learner tasks, response spaces, teacher-only evidence and marking, accessibility/safety, suggested timings, Harvard policy for added research, and release controls.
+
+**Day 35 state:** PENDING_TEACHER_REVIEW; SOURCE_VERIFIED=NO; QA not run/passed; NOT_FOR_RELEASE.
