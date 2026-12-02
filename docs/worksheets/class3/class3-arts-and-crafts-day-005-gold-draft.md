@@ -1,39 +1,44 @@
 # Class 3 Arts and Crafts — Day 005 — Gold
 
-**Topic:** Shape, form and simple 3D construction  
+**Topic:** Design a useful 3D model using shape and structure  
 **Status:** PACEDU_SUGGESTED_DRAFT · PENDING_TEACHER_REVIEW · NOT FOR LEARNER RELEASE  
-**Curriculum mapping:** Fiji syllabus/edition/page and achievement indicator: NOT VERIFIED; record exact source before approval.  
-**Suggested time:** 20 minutes total (PACEDU_SUGGESTED_TIME; teacher may adjust).  
-**Learner:** __________________  **Class:** 3  **Date:** __________
+**Curriculum mapping:** Fiji syllabus/edition/page and achievement indicator: NOT VERIFIED.  
+**Suggested time:** 25 minutes total (PACEDU_SUGGESTED_TIME; teacher may adjust).  
+**Learner:** __________________  **Class:** 3  **Subject:** Arts and Crafts  **Term:** ____  **Week:** ____  **Day:** 5  **Date:** ____  **Ability:** Gold
 
 ## Learning intention
-Explore shape, form and simple 3d construction and show understanding through a supported task.
+Plan, make and evaluate a simple 3D model, explaining how its shapes and supports help it keep its form.
 
-## Instructions
-1. Listen to or read the prompt. Ask for it to be repeated or presented in an accessible format.
-2. Complete the task below. You may respond in writing, orally with a scribe, by practical demonstration, picture/object choice, or AAC.
-3. Try the exit check. Your teacher will review your work.
+## Instructions and safety
+Use paper, clean reusable packaging or soft modelling material approved by the teacher. Use pre-cut pieces or tearing/folding where possible. No knives, blades, hot glue or sharp tools. Ask for help with cutting. Keep small pieces away from mouths and tidy the work area.
 
 ## Explore
-Use paper or safe reusable materials. Build a small model using shapes; no sharp tools.
+Look at a small box or another safe 3D object. Notice its faces, edges and how its parts support its shape.
 
 ## Your Gold task
-Plan and build a model for a useful object. Explain how shape and structure help it stand or work.
+Design a model of a useful object, such as a small shelter, container or bridge model. Before making it:
+1. Draw or describe your design.
+2. Identify at least two shapes or forms you will use.
+3. Explain how you will join or support the parts so the model keeps its form.
+4. Make the model and test it gently.
+5. Suggest one improvement after testing.
 
-**Response space / evidence:**
+**Design, model and evaluation:**
+
+________________________________________________________________
 
 ________________________________________________________________
 
 ________________________________________________________________
 
 ## Exit check
-Show or tell one thing you learned today and one safe/helpful action connected to the topic.
+Which design choice helped your model keep its form? Explain.
 
 ## Teacher guide — not learner-facing
-**Expected evidence / marking guidance:** Answers depend on construction; assess identified shapes, safe material use, stability and explanation appropriate to pathway.
+**Expected evidence / marking guidance:** Accept varied useful models. Look for a communicated plan, identification of relevant shapes/forms, a safe joining/support method, a model that holds together sufficiently for its purpose, and a reasoned improvement. Assess process and design reasoning rather than artistic neatness or access to special materials.
 
-Mark each: (1) task attempted; (2) subject understanding shown; (3) safe/access-appropriate method used. Record brief evidence, not just a score. Adapt materials and response mode without changing the learning goal. This draft is not an official Fiji curriculum indicator and has not been teacher-reviewed.
+Assess: (1) plan links to model; (2) shapes/support are identified; (3) test and improvement are explained; (4) safe material use. This is suggested guidance, not an official indicator or approved answer key.
 
-**Source record:** Official Fiji curriculum source, edition, page and indicator: PENDING VERIFICATION. This lesson does not require external research; if a teacher or learner adds researched facts, apply Harvard author–date referencing in the teacher guide and learner example. Never invent bibliographic details.
+**Source record:** Official Fiji curriculum source, edition, page and indicator: PENDING VERIFICATION. Do not invent source details. Harvard author–date referencing is required only if research-derived content is later added.
 
-**Release gate:** source verified; applicability confirmed; teacher review recorded; answer guidance checked; subject-box route and learner/teacher display tested. Until then: releaseEligible=false.
+**Release gate:** source verified; applicability confirmed; teacher review recorded; safety and assessment guidance checked; subject-box route and learner/teacher display tested. Until then: releaseEligible=false.
