@@ -420,3 +420,16 @@ The user confirmed **Reviewed** for Days 73–76. All 16 pathway files now recor
 - Each file contains Science, Social Studies, Healthy Living, PE, Arts and Crafts, Music and Digital Literacy; learner tasks and response spaces; teacher guide and marking guidance; suggested times; access/safety notes; Bloom progression; and Harvard research guidance.
 - Structural verification: 16/16 files fetched back; all required sections and control markers passed.
 - Review/source status: USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE.
+
+
+## Class 3 daily pack — Days 93–96 (2 December 2026)
+
+- Day 93: Soil health, erosion and conservation.
+- Day 94: Community resources and sustainable livelihoods.
+- Day 95: Safe water, hygiene and conservation.
+- Day 96: Habitats, biodiversity and human impact.
+- Four separate pathway files per day: Copper, Bronze, Silver and Gold (16 files), each containing Science, Social Studies, Healthy Living, PE, Arts and Crafts, Music and Digital Literacy.
+- Each file includes learner details/instructions, differentiated tasks, response spaces, teacher guide and suggested marking guidance, access/safety notes, Harvard research guidance and curriculum/source control notes.
+- Structural verification: 16/16 files fetched back; all seven subject headings, teacher guide, PACEDU_SUGGESTED_TIME and required review/source/release flags passed.
+- Review/source status: USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE. Official Fiji curriculum mapping remains outstanding; no official codes were invented.
+- Latest PR #406 remains open, draft and unmerged. Latest commit workflows were found queued/pending at check time; no passing result is claimed. No merge, production deployment, APK replacement, Firebase learner-data change or protected voice/navigation modification performed.
