@@ -231,3 +231,14 @@ Class 3 Day 22: four separate Copper/Bronze/Silver/Gold pathway draft packs adde
 - Distinct Day 27 themes and differentiated pathway tasks are recorded in each file.
 - Each pack includes learner response space, teacher-only expected evidence/marking guidance, suggested time, accessibility and safety notes, and Harvard referencing instructions for any added research.
 - Status: `PENDING_TEACHER_REVIEW`; exact official Fiji curriculum source mapping pending; `SOURCE_VERIFIED=NO`; `releaseEligible=false`.
+
+
+## Class 3 Day 27 — user review
+- Four pathway packs (Copper, Bronze, Silver, Gold) marked `USER_REVIEWED` following the user's “Reviewed” response on 2026-12-02.
+- This records user review only; it is not official source verification, independent moderation, QA sign-off, or release authorisation.
+
+## Class 3 Day 28 — created 2026-12-02
+- Four separate pathway files created: Copper, Bronze, Silver, Gold.
+- All seven subjects included: Science, Social Studies, Healthy Living, Physical Education, Arts and Crafts, Music, Digital Literacy.
+- Differentiated tasks, learner response spaces, teacher-only expected evidence/marking guidance, suggested time, accessibility and safety notes, and Harvard research referencing instructions are included.
+- Status: `PENDING_TEACHER_REVIEW`; exact official Fiji curriculum source mapping pending; `SOURCE_VERIFIED=NO`; `releaseEligible=false`.
