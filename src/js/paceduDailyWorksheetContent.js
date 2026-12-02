@@ -938,6 +938,23 @@
   }
 
   function make(level, subject, day, ability) {
+    if (!Object.prototype.hasOwnProperty.call(packs, subject)) {
+      return {
+        status: "NOT_FOUND",
+        level: levels.indexOf(level) >= 0 ? level : null,
+        subject: subject || null,
+        ability: ability || null,
+        day: Number(day) || null,
+        title: "Worksheet unavailable — subject bank not implemented",
+        topic: null,
+        readingText: "",
+        instructions: "No worksheet is available for this subject in the current content bank. Do not substitute another subject. Add and verify the correct subject-specific worksheet bank before assigning it.",
+        tasks: [], questions: [], answerKey: [],
+        contentCompleteness: "NOT_IMPLEMENTED",
+        uniqueDailyContentVerified: false,
+        releaseEligible: false
+      };
+    }
     if (level === "Class 3" && Number(day) === 2 && subject !== "Mathematics") {
       var class3SubjectDraft = makeClass3SubjectDay2(subject, ability);
       if (class3SubjectDraft) return class3SubjectDraft;
