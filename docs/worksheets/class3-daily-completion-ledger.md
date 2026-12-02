@@ -977,3 +977,10 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - English: setting and text evidence; Mathematics: 2D shape properties; Science: light sources/seeing with light safety.
 - All 12 back-fetched and required markers checked. Curriculum source verification and user/teacher review pending; NOT_FOR_RELEASE.
 - No merge or deployment authorized.
+
+
+## Class 2 Day 42 — 2026-12-03
+- 12 worksheets added: English, Mathematics and Science × four pathways.
+- English: pronouns and clear reference; Mathematics: Fiji money and change; Science: weather observations/data with weather safety.
+- All 12 back-fetched and required markers checked. Curriculum source verification and user/teacher review pending; NOT_FOR_RELEASE.
+- No merge or deployment authorized.
