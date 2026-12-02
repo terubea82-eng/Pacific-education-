@@ -1216,3 +1216,13 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - Removed compulsory jumping and unsafe stiff-landing practice. Seated movement, step-and-stop, observation and picture/AAC responses are accepted where appropriate.
 - Re-fetched all four updated files. Required metadata and draft/release-hold markers are present in each.
 - Official Fiji syllabus/edition/page/achievement-indicator mapping, subject applicability, teacher review, approved safety guidance, and subject-box/UI validation remain outstanding. All four remain drafts and are not approved for learner release.
+
+
+## Class 3 Day 5 Arts and Crafts quality revision — 2026-12-03
+
+- Audited and revised all four separate Arts and Crafts pathway drafts (Copper, Bronze, Silver and Gold).
+- Added term/week/day/ability learner metadata and specific learner-facing instructions, response space and teacher guidance.
+- Strengthened pathway progression: Copper recognises and arranges basic shapes using accessible response options; Bronze combines at least two shapes into a picture/model; Silver makes a folded-paper 3D form and identifies shapes/faces and a stabilising fold; Gold plans, constructs, tests and improves a useful 3D model.
+- Added safe-material guidance: no blades, knives or hot glue; teacher-approved/pre-cut materials; avoid small pieces and adapt cutting/gluing for learner access. Assessment focuses on design and shape understanding, not fine-motor neatness.
+- Re-fetched all four updated files. Required metadata and draft/release-hold markers are present in each.
+- Official Fiji syllabus/edition/page/achievement-indicator mapping, subject applicability, teacher review, approved assessment/safety guidance, and subject-box/UI validation remain outstanding. All four remain drafts and are not approved for learner release.
