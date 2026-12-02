@@ -467,3 +467,19 @@ Each pathway file includes learner tasks/response spaces, teacher guidance and e
 16 separate pathway files were created and fetched back. Structural checks confirm all seven subject sections, teacher guide, suggested timing, review/source flags, release restriction, Harvard guidance and explicit Bloom progression. All remain **PENDING_TEACHER_REVIEW**, **SOURCE_VERIFIED=NO**, **USER_REVIEWED=NO**, and **NOT_FOR_RELEASE**. Structural verification is not curriculum-source verification or classroom approval. No merge or production deployment performed.
 
 **Release:** NOT_FOR_RELEASE. No merge or production deployment performed.
+
+
+## Class 3 Days 73–76 user review record (2 December 2026)
+
+The user confirmed **Reviewed** for Days 73–76. All 16 pathway files now record USER_REVIEWED=YES. This records the user's review only; it does not change SOURCE_VERIFIED=NO or the outstanding official Fiji curriculum mapping. Keep PENDING_TEACHER_REVIEW where independent classroom/teacher QA is still required, and keep NOT_FOR_RELEASE.
+
+## Class 3 Days 77–80 production batch (2 December 2026)
+
+- Day 77: [Copper](class3-day-077-copper-pathway-draft.md) | [Bronze](class3-day-077-bronze-pathway-draft.md) | [Silver](class3-day-077-silver-pathway-draft.md) | [Gold](class3-day-077-gold-pathway-draft.md) — Plants, soil and responsible growing.
+- Day 78: [Copper](class3-day-078-copper-pathway-draft.md) | [Bronze](class3-day-078-bronze-pathway-draft.md) | [Silver](class3-day-078-silver-pathway-draft.md) | [Gold](class3-day-078-gold-pathway-draft.md) — Forces, movement and simple tools.
+- Day 79: [Copper](class3-day-079-copper-pathway-draft.md) | [Bronze](class3-day-079-bronze-pathway-draft.md) | [Silver](class3-day-079-silver-pathway-draft.md) | [Gold](class3-day-079-gold-pathway-draft.md) — Stories, timelines and evidence.
+- Day 80: [Copper](class3-day-080-copper-pathway-draft.md) | [Bronze](class3-day-080-bronze-pathway-draft.md) | [Silver](class3-day-080-silver-pathway-draft.md) | [Gold](class3-day-080-gold-pathway-draft.md) — Healthy choices and safe community action.
+
+16 separate learner pathway files were created, fetched back and passed structural checks for all seven subject sections, teacher guide, suggested timing, Harvard guidance, explicit Bloom progression and review/source/release flags. Days 77–80 remain USER_REVIEWED=NO, PENDING_TEACHER_REVIEW, SOURCE_VERIFIED=NO and NOT_FOR_RELEASE until separately reviewed and source-mapped. Structural checks are not curriculum-source verification or classroom approval. No merge or production deployment performed.
+
+**Release:** NOT_FOR_RELEASE. No merge or production deployment performed.
