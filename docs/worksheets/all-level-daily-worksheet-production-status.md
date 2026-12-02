@@ -788,3 +788,11 @@ All 12 remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`
 - All 12 files fetched back and required structure/release markers verified.
 - Fiji Ministry primary-source alignment pending; `SOURCE_VERIFIED: NO`; `USER_REVIEWED: NO`; `PENDING_TEACHER_REVIEW`; `NOT_FOR_RELEASE`.
 - Keep PR #406 unmerged; no production deployment, APK replacement, Firebase learner-data or protected voice/navigation changes.
+
+
+## Class 2 Day 38 — 2026-12-03
+- Added 12 individual drafts: English, Mathematics and Science × Copper/Bronze/Silver/Gold.
+- Topics: English complete/compound sentences and connectives; Mathematics addition with regrouping; Science soil components and observable properties with safe handling.
+- All 12 fetched back and structural/release markers verified.
+- Fiji Ministry primary-source alignment pending; `SOURCE_VERIFIED: NO`; `USER_REVIEWED: NO`; `PENDING_TEACHER_REVIEW`; `NOT_FOR_RELEASE`.
+- PR #406 remains unmerged; no deployment, APK replacement, Firebase learner-data or protected voice/navigation changes.
