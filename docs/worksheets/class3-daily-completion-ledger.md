@@ -591,3 +591,10 @@ Days 113–115 use the Fiji National Curriculum Framework only for broad KLA pla
 12 separate Class 2 Day 1 baseline drafts were added and fetched back for the prototype candidate subjects English, Mathematics and Science (four pathways per subject). Files are under `docs/worksheets/class2/` with the naming pattern `class2-day-001-{subject}-{pathway}-draft.md`.
 
 All 12 remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `NOT_FOR_RELEASE`. Exact Ministry syllabus/indicator/page and Class 2 subject applicability are pending; no official code is claimed. This is a draft batch, not completion of Class 2 or the programme.
+
+
+## Class 2 Day 2 daily draft batch — 2026-12-02
+
+12 separate Day 2 drafts were authored and fetched back for prototype candidate subjects English, Mathematics and Science (four pathways each), under `docs/worksheets/class2/` using `class2-day-002-{subject}-{pathway}-draft.md`.
+
+All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `NOT_FOR_RELEASE`. Exact Fiji syllabus indicator/page and subject applicability are pending. This is a draft batch only.
