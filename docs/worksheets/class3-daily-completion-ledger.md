@@ -500,3 +500,14 @@ The user confirmed **Reviewed** for Days 73–76. All 16 pathway files now recor
 - Each file includes all seven sections: Science, Social Studies, Healthy Living, PE, Arts and Crafts, Music and Digital Literacy; learner response spaces; teacher guide and marking guidance; suggested time; access and safety notes; Bloom progression; Harvard research guidance.
 - Structural verification: 16/16 files fetched back and all required markers/sections passed.
 - Review/source status: USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE.
+
+
+## Class 3 daily pack — Days 85–88
+- Day 85: Light, shadows and seeing safely.
+- Day 86: Food groups, choices and safe preparation.
+- Day 87: Maps, directions and safe journeys.
+- Day 88: Sound, communication and respectful listening.
+- Four separate pathway files per day: Copper, Bronze, Silver and Gold (16 files).
+- Each file contains Science, Social Studies, Healthy Living, PE, Arts and Crafts, Music and Digital Literacy; learner instructions and response spaces; teacher guide and marking guidance; suggested times; access/safety notes; Bloom progression; and Harvard research guidance.
+- Structural verification: 16/16 files fetched back; all required sections and control markers passed.
+- Review/source status: USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE.
