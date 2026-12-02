@@ -1,37 +1,30 @@
-# Class 3 Day 1 Baseline Skill Check — Vosa Vakaviti
+# Kalasi 3 — Siga 1 — Vakadidike ni kila-ka taumada — Vosa Vakaviti
 
-**PACEDU_SUGGESTED_TIME:** 10–15 minutes (suggested; adapt to access needs)
+**PACEDU_SUGGESTED_TIME:** 10–15 na miniti; veisautaka na gauna me salavata kei na gagadre ni gone.
 
-- Learner name: ______________________________
-- Class: 3
-- Subject: Vosa Vakaviti
-- Term: ______ Week: ______ Date: ______________
-- Ability pathway: Copper
-- Status: PACEDU_SUGGESTED_DRAFT — NOT FOR RELEASE
+Yaca ni gonevuli: __________________ Kalasi: 3  iVula: _______  Macawa: _______  iTeba: copper
 
-## Purpose
-A brief, low-pressure starting-point check for **Vosa ni veisala kei na vanua**. This is not a graded examination and must not alone determine a permanent ability group.
+## iNaki
+Na cakacaka lekaleka oqo e vukea na qasenivuli me kila na ka sa kila rawa na gone me baleta na vosa e vakamacalataka na vanua. E sega ni vakatovolei ni rawaka; kua ni vakayagataka duadua me digitaki kina na ilawalawa tudei ni gone.
 
-## Instructions
-Complete each task by writing, drawing, demonstrating, pointing or using an approved communication method. A teacher may read instructions aloud. Use safe materials and follow teacher directions.
+## iDusidusi
+Wilika se vakarogoca na taro. E rawa ni volavola, droinitaka, tukuna, dusia, se vakayagataka na sala ni veitaratara sa vakadonuya na qasenivuli.
 
-## Baseline tasks
-### 1. Vola se tukuna e dua na vosa ni vanua, me vaka na “ena”, “mai” se “i cake”.\n\nResponse / demonstration notes:\n\n__________________________________________________\n\n__________________________________________________\n\n### 2. Droinitaka e dua na ka, qai tukuna se vola na vanua e tiko kina.\n\nResponse / demonstration notes:\n\n__________________________________________________\n\n__________________________________________________\n\n### 3. Vola e dua na iyatuvosa rawarawa me baleta na nomu droini.\n\nResponse / demonstration notes:\n\n__________________________________________________\n\n__________________________________________________\n
+## Cakacaka
+### 1. Vola se cavuta e dua na vosa ni vanua.\n\nVanua ni isau se droini:\n\n__________________________________________________\n\n__________________________________________________\n\n### 2. Droinitaka e dua na ka. Vola se tukuna na vanua e tiko kina.\n\nVanua ni isau se droini:\n\n__________________________________________________\n\n__________________________________________________\n\n### 3. Vola e dua na iyatuvosa rawarawa me baleta na nomu droini.\n\nVanua ni isau se droini:\n\n__________________________________________________\n\n__________________________________________________
 
-## Learner reflection
-One thing I can already do: ______________________________________
+## Vakasama ni gonevuli
+Na ka au sa kila rawa: __________________________________________
 
-One thing I want to learn: _______________________________________
+Na ka au via vulica: ____________________________________________
 
-## Teacher-only marking guide — keep separate from learner copy
-For each task record: **0 = not yet observed; 1 = emerging / prompted; 2 = demonstrated independently**. Accept suitable oral, practical, visual or AAC evidence. Record access support, safety observations and misconceptions. Do not penalise a learner for using an approved accessible response mode.
+## iDusidusi ni qasenivuli — me tawasei mai na pepa ni gonevuli
+Vola na ivakatakilakila ni cakacaka yadua: **0 = se sega ni laurai; 1 = sa tekivu / e gadreva na veivuke; 2 = sa cakava vakataki koya**. Ciqoma na isau e tukuni, volai, droinitaki se vakaraitaki ena sala ni veitaratara e veiganiti. Vola na veivuke e vakayagataki kei na cala e gadrevi me vakavinakataki. Kua ni vakatauca na ilawalawa tudei ena vakadidike lekaleka oqo duadua.
 
-Diagnostic evidence: Task 1: note accuracy, independence and explanation/performance; Task 2: note accuracy, independence and explanation/performance; Task 3: note accuracy, independence and explanation/performance.
-
-## Source and review controls
-- Curriculum focus: PACEDU_SUGGESTED only; exact current Fiji Ministry syllabus, outcome/indicator, edition and page not yet verified.
+## iVurevure kei na vakadikevi
+- Na ulutaga oqo e vakaturi mai vei PacEdu; se bera ni vakadeitaki na pepa ni vuli ni Tabana ni Vuli, na macala ni vuli kei na naba ni tabana.
 - SOURCE_VERIFIED: NO
 - USER_REVIEWED: NO
 - PENDING_TEACHER_REVIEW
 - NOT_FOR_RELEASE
-- Class 3 subject applicability and school offering remain to be confirmed by the official-source audit.
+- Me vakadeitaki taumada na kena vakayagataki na vosa oqo ena Kalasi 3 ena pepa ni vuli kei na ituvatuva ni koronivuli.
