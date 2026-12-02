@@ -16,7 +16,30 @@ This is a brief starting-point check, not a graded examination. It helps the tea
 Listen to or read each task. You may write, draw, point, use real objects, dictate to an approved adult, or use an approved communication method. Try each task. It is acceptable to say “I am not sure”.
 
 ## Baseline tasks
-### 1. Describe how a school and a clinic help a community in different ways.\n\nResponse / drawing space:\n\n__________________________________________________\n\n__________________________________________________\n\n### 2. Identify one community rule and explain who it protects.\n\nResponse / drawing space:\n\n__________________________________________________\n\n__________________________________________________\n\n### 3. A shared park is untidy. Suggest two fair actions residents could take together.\n\nResponse / drawing space:\n\n__________________________________________________\n\n__________________________________________________\n
+### 1. Describe how a school and a clinic help a community in different ways.
+
+Response / drawing space:
+
+__________________________________________________
+
+__________________________________________________
+
+### 2. Identify one community rule and explain who it protects.
+
+Response / drawing space:
+
+__________________________________________________
+
+__________________________________________________
+
+### 3. A shared park is untidy. Suggest two fair actions residents could take together.
+
+Response / drawing space:
+
+__________________________________________________
+
+__________________________________________________
+
 
 ## Quick reflection
 One thing I already know: __________________________________________
