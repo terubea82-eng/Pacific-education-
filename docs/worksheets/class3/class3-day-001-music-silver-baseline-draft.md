@@ -16,7 +16,30 @@ A brief, low-pressure starting-point check for **Beat, rhythm, sound and careful
 Complete each task by writing, drawing, demonstrating, pointing or using an approved communication method. A teacher may read instructions aloud. Use safe materials and follow teacher directions.
 
 ## Baseline tasks
-### 1. Create and perform a rhythm with a clear repeated pattern.\n\nResponse / demonstration notes:\n\n__________________________________________________\n\n__________________________________________________\n\n### 2. Describe how two instruments or everyday sound-makers produce different sounds.\n\nResponse / demonstration notes:\n\n__________________________________________________\n\n__________________________________________________\n\n### 3. Suggest one way a group can keep a shared beat.\n\nResponse / demonstration notes:\n\n__________________________________________________\n\n__________________________________________________\n
+### 1. Create and perform a rhythm with a clear repeated pattern.
+
+Response / demonstration notes:
+
+__________________________________________________
+
+__________________________________________________
+
+### 2. Describe how two instruments or everyday sound-makers produce different sounds.
+
+Response / demonstration notes:
+
+__________________________________________________
+
+__________________________________________________
+
+### 3. Suggest one way a group can keep a shared beat.
+
+Response / demonstration notes:
+
+__________________________________________________
+
+__________________________________________________
+
 
 ## Learner reflection
 One thing I can already do: ______________________________________
