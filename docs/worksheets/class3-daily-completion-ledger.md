@@ -628,3 +628,13 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - 12 separate worksheet files created and fetched back; structural control markers passed.
 - USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE.
 - Exact Ministry Class 2 source/outcome/indicator/page and subject applicability remain pending. No official code claimed. No merge or release.
+
+
+## Class 2 Day 6 daily draft batch — 2026-12-02
+
+- English: Copper, Bronze, Silver and Gold — short recount and sequencing events.
+- Mathematics: Copper, Bronze, Silver and Gold — place value and ordering numbers to 100.
+- Science: Copper, Bronze, Silver and Gold — animal needs and suitable habitats.
+- 12 separate worksheet files created and fetched back; structural control markers passed.
+- USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE.
+- Exact Ministry Class 2 source/outcome/indicator/page and subject applicability remain pending. No official code claimed. No merge or release.
