@@ -49,7 +49,7 @@ One thing I would like to learn: ____________________________________
 ## Teacher-only marking guide — do not show with learner copy
 Use diagnostic notes, not a pass/fail grade. Record evidence for each task: **0 = not yet observed; 1 = emerging / prompted; 2 = demonstrated independently**. Accept oral, visual, practical or AAC evidence where appropriate. Note misconceptions and any access support used. Do not use this short check alone to assign a permanent ability group.
 
-Suggested evidence: Task 1: look for a relevant response to the stated prompt; Task 2: look for a relevant response to the stated prompt; Task 3: look for a relevant response to the stated prompt.
+Suggested evidence: Task 1: identifies a real community need, relevant helpers, two practical actions and a way to check whether the actions worked. Task 2: explains at least two distinct services provided by a community place. Task 3: proposes respectful listening/questioning, avoids stereotypes and acknowledges that traditions differ among families.
 
 ## Source and review controls
 - Curriculum alignment: **PACEDU_SUGGESTED** focus only; exact current Fiji Ministry syllabus/outcome/indicator and page reference not yet verified.
