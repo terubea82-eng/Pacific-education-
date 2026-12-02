@@ -1325,3 +1325,13 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - The worksheets explicitly recognise that community facilities differ by locality. Learners are not penalised for naming a different local place or for a facility not existing in their community. Accessible picture, oral, pointing and AAC responses are accepted.
 - Re-fetched all four exact files. Each contains learner/class/subject/term/week/day/date/ability fields, PACEDU_SUGGESTED_TIME, a teacher-only suggested marking guide, SOURCE_VERIFIED: NO, USER_REVIEWED: NO, PENDING_TEACHER_REVIEW, NOT FOR LEARNER RELEASE and releaseEligible=false.
 - Official Fiji syllabus/edition/page/achievement-indicator mapping, Class 3 subject applicability, teacher review, local-context review and subject-box/UI validation remain outstanding. These four files are draft-only and do not complete the Social Studies daily pack or authorize learner release.
+
+
+
+## Class 3 Physical Education Day 6 standalone drafts — 2026-12-03
+
+- Created four separate Physical Education pathway drafts for Copper, Bronze, Silver and Gold, focused on controlled movement, stopping and sharing activity space safely.
+- Pathway progression: Copper identifies a safe movement/stop choice; Bronze sequences stopping, listening and checking space; Silver analyses crowding and turn-taking; Gold plans an inclusive three-part activity with clear signals, spacing, communication adaptations and safe changeover.
+- Safety controls: teacher checks and supervises the activity area; no running, jumping from heights, pushing, contact or forced balance challenges. Learners may use seated/observational/picture/AAC alternatives and must stop and tell the teacher if uncomfortable.
+- Re-fetched all four exact files. Each contains learner/class/subject/term/week/day/date/ability fields, PACEDU_SUGGESTED_TIME, a teacher-only suggested marking guide, SOURCE_VERIFIED: NO, USER_REVIEWED: NO, PENDING_TEACHER_REVIEW, NOT FOR LEARNER RELEASE and releaseEligible=false.
+- Official Fiji syllabus/edition/page/achievement-indicator mapping, Class 3 subject applicability, teacher review, safety/adaptation review and subject-box/UI validation remain outstanding. These four files are draft-only and do not complete the Physical Education daily pack or authorize learner release.
