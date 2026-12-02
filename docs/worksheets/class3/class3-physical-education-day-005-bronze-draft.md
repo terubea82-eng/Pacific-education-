@@ -1,39 +1,35 @@
 # Class 3 Physical Education — Day 005 — Bronze
 
-**Topic:** Jumping and landing safely  
+**Topic:** Practise a controlled movement and stop  
 **Status:** PACEDU_SUGGESTED_DRAFT · PENDING_TEACHER_REVIEW · NOT FOR LEARNER RELEASE  
-**Curriculum mapping:** Fiji syllabus/edition/page and achievement indicator: NOT VERIFIED; record exact source before approval.  
+**Curriculum mapping:** Fiji syllabus/edition/page and achievement indicator: NOT VERIFIED.  
 **Suggested time:** 20 minutes total (PACEDU_SUGGESTED_TIME; teacher may adjust).  
-**Learner:** __________________  **Class:** 3  **Date:** __________
+**Learner:** __________________  **Class:** 3  **Subject:** Physical Education  **Term:** ____  **Week:** ____  **Day:** 5  **Date:** ____  **Ability:** Bronze
 
 ## Learning intention
-Explore jumping and landing safely and show understanding through a supported task.
+Follow a simple movement sequence while keeping balance and personal space.
 
-## Instructions
-1. Listen to or read the prompt. Ask for it to be repeated or presented in an accessible format.
-2. Complete the task below. You may respond in writing, orally with a scribe, by practical demonstration, picture/object choice, or AAC.
-3. Try the exit check. Your teacher will review your work.
+## Instructions and safety
+Use a clear, dry space with teacher supervision. Do not jump from a height. Stop if there is pain or discomfort. You may do a small step-and-stop, seated movement or observe the teacher instead of jumping.
 
 ## Explore
-Use a clear, non-slip space. Keep distance from others. Stop if uncomfortable; teacher supervises.
+Watch the teacher show: start safely → make a small step or optional small jump → stop and balance.
 
 ## Your Bronze task
-Complete three controlled two-foot jumps, pausing safely after each landing.
+Practise the teacher-approved sequence up to three times, with a pause between attempts. After each attempt, check:
+- Did I stay in my own space?
+- Could I stop safely and stay balanced?
 
-**Response space / evidence:**
-
-________________________________________________________________
-
-________________________________________________________________
+You may show your answers with a gesture, picture or words.
 
 ## Exit check
-Show or tell one thing you learned today and one safe/helpful action connected to the topic.
+Point to the picture that shows a safe stopping position.
 
 ## Teacher guide — not learner-facing
-**Expected evidence / marking guidance:** Soft, balanced landing with knees bent; clear space and safe distance. Adapt or observe instead of jumping if needed.
+**Expected evidence / marking guidance:** Accept small step-and-stop or other appropriate low-impact alternative; a jump is not compulsory. Look for safe spacing and a controlled stop. Provide physical support or observation only where appropriate and consented to; do not force participation.
 
-Mark each: (1) task attempted; (2) subject understanding shown; (3) safe/access-appropriate method used. Record brief evidence, not just a score. Adapt materials and response mode without changing the learning goal. This draft is not an official Fiji curriculum indicator and has not been teacher-reviewed.
+Assess: (1) follows sequence or communicates its steps; (2) checks space; (3) demonstrates or identifies a controlled stop. This is suggested guidance, not an official indicator or approved answer key.
 
-**Source record:** Official Fiji curriculum source, edition, page and indicator: PENDING VERIFICATION. This lesson does not require external research; if a teacher or learner adds researched facts, apply Harvard author–date referencing in the teacher guide and learner example. Never invent bibliographic details.
+**Source record:** Official Fiji curriculum source, edition, page and indicator: PENDING VERIFICATION. Do not invent source details. Harvard author–date referencing is required only if research-derived content is later added.
 
-**Release gate:** source verified; applicability confirmed; teacher review recorded; answer guidance checked; subject-box route and learner/teacher display tested. Until then: releaseEligible=false.
+**Release gate:** source verified; applicability confirmed; teacher review recorded; safety/adaptation guidance checked; subject-box route and learner/teacher display tested. Until then: releaseEligible=false.
