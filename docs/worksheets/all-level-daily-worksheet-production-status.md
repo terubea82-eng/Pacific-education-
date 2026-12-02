@@ -804,3 +804,11 @@ All 12 remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`
 - All 12 fetched back and structural/release markers verified.
 - Fiji Ministry primary-source alignment pending; `SOURCE_VERIFIED: NO`; `USER_REVIEWED: NO`; `PENDING_TEACHER_REVIEW`; `NOT_FOR_RELEASE`.
 - PR #406 remains unmerged; no deployment, APK replacement, Firebase learner-data or protected voice/navigation changes.
+
+
+## Class 2 Day 40 — 2026-12-03
+- Added 12 individual drafts: English, Mathematics and Science × Copper/Bronze/Silver/Gold.
+- Topics: English descriptive writing; Mathematics estimating/measuring/comparing length in centimetres; Science comparing absorbency of clean everyday materials with water safety.
+- All 12 fetched back and structural/release markers verified.
+- Fiji Ministry primary-source alignment pending; `SOURCE_VERIFIED: NO`; `USER_REVIEWED: NO`; `PENDING_TEACHER_REVIEW`; `NOT_FOR_RELEASE`.
+- PR #406 remains unmerged; no deployment, APK replacement, Firebase learner-data or protected voice/navigation changes.
