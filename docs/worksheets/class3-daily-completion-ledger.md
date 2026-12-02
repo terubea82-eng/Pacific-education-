@@ -1078,3 +1078,10 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - English: pronouns; Mathematics: equal groups and repeated addition; Science: pushes and pulls.
 - All 12 back-fetched; required suggested-time, source/review, teacher-guide and NOT_FOR_RELEASE markers checked.
 - Fiji Ministry source/indicator mapping and teacher review remain pending. No merge or deployment authorized.
+
+
+## Class 2 Day 56 — 2026-12-03
+- 12 worksheets added: English, Mathematics and Science × four separate pathways.
+- English: possessive apostrophes; Mathematics: ordering and comparing numbers to 1,000; Science: observing how shadows change during the day.
+- All 12 back-fetched; required suggested-time, source/review, teacher-guide and NOT_FOR_RELEASE markers checked.
+- Fiji Ministry source/indicator mapping and teacher review remain pending. No merge or deployment authorized.
