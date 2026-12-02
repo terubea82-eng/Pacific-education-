@@ -1154,3 +1154,10 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - Fetched all 12 files back after repair. Each now has zero literal escaped-newline sequences, three separately rendered task headings and three response spaces.
 - `PENDING_TEACHER_REVIEW` and `NOT_FOR_RELEASE` controls remain. This is a formatting-only repair; it does not verify curriculum alignment, task quality, subject applicability or teacher approval.
 - Staging only; no merge, deployment, APK replacement, learner-data change or protected voice/navigation change authorized.
+
+
+## Class 3 Day 1 diagnostic guide improvement — 2026-12-03
+
+- Replaced generic marking-guide prompts with task-specific suggested evidence in all 12 Elementary Science, Healthy Living and Social Studies baseline drafts (four ability pathways per subject).
+- Re-fetched all 12 files and confirmed task-specific evidence guidance, zero escaped-newline sequences, teacher-only guide, `SOURCE_VERIFIED: NO`, `PENDING_TEACHER_REVIEW` and `NOT_FOR_RELEASE` controls.
+- These are suggested diagnostic cues, not official achievement indicators, validated answer keys or teacher-approved rubrics. Curriculum/source verification, age/level review, school subject applicability and teacher approval remain outstanding.
