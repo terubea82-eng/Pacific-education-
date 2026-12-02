@@ -5,7 +5,7 @@ const vm = require("node:vm");
 
 const source = fs.readFileSync("src/js/pacificEducationTermBaselineAssessment.js", "utf8");
 
-function load(subject = "Science", bank = null) {
+function load(subject = "Science", bank = null, withStudent = true) {
   const target = { textContent: "", firstChild: null };
   const document = {
     readyState: "complete",
@@ -24,6 +24,7 @@ function load(subject = "Science", bank = null) {
     setItem(key, value) { store.set(key, String(value)); }
   };
   const window = {};
+  if (withStudent) window.PacificEducationCore = { getState() { return { student: { studentId: "test-learner" } }; } };
   if (bank) window.PacificEducationSubjectBaselineBank = bank;
   const context = {
     window, document, localStorage, Object, Array, String, Number, Math, Date,
@@ -88,4 +89,12 @@ test("baseline does not store learner voice recordings and supports accessible r
     assert.ok(source.includes(mode), "missing response mode " + mode);
   }
   assert.match(source, /teacher-scribed\/observed evidence/i);
+});
+
+
+test("baseline blocks start when learner session is missing", () => {
+  const { api, target } = load("Science", null, false);
+  assert.equal(api.hasSubjectSpecificAssessment(), false);
+  assert.equal(api.start(), false);
+  assert.match(target.textContent, /valid learner session/i);
 });
