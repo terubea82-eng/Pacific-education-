@@ -528,3 +528,15 @@ The user confirmed **Reviewed** for Days 73–76. All 16 pathway files now recor
 - Each file contains Science, Social Studies, Healthy Living, PE, Arts and Crafts, Music and Digital Literacy; learner tasks and response spaces; teacher guide and marking guidance; suggested times; access/safety notes; Bloom progression; and Harvard research guidance.
 - Structural verification: 16/16 files fetched back; all required sections and control markers passed.
 - Review/source status: USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE.
+
+
+## Class 3 daily pack — Days 93–96 (2 December 2026)
+
+| Day | Theme | Pathway files | Verification | Review/source/release |
+|---|---|---|---|---|
+| 93 | Soil health, erosion and conservation | [Copper](class3-day-093-copper-pathway-draft.md) · [Bronze](class3-day-093-bronze-pathway-draft.md) · [Silver](class3-day-093-silver-pathway-draft.md) · [Gold](class3-day-093-gold-pathway-draft.md) | 4/4 fetched; seven subjects and control markers passed | USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE |
+| 94 | Community resources and sustainable livelihoods | [Copper](class3-day-094-copper-pathway-draft.md) · [Bronze](class3-day-094-bronze-pathway-draft.md) · [Silver](class3-day-094-silver-pathway-draft.md) · [Gold](class3-day-094-gold-pathway-draft.md) | 4/4 fetched; seven subjects and control markers passed | USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE |
+| 95 | Safe water, hygiene and conservation | [Copper](class3-day-095-copper-pathway-draft.md) · [Bronze](class3-day-095-bronze-pathway-draft.md) · [Silver](class3-day-095-silver-pathway-draft.md) · [Gold](class3-day-095-gold-pathway-draft.md) | 4/4 fetched; seven subjects and control markers passed | USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE |
+| 96 | Habitats, biodiversity and human impact | [Copper](class3-day-096-copper-pathway-draft.md) · [Bronze](class3-day-096-bronze-pathway-draft.md) · [Silver](class3-day-096-silver-pathway-draft.md) · [Gold](class3-day-096-gold-pathway-draft.md) | 4/4 fetched; seven subjects and control markers passed | USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE |
+
+Each pathway includes learner tasks and response space, a teacher guide/marking guide, suggested timing, access and safety notes, and Harvard research guidance. Structural verification does not establish official Fiji curriculum alignment or classroom approval. Do not mark source verified or release until the official source mapping and required review are complete.
