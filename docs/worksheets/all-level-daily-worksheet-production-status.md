@@ -256,3 +256,13 @@ Class 3 Day 22: four separate Copper/Bronze/Silver/Gold pathway draft packs adde
 - Day 36 state: **PENDING_TEACHER_REVIEW**; **SOURCE_VERIFIED=NO**; QA not run/passed; subject-box routing not verified; **NOT_FOR_RELEASE**.
 - Day 35 was not marked USER_REVIEWED because the latest user instruction was “Nxt”. Continue sequentially while conversation is active; do not claim background work.
 - Programme remains incomplete; no whole-programme completion claim.
+
+
+## Continuous production batch — Class 3 Days 37–40 — 2026-12-02
+
+- Created four separate pathway drafts (Copper, Bronze, Silver, Gold) for each of Days 37, 38, 39 and 40, covering seven coordinated English-delivery subjects per day: Science, Social Studies, Healthy Living, PE, Arts and Crafts, Music and Digital Literacy.
+- Day 37 themes: animal life cycles; needs/wants/community choices; safe food storage; shared-space movement; positive/negative space; high/low sounds; captions and accessible media.
+- Day 38 themes: shadows/light; caring for shared places; recognising/responding to stress; coordination with soft objects; repeating design patterns; rests in rhythm; clear digital labels/headings.
+- Day 39 themes: magnets; map routes/landmarks; water safety awareness; moving balance; symbols; sound layers; password protection.
+- Day 40 themes: observable rock properties; rules/fairness; medicine safety; cooperative movement; design planning/revision; musical structure; checking information with an adult.
+- Structural verification is recorded separately below. All packs remain PENDING_TEACHER_REVIEW, SOURCE_VERIFIED=NO, QA_NOT_RUN and NOT_FOR_RELEASE. Subject-box runtime routing and official Fiji curriculum alignment have not been verified. This is not a claim that all levels or all programme subjects are complete.
