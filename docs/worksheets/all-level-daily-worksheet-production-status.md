@@ -321,3 +321,13 @@ Class 3 Day 22: four separate Copper/Bronze/Silver/Gold pathway draft packs adde
 - Day 60 themes: food chains; shared-place responsibilities; oral health; throwing/catching; visual storytelling; musical form; checking misleading claims.
 - All 16 files were fetched back and checked for all seven subject sections, teacher guide, marking guidance, suggested timing, Harvard referencing policy and release-control labels. Structural checks passed.
 - All remain PENDING_TEACHER_REVIEW, SOURCE_VERIFIED=NO, QA_NOT_RUN and NOT_FOR_RELEASE. Official Fiji curriculum mapping and subject-box routing remain unverified. These four days do not establish completion of all levels or all programme subjects.
+
+
+## Class 3 Days 61–64 batch (2 December 2026)
+
+- Day 61: [Copper](class3/class3-day-061-copper-pathway-draft.md) | [Bronze](class3/class3-day-061-bronze-pathway-draft.md) | [Silver](class3/class3-day-061-silver-pathway-draft.md) | [Gold](class3/class3-day-061-gold-pathway-draft.md) — Light and materials; pending teacher review and official source verification.
+- Day 62: [Copper](class3/class3-day-062-copper-pathway-draft.md) | [Bronze](class3/class3-day-062-bronze-pathway-draft.md) | [Silver](class3/class3-day-062-silver-pathway-draft.md) | [Gold](class3/class3-day-062-gold-pathway-draft.md) — Magnets and forces; pending teacher review and official source verification.
+- Day 63: [Copper](class3/class3-day-063-copper-pathway-draft.md) | [Bronze](class3/class3-day-063-bronze-pathway-draft.md) | [Silver](class3/class3-day-063-silver-pathway-draft.md) | [Gold](class3/class3-day-063-gold-pathway-draft.md) — Water use and conservation; pending teacher review and official source verification.
+- Day 64: [Copper](class3/class3-day-064-copper-pathway-draft.md) | [Bronze](class3/class3-day-064-bronze-pathway-draft.md) | [Silver](class3/class3-day-064-silver-pathway-draft.md) | [Gold](class3/class3-day-064-gold-pathway-draft.md) — Healthy habitats and care; pending teacher review and official source verification.
+
+16 separate learner worksheets (four pathways per day) were fetched back from the branch. Structural checks passed for all seven subject sections, teacher guide, suggested timing, review/source flags, release restriction and Harvard guidance. Draft only; exact Fiji Ministry source mapping, teacher review and QA remain outstanding.
