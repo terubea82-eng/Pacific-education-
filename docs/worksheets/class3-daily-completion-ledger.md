@@ -998,3 +998,10 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - English: adjectives; Mathematics: equal sharing/simple division; Science: observable material properties and safe sorting.
 - All 12 back-fetched and required markers checked. Curriculum source verification and teacher review pending; NOT_FOR_RELEASE.
 - No merge or deployment authorized.
+
+
+## Class 2 Day 45 — 2026-12-03
+- 12 worksheets added: English, Mathematics and Science × four pathways.
+- English: action verbs/present and past tense; Mathematics: hour and half-hour clock times; Science: soil properties and safe observation.
+- All 12 back-fetched and required markers checked. Curriculum source verification and teacher review pending; NOT_FOR_RELEASE.
+- No merge or deployment authorized.
