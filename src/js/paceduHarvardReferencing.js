@@ -8,14 +8,14 @@
     return String(value || "").trim().toLowerCase().replace(/\s+/g, " ");
   }
   function yearKey(value) {
-    var match = String(value == null ? "" : value).match(/\\b(\\d{4})\\b|\\bn\\.d\\.(?=$|\\s|[,;])/i);
-    return match ? match[1].toLowerCase() : "";
+    var text = String(value == null ? "" : value).trim().toLowerCase();
+    var match = text.match(/\b(\d{4})\b/);
+    if (match) return match[1];
+    return /\bn\.d\.(?=$|\s|[,;])/.test(text) ? "n.d." : "";
   }
   function validate(record) {
     record = record || {};
-    if (record.requiresResearch !== true) {
-      return { status: "NOT_REQUIRED", eligible: true, errors: [] };
-    }
+    if (record.requiresResearch !== true) return { status: "NOT_REQUIRED", eligible: true, errors: [] };
     var errors = [];
     var teacher = record.teacherGuide || {};
     var example = record.learnerExample || {};
@@ -24,7 +24,8 @@
     if (!clean(teacher.harvardGuidance)) errors.push("Teacher guide must explain Harvard author-date referencing.");
     if (!Array.isArray(teacher.references) || teacher.references.length === 0)
       errors.push("Teacher guide must list the verified sources used.");
-    if (!clean(example.text) || !/\([^()]*\b(?:\d{4}|n\.d\.)\b[^()]*\)/i.test(example.text))
+    if (!clean(example.text) || !(/\([^()]*\b\d{4}\b[^()]*\)/i.test(example.text) ||
+        /\([^()]*\bn\.d\.(?=\)|\s|,)[^()]*\)/i.test(example.text)))
       errors.push("Learner example must show an author-date in-text citation.");
     if (!clean(example.referenceListExample))
       errors.push("Learner example must model a matching reference-list entry.");
