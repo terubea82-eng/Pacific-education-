@@ -908,3 +908,11 @@ All 12 remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`
 - All 12 fetched back and required time/source/review/teacher-guide/release markers verified.
 - Fiji Ministry source/indicator mapping remains unverified; SOURCE_VERIFIED: NO; USER_REVIEWED: NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE.
 - Staging only; no merge, deployment, APK replacement, Firebase learner-data change, or protected voice/navigation change.
+
+
+## Class 2 Day 53 — 2026-12-03
+- Added 12 separate draft worksheets: English, Mathematics and Science × Copper/Bronze/Silver/Gold.
+- Topics: English descriptive adjectives; Mathematics time to the hour and half-hour; Science solids and liquids.
+- All 12 fetched back and required suggested-time/source/review/teacher-guide/release markers verified.
+- Fiji Ministry source/indicator mapping remains unverified; SOURCE_VERIFIED: NO; USER_REVIEWED: NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE.
+- Staging only; no merge, deployment, APK replacement, Firebase learner-data change, or protected voice/navigation change.
