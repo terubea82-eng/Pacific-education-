@@ -1,39 +1,44 @@
 # Class 3 Social Studies — Day 005 — Gold
 
-**Topic:** Community places and how people use them  
+**Topic:** Community services and access to shared places  
 **Status:** PACEDU_SUGGESTED_DRAFT · PENDING_TEACHER_REVIEW · NOT FOR LEARNER RELEASE  
-**Curriculum mapping:** Fiji syllabus/edition/page and achievement indicator: NOT VERIFIED; record exact source before approval.  
+**Curriculum mapping:** Fiji syllabus/edition/page and achievement indicator: NOT VERIFIED.  
 **Suggested time:** 20 minutes total (PACEDU_SUGGESTED_TIME; teacher may adjust).  
-**Learner:** __________________  **Class:** 3  **Date:** __________
+**Learner:** __________________  **Class:** 3  **Subject:** Social Studies  **Term:** ____  **Week:** ____  **Day:** 5  **Date:** ____  **Ability:** Gold
 
 ## Learning intention
-Explore community places and how people use them and show understanding through a supported task.
+Analyse how community places meet needs and propose a practical way to improve access for residents.
 
 ## Instructions
-1. Listen to or read the prompt. Ask for it to be repeated or presented in an accessible format.
-2. Complete the task below. You may respond in writing, orally with a scribe, by practical demonstration, picture/object choice, or AAC.
-3. Try the exit check. Your teacher will review your work.
+Read the situation. You may write, draw a plan, explain orally with a scribe, or use pictures/AAC. Consider different ages, mobility needs and distances. Do not assume every community has the same buildings or services.
 
 ## Explore
-Read the situations: a person is ill; a child needs a book; a family needs to post a letter; people need clean water.
+A village has no nearby library. Some children can travel to a town library, but others have difficulty getting there. Families still need access to books and reading materials.
 
 ## Your Gold task
-A village has no nearby library. Suggest two realistic ways to improve access and explain who could help.
+Suggest two different ways the community could improve access to reading materials. For each idea:
+1. Explain how it could work.
+2. Identify who might help organise or support it.
+3. Give one possible challenge and a fair way to address it.
 
-**Response space / evidence:**
+You may consider a shared book collection, a visiting book service, school/community reading time or another realistic local idea.
+
+**Plan and explanation:**
+
+________________________________________________________________
 
 ________________________________________________________________
 
 ________________________________________________________________
 
 ## Exit check
-Show or tell one thing you learned today and one safe/helpful action connected to the topic.
+Why is it important for community services to be accessible to different people?
 
 ## Teacher guide — not learner-facing
-**Expected evidence / marking guidance:** Illness—clinic; book—library; letter—post office; clean water—safe water point. Answers to improvement task vary; accept feasible, reasoned ideas.
+**Expected evidence / marking guidance:** Accept feasible, reasoned ideas such as a community book corner, rotating book box, shared reading group, mobile/visiting library service or coordinated transport. Relevant helpers may include families, school staff, community leaders, local organisations or service providers. Strong responses recognise distance, disability access, cost or opening times and propose a respectful solution.
 
-Mark each: (1) task attempted; (2) subject understanding shown; (3) safe/access-appropriate method used. Record brief evidence, not just a score. Adapt materials and response mode without changing the learning goal. This draft is not an official Fiji curriculum indicator and has not been teacher-reviewed.
+Assess: (1) two workable proposals; (2) roles/helpers identified; (3) challenge and inclusive response explained. Do not insist on one model or assume a formal library exists in every locality. This is suggested guidance, not an official indicator or approved answer key.
 
-**Source record:** Official Fiji curriculum source, edition, page and indicator: PENDING VERIFICATION. This lesson does not require external research; if a teacher or learner adds researched facts, apply Harvard author–date referencing in the teacher guide and learner example. Never invent bibliographic details.
+**Source record:** Official Fiji curriculum source, edition, page and indicator: PENDING VERIFICATION. Do not invent source details. Harvard author–date referencing is required only if research-derived content is later added.
 
 **Release gate:** source verified; applicability confirmed; teacher review recorded; answer guidance checked; subject-box route and learner/teacher display tested. Until then: releaseEligible=false.
