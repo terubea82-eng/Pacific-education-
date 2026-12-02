@@ -1305,3 +1305,13 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - Gold includes an explicitly illustrative two-trial dataset (8 cm and 14 cm shadow heights); it is for reasoning practice only and is not presented as a universal physical rule.
 - Re-fetched all four exact files. Each contains learner metadata, PACEDU_SUGGESTED_TIME, a teacher-only suggested marking guide, SOURCE_VERIFIED: NO, USER_REVIEWED: NO, PENDING_TEACHER_REVIEW and NOT_FOR_RELEASE.
 - Official Fiji syllabus/edition/page/achievement-indicator mapping, subject applicability, teacher review, validation of the illustrative setup/results and subject-box/UI validation remain outstanding. This is a draft set, not release approval or completion of all Class 3 Science days.
+
+
+
+## Class 3 Healthy Living Day 6 standalone drafts — 2026-12-03
+
+- Created four separate Healthy Living pathway drafts for Copper, Bronze, Silver and Gold, using an everyday hand-cleaning scenario after outdoor/gardening activity and before eating.
+- Pathway progression: Copper selects a helpful action and sequences picture/word steps; Bronze orders a five-step routine and gives a simple reason; Silver explains a complete sequence and identifies hand areas; Gold evaluates incomplete hand-cleaning statements and proposes an inclusive, respectful routine check.
+- Safety and inclusion: use only clean, safe water and teacher-approved soap; do not taste soap or place it near eyes; learners may point, use picture cards, communicate orally with a scribe or use AAC. No learner must disclose private household hygiene circumstances.
+- Re-fetched all four exact files. Each contains learner/class/subject/term/week/day/date/ability fields, PACEDU_SUGGESTED_TIME, a teacher-only suggested marking guide, SOURCE_VERIFIED: NO, USER_REVIEWED: NO, PENDING_TEACHER_REVIEW, NOT FOR LEARNER RELEASE and releaseEligible=false.
+- Official Fiji syllabus/edition/page/achievement-indicator mapping, Class 3 subject applicability, teacher review, health/safety review and subject-box/UI validation remain outstanding. These four files are draft-only and do not complete the Healthy Living daily pack or authorize learner release.
