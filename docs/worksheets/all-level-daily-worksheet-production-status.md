@@ -490,3 +490,14 @@ The user confirmed **Reviewed** for Days 73–76. All 16 pathway files now recor
 - All 12 files fetched back from the staging branch. All 16 structural/control checks passed for every file, including seven subject sections, teacher guide, suggested timing, Harvard referencing guidance, Bloom progression, explicit PacEdu-suggested alignment note and pending review/source/release flags.
 - Indicator-alignment control: the Fiji National Curriculum Framework was used only for broad Key Learning Area placement. It is not treated as a subject-specific Year 3 achievement indicator. Exact primary Ministry syllabus indicator/page was not verified for these tasks; each file therefore labels its outcomes PacEdu-suggested and retains SOURCE_VERIFIED=NO. No official code was invented.
 - All 12 remain USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE. The 115-day Class 3 daily pack production sequence is drafted for the seven English-delivery prototype subjects, but this is not whole-programme completion, primary-source verification, app integration or release approval.
+
+
+## Class 2 Day 1 baseline batch — 2026-12-02
+
+**Authored and fetched back:** 12 distinct draft files covering the prototype candidate subjects English, Mathematics and Science, each with Copper, Bronze, Silver and Gold versions.
+
+- Paths: `docs/worksheets/class2/class2-day-001-{english|mathematics|science}-{copper|bronze|silver|gold}-draft.md`.
+- Each draft contains learner metadata, instructions/tasks, response or working space, teacher-only marking guidance, access notes and suggested timing.
+- Status for all 12: `USER_REVIEWED=NO`; `SOURCE_VERIFIED=NO`; `PENDING_TEACHER_REVIEW`; `NOT_FOR_RELEASE`.
+- Class 2 subject applicability and exact current Fiji Ministry syllabus indicators/pages are still pending. These are candidate prototype subjects only; do not mark the class/subject baseline requirement complete until applicability and official source mapping are verified.
+- This batch does not complete Class 2 or the all-level programme.
