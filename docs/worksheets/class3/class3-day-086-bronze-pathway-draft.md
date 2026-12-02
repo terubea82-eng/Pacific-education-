@@ -6,7 +6,7 @@
 
 **Term:** ____  **Week:** ____  **Date:** __________  **Ability:** Bronze
 
-**Status:** PENDING_TEACHER_REVIEW | USER_REVIEWED=NO | SOURCE_VERIFIED=NO | NOT_FOR_RELEASE
+**Status:** PENDING_TEACHER_REVIEW | USER_REVIEWED=YES | SOURCE_VERIFIED=NO | NOT_FOR_RELEASE
 
 **Access and participation:** Developing independence: familiar examples, labelled diagrams and short explanations. Learners may respond in writing, drawing, pointing, signing, approved assistive technology or dictation to an authorised adult. Provide accessible print, visual demonstration or spoken/signed presentation as appropriate.
 
