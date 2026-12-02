@@ -764,3 +764,11 @@ All 12 remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`
 - All 12 files fetched back and checked for learner details, tasks, suggested timing, teacher-only marking guide, curriculum/release gates, source/review pending markers.
 - `SOURCE_VERIFIED: NO`; `USER_REVIEWED: NO`; `PENDING_TEACHER_REVIEW`; `NOT_FOR_RELEASE`. Fiji Ministry primary-source alignment remains pending.
 - No merge, production deployment, APK replacement, Firebase learner-data change, or protected voice/navigation change.
+
+
+## Class 2 Day 35 — 2026-12-03
+- Added 12 individual drafts: English, Mathematics and Science × Copper/Bronze/Silver/Gold.
+- Topics: English recount sequencing/time connectives; Mathematics skip-counting and number patterns; Science magnet attraction and safe classroom investigation.
+- All 12 files fetched back from staging and required markers verified: learner details, tasks, suggested time, teacher-only marking guide, source/review flags and release gates.
+- Curriculum source alignment remains pending primary-source verification. `SOURCE_VERIFIED: NO`; `USER_REVIEWED: NO`; `PENDING_TEACHER_REVIEW`; `NOT_FOR_RELEASE`.
+- Keep PR #406 unmerged. No production deployment, APK replacement, Firebase learner-data change or protected voice/navigation change.
