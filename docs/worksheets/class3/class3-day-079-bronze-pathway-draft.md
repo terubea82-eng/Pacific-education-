@@ -4,7 +4,7 @@
 **Learner:** ____________________ **Class:** 3 **Term:** ____ **Week:** ____ **Date:** ____  
 **Subject:** Integrated daily pack **Learner ID/barcode:** ____________________
 
-**USER_REVIEWED=NO**  
+**USER_REVIEWED=YES**  
 **SOURCE_VERIFIED=NO** — no official Fiji Ministry indicator/code is claimed. Teacher must map each section to the current approved Class 3 source and record exact title, edition, strand/outcome/indicator, page and URL where available. Any interim alignment must be labelled PacEdu-suggested, not official.  
 **PENDING_TEACHER_REVIEW**  
 **NOT_FOR_RELEASE**
