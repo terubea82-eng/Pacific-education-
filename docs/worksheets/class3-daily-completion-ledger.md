@@ -1186,3 +1186,13 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - Clarified the expected science relationship: a ruler vibrates to produce sound; with the same ruler and gentle tapping method, a shorter free length generally produces a higher pitch and a longer free length a lower pitch. No precise frequency measurement is required.
 - Re-fetched all four updated files. Required metadata and draft/release-hold markers are present in each.
 - These are content-quality revisions only. Official Fiji syllabus/edition/page/achievement-indicator mapping, subject applicability, teacher review, approved answer guidance, and subject-box/UI validation remain outstanding. All four files remain PENDING_TEACHER_REVIEW and releaseEligible=false; do not publish or count them as approved completion.
+
+
+## Class 3 Day 5 Healthy Living quality revision — 2026-12-03
+
+- Audited and revised all four separate Healthy Living pathway drafts (Copper, Bronze, Silver and Gold).
+- Added learner metadata for term, week, day and ability, plus clearer task directions and accessible response options.
+- Strengthened pathway progression: Copper selects rest after feeling tired; Bronze orders simple helpful routine steps; Silver builds a balanced evening sequence and adds a reason; Gold evaluates a realistic scenario and proposes a reasoned routine.
+- Removed ambiguity around a single compulsory timetable. The drafts now respect differing family routines and avoid unsupported exact sleep-duration advice or assumptions about household resources and device access.
+- Re-fetched all four updated files. Required metadata and draft/release-hold markers are present in each.
+- These remain suggested drafts only. Official Fiji syllabus/edition/page/achievement-indicator mapping, subject applicability, teacher review, approved answer guidance, and subject-box/UI validation are outstanding. No learner release is authorized.
