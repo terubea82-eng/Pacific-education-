@@ -480,3 +480,13 @@ The user confirmed **Reviewed** for Days 73–76. All 16 pathway files now recor
 - Indicator-alignment improvement: added subject-level indicator notes. The located secondary Fiji curriculum crosswalk lists Year 3 Social Studies SS 3.3.2.1 (shared home/school resources), Healthy Living H 3.4.2.1 (local foods/healthy growth) and H 3.4.2.2 (safe food handling). These are provisional crosswalk leads only, not primary-source verification. The crosswalk did not expose a Year 3 Elementary Science indicator, and exact Year 3 PE, Arts and Crafts, Music and Digital Literacy indicators were not verified.
 - Official Fiji Ministry syllabi/textbook pages still need direct verification. Therefore all 16 remain USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE. Do not release or change source flags on the basis of structural checks or the secondary crosswalk.
 - Harvard-style reference entries and research-attribution guidance are included in each teacher guide. The Ministry free-resources policy is cited as evidence that Year 3 subject resources exist, not as an indicator syllabus.
+
+
+## Class 3 daily pack — Days 113–115 (final planned day range)
+- Day 113: Materials, properties and responsible reuse.
+- Day 114: Community stories, sequence and evidence.
+- Day 115: Reflect, evaluate and plan next learning.
+- Four separate ability pathway files per day: Copper, Bronze, Silver and Gold (12 files), each covering Science, Social Studies, Healthy Living, PE, Arts and Crafts, Music and Digital Literacy.
+- All 12 files fetched back from the staging branch. All 16 structural/control checks passed for every file, including seven subject sections, teacher guide, suggested timing, Harvard referencing guidance, Bloom progression, explicit PacEdu-suggested alignment note and pending review/source/release flags.
+- Indicator-alignment control: the Fiji National Curriculum Framework was used only for broad Key Learning Area placement. It is not treated as a subject-specific Year 3 achievement indicator. Exact primary Ministry syllabus indicator/page was not verified for these tasks; each file therefore labels its outcomes PacEdu-suggested and retains SOURCE_VERIFIED=NO. No official code was invented.
+- All 12 remain USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE. The 115-day Class 3 daily pack production sequence is drafted for the seven English-delivery prototype subjects, but this is not whole-programme completion, primary-source verification, app integration or release approval.
