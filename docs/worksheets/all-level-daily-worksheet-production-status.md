@@ -433,3 +433,6 @@ The user confirmed **Reviewed** for Days 73–76. All 16 pathway files now recor
 - Structural verification: 16/16 files fetched back; all seven subject headings, teacher guide, PACEDU_SUGGESTED_TIME and required review/source/release flags passed.
 - Review/source status: USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE. Official Fiji curriculum mapping remains outstanding; no official codes were invented.
 - Latest PR #406 remains open, draft and unmerged. Latest commit workflows were found queued/pending at check time; no passing result is claimed. No merge, production deployment, APK replacement, Firebase learner-data change or protected voice/navigation modification performed.
+
+
+**Days 93–96 quality follow-up:** Added an explicit teacher-guide section for the revised Bloom progression (Remember, Understand, Apply, Analyze, Evaluate, Create) to all 16 pathway files. Re-fetched all 16 after the update; all 15 required structural/control checks passed for every file. This is structural verification only, not Fiji source verification.
