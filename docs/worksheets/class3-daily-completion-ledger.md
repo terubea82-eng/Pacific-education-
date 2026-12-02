@@ -301,3 +301,15 @@ User review signal received on 2026-12-02. Recorded as USER_REVIEWED for the fou
 Seven coordinated subjects: Science (plant growth), Social Studies (community notices), Healthy Living (food variety and safe water), PE (safe jumping and landing), Arts and Crafts (overlap/foreground/background), Music (repetition and variation), Digital Literacy (suspicious messages). All four packs include differentiated tasks, response spaces, teacher-only expected evidence, marking guidance, accessibility/safety, suggested timing, Harvard policy for added research, and release controls.
 
 **Day 32 state:** PENDING_TEACHER_REVIEW; SOURCE_VERIFIED=NO; QA not run/passed; NOT_FOR_RELEASE.
+
+
+## Day 33 — four pathway drafts created
+
+- Copper: [Day 33 Copper](class3/class3-day-033-all-subjects-copper-pathway-draft.md)
+- Bronze: [Day 33 Bronze](class3/class3-day-033-all-subjects-bronze-pathway-draft.md)
+- Silver: [Day 33 Silver](class3/class3-day-033-all-subjects-silver-pathway-draft.md)
+- Gold: [Day 33 Gold](class3/class3-day-033-all-subjects-gold-pathway-draft.md)
+
+Seven coordinated subjects: Science (conductors/insulators), Social Studies (local maps and symbols), Healthy Living (pedestrian safety), PE (soft-ball catching), Arts and Crafts (repeated-shape printmaking), Music (timbre), and Digital Literacy (accessible input methods). Each pack includes learner tasks, response spaces, teacher-only evidence/marking, accessibility and safety, suggested timings, Harvard policy for added research, and release controls.
+
+**Day 33 state:** PENDING_TEACHER_REVIEW; SOURCE_VERIFIED=NO; QA not run/passed; NOT_FOR_RELEASE.
