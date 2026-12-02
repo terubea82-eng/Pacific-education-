@@ -598,3 +598,13 @@ All 12 remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`
 12 separate Day 2 drafts were authored and fetched back for prototype candidate subjects English, Mathematics and Science (four pathways each), under `docs/worksheets/class2/` using `class2-day-002-{subject}-{pathway}-draft.md`.
 
 All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `NOT_FOR_RELEASE`. Exact Fiji syllabus indicator/page and subject applicability are pending. This is a draft batch only.
+
+
+## Class 2 Day 3 daily draft batch — 2026-12-02
+
+- English: Copper, Bronze, Silver and Gold — describing a place and ordering ideas.
+- Mathematics: Copper, Bronze, Silver and Gold — tens/ones and comparing two-digit numbers.
+- Science: Copper, Bronze, Silver and Gold — plant needs and careful observation.
+- 12 separate worksheet files created and fetched back; structural control markers passed.
+- USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE.
+- Exact Ministry Class 2 source/outcome/indicator/page and subject applicability remain pending. No official code claimed. No merge or release.
