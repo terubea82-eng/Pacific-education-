@@ -1161,3 +1161,11 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - Replaced generic marking-guide prompts with task-specific suggested evidence in all 12 Elementary Science, Healthy Living and Social Studies baseline drafts (four ability pathways per subject).
 - Re-fetched all 12 files and confirmed task-specific evidence guidance, zero escaped-newline sequences, teacher-only guide, `SOURCE_VERIFIED: NO`, `PENDING_TEACHER_REVIEW` and `NOT_FOR_RELEASE` controls.
 - These are suggested diagnostic cues, not official achievement indicators, validated answer keys or teacher-approved rubrics. Curriculum/source verification, age/level review, school subject applicability and teacher approval remain outstanding.
+
+
+## Class 3 Day 1 full baseline formatting sweep — 2026-12-03
+
+- Extended the formatting sweep to the remaining 20 baseline drafts: Physical Education, Arts and Crafts, Digital Literacy/Technology, Music and Vosa Vakaviti × four pathways.
+- Repaired literal escaped newline sequences in all 20 files and fetched them back. Each now has zero escaped-newline sequences, three separately rendered task headings, response space and retained pending-review/not-for-release controls.
+- Together with the earlier 12 repaired Science/Healthy Living/Social Studies files and the 12 English/Mathematics/Fiji Hindi files that were already clean, all 44 Class 3 Day 1 candidate baseline drafts have now been checked for this formatting defect. No remaining escaped-newline defect was found in the 44-file set.
+- This sweep does not establish that all 11 candidate subjects are required in every Class 3 school, or that tasks are officially aligned, age/level validated, teacher-approved or ready for release. Fiji Hindi learner content remains in Devanagari; Vosa Vakaviti content remains in Vosa Vakaviti.
