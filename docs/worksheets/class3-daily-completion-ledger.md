@@ -1146,3 +1146,11 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - English and Mathematics now have explicit baseline-specific drafts in addition to their earlier one-off ability practice packs. This does not complete either 115-day subject bank.
 - Current syllabus/outcome mapping, school subject applicability, teacher review, diagnostic-flow integration and subject-box routing remain pending.
 - No merge, deployment, APK replacement, learner-data change or protected voice/navigation change authorized.
+
+
+## Class 3 Day 1 formatting repair — 2026-12-03
+
+- Repaired literal escaped newline sequences in all 12 Elementary Science, Healthy Living and Social Studies baseline drafts (four ability pathways per subject).
+- Fetched all 12 files back after repair. Each now has zero literal escaped-newline sequences, three separately rendered task headings and three response spaces.
+- `PENDING_TEACHER_REVIEW` and `NOT_FOR_RELEASE` controls remain. This is a formatting-only repair; it does not verify curriculum alignment, task quality, subject applicability or teacher approval.
+- Staging only; no merge, deployment, APK replacement, learner-data change or protected voice/navigation change authorized.
