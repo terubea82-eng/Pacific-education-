@@ -361,3 +361,15 @@ Seven coordinated subjects: Science (food chains), Social Studies (cultural cele
 | 40 | [Draft](class3-day-040-all-subjects-copper-pathway-draft.md) | [Draft](class3-day-040-all-subjects-bronze-pathway-draft.md) | [Draft](class3-day-040-all-subjects-silver-pathway-draft.md) | [Draft](class3-day-040-all-subjects-gold-pathway-draft.md) | 7 | Pending review/source verification |
 
 Each pathway file includes learner tasks/response spaces, teacher guidance and expected evidence, marking record, suggested timings, accessibility/safety notes, Harvard author–date requirements for any added research, and release-control labels. These four days are not marked USER_REVIEWED.
+
+
+## Days 41–44 — pathway draft production
+
+| Day | Copper | Bronze | Silver | Gold | Subjects | Status |
+|---|---|---|---|---|---|---|
+| 41 | [Draft](class3-day-041-all-subjects-copper-pathway-draft.md) | [Draft](class3-day-041-all-subjects-bronze-pathway-draft.md) | [Draft](class3-day-041-all-subjects-silver-pathway-draft.md) | [Draft](class3-day-041-all-subjects-gold-pathway-draft.md) | 7 | Pending review/source verification |
+| 42 | [Draft](class3-day-042-all-subjects-copper-pathway-draft.md) | [Draft](class3-day-042-all-subjects-bronze-pathway-draft.md) | [Draft](class3-day-042-all-subjects-silver-pathway-draft.md) | [Draft](class3-day-042-all-subjects-gold-pathway-draft.md) | 7 | Pending review/source verification |
+| 43 | [Draft](class3-day-043-all-subjects-copper-pathway-draft.md) | [Draft](class3-day-043-all-subjects-bronze-pathway-draft.md) | [Draft](class3-day-043-all-subjects-silver-pathway-draft.md) | [Draft](class3-day-043-all-subjects-gold-pathway-draft.md) | 7 | Pending review/source verification |
+| 44 | [Draft](class3-day-044-all-subjects-copper-pathway-draft.md) | [Draft](class3-day-044-all-subjects-bronze-pathway-draft.md) | [Draft](class3-day-044-all-subjects-silver-pathway-draft.md) | [Draft](class3-day-044-all-subjects-gold-pathway-draft.md) | 7 | Pending review/source verification |
+
+Each pathway file includes learner tasks/response spaces, teacher guidance and expected evidence, marking record, suggested timings, accessibility/safety notes, Harvard author–date requirements for any added research, and release-control labels. These four days are not marked USER_REVIEWED.
