@@ -49,7 +49,7 @@ One thing I would like to learn: ____________________________________
 ## Teacher-only marking guide — do not show with learner copy
 Use diagnostic notes, not a pass/fail grade. Record evidence for each task: **0 = not yet observed; 1 = emerging / prompted; 2 = demonstrated independently**. Accept oral, visual, practical or AAC evidence where appropriate. Note misconceptions and any access support used. Do not use this short check alone to assign a permanent ability group.
 
-Suggested evidence: Task 1: look for a relevant response to the stated prompt; Task 2: look for a relevant response to the stated prompt; Task 3: look for a relevant response to the stated prompt.
+Suggested evidence: Task 1: identifies fern and butterfly as living, stone and water as non-living, with evidence such as growth, reproduction or life processes. Task 2: changes light exposure, keeps other conditions (such as water, soil, seed type and container) as similar as possible, and observes growth over time. Task 3: recognises that shine alone does not prove an object is metal and proposes a safe comparison/test; a magnet is only a clue because not all metals are magnetic.
 
 ## Source and review controls
 - Curriculum alignment: **PACEDU_SUGGESTED** focus only; exact current Fiji Ministry syllabus/outcome/indicator and page reference not yet verified.
