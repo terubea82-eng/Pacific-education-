@@ -748,3 +748,11 @@ All 12 remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`
 - Official Fiji Ministry curriculum source/indicator alignment remains unverified. Learning focuses are explicitly PacEdu-suggested; no official code is claimed.
 - No external research used; no Harvard references fabricated. If research is introduced, cite Harvard author-date sources in teacher guidance and learner examples.
 - Merge/release: NOT AUTHORIZED. Keep PR #406 open and unmerged pending user/teacher review, primary-source verification and package QA.
+
+
+## Class 2 Day 33 — 2026-12-03
+- Created 12 individual drafts: English, Mathematics and Science, each with Copper, Bronze, Silver and Gold pathways.
+- Topics: English fact/opinion in short information texts; Mathematics equal groups, arrays and repeated addition; Science sound sources and safe listening.
+- All 12 files fetched back from the staging branch. Required structural markers verified: learner details, activities, suggested time, teacher-only marking guide, access/safety notes and release gates.
+- `USER_REVIEWED: NO`; `SOURCE_VERIFIED: NO`; `PENDING_TEACHER_REVIEW`; `NOT_FOR_RELEASE`. Official Fiji Ministry indicator alignment remains pending primary-source verification.
+- PR #406 remains unmerged. No production deployment, APK replacement, Firebase learner-data changes or protected voice/navigation changes.
