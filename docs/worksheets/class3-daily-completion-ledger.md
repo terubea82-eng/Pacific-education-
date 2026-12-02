@@ -1389,3 +1389,13 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - Safety controls: teacher controls the torch; learners never look into the torch or point it at eyes; no direct sunlight/Sun viewing, glass, hot lamps or lasers. Picture-based observation and no-handling participation are accepted.
 - Re-fetched all four exact files. Learner metadata, PACEDU_SUGGESTED_TIME, teacher-only suggested marking guidance, torch/Sun safety statements, source hold, PENDING_TEACHER_REVIEW and releaseEligible=false were verified.
 - Official Fiji syllabus/edition/page/achievement-indicator mapping, Class 3 subject applicability, scientific/safety review, teacher approval and subject-box/UI validation remain outstanding. These four files are draft-only and do not complete the Science daily pack or authorize learner release.
+
+
+## Class 3 Day 7 Healthy Living, Social Studies and Physical Education — 2026-12-03
+
+- Created four standalone ability drafts each for Healthy Living, Social Studies and Physical Education (12 files total), using the canonical subject filenames.
+- Healthy Living progression covers helpful hand-care choices, sequencing a hand-cleaning routine, explaining thoroughness and planning inclusive access to a shared handwashing area. Safety notes require clean safe water and teacher-approved soap; no tasting soap or placing it near eyes.
+- Social Studies progression covers shared community places, matching services to needs, identifying access barriers and evaluating an inclusive shared reading-space plan. Examples are locally adaptable; no assumption is made that every community has the same facilities.
+- Physical Education progression covers safe movement choices, sequencing signals and turns, analysing crowding and planning an inclusive non-contact activity. Teacher supervision and safe alternatives are specified; no pushing, contact, forced balance, running or jumping from heights is required.
+- Re-fetched all 12 exact files. Learner metadata, task content, PACEDU_SUGGESTED_TIME, teacher-only suggested marking guidance, source hold, PENDING_TEACHER_REVIEW and releaseEligible=false were verified.
+- Official Fiji syllabus/edition/page/achievement-indicator mapping, Class 3 subject applicability, teacher review, subject-specific accuracy review and subject-box/UI validation remain outstanding. These files are draft-only and do not authorize learner release.
