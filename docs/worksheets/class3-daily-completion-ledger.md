@@ -1085,3 +1085,10 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - English: possessive apostrophes; Mathematics: ordering and comparing numbers to 1,000; Science: observing how shadows change during the day.
 - All 12 back-fetched; required suggested-time, source/review, teacher-guide and NOT_FOR_RELEASE markers checked.
 - Fiji Ministry source/indicator mapping and teacher review remain pending. No merge or deployment authorized.
+
+
+## Class 2 Day 57 — 2026-12-03
+- 12 worksheets added: English, Mathematics and Science × four separate pathways.
+- English: common contractions; Mathematics: fractions of collections (halves, thirds and quarters); Science: simple food chains and interdependence.
+- All 12 back-fetched; required suggested-time, source/review, teacher-guide and NOT_FOR_RELEASE markers checked.
+- Fiji Ministry source/indicator mapping and teacher review remain pending. No merge or deployment authorized.
