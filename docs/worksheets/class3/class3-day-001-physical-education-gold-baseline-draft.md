@@ -16,7 +16,30 @@ A brief, low-pressure starting-point check for **Movement skills, balance, coord
 Complete each task by writing, drawing, demonstrating, pointing or using an approved communication method. A teacher may read instructions aloud. Use safe materials and follow teacher directions.
 
 ## Baseline tasks
-### 1. Create a short movement sequence using travelling, balancing and changing direction. Explain how you will keep it safe.\n\nResponse / demonstration notes:\n\n__________________________________________________\n\n__________________________________________________\n\n### 2. Compare two ways to practise throwing accuracy. Identify what you would change and what you would observe.\n\nResponse / demonstration notes:\n\n__________________________________________________\n\n__________________________________________________\n\n### 3. Suggest an inclusive adaptation so a classmate with different movement needs can participate.\n\nResponse / demonstration notes:\n\n__________________________________________________\n\n__________________________________________________\n
+### 1. Create a short movement sequence using travelling, balancing and changing direction. Explain how you will keep it safe.
+
+Response / demonstration notes:
+
+__________________________________________________
+
+__________________________________________________
+
+### 2. Compare two ways to practise throwing accuracy. Identify what you would change and what you would observe.
+
+Response / demonstration notes:
+
+__________________________________________________
+
+__________________________________________________
+
+### 3. Suggest an inclusive adaptation so a classmate with different movement needs can participate.
+
+Response / demonstration notes:
+
+__________________________________________________
+
+__________________________________________________
+
 
 ## Learner reflection
 One thing I can already do: ______________________________________
