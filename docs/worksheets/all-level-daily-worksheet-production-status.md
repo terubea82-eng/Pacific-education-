@@ -149,3 +149,8 @@ Class 3 Day 22: four separate Copper/Bronze/Silver/Gold pathway draft packs adde
 - Each pack includes differentiated learner tasks, response space, teacher-only expected evidence and marking guidance, accessibility options, suggested timing, safety/privacy controls, and Harvard author–date policy for any added research.
 - Drafts remain `PENDING_TEACHER_REVIEW`, `SOURCE_VERIFICATION_PENDING`, and `releaseEligible=false`; no official Fiji indicator/code is claimed. `USER_REVIEWED` remains distinct from `SOURCE_VERIFIED`.
 - Official curriculum verification and release approval remain outstanding; no merge or production release authorised.
+
+
+## User approval record — Class 3 Day 25 — 2026-12-02
+- User explicitly confirmed: “Approved”. Record as `USER_APPROVED` for the Day 25 draft batch only.
+- This user approval does not constitute official Fiji curriculum `SOURCE_VERIFIED` status, independent teacher moderation, QA sign-off, or production release authorisation. Existing source-verification and release blockers remain in force.
