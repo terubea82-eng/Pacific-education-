@@ -892,3 +892,14 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - Official Fiji Ministry curriculum source/indicator alignment remains unverified. Learning focuses are explicitly PacEdu-suggested; no official code is claimed.
 - No external research used; no Harvard references fabricated. If research is introduced, cite Harvard author-date sources in teacher guidance and learner examples.
 - Merge/release: NOT AUTHORIZED. Keep PR #406 open and unmerged pending user/teacher review, primary-source verification and package QA.
+
+
+## Class 2 Day 31 production — 2026-12-03
+- Added 12 individual worksheet drafts: English, Mathematics and Science × Copper, Bronze, Silver and Gold.
+- English focus: sentence editing, capital letters, full stops, question marks and commas in lists.
+- Mathematics focus: two-dimensional shape properties, sides, corners and classification.
+- Science focus: plant structures, functions and growth needs, including fair observation planning.
+- Fetch-back structural check: all 12 files present; each exceeds 2,000 characters and includes learner details, reading/information, activities, answer space, `PACEDU_SUGGESTED_TIME`, teacher-only marking guide, access/safety notes, release gates, `PENDING_TEACHER_REVIEW`, `NOT_FOR_RELEASE`, `USER_REVIEWED: NO` and `SOURCE_VERIFIED: NO`.
+- Official Fiji Ministry curriculum source/indicator alignment remains unverified. Learning focuses are explicitly PacEdu-suggested; no official code is claimed.
+- No external research used; no Harvard references fabricated. If research is introduced, cite Harvard author-date sources in teacher guidance and learner examples.
+- Merge/release: NOT AUTHORIZED. Keep PR #406 open and unmerged pending user/teacher review, primary-source verification and package QA.
