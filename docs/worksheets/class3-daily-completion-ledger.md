@@ -1354,3 +1354,12 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - No instruments, devices or copyrighted songs are required. Quiet visual/symbol and movement alternatives are accepted; sound must remain comfortable and participation may stop at any time.
 - Re-fetched all four exact files. PACEDU_SUGGESTED_TIME, teacher-only suggested marking guidance, curriculum-source hold, PENDING_TEACHER_REVIEW and releaseEligible=false were verified.
 - Official Fiji syllabus/edition/page/achievement-indicator mapping, Class 3 subject applicability, teacher review, approved answer guidance and subject-box/UI validation remain outstanding. These four files are draft-only and do not complete the Music daily pack or authorize learner release.
+
+
+## Class 3 Digital Literacy / Technology Day 6 standalone drafts — 2026-12-03
+
+- Created four separate pathway drafts for Copper, Bronze, Silver and Gold, focused on recognising requests for private information and choosing safe responses to unexpected digital messages.
+- Pathway progression: Copper identifies a password request and chooses a safe response; Bronze sequences stop/do not click or reply/tell a trusted adult; Silver identifies multiple private details and evaluates the request; Gold creates an accessible three-step safety guide.
+- All scenarios are fictional. No actual accounts, devices, websites, links, messages or learner personal information are used or required.
+- Re-fetched all four exact files. Learner metadata, PACEDU_SUGGESTED_TIME, teacher-only suggested marking guidance, fictional-only safeguards, curriculum-source hold, PENDING_TEACHER_REVIEW and releaseEligible=false were verified.
+- Official Fiji syllabus/edition/page/achievement-indicator mapping, Class 3 subject applicability, teacher review, digital-safety review and subject-box/UI validation remain outstanding. These four files are draft-only and do not complete the Digital Literacy / Technology daily pack or authorize learner release.
