@@ -67,3 +67,11 @@ Do not force a learner into a pathway when evidence is insufficient. A learner m
 A Day 1 assessment is counted complete only when it is subject-specific, level-appropriate, has complete learner directions and teacher marking guidance, is source-mapped or honestly labelled PacEdu-suggested/pending verification, passes quality checks and has the required review status recorded.
 
 The current generic baseline is **NOT COMPLETE** for every subject until this work is done. The all-level Day 1 assessment programme remains incomplete. This audit does not authorise merge, deployment, learner release or changes to protected voice/navigation behaviour.
+
+## Implemented fail-closed safeguard (PR #406)
+
+The current staged code now requires a subject-specific assessment provider for the exact selected level and subject. The provider must supply non-empty questions, a marking guide and `productionEligible: true`; otherwise the assessment refuses to start and displays that no generic substitute is available. The old generic five-question set is no longer used as a fallback.
+
+Baseline records are now keyed by learner, level, subject and term when queried. New attempts append rather than replacing the prior record. Completion percentage is stored as `completionPercentage`; it is not called an achievement score, `scorePercentage` remains null, and the record stays `pending-teacher-review`.
+
+Regression coverage was added in `tests/pacedu-subject-day-one-baseline-gate.test.cjs` and included in the package test command. The new test has not yet been confirmed by a fresh CI run. This guard prevents false assessment claims; it does not create missing subject banks or complete the Day 1 programme.
