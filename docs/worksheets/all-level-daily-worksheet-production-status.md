@@ -844,3 +844,11 @@ All 12 remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`
 - All 12 fetched back and required structural/release markers verified.
 - Fiji Ministry source/indicator mapping remains pending; SOURCE_VERIFIED: NO; USER_REVIEWED: NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE.
 - Staging only; no merge, deployment, APK replacement, Firebase learner-data change, or protected voice/navigation change.
+
+
+## Class 2 Day 45 — 2026-12-03
+- Added 12 individual drafts: English, Mathematics and Science × Copper/Bronze/Silver/Gold.
+- Topics: English action verbs and present/past tense; Mathematics clock times to the hour and half-hour; Science soil observations and safe property comparison.
+- All 12 fetched back and required structural/release markers verified.
+- Fiji Ministry source/indicator mapping remains pending; SOURCE_VERIFIED: NO; USER_REVIEWED: NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE.
+- Staging only; no merge, deployment, APK replacement, Firebase learner-data change, or protected voice/navigation change.
