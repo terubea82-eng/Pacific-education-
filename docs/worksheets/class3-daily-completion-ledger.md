@@ -1113,3 +1113,10 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - English: prepositions and position words; Mathematics: Fiji dollars and cents; Science: habitats and living things' needs.
 - All 12 back-fetched; required suggested-time, source/review, teacher-guide and NOT_FOR_RELEASE markers checked.
 - Fiji Ministry source/indicator mapping and teacher review remain pending. No merge or deployment authorized.
+
+
+## Class 2 Day 61 — 2026-12-03
+- 12 worksheets added: English, Mathematics and Science × four separate pathways.
+- English: adverbs; Mathematics: reading and using simple timetables; Science: water uses, sources and conservation.
+- All 12 back-fetched; required suggested-time, source/review, teacher-guide and NOT_FOR_RELEASE markers checked.
+- Fiji Ministry source/indicator mapping and teacher review remain pending. No merge or deployment authorized.
