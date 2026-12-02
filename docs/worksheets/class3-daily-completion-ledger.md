@@ -1129,3 +1129,11 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - All 12 files were fetched back and checked: `PACEDU_SUGGESTED_TIME`, `SOURCE_VERIFIED: NO`, `USER_REVIEWED: NO`, `PENDING_TEACHER_REVIEW`, `NOT_FOR_RELEASE`, and `Teacher-only marking guide` are present in every file.
 - This is baseline-draft production only. The official Class 3 subject list/applicability, current Fiji Ministry syllabus/indicators, teacher review and subject-box integration remain pending. Do not count these prototype subjects as universally required or source-verified.
 - No merge, deployment, APK replacement or learner-data change authorized.
+
+
+## Class 3 Day 1 multi-subject baseline batch 2 — 2026-12-03
+
+- Added 24 separate draft baseline worksheets across six candidate subject areas: Physical Education, Arts and Crafts, Music, Digital Literacy/Technology, Vosa Vakaviti and Fiji Hindi × Copper/Bronze/Silver/Gold.
+- All 24 files were created. The 20 non-Hindi files and the four Fiji Hindi files were fetched back; required suggested-time, source/review, teacher-guide and NOT_FOR_RELEASE markers were checked. Fiji Hindi content uses Devanagari; Vosa Vakaviti learner-facing content was revised into Vosa Vakaviti.
+- These are baseline drafts only. Subject applicability for Class 3, current Fiji Ministry syllabus/outcome/indicator mapping, teacher review and subject-box integration remain pending. Do not assume these six candidate subjects are required in every school.
+- No merge, deployment, APK replacement or learner-data change authorized.
