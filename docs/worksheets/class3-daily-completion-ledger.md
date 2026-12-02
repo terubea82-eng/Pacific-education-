@@ -123,3 +123,10 @@ A code-level audit found that the generic non-Mathematics daily content path cyc
 - Added four separate pathway pack files: Copper, Bronze, Silver and Gold. Each includes distinct tasks for Science (light/shadows), Social Studies (rules, rights and responsibilities), Healthy Living (food safety), Physical Education (controlled direction changes), Arts and Crafts (repeating patterns), Music (rhythm and rests), and Digital Literacy (evaluating sources).
 - Digital Literacy introduces source evaluation and a simple Harvard author–date example only when source metadata is supplied; no bibliographic details are invented. The rest of the tasks do not require external research.
 - Each pack includes explore prompts, differentiated tasks, response/evidence space, exit checks and teacher expected-evidence guidance. Draft only; subject applicability, official Fiji source mapping, teacher review, subject-box/UI route and release gates remain pending.
+
+
+## All-subject coordinated batch — Class 3 Day 7
+
+- Added four separate pathway pack files: Copper, Bronze, Silver and Gold. Each includes distinct tasks for Science (weather observations/patterns), Social Studies (environment and community care), Healthy Living (hygiene/shared spaces), Physical Education (balance while moving), Arts and Crafts (observational drawing), Music (tempo) and Digital Literacy (information use and giving credit).
+- Digital Literacy models Harvard author–date referencing from teacher-provided verified source metadata only; missing bibliographic fields must be marked missing, never invented.
+- Each pack includes explore prompts, differentiated tasks, response/evidence space, exit checks and teacher expected-evidence guidance. Draft only; official Fiji source mapping, applicability, teacher review, subject-box/UI route and release gates remain pending.
