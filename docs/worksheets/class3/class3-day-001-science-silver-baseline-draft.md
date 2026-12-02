@@ -49,7 +49,7 @@ One thing I would like to learn: ____________________________________
 ## Teacher-only marking guide — do not show with learner copy
 Use diagnostic notes, not a pass/fail grade. Record evidence for each task: **0 = not yet observed; 1 = emerging / prompted; 2 = demonstrated independently**. Accept oral, visual, practical or AAC evidence where appropriate. Note misconceptions and any access support used. Do not use this short check alone to assign a permanent ability group.
 
-Suggested evidence: Task 1: look for a relevant response to the stated prompt; Task 2: look for a relevant response to the stated prompt; Task 3: look for a relevant response to the stated prompt.
+Suggested evidence: Task 1: recognises mould and seed as living; shell, flame and air as non-living in the examples, explaining that a shell may come from a once-living animal but is not itself alive. Task 2: suggests safe observation of a known material (for example colour, shape or texture by sight) and avoids tasting or handling unknown substances. Task 3: links bending towards light with a possible plant response and proposes a fair further observation or comparison.
 
 ## Source and review controls
 - Curriculum alignment: **PACEDU_SUGGESTED** focus only; exact current Fiji Ministry syllabus/outcome/indicator and page reference not yet verified.
