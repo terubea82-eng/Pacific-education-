@@ -1315,3 +1315,13 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - Safety and inclusion: use only clean, safe water and teacher-approved soap; do not taste soap or place it near eyes; learners may point, use picture cards, communicate orally with a scribe or use AAC. No learner must disclose private household hygiene circumstances.
 - Re-fetched all four exact files. Each contains learner/class/subject/term/week/day/date/ability fields, PACEDU_SUGGESTED_TIME, a teacher-only suggested marking guide, SOURCE_VERIFIED: NO, USER_REVIEWED: NO, PENDING_TEACHER_REVIEW, NOT FOR LEARNER RELEASE and releaseEligible=false.
 - Official Fiji syllabus/edition/page/achievement-indicator mapping, Class 3 subject applicability, teacher review, health/safety review and subject-box/UI validation remain outstanding. These four files are draft-only and do not complete the Healthy Living daily pack or authorize learner release.
+
+
+
+## Class 3 Social Studies Day 6 standalone drafts — 2026-12-03
+
+- Created four separate Social Studies pathway drafts for Copper, Bronze, Silver and Gold, focused on shared community places and respectful, fair use.
+- Pathway progression: Copper identifies a respectful action and a locally relevant shared place; Bronze matches possible uses to shared places and identifies a fair-use rule; Silver applies respectful-use principles to a busy shared reading space; Gold analyses possible access barriers and proposes locally realistic, inclusive improvements and feedback.
+- The worksheets explicitly recognise that community facilities differ by locality. Learners are not penalised for naming a different local place or for a facility not existing in their community. Accessible picture, oral, pointing and AAC responses are accepted.
+- Re-fetched all four exact files. Each contains learner/class/subject/term/week/day/date/ability fields, PACEDU_SUGGESTED_TIME, a teacher-only suggested marking guide, SOURCE_VERIFIED: NO, USER_REVIEWED: NO, PENDING_TEACHER_REVIEW, NOT FOR LEARNER RELEASE and releaseEligible=false.
+- Official Fiji syllabus/edition/page/achievement-indicator mapping, Class 3 subject applicability, teacher review, local-context review and subject-box/UI validation remain outstanding. These four files are draft-only and do not complete the Social Studies daily pack or authorize learner release.
