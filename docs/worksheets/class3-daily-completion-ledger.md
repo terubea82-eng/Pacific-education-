@@ -1019,3 +1019,10 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - English: contractions; Mathematics: capacity in litres and millilitres; Science: familiar animal life cycles.
 - All 12 back-fetched and required markers checked. Curriculum source verification and teacher review pending; NOT_FOR_RELEASE.
 - No merge or deployment authorized.
+
+
+## Class 2 Day 48 — 2026-12-03
+- 12 worksheets added: English, Mathematics and Science × four separate ability pathways.
+- English: there/their/they're; Mathematics: perimeter; Science: light sources and shadows.
+- All 12 back-fetched and required markers checked. Curriculum source verification and teacher review pending; NOT_FOR_RELEASE.
+- No merge or deployment authorized.
