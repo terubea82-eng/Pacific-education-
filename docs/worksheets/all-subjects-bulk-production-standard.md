@@ -167,6 +167,10 @@ Use explicit values such as `NOT_STARTED`, `DRAFTED`, `PENDING_SOURCE_VERIFICATI
 
 See [All-Subject Daily Bank Reuse Audit](all-subject-daily-bank-reuse-audit.md). The current generic non-Mathematics daily path reuses its small authored example bank across later days; therefore scheduler availability is not proof of a unique daily worksheet sequence. Replace this reuse with subject- and level-specific day content and test for duplication before activation.
 
+## Harvard referencing validator implementation status (2026-12-02)
+
+A reusable validator is staged at `src/js/paceduHarvardReferencing.js`, with regression coverage in `tests/pacedu-harvard-referencing-gate.test.cjs` and inclusion in the `npm test` command. It checks the teacher-guide Harvard guidance/source list, learner example citation/reference model, citation-to-reference author/year matching, and basic completeness of reference entries. Worksheets marked as not requiring research are exempt. This is a **metadata gate only**: it does not verify that a cited source is real or authoritative, does not automatically classify worksheet tasks as research-based, and is not yet connected to the learner-facing worksheet release UI. The integration and source-authenticity review remain required before this can block live worksheet activation.
+
 ## Current implementation boundary (2026-12-02)
 
 The repository has a Mathematics bulk-draft generator and a daily worksheet content bank containing other subject material. That does not yet prove that every applicable subject at all 14 levels has a complete Day 1–115 × four-ability programme, official source mapping, or verified subject-box routing. The master register must be populated from audited evidence; do not infer completion from the existence of a generic subject bank.
