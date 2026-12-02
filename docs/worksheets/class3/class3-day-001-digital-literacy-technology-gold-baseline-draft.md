@@ -16,7 +16,30 @@ A brief, low-pressure starting-point check for **Safe technology use, sequencing
 Complete each task by writing, drawing, demonstrating, pointing or using an approved communication method. A teacher may read instructions aloud. Use safe materials and follow teacher directions.
 
 ## Baseline tasks
-### 1. Plan a simple step-by-step instruction sequence for a useful classroom task. Identify one place where an instruction could be misunderstood.\n\nResponse / demonstration notes:\n\n__________________________________________________\n\n__________________________________________________\n\n### 2. Explain two ways to protect personal information when using a shared digital device.\n\nResponse / demonstration notes:\n\n__________________________________________________\n\n__________________________________________________\n\n### 3. Design a non-digital model that solves a small classroom problem. Label its parts and explain how it works.\n\nResponse / demonstration notes:\n\n__________________________________________________\n\n__________________________________________________\n
+### 1. Plan a simple step-by-step instruction sequence for a useful classroom task. Identify one place where an instruction could be misunderstood.
+
+Response / demonstration notes:
+
+__________________________________________________
+
+__________________________________________________
+
+### 2. Explain two ways to protect personal information when using a shared digital device.
+
+Response / demonstration notes:
+
+__________________________________________________
+
+__________________________________________________
+
+### 3. Design a non-digital model that solves a small classroom problem. Label its parts and explain how it works.
+
+Response / demonstration notes:
+
+__________________________________________________
+
+__________________________________________________
+
 
 ## Learner reflection
 One thing I can already do: ______________________________________
