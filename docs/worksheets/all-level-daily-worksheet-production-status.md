@@ -177,3 +177,11 @@ Class 3 Day 22: four separate Copper/Bronze/Silver/Gold pathway draft packs adde
 - Day 27 topic set: magnetic/non-magnetic materials; coordinated community services; safe drinking-water source and storage; safe target rolling/striking; composition and emphasis; rhythm with deliberate pauses; respectful feedback and draft revision.
 - Day 27 content includes differentiated tasks, response spaces, teacher-only expected evidence and marking guidance, suggested timing, accessibility, safety/privacy controls, and Harvard author–date policy for any added research.
 - Day 27 status: `PENDING_TEACHER_REVIEW`; exact official Fiji syllabus/strand/outcome/indicator/source mapping remains pending; `SOURCE_VERIFIED=NO`; `releaseEligible=false`.
+
+
+## Class 3 Day 27 review and Day 28 production update — 2026-12-02
+- Day 27 Copper, Bronze, Silver, and Gold packs: `USER_REVIEWED` following the user's “Reviewed” response. This is user review only, not official Fiji curriculum `SOURCE_VERIFIED`, independent moderation, QA sign-off, or release approval.
+- Day 28: four separate all-subject pathway drafts created (Copper, Bronze, Silver, Gold), covering Science, Social Studies, Healthy Living, Physical Education, Arts and Crafts, Music, and Digital Literacy.
+- Day 28 themes: changing shadows with light position; fair sharing of limited resources; recognising hazards and safe responses; changing direction with spatial awareness; three-image visual storytelling; safe dynamic contrast in music; organising fictional information in tables.
+- Each pathway includes differentiated learner tasks, response spaces, teacher-only expected evidence and marking guidance, suggested timing, accessibility, safety/privacy controls, and Harvard author–date policy for any added research.
+- Day 28 status: `PENDING_TEACHER_REVIEW`; exact official Fiji syllabus/strand/outcome/indicator/source mapping remains pending; `SOURCE_VERIFIED=NO`; `releaseEligible=false`.
