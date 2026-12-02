@@ -1,0 +1,36 @@
+# Class 2 — Day 18 English Worksheet (Copper)
+
+**Learner:** ____________________  **Class:** 2  **Subject:** english  **Term:** ____  **Week:** ____  **Date:** ____  **Pathway:** copper
+
+**PACEDU_SUGGESTED_TIME:** 20 minutes (teacher-adjustable; not official Fiji timing)
+
+**Status:** USER_REVIEWED=NO | SOURCE_VERIFIED=NO | PENDING_TEACHER_REVIEW | NOT_FOR_RELEASE
+
+**Learning focus (PacEdu-suggested; exact official indicator pending):** Use descriptive language and explain how details shape an imagined setting.
+
+## Learner task
+
+Read: 'The mango is ripe. It smells sweet.' Circle the word that tells about its smell. Complete: 'The mango tastes ____.' (Use a suitable describing word.) Write one sentence describing a fruit.
+
+## Working / answer space
+
+________________________________________________________________
+
+________________________________________________________________
+
+________________________________________________________________
+
+________________________________________________________________
+
+## Teacher-only marking guide (remove from learner copy)
+
+Check all task parts. English: accept accurate text-based details and suitable descriptive language. Mathematics: check operations, working and correct units. Science: groupings must match observed properties and the stated rule; key must give a clear path. Suggested scoring: 1 point per required response plus up to 2 points for explanation/checking; teacher may adjust. Not an official Ministry rubric.
+
+## Teacher notes
+
+- Provide large print/high contrast, tactile access, oral response or scribe as needed without changing the learning goal.
+- Science: use clean, safe, teacher-approved materials. No tasting, close smelling, heating, cutting or breaking; supervise demonstrations.
+- Exact Fiji Ministry syllabus/edition, strand, outcome/indicator/code and page remain unverified. Do not mark SOURCE_VERIFIED.
+- No external research used. If external research is added to teacher materials, cite using Harvard author-date style.
+
+**Review gate:** PENDING_TEACHER_REVIEW — NOT_FOR_RELEASE.
