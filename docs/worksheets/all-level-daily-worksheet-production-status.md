@@ -247,3 +247,12 @@ Class 3 Day 22: four separate Copper/Bronze/Silver/Gold pathway draft packs adde
 - Day 35 state: **PENDING_TEACHER_REVIEW**; **SOURCE_VERIFIED=NO**; QA not run/passed; subject-box routing not verified; **NOT_FOR_RELEASE**.
 - Day 34 was not marked USER_REVIEWED because no review signal was given. Continue sequentially while conversation is active; do not claim background work.
 - Programme remains incomplete; no whole-programme completion claim.
+
+
+## Continuous production update — Class 3 Day 36 — 2026-12-02
+
+- Day 36: four separate Copper, Bronze, Silver and Gold pathway drafts created for Science (simple food chains), Social Studies (cultural celebrations and respect), Healthy Living (oral care), PE (rolling/underarm target practice), Arts and Crafts (texture rubbings), Music (call and response), and Digital Literacy (trustworthy help for online concerns).
+- Each pack includes differentiated learner tasks and response spaces, teacher-only expected evidence and marking guidance, accessibility/safety notes, suggested timing, Harvard author–date policy for added research, and release controls.
+- Day 36 state: **PENDING_TEACHER_REVIEW**; **SOURCE_VERIFIED=NO**; QA not run/passed; subject-box routing not verified; **NOT_FOR_RELEASE**.
+- Day 35 was not marked USER_REVIEWED because the latest user instruction was “Nxt”. Continue sequentially while conversation is active; do not claim background work.
+- Programme remains incomplete; no whole-programme completion claim.
