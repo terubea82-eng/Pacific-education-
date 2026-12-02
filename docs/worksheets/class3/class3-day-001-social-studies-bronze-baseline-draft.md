@@ -16,7 +16,30 @@ This is a brief starting-point check, not a graded examination. It helps the tea
 Listen to or read each task. You may write, draw, point, use real objects, dictate to an approved adult, or use an approved communication method. Try each task. It is acceptable to say “I am not sure”.
 
 ## Baseline tasks
-### 1. Match each place to a purpose: clinic, school, market. Write or draw what people do there.\n\nResponse / drawing space:\n\n__________________________________________________\n\n__________________________________________________\n\n### 2. Name two people who help keep your community safe or healthy.\n\nResponse / drawing space:\n\n__________________________________________________\n\n__________________________________________________\n\n### 3. Give one example of sharing or taking turns in a group.\n\nResponse / drawing space:\n\n__________________________________________________\n\n__________________________________________________\n
+### 1. Match each place to a purpose: clinic, school, market. Write or draw what people do there.
+
+Response / drawing space:
+
+__________________________________________________
+
+__________________________________________________
+
+### 2. Name two people who help keep your community safe or healthy.
+
+Response / drawing space:
+
+__________________________________________________
+
+__________________________________________________
+
+### 3. Give one example of sharing or taking turns in a group.
+
+Response / drawing space:
+
+__________________________________________________
+
+__________________________________________________
+
 
 ## Quick reflection
 One thing I already know: __________________________________________
