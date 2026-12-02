@@ -704,3 +704,14 @@ All 12 remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`
 - All Day 28 files remain `USER_REVIEWED: NO`, `SOURCE_VERIFIED: NO`, `PENDING_TEACHER_REVIEW` and `NOT_FOR_RELEASE`. Official Fiji Ministry source/indicator alignment has not been checked; learning focuses are explicitly PacEdu-suggested.
 - No external research used; no Harvard references fabricated. Add Harvard author-date references in teacher guidance and learner examples if research is added later.
 - Merge/release: NOT AUTHORIZED. Keep PR #406 open and unmerged pending review, primary-source verification and package QA.
+
+
+## Class 2 Day 29 production — 2026-12-03
+- Added 12 individual worksheet drafts: English, Mathematics and Science × Copper, Bronze, Silver and Gold.
+- English focus: procedure texts, ordered steps, action verbs and safety language.
+- Mathematics focus: adding prices, calculating change and simple budgeting.
+- Science focus: material properties and selecting materials for a purpose, including safe fair-test planning.
+- Fetch-back structural check: all 12 files present; each exceeds 2,000 characters and includes learner details, reading/information, activities, answer space, `PACEDU_SUGGESTED_TIME`, teacher-only marking guide, access/safety notes, release gates, `PENDING_TEACHER_REVIEW`, `NOT_FOR_RELEASE`, `USER_REVIEWED: NO` and `SOURCE_VERIFIED: NO`.
+- Official Fiji Ministry curriculum source/indicator alignment is not yet verified. Learning focuses remain explicitly PacEdu-suggested; no official code is invented.
+- No external research used; no Harvard references fabricated. If research is introduced, cite Harvard author-date sources in teacher guidance and learner examples.
+- Merge/release: NOT AUTHORIZED. Keep PR #406 open and unmerged pending user/teacher review, primary-source verification and package QA.
