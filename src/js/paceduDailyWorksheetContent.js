@@ -876,6 +876,67 @@
     };
   }
 
+
+  function makeClass3SubjectDay4(subject, ability) {
+    var bands=["support","developing","expected","extension"];
+    var band=bands.indexOf(ability)>=0?ability:"developing";
+    var bank={
+      "Science":{topic:"Forces: pushes and pulls",passage:"A force is a push or a pull. A learner pushes a toy cart and pulls a bucket by its handle. Friction between surfaces can slow moving objects. Learners test objects in a clear, safe area.",items:[
+        ["What is a force?","A push or a pull",["A colour","A type of food","A sound only"],"A force is a push or a pull."],
+        ["Which action is a pull?","Drawing a bucket towards you",["Pushing a door away","Pressing a book down","Kicking a ball away"],"A pull brings an object towards you."],
+        ["What can friction do?","Slow a moving object",["Make it disappear","Turn it into water","Always make it lighter"],"Friction can oppose motion."],
+        ["How can a class compare two toy carts fairly?","Use the same surface and change one factor",["Change every condition together","Guess without observing","Use an unsafe slope"],"A fair test changes one factor and keeps others the same."]],
+        tasks:["COPPER: show a push and pull with a safe toy and adult support.","BRONZE: sort push and pull actions; describe what happened.","SILVER: compare how two safe surfaces affect a sliding object.","GOLD: plan a fair test of how surface type affects travel distance."]},
+      "Social Studies":{topic:"Needs, wants and choices",passage:"People need food, safe water, shelter and care. Wants are things people would like but can live without. Families and communities make choices because resources can be limited. Careful choices consider needs first and avoid waste.",items:[
+        ["Which is a basic need?","Safe drinking water",["A new toy each week","A decorative badge","A second television"],"Safe water is necessary for health."],
+        ["Which is most likely a want?","A new game when basic needs are met",["Food for a meal","Safe shelter","Clean water"],"A want is desired but not essential."],
+        ["Why do families make choices about resources?","Resources can be limited",["Every resource is unlimited","Choices have no consequences","Needs and wants are identical"],"Limited resources require decisions."],
+        ["What is a responsible way to use shared resources?","Use what is needed and avoid waste",["Damage shared equipment","Take more than a fair share","Leave taps running"],"Careful use helps resources remain available."]],
+        tasks:["COPPER: sort picture cards into needs and wants.","BRONZE: name three needs and two wants.","SILVER: explain why a need may come before a want.","GOLD: justify a fair, low-waste choice about a shared community resource."]},
+      "Healthy Living":{topic:"Hydration and safe drinking water",passage:"The body needs water to work well. Clean drinking water replaces water lost through sweating and other body processes. In hot weather and during active play, people may need to drink more often. Store water in a clean, covered container.",items:[
+        ["Why does the body need water?","To help the body work properly",["To replace every meal","To remove the need for food","To stop all tiredness"],"Water supports normal body functions."],
+        ["When may a person need to drink more often?","During active play in hot weather",["Never after exercise","Only once each week","Only in a cool room"],"Heat and activity can increase water loss."],
+        ["How should drinking water be stored?","In a clean, covered container",["An uncovered dirty bucket","Beside chemicals","In a fuel container"],"Clean covered storage helps prevent contamination."],
+        ["What if the water source is uncertain?","Ask a trusted adult and use an approved safe source",["Drink it without checking","Assume every source is safe","Mix in an unknown substance"],"A trusted adult can help identify safe water."]],
+        tasks:["COPPER: identify a clean covered water container.","BRONZE: state two times when drinking water is important.","SILVER: explain how heat and activity affect water needs.","GOLD: create a safe-water reminder covering storage and what to do when unsure."]},
+      "Physical Education":{topic:"Throwing and catching safely",passage:"Throwing sends an object away from the body. Catching receives an object safely. Begin with a soft, light ball and a short distance. Partners watch the object, use a ready position and communicate. Throw only when the receiving space is clear.",items:[
+        ["What does catching mean?","Receiving an object safely",["Kicking an object away","Running without looking","Hiding equipment"],"Catching means receiving an object under control."],
+        ["Which equipment suits beginner practice?","A soft, light ball",["A heavy stone","A sharp object","A hard tool"],"Soft, light equipment is safer for beginners."],
+        ["What should partners do before a throw?","Check the space and communicate",["Turn away without warning","Throw into a crowd","Close their eyes"],"Checking and communicating helps prevent injury."],
+        ["How can a learner make catching easier?","Use a gentle, accurate throw",["Throw as hard as possible","Aim at the face","Change direction without warning"],"A controlled throw gives a partner a fair chance."]],
+        tasks:["COPPER: roll or gently pass a soft ball from a short distance.","BRONZE: practise an underarm throw and two-handed catch.","SILVER: vary distance while keeping throws accurate and safe.","GOLD: design a cooperative throwing activity with safety rules and adaptations."]},
+      "Arts and Crafts":{topic:"Colour mixing and contrast",passage:"Artists use colour to communicate ideas. Blue and yellow paint can mix to make green. Artists test small amounts, record what they notice and use contrast to make parts of an artwork stand out. Materials should be shared and cleaned safely.",items:[
+        ["What colour can blue and yellow paint make?","Green",["Purple","Orange","Black"],"Blue and yellow commonly mix to make green."],
+        ["Why test a small amount first?","To observe the result and avoid waste",["To use all paint immediately","To stop comparing colours","To wet the paper"],"A small test helps artists observe carefully."],
+        ["What does contrast help an artist do?","Make parts of an artwork stand out",["Hide every shape","Remove all differences","Make it impossible to see"],"Contrast creates noticeable differences."],
+        ["How can learners use materials responsibly?","Share supplies and clean tools safely",["Leave paint open to dry","Waste materials","Mix unknown substances"],"Careful use keeps materials useful and safe."]],
+        tasks:["COPPER: match colour cards and observe a safe teacher-led mix.","BRONZE: mix two small amounts of paint and name the result.","SILVER: create a picture using deliberate colour contrast.","GOLD: create an artwork with a limited palette and explain how colour supports its message."]},
+      "Music":{topic:"Dynamics: loud and soft sounds",passage:"Dynamics describe how loud or soft music is. A performer can change dynamics to make music expressive. A group can practise a short pattern softly and then at a comfortable louder level. Sound should never hurt or frighten listeners.",items:[
+        ["What do dynamics describe?","How loud or soft music is",["How high a note is only","How long a road is","How bright a picture is"],"Dynamics describe volume."],
+        ["Which word means a soft sound?","Quiet",["Loud","Fast","High"],"Quiet describes a low volume."],
+        ["Why might a performer change dynamics?","To make music expressive",["To make every sound identical","To stop listening","To make the room unsafe"],"Dynamic changes add expression."],
+        ["What is a safe sound level?","A comfortable level that does not hurt listeners",["The loudest possible level","A painful level","A level that ignores others"],"Safe music-making respects hearing and comfort."]],
+        tasks:["COPPER: show soft and louder sounds using a hand signal.","BRONZE: perform a short pattern softly, then comfortably louder.","SILVER: use two dynamic levels and describe their effect.","GOLD: lead a group performance with planned changes and safe volume."]},
+      "Digital Literacy":{topic:"Files and folders",passage:"A file stores information such as a picture, document or recording. A folder organises related files. Clear file names make work easier to find. Save work in the correct place and ask before opening or deleting an unfamiliar file.",items:[
+        ["What is a folder used for?","Organising related files",["Making a device heavier","Increasing brightness","Replacing a password"],"Folders help organise files."],
+        ["Which file name is clearest?","Class3_Science_PlantObservations",["newnewfinalfinal","????","untitled"],"A clear name describes the contents."],
+        ["What before deleting an unfamiliar file?","Ask a trusted adult or teacher",["Delete it immediately","Share it publicly","Rename every file"],"Checking first prevents accidental loss."],
+        ["Why save work in the correct folder?","So it can be found again",["So it becomes public","So it cannot be edited","So charging is unnecessary"],"Organisation makes work easier to retrieve."]],
+        tasks:["COPPER: identify a file and folder from pictures.","BRONZE: sort clear and unclear example file names.","SILVER: suggest a folder and file name for a class project.","GOLD: design a folder structure and explain safe actions before moving or deleting files."]}
+    };
+    var chosen=bank[subject]; if(!chosen)return null;
+    var questions=chosen.items.map(function(item,index){return {number:index+1,type:"Multiple choice",prompt:item[0],options:[item[1]].concat(item[2]),answer:item[1],correctOption:0,why:item[3]};});
+    return {title:"Day 4 — "+subject+" — Class 3 — "+band,level:"Class 3",subject:subject,ability:band,day:4,topic:chosen.topic,readingText:chosen.passage,
+      instructions:"Read or listen. Complete the questions and pathway task. Respond by speaking, signing, pointing, AAC, drawing or writing where suitable.",
+      tasks:[chosen.tasks[bands.indexOf(band)],"Complete all four questions and show evidence or practical work where suitable.","Teacher: record independent, supported, not yet demonstrated or not observed."],
+      questions:questions,answerKey:questions.map(function(q){return {number:q.number,answer:q.answer,explanation:q.why};}),
+      responseLines:band==="support"?2:band==="developing"?4:band==="expected"?6:8,
+      teacherCheck:"Check actual subject-specific evidence; accept accessible response modes.",
+      differentiationNote:"Copper, Bronze, Silver and Gold are flexible pathways, not fixed learner labels.",
+      status:"PENDING_TEACHER_REVIEW",contentCompleteness:"AUTHORED_SAMPLE",uniqueDailyContentVerified:true,releaseEligible:false,
+      sourceNote:"PACEDU_SUGGESTED_DRAFT. Original Class 3 Day 4 sample. Current Fiji Ministry syllabus, edition/page, subject applicability and exact achievement indicator are not yet verified. Teacher review and source mapping are required before release."};
+  }
+
   function make(level, subject, day, ability) {
     if (level === "Class 3" && Number(day) === 2 && subject !== "Mathematics") {
       var class3SubjectDraft = makeClass3SubjectDay2(subject, ability);
@@ -884,6 +945,10 @@
     if (level === "Class 3" && Number(day) === 3 && subject !== "Mathematics") {
       var class3SubjectDay3 = makeClass3SubjectDay3(subject, ability);
       if (class3SubjectDay3) return class3SubjectDay3;
+    }
+    if (level === "Class 3" && Number(day) === 4 && subject !== "Mathematics") {
+      var class3SubjectDay4 = makeClass3SubjectDay4(subject, ability);
+      if (class3SubjectDay4) return class3SubjectDay4;
     }
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===6) return makeClass3MathDay6(ability);
     if(level==="Class 3" && subject==="Mathematics" && Number(day)===7) return makeClass3MathDay7(ability);
