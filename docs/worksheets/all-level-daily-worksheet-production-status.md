@@ -266,3 +266,14 @@ Class 3 Day 22: four separate Copper/Bronze/Silver/Gold pathway draft packs adde
 - Day 39 themes: magnets; map routes/landmarks; water safety awareness; moving balance; symbols; sound layers; password protection.
 - Day 40 themes: observable rock properties; rules/fairness; medicine safety; cooperative movement; design planning/revision; musical structure; checking information with an adult.
 - Structural verification is recorded separately below. All packs remain PENDING_TEACHER_REVIEW, SOURCE_VERIFIED=NO, QA_NOT_RUN and NOT_FOR_RELEASE. Subject-box runtime routing and official Fiji curriculum alignment have not been verified. This is not a claim that all levels or all programme subjects are complete.
+
+
+## Continuous production batch — Class 3 Days 41–44 — 2026-12-02
+
+- Created four separate pathway drafts (Copper, Bronze, Silver, Gold) for each of Days 41, 42, 43 and 44, covering seven coordinated English-delivery subjects per day: Science, Social Studies, Healthy Living, PE, Arts and Crafts, Music and Digital Literacy.
+- Day 41 themes: dissolving/mixing; local jobs/services; handwashing; controlled target throws; three-dimensional texture; soft/loud dynamics; file organisation.
+- Day 42 themes: rainfall records; caring for natural places; personal space/consent; movement levels; warm/cool colours; repeated song sections; safe search keywords.
+- Day 43 themes: plant/animal needs; shared responsibilities; rest routines; rhythm/movement coordination; recycled-paper collage; sound-picture matching; personal information.
+- Day 44 themes: levers; community communication; respiratory-germ prevention; safe landing review; paper forms; visual rhythm scores; respectful online comments.
+- All 16 files were fetched back and structurally checked for all seven subject sections, teacher guide, marking guidance, Harvard author–date policy, suggested timing and release-control labels. All checks passed.
+- All remain PENDING_TEACHER_REVIEW, SOURCE_VERIFIED=NO, QA_NOT_RUN and NOT_FOR_RELEASE. Subject-box runtime routing and official Fiji curriculum alignment remain unverified. These four days do not establish completion of all levels or all programme subjects.
