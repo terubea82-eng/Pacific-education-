@@ -780,3 +780,11 @@ All 12 remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`
 - All 12 files fetched back and required structural/release markers verified.
 - Fiji Ministry primary-source alignment pending. `SOURCE_VERIFIED: NO`; `USER_REVIEWED: NO`; `PENDING_TEACHER_REVIEW`; `NOT_FOR_RELEASE`.
 - PR #406 remains unmerged; no production deployment, APK replacement, Firebase learner-data or protected voice/navigation changes.
+
+
+## Class 2 Day 37 — 2026-12-03
+- Added 12 individual drafts: English, Mathematics and Science × Copper/Bronze/Silver/Gold.
+- Topics: English question words and purposeful questions; Mathematics comparing/ordering 3-digit numbers; Science evidence that air occupies space (teacher-led cup/tissue demonstration).
+- All 12 files fetched back and required structure/release markers verified.
+- Fiji Ministry primary-source alignment pending; `SOURCE_VERIFIED: NO`; `USER_REVIEWED: NO`; `PENDING_TEACHER_REVIEW`; `NOT_FOR_RELEASE`.
+- Keep PR #406 unmerged; no production deployment, APK replacement, Firebase learner-data or protected voice/navigation changes.
