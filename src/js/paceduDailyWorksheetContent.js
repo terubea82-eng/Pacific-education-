@@ -233,7 +233,7 @@
       ]}
     ]
   });
-  var dailyBankSubjects = ["English","Mathematics","Science","Social Studies","Healthy Living","Physical Education","Arts and Crafts","Music","Digital Literacy","iTaukei Language","Hindi"];
+  var dailyBankSubjects = Object.keys(packs);
   var levels = ["ECE"];
   for (var c=1;c<=8;c+=1) levels.push("Class "+c);
   for (var f=3;f<=7;f+=1) levels.push("Form "+f);
