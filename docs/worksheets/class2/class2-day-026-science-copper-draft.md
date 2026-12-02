@@ -1,7 +1,7 @@
 # PacEdu Class 2 — Day 26 Science Worksheet (Copper)
 
 **Status:** `PENDING_TEACHER_REVIEW` · `NOT_FOR_RELEASE`  
-**USER_REVIEWED:** NO  
+**USER_REVIEWED:** YES — user marked reviewed on 2026-12-03  
 **SOURCE_VERIFIED:** NO  
 **Curriculum alignment:** PacEdu-suggested learning focus only: identify needs of living things and describe simple plant-growth conditions. Official Fiji syllabus/indicator alignment has not yet been checked.
 
