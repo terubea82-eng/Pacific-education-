@@ -8,13 +8,7 @@
   function records(){try{return JSON.parse(localStorage.getItem(KEY)||"[]");}catch(e){return [];}}
   function save(x){var a=records().filter(function(r){return !(r.studentId===x.studentId&&r.level===x.level&&r.subjectId===x.subjectId&&r.term===x.term);});a.push(x);localStorage.setItem(KEY,JSON.stringify(a.slice(-500)));}
   function current(){var c=context();return records().find(function(r){return r.studentId===c.studentId&&r.level===c.level&&r.subjectId===c.subjectId&&r.term===c.term;})||null;}
-  function questions(){return [
-    {skill:"Reading / language",q:"Read or listen to this instruction and explain what you understand.",mode:"open"},
-    {skill:"Communication",q:"Tell us one thing you can explain clearly about something you learned.",mode:"open"},
-    {skill:"Numeracy",q:"Solve a simple number problem suitable for your selected class and explain how you solved it.",mode:"open"},
-    {skill:"Problem solving",q:"Describe or say how you would solve a new problem when you are not sure of the answer.",mode:"open"},
-    {skill:"Learning independence",q:"Show or explain how you normally complete a learning activity.",mode:"open"}
-  ];}
+  function subjectAssessment(c){var provider=window.PacificEducationSubjectBaselineBank;if(!provider||typeof provider.getAssessment!=="function")return null;var a=provider.getAssessment(c.level,c.subjectId,c.term);if(!a||a.level!==c.level||a.subjectId!==c.subjectId||!Array.isArray(a.questions)||!a.questions.length)return null;return a;}
   function speak(text){if(typeof window.speakText==="function")window.speakText(text);else if(window.speechSynthesis){window.speechSynthesis.cancel();window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));}}
   function start(){var c=context(), assessment=subjectAssessment(c), qs=assessment&&assessment.questions||[], answers=[],i=0; var target=document.getElementById("pacificEducationTermBaseline");if(!target)return false;if(!assessment){target.textContent="This subject and class do not yet have a verified subject-specific Day 1 assessment. No generic substitute will be used. The worksheet remains unavailable until its own assessment and marking guide are completed and reviewed.";return false;}
     function render(){
