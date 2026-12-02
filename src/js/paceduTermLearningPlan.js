@@ -14,10 +14,10 @@ var DAYS = [
   {name:"Review and evidence",goal:"Correct errors and show what has been learned."}
 ];
 var BANDS = {
- support:{label:"Foundation",guidance:"Use short instructions, pictures, objects, worked steps and fewer choices."},
- developing:{label:"Developing",guidance:"Use a model and guided questions, then reduce prompts."},
- expected:{label:"Expected",guidance:"Complete the core task independently and explain the method."},
- extension:{label:"Advanced",guidance:"Compare methods, justify decisions and solve a more complex task."}
+ support:{label:"Copper",guidance:"Use short instructions, pictures, objects, worked steps and fewer choices."},
+ developing:{label:"Bronze",guidance:"Use a model and guided questions, then reduce prompts."},
+ expected:{label:"Silver",guidance:"Complete the core task independently and explain the method."},
+ extension:{label:"Gold",guidance:"Compare methods, justify decisions and solve a more complex task."}
 };
 function termId(value){value=String(value||"T1").toUpperCase();return TERMS[value]?value:"T1";}
 function getTermPlan(options){
