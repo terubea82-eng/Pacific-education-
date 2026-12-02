@@ -720,7 +720,10 @@
       teacherCheck:"Mark from the actual response. Record independent / with support / not yet demonstrated / not observed, then give one specific next step. For ECE, accept suitable oral, signed, picture, object or practical evidence.",
       differentiationNote:"Ability bands change support and challenge, not a learner's worth or permanent identity. Recheck using fresh evidence and teacher judgement.",
       status:"DRAFT_REQUIRES_OFFICIAL_OUTCOME_MAPPING",
-      sourceNote:"PacEdu original content. Curriculum source mapping pending: link this worksheet to the current Fiji Ministry syllabus strand, outcome/achievement indicator, class, term and teaching week before calling it officially curriculum-aligned."
+      contentCompleteness: Number(day) <= pack.length + 1 ? "AUTHORED_SAMPLE" : "REUSED_SAMPLE_NOT_UNIQUE_DAILY_CONTENT",
+      uniqueDailyContentVerified: Number(day) <= pack.length + 1,
+      releaseEligible: false,
+      sourceNote:"PacEdu original content. Curriculum source mapping pending: link this worksheet to the current Fiji Ministry syllabus strand, outcome/achievement indicator, class, term and teaching week before calling it officially curriculum-aligned. Content completeness is separately labelled; reused sample content is not a unique daily worksheet."
     };
   }
   function englishLevelExpectation(level) {
