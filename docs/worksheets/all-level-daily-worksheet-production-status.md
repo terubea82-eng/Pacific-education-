@@ -185,3 +185,11 @@ Class 3 Day 22: four separate Copper/Bronze/Silver/Gold pathway draft packs adde
 - Day 28 themes: changing shadows with light position; fair sharing of limited resources; recognising hazards and safe responses; changing direction with spatial awareness; three-image visual storytelling; safe dynamic contrast in music; organising fictional information in tables.
 - Each pathway includes differentiated learner tasks, response spaces, teacher-only expected evidence and marking guidance, suggested timing, accessibility, safety/privacy controls, and Harvard author–date policy for any added research.
 - Day 28 status: `PENDING_TEACHER_REVIEW`; exact official Fiji syllabus/strand/outcome/indicator/source mapping remains pending; `SOURCE_VERIFIED=NO`; `releaseEligible=false`.
+
+
+## Class 3 Day 28 review and Day 29 production update — 2026-12-02
+- Day 28 Copper, Bronze, Silver, and Gold packs: `USER_REVIEWED` following the user's “Reviewed n nxt” response. This is user review only, not official Fiji curriculum `SOURCE_VERIFIED`, independent moderation, QA sign-off, or release approval.
+- Day 29: four separate all-subject pathway drafts created (Copper, Bronze, Silver, Gold), covering Science, Social Studies, Healthy Living, Physical Education, Arts and Crafts, Music, and Digital Literacy.
+- Day 29 themes: classifying materials by observable properties; fair rules for shared spaces; responding safely to strong feelings; balance and body shape; repeated visual motifs; high/low pitch patterns; checking whether information sources are suitable.
+- Each pathway includes differentiated learner tasks, response spaces, teacher-only expected evidence and marking guidance, suggested timing, accessibility, safety/privacy controls, and Harvard author–date policy for any added research.
+- Day 29 status: `PENDING_TEACHER_REVIEW`; exact official Fiji syllabus/strand/outcome/indicator/source mapping remains pending; `SOURCE_VERIFIED=NO`; `releaseEligible=false`.
