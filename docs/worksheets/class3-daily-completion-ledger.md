@@ -927,3 +927,11 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - 12 worksheets: English × 4 pathways; Mathematics × 4 pathways; Science × 4 pathways.
 - Back-fetch and required-marker checks completed for all 12 files.
 - Curriculum source verification and teacher/user review pending; all files remain not for release.
+
+
+## Class 2 Day 35 — 2026-12-03
+- 12 drafts added: English, Mathematics and Science × Copper/Bronze/Silver/Gold.
+- English: recount event order and time connectives; Mathematics: equal-jump number patterns and skip counting; Science: magnet attraction with teacher-controlled safety rules.
+- All 12 fetched back; required structural and review/release markers verified.
+- Official Fiji curriculum alignment and primary-source check pending; no official indicator code claimed. User/teacher review pending; NOT_FOR_RELEASE.
+- PR #406 remains staging-only and unmerged; no deployment, APK/Firebase learner data, or protected voice/navigation edits.
