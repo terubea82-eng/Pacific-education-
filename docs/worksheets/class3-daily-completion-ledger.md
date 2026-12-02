@@ -108,3 +108,11 @@ A code-level audit found that the generic non-Mathematics daily content path cyc
 - Added unique Day 4 content-bank drafts for Science (pushes, pulls and friction), Social Studies (needs, wants and resource choices), Healthy Living (hydration and safe drinking water), Physical Education (throwing and catching), Arts and Crafts (colour mixing and contrast), Music (dynamics), and Digital Literacy (files and folders).
 - API routing and regression tests cover all seven subjects and Copper/Bronze/Silver/Gold pathways. Each draft includes four questions with explanations and differentiated tasks.
 - Drafts remain PENDING_TEACHER_REVIEW and releaseEligible=false. Official Fiji Ministry outcome mapping, subject applicability, and learner-facing route validation remain outstanding. Fiji Hindi and Vosa Vakaviti remain separate language-bank work, not replaced with English.
+
+
+## All-subject coordinated batch — Class 3 Day 5
+
+- Added four separate pathway pack files: Copper, Bronze, Silver and Gold. Each pack includes distinct tasks for Science (sound/vibration), Social Studies (community places/needs), Healthy Living (rest/wellbeing), Physical Education (jumping/landing safety), Arts and Crafts (shape/3D form), Music (steady beat), and Digital Literacy (personal-information privacy).
+- Each subject section includes an explore prompt, ability-differentiated task, response/evidence space, exit check and teacher expected-evidence guidance. Accessible response methods are permitted; PE and music include safety/sensory alternatives.
+- Files are pathway-separated packs containing multiple subject sections, not separate individual subject PDFs/files. This is a draft production batch, not full subject/day completion.
+- Official Fiji source/indicator mapping, school applicability, teacher review, learner/teacher UI routing and release gates remain pending. Research is not required in this draft; Harvard author–date referencing is mandatory if research-derived content is added.
