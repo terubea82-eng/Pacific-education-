@@ -1,39 +1,47 @@
 # Class 3 Science — Day 005 — Gold
 
-**Topic:** Sound: vibration and how sound travels  
+**Topic:** Sound — vibration and pitch  
 **Status:** PACEDU_SUGGESTED_DRAFT · PENDING_TEACHER_REVIEW · NOT FOR LEARNER RELEASE  
-**Curriculum mapping:** Fiji syllabus/edition/page and achievement indicator: NOT VERIFIED; record exact source before approval.  
+**Curriculum mapping:** Fiji syllabus/edition/page and achievement indicator: NOT VERIFIED.  
 **Suggested time:** 20 minutes total (PACEDU_SUGGESTED_TIME; teacher may adjust).  
-**Learner:** __________________  **Class:** 3  **Date:** __________
+**Learner:** __________________  **Class:** 3  **Subject:** Science  **Term:** ____  **Week:** ____  **Day:** 5  **Date:** ____  **Ability:** Gold
 
 ## Learning intention
-Explore sound: vibration and how sound travels and show understanding through a supported task.
+Investigate how the free length of a vibrating ruler affects the sound it makes.
 
-## Instructions
-1. Listen to or read the prompt. Ask for it to be repeated or presented in an accessible format.
-2. Complete the task below. You may respond in writing, orally with a scribe, by practical demonstration, picture/object choice, or AAC.
-3. Try the exit check. Your teacher will review your work.
+## Instructions and safety
+Work with a teacher or responsible adult. Place a ruler on a desk with part of it extending over the edge. Hold the ruler firmly on the desk. Use only a gentle tap on the free end. Keep fingers clear of the moving end, keep the sound comfortable, and stop if uncomfortable. Do not use a sharp, damaged or breakable ruler.
 
 ## Explore
-Tap a ruler gently over a desk edge. Listen and observe; do not make loud sounds near anyone.
+Change the length of ruler extending over the desk edge. Keep the same ruler, desk, holding position and gentle tapping method. Listen for a higher or lower pitch. Repeat each length twice if safe.
 
 ## Your Gold task
-Plan a fair test of ruler length and pitch. Name what you change, measure and keep the same.
+Design a fair test using three different free lengths. State:
+1. What you will change (independent variable).
+2. What you will observe or record (dependent variable).
+3. At least two things you will keep the same (controlled variables).
+4. How repeating each test helps make the comparison more reliable.
 
-**Response space / evidence:**
+Record your plan and one observation below.
+
+**Plan and evidence:**
+
+________________________________________________________________
+
+________________________________________________________________
 
 ________________________________________________________________
 
 ________________________________________________________________
 
 ## Exit check
-Show or tell one thing you learned today and one safe/helpful action connected to the topic.
+Explain how vibration makes sound and describe one pattern you noticed between ruler length and pitch.
 
 ## Teacher guide — not learner-facing
-**Expected evidence / marking guidance:** Sound is produced by vibration. A vibrating ruler makes sound; changing its free length changes its vibration and pitch.
+**Expected evidence / marking guidance:** A ruler vibrates when tapped and produces sound. With the same ruler and gentle tapping method, a shorter free length generally produces a higher pitch and a longer free length a lower pitch. Accept a sensible fair-test plan identifying free length as the changed variable, pitch as the observed outcome, and controls such as same ruler, desk, holding position and tapping method. Repetition supports comparison. Do not require precise frequency measurement.
 
-Mark each: (1) task attempted; (2) subject understanding shown; (3) safe/access-appropriate method used. Record brief evidence, not just a score. Adapt materials and response mode without changing the learning goal. This draft is not an official Fiji curriculum indicator and has not been teacher-reviewed.
+Assess: (1) fair-test variables identified; (2) observation linked to vibration/pitch; (3) safe method and reasoned explanation. Adapt response mode without changing the learning goal. This is suggested guidance, not an official indicator or approved answer key.
 
-**Source record:** Official Fiji curriculum source, edition, page and indicator: PENDING VERIFICATION. This lesson does not require external research; if a teacher or learner adds researched facts, apply Harvard author–date referencing in the teacher guide and learner example. Never invent bibliographic details.
+**Source record:** Official Fiji curriculum source, edition, page and indicator: PENDING VERIFICATION. Do not invent source details. Harvard author–date referencing is required only if research-derived content is later added.
 
 **Release gate:** source verified; applicability confirmed; teacher review recorded; answer guidance checked; subject-box route and learner/teacher display tested. Until then: releaseEligible=false.
