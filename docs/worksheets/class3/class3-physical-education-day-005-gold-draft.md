@@ -1,39 +1,44 @@
 # Class 3 Physical Education — Day 005 — Gold
 
-**Topic:** Jumping and landing safely  
+**Topic:** Controlled jumping, landing and movement safety  
 **Status:** PACEDU_SUGGESTED_DRAFT · PENDING_TEACHER_REVIEW · NOT FOR LEARNER RELEASE  
-**Curriculum mapping:** Fiji syllabus/edition/page and achievement indicator: NOT VERIFIED; record exact source before approval.  
+**Curriculum mapping:** Fiji syllabus/edition/page and achievement indicator: NOT VERIFIED.  
 **Suggested time:** 20 minutes total (PACEDU_SUGGESTED_TIME; teacher may adjust).  
-**Learner:** __________________  **Class:** 3  **Date:** __________
+**Learner:** __________________  **Class:** 3  **Subject:** Physical Education  **Term:** ____  **Week:** ____  **Day:** 5  **Date:** ____  **Ability:** Gold
 
 ## Learning intention
-Explore jumping and landing safely and show understanding through a supported task.
+Design and explain a short movement sequence that uses controlled take-off/starting movement, safe landing or stopping, and awareness of other people.
 
-## Instructions
-1. Listen to or read the prompt. Ask for it to be repeated or presented in an accessible format.
-2. Complete the task below. You may respond in writing, orally with a scribe, by practical demonstration, picture/object choice, or AAC.
-3. Try the exit check. Your teacher will review your work.
+## Instructions and safety
+Only take part in a teacher-approved activity in a clear, dry, non-slip space. Check for obstacles and enough room. Do not jump from furniture or raised surfaces. Stop if there is pain, dizziness, fear or discomfort and tell the teacher. A learner may use a low-impact step, seated movement, supported movement or observation instead of jumping.
 
 ## Explore
-Use a clear, non-slip space. Keep distance from others. Stop if uncomfortable; teacher supervises.
+Watch the teacher demonstrate a small, controlled two-foot jump and a balanced landing, then a safe step-and-stop alternative. Notice space, control and balance.
 
 ## Your Gold task
-Design a short jump sequence with a safe take-off, controlled landing and spacing rule; demonstrate and self-check.
+Design a three-part sequence for yourself or a partner:
+1. A safe starting position and take-off or low-impact alternative.
+2. A controlled landing or stopping action.
+3. A spacing rule that protects other people.
 
-**Response space / evidence:**
+Explain how you would adapt the sequence for a learner who does not jump. Practise only the teacher-approved version and self-check control and safety.
+
+**Plan and evidence:**
+
+________________________________________________________________
 
 ________________________________________________________________
 
 ________________________________________________________________
 
 ## Exit check
-Show or tell one thing you learned today and one safe/helpful action connected to the topic.
+Name one change that makes a movement activity safer for everyone.
 
 ## Teacher guide — not learner-facing
-**Expected evidence / marking guidance:** Soft, balanced landing with knees bent; clear space and safe distance. Adapt or observe instead of jumping if needed.
+**Expected evidence / marking guidance:** Accept an appropriate jump or non-jump alternative. Look for controlled movement, stable stopping/landing, clear personal space and a sensible adaptation. Do not require a learner to jump, land on a particular body position, or continue through discomfort. Teacher selects safe surface and activity based on learner needs.
 
-Mark each: (1) task attempted; (2) subject understanding shown; (3) safe/access-appropriate method used. Record brief evidence, not just a score. Adapt materials and response mode without changing the learning goal. This draft is not an official Fiji curriculum indicator and has not been teacher-reviewed.
+Assess: (1) sequence is coherent; (2) spacing/safety rule is practical; (3) adaptation is inclusive and explained. This is suggested guidance, not an official indicator or approved answer key.
 
-**Source record:** Official Fiji curriculum source, edition, page and indicator: PENDING VERIFICATION. This lesson does not require external research; if a teacher or learner adds researched facts, apply Harvard author–date referencing in the teacher guide and learner example. Never invent bibliographic details.
+**Source record:** Official Fiji curriculum source, edition, page and indicator: PENDING VERIFICATION. Do not invent source details. Harvard author–date referencing is required only if research-derived content is later added.
 
-**Release gate:** source verified; applicability confirmed; teacher review recorded; answer guidance checked; subject-box route and learner/teacher display tested. Until then: releaseEligible=false.
+**Release gate:** source verified; applicability confirmed; teacher review recorded; safety/adaptation guidance checked; subject-box route and learner/teacher display tested. Until then: releaseEligible=false.
