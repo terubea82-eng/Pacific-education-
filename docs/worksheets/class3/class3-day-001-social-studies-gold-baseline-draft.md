@@ -16,7 +16,30 @@ This is a brief starting-point check, not a graded examination. It helps the tea
 Listen to or read each task. You may write, draw, point, use real objects, dictate to an approved adult, or use an approved communication method. Try each task. It is acceptable to say “I am not sure”.
 
 ## Baseline tasks
-### 1. Choose a local community need such as clean surroundings or safe paths. Identify who could help, plan two actions and explain how you would know they worked.\n\nResponse / drawing space:\n\n__________________________________________________\n\n__________________________________________________\n\n### 2. Explain how a community place (school, clinic, market or place of worship) supports people. Give two examples.\n\nResponse / drawing space:\n\n__________________________________________________\n\n__________________________________________________\n\n### 3. Describe a respectful way to learn about a different family or community tradition without making assumptions.\n\nResponse / drawing space:\n\n__________________________________________________\n\n__________________________________________________\n
+### 1. Choose a local community need such as clean surroundings or safe paths. Identify who could help, plan two actions and explain how you would know they worked.
+
+Response / drawing space:
+
+__________________________________________________
+
+__________________________________________________
+
+### 2. Explain how a community place (school, clinic, market or place of worship) supports people. Give two examples.
+
+Response / drawing space:
+
+__________________________________________________
+
+__________________________________________________
+
+### 3. Describe a respectful way to learn about a different family or community tradition without making assumptions.
+
+Response / drawing space:
+
+__________________________________________________
+
+__________________________________________________
+
 
 ## Quick reflection
 One thing I already know: __________________________________________
