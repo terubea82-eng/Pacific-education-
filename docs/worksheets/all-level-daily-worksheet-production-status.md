@@ -341,3 +341,13 @@ Class 3 Day 22: four separate Copper/Bronze/Silver/Gold pathway draft packs adde
 - Day 68: [Copper](class3-day-068-copper-pathway-draft.md) | [Bronze](class3-day-068-bronze-pathway-draft.md) | [Silver](class3-day-068-silver-pathway-draft.md) | [Gold](class3-day-068-gold-pathway-draft.md) — Local stories and evidence; pending teacher review and official source verification.
 
 16 separate learner worksheets (four pathways per day) were fetched back and passed structural checks for seven subject sections, teacher guide, suggested timing, review/source flags, release restriction and Harvard guidance. Draft only; exact Fiji Ministry source mapping, teacher review and QA remain outstanding.
+
+
+## Class 3 Days 69–72 production batch (2 December 2026)
+
+- Day 69: [Copper](class3-day-069-copper-pathway-draft.md) | [Bronze](class3-day-069-bronze-pathway-draft.md) | [Silver](class3-day-069-silver-pathway-draft.md) | [Gold](class3-day-069-gold-pathway-draft.md) — Plant needs and growth; pending teacher review and official source verification.
+- Day 70: [Copper](class3-day-070-copper-pathway-draft.md) | [Bronze](class3-day-070-bronze-pathway-draft.md) | [Silver](class3-day-070-silver-pathway-draft.md) | [Gold](class3-day-070-gold-pathway-draft.md) — Materials and their uses; pending teacher review and official source verification.
+- Day 71: [Copper](class3-day-071-copper-pathway-draft.md) | [Bronze](class3-day-071-bronze-pathway-draft.md) | [Silver](class3-day-071-silver-pathway-draft.md) | [Gold](class3-day-071-gold-pathway-draft.md) — Community rules and responsibilities; pending teacher review and official source verification.
+- Day 72: [Copper](class3-day-072-copper-pathway-draft.md) | [Bronze](class3-day-072-bronze-pathway-draft.md) | [Silver](class3-day-072-silver-pathway-draft.md) | [Gold](class3-day-072-gold-pathway-draft.md) — Sound, communication and listening; pending teacher review and official source verification.
+
+16 separate learner worksheets (four pathways per day) were fetched back and passed structural checks for seven subject sections, teacher guide, suggested timing, review/source flags, release restriction and Harvard guidance. Draft only; exact Fiji Ministry source mapping, teacher review and QA remain outstanding.
