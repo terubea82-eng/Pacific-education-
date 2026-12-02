@@ -65,9 +65,10 @@ test("teacher subject selection shows every class and links the class to matchin
   await page.getByRole("button", { name: "Class 1", exact: true }).click();
   await expect(page.locator("#paceduTeacherSubjectMappingNotice")).toContainText("Learning content is not yet available for Agriculture");
   await expect(page.locator("#paceduTeacherSubjectMappingNotice")).toContainText("Original Agriculture practice content exists");
-  await expect(page.locator("#pacificEducationLinkedTeacherPlans")).toBeVisible();
-  await expect(page.locator("#paceduTeacherTwoResourcePanel")).toBeVisible();
-  await expect(page.locator("#paceduTeacherTwoResourcePanel")).toContainText("PENDING_TEACHER_REVIEW");
+  // Class 1 Agriculture is intentionally fail-closed: do not show a linked
+  // daily plan or teacher resource panel until a verified route exists.
+  await expect(page.locator("#pacificEducationLinkedTeacherPlans")).toBeHidden();
+  await expect(page.locator("#paceduTeacherTwoResourcePanel")).toBeHidden();
 
   await page.getByRole("button", { name: "English", exact: true }).click();
   await expect(page.locator("#paceduTeacherClassList")).toContainText("Class 1");
