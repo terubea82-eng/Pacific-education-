@@ -1012,3 +1012,10 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - English: punctuating dialogue/speech marks; Mathematics: comparing mass and using suitable units; Science: seed germination and plant life cycle.
 - All 12 back-fetched and required markers checked. Curriculum source verification and teacher review pending; NOT_FOR_RELEASE.
 - No merge or deployment authorized.
+
+
+## Class 2 Day 47 — 2026-12-03
+- 12 worksheets added: English, Mathematics and Science × four separate ability pathways.
+- English: contractions; Mathematics: capacity in litres and millilitres; Science: familiar animal life cycles.
+- All 12 back-fetched and required markers checked. Curriculum source verification and teacher review pending; NOT_FOR_RELEASE.
+- No merge or deployment authorized.
