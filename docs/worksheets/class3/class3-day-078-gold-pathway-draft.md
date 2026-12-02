@@ -148,4 +148,4 @@ ________________________________________________________________
 
 **Curriculum mapping record:** Official source title: __________ Edition/year: __________ Strand/outcome/indicator/code (exact wording): __________ Page: ____ URL/access date: __________. If unavailable, label **PACEDU-SUGGESTED INDICATOR — NOT OFFICIAL; SOURCE MAPPING PENDING**.
 
-**Controls:** USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE. Structural checks do not prove source authenticity, classroom suitability or final approval.
+**Controls:** USER_REVIEWED=YES; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE. Structural checks do not prove source authenticity, classroom suitability or final approval.
