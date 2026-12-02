@@ -1,0 +1,82 @@
+# PacEdu All-Level Daily Worksheet Production Status
+
+**Updated:** 2 December 2026  
+**Branch:** `pacedu/class3-daily-worksheet-completion-ledger-20261202`  
+**Status:** PROGRAMME INCOMPLETE — NO LIVE-RELEASE APPROVAL
+
+This register is the cross-level control view for the mandatory completed-worksheet programme. It separates actual authored content from generic runtime output, repeated samples, source verification and learner release. It does not declare any class/subject programme complete.
+
+## Mandatory target
+
+For every subject confirmed applicable at a level:
+
+- Day 1: a distinct subject-specific baseline/skill assessment.
+- Days 2–115: 114 distinct daily teaching worksheets.
+- Four separate ability pathways per day: Copper, Bronze, Silver and Gold.
+- Target: 460 distinct worksheet-day versions per confirmed subject-level pairing.
+- Every learner version needs complete instructions, content, tasks, response methods and a teacher-only answer/marking guide.
+- Official Fiji source mapping, review, quality checks and correct subject-box routing are tracked separately.
+
+The whole-programme count must wait until subject applicability is verified for each level and school. Do not multiply by an assumed universal subject list.
+
+## Cross-level production status
+
+| PacEdu level | Mathematics | Other subject banks | Day 1 subject baselines | 115-day complete set | Overall status |
+|---|---|---|---|---|---|
+| ECE | Runtime generator exists; full unique/source-verified sequence not established | Generic banks include repeated samples; unique level-specific programme not established | Not fully connected/verified | No | INCOMPLETE |
+| Class 1 | Runtime generator exists; full unique/source-verified sequence not established | Generic banks include repeated samples; unique level-specific programme not established | Not fully connected/verified | No | INCOMPLETE |
+| Class 2 | Runtime generator exists; full unique/source-verified sequence not established | Generic banks include repeated samples; unique level-specific programme not established | Not fully connected/verified | No | INCOMPLETE |
+| Class 3 | Curated Days 2–14 plus later runtime generator; source/review/release gates pending | Seven English-delivery subjects have distinct Day 2–4 drafts; English separate; language banks not complete | Not fully connected/verified for every applicable subject | No | INCOMPLETE |
+| Class 4 | Runtime generator exists; full unique/source-verified sequence not established | Generic banks include repeated samples; unique level-specific programme not established | Not fully connected/verified | No | INCOMPLETE |
+| Class 5 | Runtime generator exists; full unique/source-verified sequence not established | Generic banks include repeated samples; unique level-specific programme not established | Not fully connected/verified | No | INCOMPLETE |
+| Class 6 | Runtime generator exists; full unique/source-verified sequence not established | Generic banks include repeated samples; unique level-specific programme not established | Not fully connected/verified | No | INCOMPLETE |
+| Class 7 | Runtime generator exists; full unique/source-verified sequence not established | Generic banks include repeated samples; unique level-specific programme not established | Not fully connected/verified | No | INCOMPLETE |
+| Class 8 | Runtime generator exists; full unique/source-verified sequence not established | Generic banks include repeated samples; unique level-specific programme not established | Not fully connected/verified | No | INCOMPLETE |
+| Form 3 | Runtime generator exists; full unique/source-verified sequence not established | Generic banks include repeated samples; unique level-specific programme not established | Not fully connected/verified | No | INCOMPLETE |
+| Form 4 | Runtime generator exists; full unique/source-verified sequence not established | Generic banks include repeated samples; unique level-specific programme not established | Not fully connected/verified | No | INCOMPLETE |
+| Form 5 | Runtime generator exists; full unique/source-verified sequence not established | Generic banks include repeated samples; unique level-specific programme not established | Not fully connected/verified | No | INCOMPLETE |
+| Form 6 | Runtime generator exists; full unique/source-verified sequence not established | Generic banks include repeated samples; unique level-specific programme not established | Not fully connected/verified | No | INCOMPLETE |
+| Form 7 | Runtime generator exists; full unique/source-verified sequence not established | Generic banks include repeated samples; unique level-specific programme not established | Not fully connected/verified | No | INCOMPLETE |
+
+**Important:** A runtime generator returning a worksheet-shaped object is not proof of a distinct, fully authored, curriculum-mapped worksheet for every day and ability. The non-Mathematics generic path is known to cycle through small example packs. Those repeated outputs are explicitly not unique daily content. Mathematics runtime generation is also not a claim that all generated variants have been individually stored, curriculum-verified, teacher-reviewed or approved.
+
+## Current verified Class 3 subject-specific batch
+
+The current branch contains unique draft content for seven English-delivery subjects on Days 2, 3 and 4:
+
+- Science
+- Social Studies
+- Healthy Living
+- Physical Education
+- Arts and Crafts
+- Music
+- Digital Literacy
+
+These are drafts only. Each is marked pending teacher review, with official Fiji syllabus/outcome mapping and subject applicability still outstanding. English and Mathematics use separate content paths. Vosa Vakaviti and Fiji Hindi must be authored and reviewed in their respective languages; they are not replaced by English.
+
+## Blocking work queue
+
+1. Verify the current official subject applicability and school offering for each of the 14 levels.
+2. Build the per-level, per-subject Day 1 diagnostic bank and connect it to the existing diagnostic flow without overwriting existing behaviour.
+3. Replace the non-Mathematics modulo-reuse path with explicit subject- and level-specific day content; do not generate filler to make the count appear complete.
+4. Complete all 114 unique teaching days for every confirmed applicable subject and level, each with four complete pathways.
+5. Create and review native-language content for Vosa Vakaviti, Fiji Hindi, Urdu and Rotuman only where applicable and supported by appropriate language review.
+6. Verify answer keys, marking guides, age/level appropriateness, accessibility, safety and exact day/term routing.
+7. Map exact official source title, edition, strand, outcome/indicator, code and page. If unavailable, label the focus PacEdu-suggested and pending source verification; never invent an official indicator.
+8. Complete teacher review and subject-box/browser route tests.
+9. Only then assess whether a particular subject-level bank is complete and eligible for a controlled pilot release.
+
+## Release boundary
+
+- Overall all-level worksheet programme: **NOT COMPLETE**.
+- All applicable subject-level 115-day banks: **NOT COMPLETE**.
+- Day 1 diagnostic integration across all subjects: **NOT COMPLETE**.
+- Official source and school applicability audit: **PENDING**.
+- Teacher approval and live release: **NOT APPROVED**.
+- No merge, production deployment, Firebase learner-data change, APK replacement or protected voice/navigation change is authorized by this status register.
+
+Related controls:
+- [All-Subjects Bulk Worksheet Production Standard](all-subjects-bulk-production-standard.md)
+- [Subject Applicability Register](subject-applicability-register.md)
+- [All-Subject Daily Bank Reuse Audit](all-subject-daily-bank-reuse-audit.md)
+- [Completion Ledger](class3-daily-completion-ledger.md)
