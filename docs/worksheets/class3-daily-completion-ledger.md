@@ -1251,3 +1251,13 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - Re-fetched all eight files. Each contains learner name/class/subject/term/week/day/date/ability fields, a teacher guide, PENDING_TEACHER_REVIEW and releaseEligible=false.
 - Music tasks require no instruments or copyrighted songs; quiet visual and movement alternatives are accepted. Digital Literacy tasks prohibit use of real learner personal information and use fictional credentials only.
 - These are suggested drafts, not official Fiji curriculum mappings or approved answer keys. Verify subject applicability, official syllabus/edition/page/achievement indicators, teacher review, privacy/safety guidance, and subject-box/UI behaviour before release.
+
+
+## Class 3 Day 5 Mathematics accuracy and pathway audit — 2026-12-03
+
+- Revised the four standalone addition-with-regrouping worksheets (Copper, Bronze, Silver and Gold) after checking the learner tasks and marking guidance.
+- Corrected the pathway progression: Copper uses concrete two-digit grouping as a readiness bridge; Bronze includes a worked three-digit exchange example; Silver practises multi-question three-digit regrouping and explanation; Gold adds word problems, independent creation and verification.
+- Rechecked arithmetic and teacher answers. In particular, 248 + 176 = 424; the answer key now matches the revised Bronze question. Gold includes the answer to its library word problem and a clearly scored open-ended task.
+- Added/retained full learner metadata, suggested-time labels, accessible response options, teacher-only guidance, and explicit release holds.
+- Re-fetched all four exact files. Metadata, PACEDU_SUGGESTED_TIME, teacher guide, PENDING_TEACHER_REVIEW and releaseEligible=false were verified.
+- Official Fiji source/edition/page/achievement-indicator mapping, taught-sequence confirmation, subject applicability, teacher review and subject-box/UI validation remain outstanding. Copper's two-digit prerequisite bridge must not be interpreted as confirmation of the official Class 3 scope or as a substitute for teacher readiness judgement.
