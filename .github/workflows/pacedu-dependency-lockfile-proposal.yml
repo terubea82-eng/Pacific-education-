@@ -1,0 +1,51 @@
+name: PacEdu dependency lockfile proposal (staging only)
+
+on:
+  push:
+    branches:
+      - pacedu/class3-daily-worksheet-completion-ledger-20261202
+    paths:
+      - "package.json"
+      - ".github/workflows/pacedu-dependency-lockfile-proposal.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pacedu-dependency-lockfile-proposal
+  cancel-in-progress: true
+
+jobs:
+  regenerate-and-audit:
+    name: Regenerate candidate lockfile and audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout staging branch
+        uses: actions/checkout@v4
+        with:
+          ref: pacedu/class3-daily-worksheet-completion-ledger-20261202
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Regenerate lockfile with npm (no lifecycle scripts)
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Confirm resolved websocket-driver version
+        run: npm ls websocket-driver --all
+      - name: Verify clean install
+        run: npm ci --ignore-scripts
+      - name: Run high-severity dependency audit
+        run: npm audit --audit-level=high
+      - name: Upload generated candidate files for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pacedu-dependency-lock-candidate-${{ github.sha }}
+          path: |
+            package.json
+            package-lock.json
+          if-no-files-found: error
+          retention-days: 3
