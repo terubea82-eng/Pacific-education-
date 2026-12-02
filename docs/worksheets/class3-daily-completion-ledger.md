@@ -584,3 +584,10 @@ Days 109–112 include a provisional Year 3 crosswalk alignment note: Social Stu
 | 115 | Reflect, evaluate and plan next learning | [Copper](class3-day-115-copper-pathway-draft.md) · [Bronze](class3-day-115-bronze-pathway-draft.md) · [Silver](class3-day-115-silver-pathway-draft.md) · [Gold](class3-day-115-gold-pathway-draft.md) | 4/4 fetched; all required checks passed | USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE |
 
 Days 113–115 use the Fiji National Curriculum Framework only for broad KLA placement. Exact subject-specific Year 3 Ministry achievement indicators and pages remain unverified, so these worksheets explicitly use PacEdu-suggested draft outcomes and no invented official codes. All 12 files are draft, not user-reviewed, not source-verified and not for release. Completion of this Class 3 115-day draft sequence does not mean all levels/subjects, Day 1 baselines, subject-box routes or source-verification work are complete.
+
+
+## Class 2 baseline draft batch — 2026-12-02
+
+12 separate Class 2 Day 1 baseline drafts were added and fetched back for the prototype candidate subjects English, Mathematics and Science (four pathways per subject). Files are under `docs/worksheets/class2/` with the naming pattern `class2-day-001-{subject}-{pathway}-draft.md`.
+
+All 12 remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `NOT_FOR_RELEASE`. Exact Ministry syllabus/indicator/page and Class 2 subject applicability are pending; no official code is claimed. This is a draft batch, not completion of Class 2 or the programme.
