@@ -1399,3 +1399,14 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - Physical Education progression covers safe movement choices, sequencing signals and turns, analysing crowding and planning an inclusive non-contact activity. Teacher supervision and safe alternatives are specified; no pushing, contact, forced balance, running or jumping from heights is required.
 - Re-fetched all 12 exact files. Learner metadata, task content, PACEDU_SUGGESTED_TIME, teacher-only suggested marking guidance, source hold, PENDING_TEACHER_REVIEW and releaseEligible=false were verified.
 - Official Fiji syllabus/edition/page/achievement-indicator mapping, Class 3 subject applicability, teacher review, subject-specific accuracy review and subject-box/UI validation remain outstanding. These files are draft-only and do not authorize learner release.
+
+
+## Class 3 Day 7 Music, Digital Literacy, Fiji Hindi and Arts and Crafts — 2026-12-03
+
+- Created four standalone ability drafts each for Music, Digital Literacy / Technology, Fiji Hindi and Arts and Crafts (16 files total).
+- Music progression: follow a four-position pulse pattern; extend a pattern; create and repeat an eight-position rhythm; compose and compare two patterns. No instruments, copyrighted songs or loud sounds are required.
+- Digital Literacy progression: identify a private password; sequence safe steps for an unexpected message; identify private details in a fictional game message; create an accessible safety reminder. Fictional scenarios only; no real accounts, devices, websites, links or learner personal information.
+- Fiji Hindi progression: identify a plant-care need; order seed-planting steps; sequence a short fictional growth example; plan appropriate plant care. Learner-facing content is in Devanagari. Fluent Fiji Hindi review of spelling, grammar, idiom, register and Class 3 suitability remains mandatory.
+- Arts and Crafts progression: complete an alternating shape pattern; extend a three-shape unit; design and explain a repeating border; plan an accessible visual pattern. Teacher-approved paper/large shape cards only; no blades, knives or hot glue.
+- Re-fetched all 16 exact files. PACEDU_SUGGESTED_TIME, teacher-only guidance, curriculum-source hold, PENDING_TEACHER_REVIEW and releaseEligible=false were verified. The Fiji Hindi metadata uses Devanagari labels and was checked separately from English-label templates.
+- Official Fiji syllabus/edition/page/achievement-indicator mapping, subject applicability, language review where relevant, teacher approval, answer guidance and subject-box/UI validation remain outstanding. These drafts do not authorize learner release.
