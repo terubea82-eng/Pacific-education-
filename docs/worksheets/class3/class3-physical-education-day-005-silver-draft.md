@@ -1,39 +1,46 @@
 # Class 3 Physical Education — Day 005 — Silver
 
-**Topic:** Jumping and landing safely  
+**Topic:** Compare controlled and uncontrolled landings  
 **Status:** PACEDU_SUGGESTED_DRAFT · PENDING_TEACHER_REVIEW · NOT FOR LEARNER RELEASE  
-**Curriculum mapping:** Fiji syllabus/edition/page and achievement indicator: NOT VERIFIED; record exact source before approval.  
+**Curriculum mapping:** Fiji syllabus/edition/page and achievement indicator: NOT VERIFIED.  
 **Suggested time:** 20 minutes total (PACEDU_SUGGESTED_TIME; teacher may adjust).  
-**Learner:** __________________  **Class:** 3  **Date:** __________
+**Learner:** __________________  **Class:** 3  **Subject:** Physical Education  **Term:** ____  **Week:** ____  **Day:** 5  **Date:** ____  **Ability:** Silver
 
 ## Learning intention
-Explore jumping and landing safely and show understanding through a supported task.
+Recognise features of a controlled landing or stop and explain why control matters.
 
-## Instructions
-1. Listen to or read the prompt. Ask for it to be repeated or presented in an accessible format.
-2. Complete the task below. You may respond in writing, orally with a scribe, by practical demonstration, picture/object choice, or AAC.
-3. Try the exit check. Your teacher will review your work.
+## Instructions and safety
+Do not deliberately practise an unsafe or stiff landing. Use the teacher's demonstration, pictures or a safe low-impact step-and-stop activity. Work only in a clear, dry space under teacher supervision. Stop if uncomfortable. Jumping is optional; seated or observed responses are acceptable.
 
 ## Explore
-Use a clear, non-slip space. Keep distance from others. Stop if uncomfortable; teacher supervises.
+Compare two teacher demonstrations or pictures:
+- A controlled landing/stop: movement is quiet and balanced, with the person able to stay steady.
+- An uncontrolled landing/stop: the person loses balance or steps into someone else's space.
 
 ## Your Silver task
-Compare a stiff landing with a soft landing. Explain which is safer and why.
+Complete the comparison:
 
-**Response space / evidence:**
+| Feature | Controlled landing/stop | Uncontrolled landing/stop |
+|---|---|---|
+| Balance | __________________ | __________________ |
+| Personal space | __________________ | __________________ |
+
+Explain which is safer and give two reasons.
+
+**Response space:**
 
 ________________________________________________________________
 
 ________________________________________________________________
 
 ## Exit check
-Show or tell one thing you learned today and one safe/helpful action connected to the topic.
+Show one way to finish a movement while keeping your balance and space.
 
 ## Teacher guide — not learner-facing
-**Expected evidence / marking guidance:** Soft, balanced landing with knees bent; clear space and safe distance. Adapt or observe instead of jumping if needed.
+**Expected evidence / marking guidance:** Controlled movement maintains balance and personal space, with a quiet, stable finish. Uncontrolled movement may cause loss of balance or collision. Accept a teacher-approved step-and-stop, seated demonstration, picture explanation or verbal response. Do not ask learners to imitate the unsafe example.
 
-Mark each: (1) task attempted; (2) subject understanding shown; (3) safe/access-appropriate method used. Record brief evidence, not just a score. Adapt materials and response mode without changing the learning goal. This draft is not an official Fiji curriculum indicator and has not been teacher-reviewed.
+Assess: (1) identifies two differences; (2) selects controlled movement as safer; (3) explains reasons linked to balance/space. This is suggested guidance, not an official indicator or approved answer key.
 
-**Source record:** Official Fiji curriculum source, edition, page and indicator: PENDING VERIFICATION. This lesson does not require external research; if a teacher or learner adds researched facts, apply Harvard author–date referencing in the teacher guide and learner example. Never invent bibliographic details.
+**Source record:** Official Fiji curriculum source, edition, page and indicator: PENDING VERIFICATION. Do not invent source details. Harvard author–date referencing is required only if research-derived content is later added.
 
-**Release gate:** source verified; applicability confirmed; teacher review recorded; answer guidance checked; subject-box route and learner/teacher display tested. Until then: releaseEligible=false.
+**Release gate:** source verified; applicability confirmed; teacher review recorded; safety/adaptation guidance checked; subject-box route and learner/teacher display tested. Until then: releaseEligible=false.
