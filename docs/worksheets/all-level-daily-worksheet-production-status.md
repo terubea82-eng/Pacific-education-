@@ -756,3 +756,11 @@ All 12 remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`
 - All 12 files fetched back from the staging branch. Required structural markers verified: learner details, activities, suggested time, teacher-only marking guide, access/safety notes and release gates.
 - `USER_REVIEWED: NO`; `SOURCE_VERIFIED: NO`; `PENDING_TEACHER_REVIEW`; `NOT_FOR_RELEASE`. Official Fiji Ministry indicator alignment remains pending primary-source verification.
 - PR #406 remains unmerged. No production deployment, APK replacement, Firebase learner-data changes or protected voice/navigation changes.
+
+
+## Class 2 Day 34 — 2026-12-03
+- Added 12 individual drafts: English, Mathematics and Science × Copper/Bronze/Silver/Gold.
+- Topics: English context clues for unfamiliar vocabulary; Mathematics equal fractions (halves, thirds, quarters); Science everyday water use, conservation and safe observation.
+- All 12 files fetched back and checked for learner details, tasks, suggested timing, teacher-only marking guide, curriculum/release gates, source/review pending markers.
+- `SOURCE_VERIFIED: NO`; `USER_REVIEWED: NO`; `PENDING_TEACHER_REVIEW`; `NOT_FOR_RELEASE`. Fiji Ministry primary-source alignment remains pending.
+- No merge, production deployment, APK replacement, Firebase learner-data change, or protected voice/navigation change.
