@@ -1345,3 +1345,12 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - Materials/safety: teacher-approved paper, large shape cards and crayons/pencils only; no blades, knives, hot glue or small loose pieces. Teacher prepares/pre-cuts materials where needed. Accessible card arrangement, pointing and scribed responses are accepted; neatness and fine-motor precision are not graded.
 - Re-fetched all four exact files. Each contains learner/class/subject/term/week/day/date/ability fields, PACEDU_SUGGESTED_TIME, a teacher-only suggested marking guide, SOURCE_VERIFIED: NO, USER_REVIEWED: NO, PENDING_TEACHER_REVIEW, NOT FOR LEARNER RELEASE and releaseEligible=false.
 - Official Fiji syllabus/edition/page/achievement-indicator mapping, Class 3 subject applicability, teacher review, materials/accessibility review and subject-box/UI validation remain outstanding. These four files are draft-only and do not complete the Arts and Crafts daily pack or authorize learner release.
+
+
+## Class 3 Music Day 6 standalone drafts — 2026-12-03
+
+- Created four separate Music pathway drafts for Copper, Bronze, Silver and Gold, focused on following, maintaining, creating and comparing steady-pulse rhythm patterns.
+- Pathway progression: Copper follows a four-position pattern including a rest; Bronze represents and changes a four-position pattern; Silver creates and repeats an eight-position pattern; Gold composes and compares two eight-position patterns and communicates one for another learner to follow.
+- No instruments, devices or copyrighted songs are required. Quiet visual/symbol and movement alternatives are accepted; sound must remain comfortable and participation may stop at any time.
+- Re-fetched all four exact files. PACEDU_SUGGESTED_TIME, teacher-only suggested marking guidance, curriculum-source hold, PENDING_TEACHER_REVIEW and releaseEligible=false were verified.
+- Official Fiji syllabus/edition/page/achievement-indicator mapping, Class 3 subject applicability, teacher review, approved answer guidance and subject-box/UI validation remain outstanding. These four files are draft-only and do not complete the Music daily pack or authorize learner release.
