@@ -125,3 +125,11 @@ Class 3 Day 21: four separate Copper/Bronze/Silver/Gold pathway draft packs adde
 
 
 Class 3 Day 22: four separate Copper/Bronze/Silver/Gold pathway draft packs added. All seven subjects are included: Science (properties of familiar materials), Social Studies (working together on community needs), Healthy Living (seeking help from trusted adults), Physical Education (safe target rolling and throwing), Arts and Crafts (shapes and colours for communication), Music (contrasting sound patterns), and Digital Literacy (finding information with keywords in approved resources). Each pack includes differentiated learner activities, response space, teacher-only expected evidence/marking, accessible response alternatives, suggested timing and safety/privacy notes. No external research sources were added; if research is added later, Harvard author–date citations and matching verified references are mandatory. Official Fiji curriculum mapping, school applicability, teacher review and subject-box/browser routing remain pending; PENDING_TEACHER_REVIEW and releaseEligible=false.
+
+
+## Class 3 Day 23 batch — 2026-12-02
+- Added four separate pathway drafts: Copper, Bronze, Silver and Gold (`class3-day-023-all-subjects-*-pathway-draft.md`).
+- All seven subjects included: Science (water cycle), Social Studies (local places and their uses), Healthy Living (rest and sleep routines), Physical Education (movement pathways and direction changes), Arts and Crafts (texture), Music (high/low pitch), Digital Literacy (symbolic step sequences).
+- Each pack includes learner instructions and response space, differentiated tasks, teacher-only expected evidence/marking guidance, accessibility options, suggested timing, safety/privacy controls, and Harvard author–date policy for any added research.
+- All files remain `PENDING_TEACHER_REVIEW`, `SOURCE_VERIFICATION_PENDING`, and `releaseEligible=false`; no official Fiji indicator/code is claimed. `USER_REVIEWED` remains distinct from `SOURCE_VERIFIED`.
+- Verification and release approval remain outstanding; no production release or merge is authorised.
