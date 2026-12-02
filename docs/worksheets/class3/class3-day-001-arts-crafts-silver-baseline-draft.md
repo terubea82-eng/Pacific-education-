@@ -16,7 +16,30 @@ A brief, low-pressure starting-point check for **Line, shape, texture, pattern a
 Complete each task by writing, drawing, demonstrating, pointing or using an approved communication method. A teacher may read instructions aloud. Use safe materials and follow teacher directions.
 
 ## Baseline tasks
-### 1. Design a simple greeting-card front using a repeated visual pattern.\n\nResponse / demonstration notes:\n\n__________________________________________________\n\n__________________________________________________\n\n### 2. Choose materials for a collage and explain how their textures differ.\n\nResponse / demonstration notes:\n\n__________________________________________________\n\n__________________________________________________\n\n### 3. Describe one change that would make your artwork clearer to the viewer.\n\nResponse / demonstration notes:\n\n__________________________________________________\n\n__________________________________________________\n
+### 1. Design a simple greeting-card front using a repeated visual pattern.
+
+Response / demonstration notes:
+
+__________________________________________________
+
+__________________________________________________
+
+### 2. Choose materials for a collage and explain how their textures differ.
+
+Response / demonstration notes:
+
+__________________________________________________
+
+__________________________________________________
+
+### 3. Describe one change that would make your artwork clearer to the viewer.
+
+Response / demonstration notes:
+
+__________________________________________________
+
+__________________________________________________
+
 
 ## Learner reflection
 One thing I can already do: ______________________________________
