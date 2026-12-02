@@ -1296,3 +1296,12 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - The English tasks use a new reading context about plant care, seed planting, a safely cleared school path, and a school maintenance/safety notice. Pathway progression increases from literal retrieval and labelled drawing (Copper), through sequencing and vocabulary in context (Bronze), to evidence-based explanation and event order (Silver), and summary, role distinction, safety reasoning and audience-aware notice writing (Gold).
 - Each draft includes learner/class/subject/term/week/day/date/ability fields, PACEDU_SUGGESTED_TIME, response space, accessible response alternatives, and a teacher-only suggested marking guide. Re-fetched all four exact files; source verification, teacher review and release remain explicitly pending.
 - Official Fiji syllabus/edition/page/achievement-indicator mapping, subject applicability, teacher review, approved answer guidance and subject-box/UI validation remain outstanding. This is a four-file Day 6 English draft set only, not a complete Day 6 subject programme.
+
+
+## Class 3 Elementary Science Day 6 standalone drafts — 2026-12-03
+
+- Created four separate Elementary Science drafts for Copper, Bronze, Silver and Gold. The task progression covers recognising a shadow, describing light being blocked, comparing teacher-led observations and planning/interpreting a controlled comparison.
+- Safety controls: teacher controls torch and equipment; no direct sunlight/Sun viewing; never direct a torch at eyes; learners may observe rather than handle equipment. Accessible picture, oral, pointing and AAC responses are permitted.
+- Gold includes an explicitly illustrative two-trial dataset (8 cm and 14 cm shadow heights); it is for reasoning practice only and is not presented as a universal physical rule.
+- Re-fetched all four exact files. Each contains learner metadata, PACEDU_SUGGESTED_TIME, a teacher-only suggested marking guide, SOURCE_VERIFIED: NO, USER_REVIEWED: NO, PENDING_TEACHER_REVIEW and NOT_FOR_RELEASE.
+- Official Fiji syllabus/edition/page/achievement-indicator mapping, subject applicability, teacher review, validation of the illustrative setup/results and subject-box/UI validation remain outstanding. This is a draft set, not release approval or completion of all Class 3 Science days.
