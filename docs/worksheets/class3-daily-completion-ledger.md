@@ -1270,3 +1270,12 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - Each file includes learner/class/subject/term/week/day/date/ability fields, a suggested-time label, response space, accessible response alternatives, and a teacher-only suggested marking guide.
 - Re-fetched all four exact files after creation. They remain PACEDU-suggested drafts with SOURCE_VERIFIED: NO, USER_REVIEWED: NO, PENDING_TEACHER_REVIEW and NOT_FOR_RELEASE.
 - Official Fiji syllabus/edition/page/achievement-indicator mapping, subject applicability, teacher review, approved answer guidance and subject-box/UI validation remain outstanding. These four files do not establish completion of the English daily pack or authorize release.
+
+
+## Class 3 Day 5 Fiji Hindi standalone drafts — 2026-12-03
+
+- Created four separate Fiji Hindi drafts for Copper, Bronze, Silver and Gold. Learner-facing instructions, passages, questions and responses are written in Devanagari; English is retained only for project-control metadata and required status labels.
+- Pathway progression: Copper retrieves literal details and communicates a simple preference; Bronze retrieves details, sequences events and completes a sentence; Silver uses a text clue to explain a reason and writes connected sentences; Gold summarises, distinguishes evidence from inference and writes a reasoned recommendation.
+- Each file contains learner/class/subject/term/week/day/date/group fields, PACEDU_SUGGESTED_TIME, response space, accessible response alternatives, and a teacher-only suggested marking guide.
+- Re-fetched all four files after creation. They remain PACEDU-suggested drafts with SOURCE_VERIFIED: NO, USER_REVIEWED: NO, PENDING_TEACHER_REVIEW and NOT_FOR_RELEASE.
+- A fluent Fiji Hindi reviewer must check idiom, spelling, register and suitability before teacher approval. Official Fiji syllabus/edition/page/achievement-indicator mapping, subject applicability, approved answer guidance and subject-box/UI validation also remain outstanding. These files do not authorize release or establish completion of the Hindi daily pack.
