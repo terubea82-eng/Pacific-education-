@@ -175,3 +175,10 @@ One next step for me: __________________________________________________
 **Harvard referencing:** No external research is required for these everyday classroom activities. If researched facts or examples are added, use Harvard author–date in-text citations in the learner example and a matching full reference in this teacher guide. Verify all bibliographic details; do not invent author, year, page, publisher or URL.
 
 **Review controls:** `PENDING_TEACHER_REVIEW` · `SOURCE_VERIFICATION_PENDING` · `USER_REVIEWED` is separate from `SOURCE_VERIFIED`. Release remains blocked pending official-source verification, teacher approval and authorised release checks.
+
+
+## User approval record — Class 3 Day 26
+- Status: `USER_APPROVED`
+- User response: “Approved” (recorded 2026-12-02).
+- Scope: approval of this Day 26 draft batch only; not official Fiji curriculum `SOURCE_VERIFIED`, independent moderation, QA sign-off, or release authorisation.
+- Release remains blocked pending official source verification, required moderation/QA, and separate release approval.
