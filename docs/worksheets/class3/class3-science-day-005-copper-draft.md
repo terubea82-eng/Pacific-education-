@@ -1,39 +1,36 @@
 # Class 3 Science — Day 005 — Copper
 
-**Topic:** Sound: vibration and how sound travels  
+**Topic:** Sound — vibration  
 **Status:** PACEDU_SUGGESTED_DRAFT · PENDING_TEACHER_REVIEW · NOT FOR LEARNER RELEASE  
-**Curriculum mapping:** Fiji syllabus/edition/page and achievement indicator: NOT VERIFIED; record exact source before approval.  
+**Curriculum mapping:** Fiji syllabus/edition/page and achievement indicator: NOT VERIFIED.  
 **Suggested time:** 20 minutes total (PACEDU_SUGGESTED_TIME; teacher may adjust).  
-**Learner:** __________________  **Class:** 3  **Date:** __________
+**Learner:** __________________  **Class:** 3  **Subject:** Science  **Term:** ____  **Week:** ____  **Day:** 5  **Date:** ____  **Ability:** Copper
 
 ## Learning intention
-Explore sound: vibration and how sound travels and show understanding through a supported task.
+Recognise that a ruler moves when it makes a sound.
 
-## Instructions
-1. Listen to or read the prompt. Ask for it to be repeated or presented in an accessible format.
-2. Complete the task below. You may respond in writing, orally with a scribe, by practical demonstration, picture/object choice, or AAC.
-3. Try the exit check. Your teacher will review your work.
+## Instructions and safety
+Work with a teacher or responsible adult. The teacher places a ruler on a desk with part extending over the edge and holds it firmly. The teacher taps the free end gently. Watch from a safe distance. Keep hands away from the moving ruler. Stop if the sound is uncomfortable.
 
 ## Explore
-Tap a ruler gently over a desk edge. Listen and observe; do not make loud sounds near anyone.
+Watch the ruler move after the gentle tap. Listen to the sound.
 
 ## Your Copper task
-Point to or choose the ruler when it makes a sound. Show quiet/loud with a gesture or picture.
+Point to or choose the ruler when it is moving. Then choose the picture or word that matches:
 
-**Response space / evidence:**
+- **Moving**
+- **Not moving**
 
-________________________________________________________________
-
-________________________________________________________________
+My choice: __________________
 
 ## Exit check
-Show or tell one thing you learned today and one safe/helpful action connected to the topic.
+Show or point to the moving ruler again. Your teacher may offer two picture choices.
 
 ## Teacher guide — not learner-facing
-**Expected evidence / marking guidance:** Sound is produced by vibration. A vibrating ruler makes sound; changing its free length changes its vibration and pitch.
+**Expected evidence / marking guidance:** Accept pointing, eye gaze, gesture, object choice or AAC selection of “moving” while the ruler vibrates. Do not require the learner to touch the moving ruler or produce speech. If the learner cannot hear the sound, assess visual recognition of movement.
 
-Mark each: (1) task attempted; (2) subject understanding shown; (3) safe/access-appropriate method used. Record brief evidence, not just a score. Adapt materials and response mode without changing the learning goal. This draft is not an official Fiji curriculum indicator and has not been teacher-reviewed.
+Assess: (1) recognises movement; (2) associates movement with the sound event; (3) participates safely using an accessible response. This is suggested guidance, not an official indicator or approved answer key.
 
-**Source record:** Official Fiji curriculum source, edition, page and indicator: PENDING VERIFICATION. This lesson does not require external research; if a teacher or learner adds researched facts, apply Harvard author–date referencing in the teacher guide and learner example. Never invent bibliographic details.
+**Source record:** Official Fiji curriculum source, edition, page and indicator: PENDING VERIFICATION. Do not invent source details. Harvard author–date referencing is required only if research-derived content is later added.
 
 **Release gate:** source verified; applicability confirmed; teacher review recorded; answer guidance checked; subject-box route and learner/teacher display tested. Until then: releaseEligible=false.
