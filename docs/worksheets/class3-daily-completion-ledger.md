@@ -991,3 +991,10 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - English: conjunctions; Mathematics: multiplication as equal groups/repeated addition; Science: animal needs and habitats.
 - All 12 back-fetched and required markers checked. Curriculum source verification and user/teacher review pending; NOT_FOR_RELEASE.
 - No merge or deployment authorized.
+
+
+## Class 2 Day 44 — 2026-12-03
+- 12 worksheets added: English, Mathematics and Science × four pathways.
+- English: adjectives; Mathematics: equal sharing/simple division; Science: observable material properties and safe sorting.
+- All 12 back-fetched and required markers checked. Curriculum source verification and teacher review pending; NOT_FOR_RELEASE.
+- No merge or deployment authorized.
