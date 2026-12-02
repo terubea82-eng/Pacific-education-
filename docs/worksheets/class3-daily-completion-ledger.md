@@ -1026,3 +1026,9 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - English: there/their/they're; Mathematics: perimeter; Science: light sources and shadows.
 - All 12 back-fetched and required markers checked. Curriculum source verification and teacher review pending; NOT_FOR_RELEASE.
 - No merge or deployment authorized.
+
+## Class 2 Day 49 — 2026-12-03
+- 12 worksheets added: English, Mathematics and Science × four separate pathways.
+- English: commas in lists; Mathematics: 3D objects, faces, edges and vertices; Science: conditions for healthy plant growth and fair observation.
+- All 12 back-fetched; required suggested-time, source/review, teacher-guide and NOT_FOR_RELEASE markers checked.
+- Fiji Ministry source/indicator mapping and teacher review remain pending. No merge or deployment authorized.
