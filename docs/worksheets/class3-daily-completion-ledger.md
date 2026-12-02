@@ -116,3 +116,10 @@ A code-level audit found that the generic non-Mathematics daily content path cyc
 - Each subject section includes an explore prompt, ability-differentiated task, response/evidence space, exit check and teacher expected-evidence guidance. Accessible response methods are permitted; PE and music include safety/sensory alternatives.
 - Files are pathway-separated packs containing multiple subject sections, not separate individual subject PDFs/files. This is a draft production batch, not full subject/day completion.
 - Official Fiji source/indicator mapping, school applicability, teacher review, learner/teacher UI routing and release gates remain pending. Research is not required in this draft; Harvard author–date referencing is mandatory if research-derived content is added.
+
+
+## All-subject coordinated batch — Class 3 Day 6
+
+- Added four separate pathway pack files: Copper, Bronze, Silver and Gold. Each includes distinct tasks for Science (light/shadows), Social Studies (rules, rights and responsibilities), Healthy Living (food safety), Physical Education (controlled direction changes), Arts and Crafts (repeating patterns), Music (rhythm and rests), and Digital Literacy (evaluating sources).
+- Digital Literacy introduces source evaluation and a simple Harvard author–date example only when source metadata is supplied; no bibliographic details are invented. The rest of the tasks do not require external research.
+- Each pack includes explore prompts, differentiated tasks, response/evidence space, exit checks and teacher expected-evidence guidance. Draft only; subject applicability, official Fiji source mapping, teacher review, subject-box/UI route and release gates remain pending.
