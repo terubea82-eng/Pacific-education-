@@ -1057,3 +1057,10 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - English: descriptive adjectives; Mathematics: reading time to the hour and half-hour; Science: observing solids and liquids.
 - All 12 back-fetched; required suggested-time, source/review, teacher-guide and NOT_FOR_RELEASE markers checked.
 - Fiji Ministry source/indicator mapping and teacher review remain pending. No merge or deployment authorized.
+
+
+## Class 2 Day 54 — 2026-12-03
+- 12 worksheets added: English, Mathematics and Science × four separate pathways.
+- English: complete sentences and sentence punctuation; Mathematics: addition and subtraction within 100; Science: living and non-living things.
+- All 12 back-fetched; required suggested-time, source/review, teacher-guide and NOT_FOR_RELEASE markers checked.
+- Fiji Ministry source/indicator mapping and teacher review remain pending. No merge or deployment authorized.
