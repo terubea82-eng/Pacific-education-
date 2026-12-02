@@ -1,39 +1,40 @@
 # Class 3 Arts and Crafts — Day 005 — Silver
 
-**Topic:** Shape, form and simple 3D construction  
+**Topic:** Folded-paper forms and stable construction  
 **Status:** PACEDU_SUGGESTED_DRAFT · PENDING_TEACHER_REVIEW · NOT FOR LEARNER RELEASE  
-**Curriculum mapping:** Fiji syllabus/edition/page and achievement indicator: NOT VERIFIED; record exact source before approval.  
-**Suggested time:** 20 minutes total (PACEDU_SUGGESTED_TIME; teacher may adjust).  
-**Learner:** __________________  **Class:** 3  **Date:** __________
+**Curriculum mapping:** Fiji syllabus/edition/page and achievement indicator: NOT VERIFIED.  
+**Suggested time:** 25 minutes total (PACEDU_SUGGESTED_TIME; teacher may adjust).  
+**Learner:** __________________  **Class:** 3  **Subject:** Arts and Crafts  **Term:** ____  **Week:** ____  **Day:** 5  **Date:** ____  **Ability:** Silver
 
 ## Learning intention
-Explore shape, form and simple 3d construction and show understanding through a supported task.
+Make a simple 3D form from paper and identify the shapes or faces that can be seen.
 
-## Instructions
-1. Listen to or read the prompt. Ask for it to be repeated or presented in an accessible format.
-2. Complete the task below. You may respond in writing, orally with a scribe, by practical demonstration, picture/object choice, or AAC.
-3. Try the exit check. Your teacher will review your work.
+## Instructions and safety
+Use paper and teacher-approved reusable materials. Fold or use pre-cut paper pieces; ask the teacher for help if scissors are needed. Do not use blades, hot glue or sharp tools. Keep the work area tidy.
 
 ## Explore
-Use paper or safe reusable materials. Build a small model using shapes; no sharp tools.
+Fold a strip of paper into a triangular or square support, or examine a teacher-made example. Notice the flat faces and the space inside or around the form.
 
 ## Your Silver task
-Construct a stable 3D object from folded paper and identify its faces or shapes.
+Make a small paper form that can stand or hold its shape. Draw it or show it to your teacher. Then:
+1. Name or point to two shapes you can see.
+2. Show one fold or join that helps it stay together.
+3. Explain or demonstrate what happens if the support is removed.
 
-**Response space / evidence:**
+**Response space:**
 
 ________________________________________________________________
 
 ________________________________________________________________
 
 ## Exit check
-Show or tell one thing you learned today and one safe/helpful action connected to the topic.
+Name or point to one shape or face in your model.
 
 ## Teacher guide — not learner-facing
-**Expected evidence / marking guidance:** Answers depend on construction; assess identified shapes, safe material use, stability and explanation appropriate to pathway.
+**Expected evidence / marking guidance:** Accept a folded triangular prism-like support, cube-like form, simple folded container or other age-appropriate construction. Exact geometric terminology is not required unless taught. Look for two recognisable shapes/faces and a connection between a fold/join and stability.
 
-Mark each: (1) task attempted; (2) subject understanding shown; (3) safe/access-appropriate method used. Record brief evidence, not just a score. Adapt materials and response mode without changing the learning goal. This draft is not an official Fiji curriculum indicator and has not been teacher-reviewed.
+Assess: (1) creates or selects a 3D form; (2) identifies two shapes/faces; (3) indicates a stabilising fold/join. This is suggested guidance, not an official indicator or approved answer key.
 
-**Source record:** Official Fiji curriculum source, edition, page and indicator: PENDING VERIFICATION. This lesson does not require external research; if a teacher or learner adds researched facts, apply Harvard author–date referencing in the teacher guide and learner example. Never invent bibliographic details.
+**Source record:** Official Fiji curriculum source, edition, page and indicator: PENDING VERIFICATION. Do not invent source details. Harvard author–date referencing is required only if research-derived content is later added.
 
-**Release gate:** source verified; applicability confirmed; teacher review recorded; answer guidance checked; subject-box route and learner/teacher display tested. Until then: releaseEligible=false.
+**Release gate:** source verified; applicability confirmed; teacher review recorded; safety and assessment guidance checked; subject-box route and learner/teacher display tested. Until then: releaseEligible=false.
