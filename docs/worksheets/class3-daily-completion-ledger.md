@@ -219,3 +219,15 @@ Class 3 Day 22: four separate Copper/Bronze/Silver/Gold pathway draft packs adde
 - User response: “Approved” (recorded 2026-12-02).
 - Scope: approval of this Day 26 draft batch only; not official Fiji curriculum `SOURCE_VERIFIED`, independent moderation, QA sign-off, or release authorisation.
 - Release remains blocked pending official source verification, required moderation/QA, and separate release approval.
+
+
+## Class 3 Day 26 — user approval
+- Four pathway packs (Copper, Bronze, Silver, Gold) marked `USER_APPROVED` following the user's “Approved” response on 2026-12-02.
+- Approval applies only to the Day 26 draft batch and does not constitute official source verification, independent moderation, QA sign-off, or release authorisation.
+
+## Class 3 Day 27 — created 2026-12-02
+- Four separate pathway files created: Copper, Bronze, Silver, Gold.
+- All seven subjects included: Science, Social Studies, Healthy Living, Physical Education, Arts and Crafts, Music, Digital Literacy.
+- Distinct Day 27 themes and differentiated pathway tasks are recorded in each file.
+- Each pack includes learner response space, teacher-only expected evidence/marking guidance, suggested time, accessibility and safety notes, and Harvard referencing instructions for any added research.
+- Status: `PENDING_TEACHER_REVIEW`; exact official Fiji curriculum source mapping pending; `SOURCE_VERIFIED=NO`; `releaseEligible=false`.
