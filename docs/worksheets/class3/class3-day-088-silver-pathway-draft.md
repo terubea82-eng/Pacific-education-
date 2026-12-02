@@ -6,7 +6,7 @@
 
 **Term:** ____  **Week:** ____  **Date:** __________  **Ability:** Silver
 
-**Status:** PENDING_TEACHER_REVIEW | USER_REVIEWED=NO | SOURCE_VERIFIED=NO | NOT_FOR_RELEASE
+**Status:** PENDING_TEACHER_REVIEW | USER_REVIEWED=YES | SOURCE_VERIFIED=NO | NOT_FOR_RELEASE
 
 **Access and participation:** Independent application: compare, justify, record evidence and self-check. Learners may respond in writing, drawing, pointing, signing, approved assistive technology or dictation to an authorised adult. Provide accessible print, visual demonstration or spoken/signed presentation as appropriate.
 
