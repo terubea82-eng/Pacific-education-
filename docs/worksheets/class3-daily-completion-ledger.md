@@ -540,3 +540,6 @@ The user confirmed **Reviewed** for Days 73–76. All 16 pathway files now recor
 | 96 | Habitats, biodiversity and human impact | [Copper](class3-day-096-copper-pathway-draft.md) · [Bronze](class3-day-096-bronze-pathway-draft.md) · [Silver](class3-day-096-silver-pathway-draft.md) · [Gold](class3-day-096-gold-pathway-draft.md) | 4/4 fetched; seven subjects and control markers passed | USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE |
 
 Each pathway includes learner tasks and response space, a teacher guide/marking guide, suggested timing, access and safety notes, and Harvard research guidance. Structural verification does not establish official Fiji curriculum alignment or classroom approval. Do not mark source verified or release until the official source mapping and required review are complete.
+
+
+**Days 93–96 quality follow-up:** Explicit teacher-guide Bloom progression (Remember → Understand → Apply → Analyze → Evaluate → Create) was added to all 16 pathway files. All 16 files were fetched again after the update; every file passed all 15 required structural/control checks. Source verification, independent teacher review and release remain outstanding.
