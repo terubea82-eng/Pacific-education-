@@ -16,7 +16,30 @@ A brief, low-pressure starting-point check for **Movement skills, balance, coord
 Complete each task by writing, drawing, demonstrating, pointing or using an approved communication method. A teacher may read instructions aloud. Use safe materials and follow teacher directions.
 
 ## Baseline tasks
-### 1. Make a three-movement sequence and perform it safely.\n\nResponse / demonstration notes:\n\n__________________________________________________\n\n__________________________________________________\n\n### 2. Explain why warming up and using space carefully are helpful.\n\nResponse / demonstration notes:\n\n__________________________________________________\n\n__________________________________________________\n\n### 3. Describe one way to include a classmate in a movement activity.\n\nResponse / demonstration notes:\n\n__________________________________________________\n\n__________________________________________________\n
+### 1. Make a three-movement sequence and perform it safely.
+
+Response / demonstration notes:
+
+__________________________________________________
+
+__________________________________________________
+
+### 2. Explain why warming up and using space carefully are helpful.
+
+Response / demonstration notes:
+
+__________________________________________________
+
+__________________________________________________
+
+### 3. Describe one way to include a classmate in a movement activity.
+
+Response / demonstration notes:
+
+__________________________________________________
+
+__________________________________________________
+
 
 ## Learner reflection
 One thing I can already do: ______________________________________
