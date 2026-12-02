@@ -238,3 +238,12 @@ Class 3 Day 22: four separate Copper/Bronze/Silver/Gold pathway draft packs adde
 - Day 34 state: **PENDING_TEACHER_REVIEW**; **SOURCE_VERIFIED=NO**; QA not run/passed; subject-box routing not verified; **NOT_FOR_RELEASE**.
 - Day 33 was not marked USER_REVIEWED: the user's latest instruction was “Continue all subjects worksheets automatically”, not an explicit review signal. Continue sequentially while conversation is active; do not claim background work.
 - Programme remains incomplete; no whole-programme completion claim.
+
+
+## Continuous production update — Class 3 Day 35 — 2026-12-02
+
+- Day 35: four separate Copper, Bronze, Silver and Gold pathway drafts created for Science (plant parts/functions), Social Studies (school roles/responsibilities), Healthy Living (rest/sleep routines), PE (balance/stable body shapes), Arts and Crafts (warm/cool colour groups), Music (steady beat/pulse), and Digital Literacy (respectful online communication).
+- Each pack includes differentiated learner tasks and response spaces, teacher-only expected evidence and marking guidance, accessibility/safety notes, suggested timing, Harvard author–date policy for added research, and release controls.
+- Day 35 state: **PENDING_TEACHER_REVIEW**; **SOURCE_VERIFIED=NO**; QA not run/passed; subject-box routing not verified; **NOT_FOR_RELEASE**.
+- Day 34 was not marked USER_REVIEWED because no review signal was given. Continue sequentially while conversation is active; do not claim background work.
+- Programme remains incomplete; no whole-programme completion claim.
