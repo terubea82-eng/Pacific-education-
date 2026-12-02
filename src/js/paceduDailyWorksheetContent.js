@@ -233,6 +233,7 @@
       ]}
     ]
   });
+  var dailyBankSubjects = ["English","Mathematics","Science","Social Studies","Healthy Living","Physical Education","Arts and Crafts","Music","Digital Literacy","iTaukei Language","Hindi"];
   var levels = ["ECE"];
   for (var c=1;c<=8;c+=1) levels.push("Class "+c);
   for (var f=3;f<=7;f+=1) levels.push("Form "+f);
@@ -938,7 +939,7 @@
   }
 
   function make(level, subject, day, ability) {
-    if (!Object.prototype.hasOwnProperty.call(packs, subject)) {
+    if (dailyBankSubjects.indexOf(subject) < 0 || !Object.prototype.hasOwnProperty.call(packs, subject)) {
       return {
         status: "NOT_FOUND",
         level: levels.indexOf(level) >= 0 ? level : null,
@@ -1419,8 +1420,14 @@
   }
   global.PacEduDailyWorksheetContent=Object.freeze({
     levels:levels.slice(),
-    subjects:Object.keys(packs),
-    getWorksheet:make,
+    subjects:dailyBankSubjects.slice(),
+    getWorksheet:function(level,subject,day,ability){
+      var worksheet=make(level,subject,day,ability);
+      if(worksheet && worksheet.status!=="NOT_FOUND" && !(worksheet.sourceNote||"").includes("source mapping pending")) {
+        worksheet.sourceNote=(worksheet.sourceNote?worksheet.sourceNote+" ":"")+"source mapping pending: current Fiji Ministry syllabus, edition/page and exact achievement indicator must be verified before official alignment or release.";
+      }
+      return worksheet;
+    },
     getCurriculumWorksheet:getCurriculumWorksheet,
     hasAnswerKey:function(level,subject,day,ability){var w=make(level,subject,day,ability);return w.questions.length===4&&w.answerKey.length===4&&w.answerKey.every(function(a){return !!a.answer&&!!a.explanation;});}
   });
