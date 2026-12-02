@@ -42,3 +42,23 @@ Mathematics has a separate bulk generator for later days, plus curated Class 3 D
 - **Live learner release approved:** no.
 
 This audit intentionally blocks a false completion claim. Continue coordinated all-subject production in batches; do not merge or deploy this partial state as a complete daily worksheet programme.
+
+
+## Staging regression and safety check record
+
+**Checked commit:** `23605bf792bc7f4b21364dd0b0c38eef2b4fe595` (2 December 2026).
+
+The following pull-request workflow runs completed successfully on this exact commit:
+
+- PacEdu Voice Feature Regression Tests — run `46780773610`.
+- Pacific Guardian PR Traceability — run `46780773809`.
+- Pacific Education Feature Preservation Gate — run `46780773639`.
+- Pacedu Protected Voice Lock — run `46780773683`.
+- Offline Sync Regression — run `46780773614`.
+- Pacific Education Prototype Validation — run `46780773654`.
+- Pacific Guardian Main Control / Security Preflight — run `46780773645`.
+- PacEdu Cross-Device Browser Tests — run `46780773678`.
+- PacEdu Dependency Audit — run `46780773612`.
+- Pacific Education CodeQL Security Scan — run `46780773705`.
+
+These successful engineering checks establish that the current staged code passed those workflows. They do **not** resolve the content-completeness finding above, verify official curriculum alignment, establish school subject applicability, or approve learner-facing release. Keep the release decision blocked until those separate gates are satisfied.
