@@ -16,7 +16,30 @@ A brief, low-pressure starting-point check for **Beat, rhythm, sound and careful
 Complete each task by writing, drawing, demonstrating, pointing or using an approved communication method. A teacher may read instructions aloud. Use safe materials and follow teacher directions.
 
 ## Baseline tasks
-### 1. Make a short rhythm using claps and taps. Repeat it twice.\n\nResponse / demonstration notes:\n\n__________________________________________________\n\n__________________________________________________\n\n### 2. Sort two sounds as loud/soft or high/low, where you can hear the difference.\n\nResponse / demonstration notes:\n\n__________________________________________________\n\n__________________________________________________\n\n### 3. Explain one rule for listening respectfully when another person performs.\n\nResponse / demonstration notes:\n\n__________________________________________________\n\n__________________________________________________\n
+### 1. Make a short rhythm using claps and taps. Repeat it twice.
+
+Response / demonstration notes:
+
+__________________________________________________
+
+__________________________________________________
+
+### 2. Sort two sounds as loud/soft or high/low, where you can hear the difference.
+
+Response / demonstration notes:
+
+__________________________________________________
+
+__________________________________________________
+
+### 3. Explain one rule for listening respectfully when another person performs.
+
+Response / demonstration notes:
+
+__________________________________________________
+
+__________________________________________________
+
 
 ## Learner reflection
 One thing I can already do: ______________________________________
