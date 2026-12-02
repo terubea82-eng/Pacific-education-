@@ -16,7 +16,30 @@ A brief, low-pressure starting-point check for **Safe technology use, sequencing
 Complete each task by writing, drawing, demonstrating, pointing or using an approved communication method. A teacher may read instructions aloud. Use safe materials and follow teacher directions.
 
 ## Baseline tasks
-### 1. Point to or name one device used for learning.\n\nResponse / demonstration notes:\n\n__________________________________________________\n\n__________________________________________________\n\n### 2. Show one safe way to handle a shared device.\n\nResponse / demonstration notes:\n\n__________________________________________________\n\n__________________________________________________\n\n### 3. Put these actions in order: open the learning activity, follow the instruction, close it safely.\n\nResponse / demonstration notes:\n\n__________________________________________________\n\n__________________________________________________\n
+### 1. Point to or name one device used for learning.
+
+Response / demonstration notes:
+
+__________________________________________________
+
+__________________________________________________
+
+### 2. Show one safe way to handle a shared device.
+
+Response / demonstration notes:
+
+__________________________________________________
+
+__________________________________________________
+
+### 3. Put these actions in order: open the learning activity, follow the instruction, close it safely.
+
+Response / demonstration notes:
+
+__________________________________________________
+
+__________________________________________________
+
 
 ## Learner reflection
 One thing I can already do: ______________________________________
