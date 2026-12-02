@@ -349,3 +349,15 @@ Seven coordinated subjects: Science (plant parts/functions), Social Studies (sch
 Seven coordinated subjects: Science (food chains), Social Studies (cultural celebrations/respect), Healthy Living (oral care), PE (target rolling/throwing), Arts and Crafts (texture rubbings), Music (call and response), and Digital Literacy (trusted help for online concerns). Packs include differentiated learner tasks, response spaces, teacher-only evidence and marking, accessibility/safety, suggested timings, Harvard policy for added research, and release controls.
 
 **Day 36 state:** PENDING_TEACHER_REVIEW; SOURCE_VERIFIED=NO; QA not run/passed; NOT_FOR_RELEASE.
+
+
+## Days 37–40 — pathway draft production
+
+| Day | Copper | Bronze | Silver | Gold | Subjects | Status |
+|---|---|---|---|---|---|---|
+| 37 | [Draft](class3-day-037-all-subjects-copper-pathway-draft.md) | [Draft](class3-day-037-all-subjects-bronze-pathway-draft.md) | [Draft](class3-day-037-all-subjects-silver-pathway-draft.md) | [Draft](class3-day-037-all-subjects-gold-pathway-draft.md) | 7 | Pending review/source verification |
+| 38 | [Draft](class3-day-038-all-subjects-copper-pathway-draft.md) | [Draft](class3-day-038-all-subjects-bronze-pathway-draft.md) | [Draft](class3-day-038-all-subjects-silver-pathway-draft.md) | [Draft](class3-day-038-all-subjects-gold-pathway-draft.md) | 7 | Pending review/source verification |
+| 39 | [Draft](class3-day-039-all-subjects-copper-pathway-draft.md) | [Draft](class3-day-039-all-subjects-bronze-pathway-draft.md) | [Draft](class3-day-039-all-subjects-silver-pathway-draft.md) | [Draft](class3-day-039-all-subjects-gold-pathway-draft.md) | 7 | Pending review/source verification |
+| 40 | [Draft](class3-day-040-all-subjects-copper-pathway-draft.md) | [Draft](class3-day-040-all-subjects-bronze-pathway-draft.md) | [Draft](class3-day-040-all-subjects-silver-pathway-draft.md) | [Draft](class3-day-040-all-subjects-gold-pathway-draft.md) | 7 | Pending review/source verification |
+
+Each pathway file includes learner tasks/response spaces, teacher guidance and expected evidence, marking record, suggested timings, accessibility/safety notes, Harvard author–date requirements for any added research, and release-control labels. These four days are not marked USER_REVIEWED.
