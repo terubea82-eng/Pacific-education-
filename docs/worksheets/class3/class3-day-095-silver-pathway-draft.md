@@ -6,7 +6,7 @@
 
 **Term:** ____  **Week:** ____  **Date:** __________  **Ability:** Silver
 
-**Status:** PENDING_TEACHER_REVIEW | USER_REVIEWED=NO | SOURCE_VERIFIED=NO | NOT_FOR_RELEASE
+**Status:** PENDING_TEACHER_REVIEW | USER_REVIEWED=YES | SOURCE_VERIFIED=NO | NOT_FOR_RELEASE
 
 **Day focus:** How safe water, hygiene routines and careful water use protect people and communities.
 
@@ -215,7 +215,7 @@ One safe or helpful action I can take: _________________________________
 
 **Curriculum mapping:** Fiji Ministry source, edition, strand/outcome/indicator/code and page: PENDING SOURCE VERIFICATION.
 
-**Workflow flags:** USER_REVIEWED=NO | SOURCE_VERIFIED=NO | PENDING_TEACHER_REVIEW | NOT_FOR_RELEASE
+**Workflow flags:** USER_REVIEWED=YES | SOURCE_VERIFIED=NO | PENDING_TEACHER_REVIEW | NOT_FOR_RELEASE
 
 
 ### Bloom's taxonomy progression
