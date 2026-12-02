@@ -169,3 +169,11 @@ Class 3 Day 22: four separate Copper/Bronze/Silver/Gold pathway draft packs adde
 - User response: “Approved” (recorded 2026-12-02).
 - Scope: approval of this Day 26 draft batch only; not official Fiji curriculum `SOURCE_VERIFIED`, independent moderation, QA sign-off, or release authorisation.
 - Release remains blocked pending official source verification, required moderation/QA, and separate release approval.
+
+
+## Class 3 Day 26 approval and Day 27 production update — 2026-12-02
+- Day 26 Copper, Bronze, Silver, and Gold packs: `USER_APPROVED` by the user's “Approved” response. This is user approval of that draft batch only; it is not official curriculum `SOURCE_VERIFIED`, independent moderation, QA sign-off, or release approval.
+- Day 27: four separate all-subject pathway drafts created (Copper, Bronze, Silver, Gold), each covering Science, Social Studies, Healthy Living, Physical Education, Arts and Crafts, Music, and Digital Literacy.
+- Day 27 topic set: magnetic/non-magnetic materials; coordinated community services; safe drinking-water source and storage; safe target rolling/striking; composition and emphasis; rhythm with deliberate pauses; respectful feedback and draft revision.
+- Day 27 content includes differentiated tasks, response spaces, teacher-only expected evidence and marking guidance, suggested timing, accessibility, safety/privacy controls, and Harvard author–date policy for any added research.
+- Day 27 status: `PENDING_TEACHER_REVIEW`; exact official Fiji syllabus/strand/outcome/indicator/source mapping remains pending; `SOURCE_VERIFIED=NO`; `releaseEligible=false`.
