@@ -26,7 +26,7 @@ The whole-programme count must wait until subject applicability is verified for 
 | ECE | Runtime generator exists; full unique/source-verified sequence not established | Generic banks include repeated samples; unique level-specific programme not established | Not fully connected/verified | No | INCOMPLETE |
 | Class 1 | Runtime generator exists; full unique/source-verified sequence not established | Generic banks include repeated samples; unique level-specific programme not established | Not fully connected/verified | No | INCOMPLETE |
 | Class 2 | Runtime generator exists; full unique/source-verified sequence not established | Generic banks include repeated samples; unique level-specific programme not established | Not fully connected/verified | No | INCOMPLETE |
-| Class 3 | Curated Days 2–14 plus later runtime generator; source/review/release gates pending | Seven English-delivery subjects have distinct Day 2–4 drafts; English separate; language banks not complete | Not fully connected/verified for every applicable subject | No | INCOMPLETE |
+| Class 3 | Curated Days 2–14 plus later runtime generator; source/review/release gates pending | Seven English-delivery subjects have distinct Day 2–5 drafts; Day 5 is a four-pathway all-subject pack; English separate; language banks not complete | Not fully connected/verified for every applicable subject | No | INCOMPLETE |
 | Class 4 | Runtime generator exists; full unique/source-verified sequence not established | Generic banks include repeated samples; unique level-specific programme not established | Not fully connected/verified | No | INCOMPLETE |
 | Class 5 | Runtime generator exists; full unique/source-verified sequence not established | Generic banks include repeated samples; unique level-specific programme not established | Not fully connected/verified | No | INCOMPLETE |
 | Class 6 | Runtime generator exists; full unique/source-verified sequence not established | Generic banks include repeated samples; unique level-specific programme not established | Not fully connected/verified | No | INCOMPLETE |
@@ -42,7 +42,7 @@ The whole-programme count must wait until subject applicability is verified for 
 
 ## Current verified Class 3 subject-specific batch
 
-The current branch contains unique draft content for seven English-delivery subjects on Days 2, 3 and 4:
+The current branch contains unique draft content for seven English-delivery subjects on Days 2, 3, 4 and 5:
 
 - Science
 - Social Studies
@@ -52,7 +52,7 @@ The current branch contains unique draft content for seven English-delivery subj
 - Music
 - Digital Literacy
 
-These are drafts only. Each is marked pending teacher review, with official Fiji syllabus/outcome mapping and subject applicability still outstanding. English and Mathematics use separate content paths. Vosa Vakaviti and Fiji Hindi must be authored and reviewed in their respective languages; they are not replaced by English.
+Day 5 is authored as four separate pathway pack files (Copper, Bronze, Silver, Gold), each containing all seven subject sections; this is a coordinated subject batch, not a claim of fully separated individual subject file delivery. These are drafts only. Each is marked pending teacher review, with official Fiji syllabus/outcome mapping and subject applicability still outstanding. English and Mathematics use separate content paths. Vosa Vakaviti and Fiji Hindi must be authored and reviewed in their respective languages; they are not replaced by English.
 
 ## Blocking work queue
 
