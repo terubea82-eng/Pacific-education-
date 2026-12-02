@@ -1,39 +1,38 @@
 # Class 3 Arts and Crafts — Day 005 — Copper
 
-**Topic:** Shape, form and simple 3D construction  
+**Topic:** Recognise and arrange basic shapes  
 **Status:** PACEDU_SUGGESTED_DRAFT · PENDING_TEACHER_REVIEW · NOT FOR LEARNER RELEASE  
-**Curriculum mapping:** Fiji syllabus/edition/page and achievement indicator: NOT VERIFIED; record exact source before approval.  
-**Suggested time:** 20 minutes total (PACEDU_SUGGESTED_TIME; teacher may adjust).  
-**Learner:** __________________  **Class:** 3  **Date:** __________
+**Curriculum mapping:** Fiji syllabus/edition/page and achievement indicator: NOT VERIFIED.  
+**Suggested time:** 15 minutes total (PACEDU_SUGGESTED_TIME; teacher may adjust).  
+**Learner:** __________________  **Class:** 3  **Subject:** Arts and Crafts  **Term:** ____  **Week:** ____  **Day:** 5  **Date:** ____  **Ability:** Copper
 
 ## Learning intention
-Explore shape, form and simple 3d construction and show understanding through a supported task.
+Recognise a circle, square and triangle and use them to make a simple picture.
 
 ## Instructions
-1. Listen to or read the prompt. Ask for it to be repeated or presented in an accessible format.
-2. Complete the task below. You may respond in writing, orally with a scribe, by practical demonstration, picture/object choice, or AAC.
-3. Try the exit check. Your teacher will review your work.
-
-## Explore
-Use paper or safe reusable materials. Build a small model using shapes; no sharp tools.
+Look at the shapes. Point, use eye gaze, choose a shape card, say its name or use AAC. You may arrange large cards or ask the teacher to place them.
 
 ## Your Copper task
-Select or point to circle, square and triangle; arrange them into a picture.
+Match each shape name to its picture, or point to the shape when the teacher names it:
 
-**Response space / evidence:**
+- Circle
+- Square
+- Triangle
 
-________________________________________________________________
+Choose two shapes and arrange them to make a simple picture. You may direct the teacher where to place the shapes.
+
+**My picture / shape choices:**
 
 ________________________________________________________________
 
 ## Exit check
-Show or tell one thing you learned today and one safe/helpful action connected to the topic.
+Point to or choose the triangle.
 
 ## Teacher guide — not learner-facing
-**Expected evidence / marking guidance:** Answers depend on construction; assess identified shapes, safe material use, stability and explanation appropriate to pathway.
+**Expected evidence / marking guidance:** Accept correct matching or selection of circle, square and triangle, with any two shapes arranged intentionally. Response may be eye gaze, pointing, gesture, object choice, AAC or directing an adult. Do not require speech, fine-motor cutting or independent gluing.
 
-Mark each: (1) task attempted; (2) subject understanding shown; (3) safe/access-appropriate method used. Record brief evidence, not just a score. Adapt materials and response mode without changing the learning goal. This draft is not an official Fiji curriculum indicator and has not been teacher-reviewed.
+Assess: (1) recognises shapes; (2) chooses two for a simple composition; (3) communicates accessibly. This is suggested guidance, not an official indicator or approved answer key.
 
-**Source record:** Official Fiji curriculum source, edition, page and indicator: PENDING VERIFICATION. This lesson does not require external research; if a teacher or learner adds researched facts, apply Harvard author–date referencing in the teacher guide and learner example. Never invent bibliographic details.
+**Source record:** Official Fiji curriculum source, edition, page and indicator: PENDING VERIFICATION. Do not invent source details. Harvard author–date referencing is required only if research-derived content is later added.
 
-**Release gate:** source verified; applicability confirmed; teacher review recorded; answer guidance checked; subject-box route and learner/teacher display tested. Until then: releaseEligible=false.
+**Release gate:** source verified; applicability confirmed; teacher review recorded; safety and assessment guidance checked; subject-box route and learner/teacher display tested. Until then: releaseEligible=false.
