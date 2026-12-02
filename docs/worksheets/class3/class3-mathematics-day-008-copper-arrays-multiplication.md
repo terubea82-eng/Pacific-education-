@@ -38,13 +38,17 @@ Build or feel two arrays using counters. Count each row, then count all. Teacher
 ## Check your understanding
 Choose one answer. You may also build, draw, point, speak, sign, dictate or write.
 
-1. 3 rows of 4 counters make how many?\n   A. 10   B. 11   C. 13   D. 12
+1. 3 rows of 4 counters make how many?
+   A. 10   B. 11   C. 13   D. 12
 
-2. 4 rows of 3 counters make how many?\n   A. 9   B. 10   C. 15   D. 12
+2. 4 rows of 3 counters make how many?
+   A. 9   B. 10   C. 15   D. 12
 
-3. Which sentence matches 5 rows of 2?\n   A. 5 + 2 = 7   B. 5 × 2 = 10   C. 5 × 3 = 15   D. 5 × 2 = 10
+3. Which sentence matches 5 rows of 2?
+   A. 5 + 2 = 7   B. 5 × 2 = 10   C. 5 × 3 = 15   D. 4 × 2 = 8
 
-4. If an array has 3 rows and 6 in each row, how many?\n   A. 9   B. 18   C. 21   D. 18
+4. If an array has 3 rows and 6 in each row, how many?
+   A. 9   B. 18   C. 21   D. 24
 
 ## Response space
 1. _________________________________________________
@@ -73,3 +77,10 @@ Response: ___________________________________________
 **Accessibility:** Read aloud; large print/high contrast; tactile counters or raised-line arrays; accept pointing, AAC/sign, oral response, dictation or writing. Do not rely on vision alone.
 
 **Curriculum review:** Confirm this progression in the current authorized Fiji Ministry Class 3 Mathematics syllabus before release. Do not invent an official code or indicator. Source edition/page and exact outcome remain pending.
+
+
+**Curriculum source hold:** Current authorized Fiji Ministry syllabus, edition, page and exact achievement indicator are not yet verified. Do not treat this suggested progression as an official indicator.
+
+**Teacher review:** PENDING_TEACHER_REVIEW. Check mathematical accuracy, pathway suitability, answer key and Class 3 syllabus alignment before approval.
+
+**Release gate:** releaseEligible=false. Do not release to learners until source verification, teacher approval and subject-box/UI validation are recorded.
