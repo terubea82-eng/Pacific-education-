@@ -71,3 +71,21 @@ test("baseline bank must include a marking guide and be production eligible", ()
   });
   assert.equal(notReleased.api.hasSubjectSpecificAssessment(), false);
 });
+
+
+test("baseline requires explicit learner/session context and never assigns demo defaults", () => {
+  assert.doesNotMatch(source, /pilot-student-demo/);
+  assert.doesNotMatch(source, /\|\|\s*"Class 1"/);
+  assert.doesNotMatch(source, /\|\|\s*"English"/);
+  assert.doesNotMatch(source, /\|\|\s*"Term 1"/);
+  assert.match(source, /function contextReady\(c\)/);
+  assert.match(source, /valid learner session and select the learner level, subject and term/i);
+});
+
+test("baseline does not store learner voice recordings and supports accessible recorded response modes", () => {
+  assert.doesNotMatch(source, /FileReader|readAsDataURL|audioDataUrl|peBaselineAudio/);
+  for (const mode of ["oral-scribed", "practical-observation", "picture-object", "aac"]) {
+    assert.ok(source.includes(mode), "missing response mode " + mode);
+  }
+  assert.match(source, /teacher-scribed\/observed evidence/i);
+});
