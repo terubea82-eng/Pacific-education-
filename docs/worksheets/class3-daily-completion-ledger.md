@@ -253,3 +253,19 @@ Class 3 Day 22: four separate Copper/Bronze/Silver/Gold pathway draft packs adde
 - All seven subjects included: Science, Social Studies, Healthy Living, Physical Education, Arts and Crafts, Music, Digital Literacy.
 - Differentiated tasks, learner response spaces, teacher-only expected evidence/marking guidance, suggested time, accessibility and safety notes, and Harvard research referencing instructions are included.
 - Status: `PENDING_TEACHER_REVIEW`; exact official Fiji curriculum source mapping pending; `SOURCE_VERIFIED=NO`; `releaseEligible=false`.
+
+
+## Day 29 — USER_REVIEWED
+
+User review signal received on 2026-12-02. Recorded as USER_REVIEWED for the four Day 29 pathway drafts. This does not imply SOURCE_VERIFIED, teacher moderation, QA pass, or release approval.
+
+## Day 30 — four pathway drafts created
+
+- Copper: [Day 30 Copper](class3/class3-day-030-all-subjects-copper-pathway-draft.md)
+- Bronze: [Day 30 Bronze](class3/class3-day-030-all-subjects-bronze-pathway-draft.md)
+- Silver: [Day 30 Silver](class3/class3-day-030-all-subjects-silver-pathway-draft.md)
+- Gold: [Day 30 Gold](class3/class3-day-030-all-subjects-gold-pathway-draft.md)
+
+Each pathway contains seven coordinated subject tasks: Science (conductors/insulators; teacher-only sealed low-voltage demonstration), Social Studies (local maps and symbols), Healthy Living (pedestrian safety), PE (soft-ball catching), Arts and Crafts (repeated printmaking), Music (timbre), and Digital Literacy (accessible response methods and privacy). Complete learner tasks, response spaces, teacher-only expected evidence, marking guidance, accessibility, safety, suggested timings, Harvard referencing policy for added research, and draft/release controls are included.
+
+**Day 30 state:** PENDING_TEACHER_REVIEW; SOURCE_VERIFIED=NO; QA not run/passed; NOT_FOR_RELEASE. Day 29 USER_REVIEWED does not transfer to Day 30.
