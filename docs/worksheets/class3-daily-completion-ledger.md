@@ -963,3 +963,10 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - English: procedural writing; Mathematics: subtraction with regrouping; Science: plant parts and functions with care/safety precautions.
 - All 12 back-fetched and required markers checked. Curriculum source verification and user/teacher review pending; NOT_FOR_RELEASE.
 - No merge or deployment authorized.
+
+
+## Class 2 Day 40 — 2026-12-03
+- 12 worksheets added: English, Mathematics and Science × four pathways.
+- English: descriptive writing; Mathematics: length measurement in centimetres; Science: material absorbency with water safety.
+- All 12 back-fetched and required markers checked. Curriculum source verification and user/teacher review pending; NOT_FOR_RELEASE.
+- No merge or deployment authorized.
