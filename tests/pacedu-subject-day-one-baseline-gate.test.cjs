@@ -1,0 +1,57 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+
+const source = fs.readFileSync("src/js/pacificEducationTermBaselineAssessment.js", "utf8");
+
+function load(subject = "Science", bank = null) {
+  const target = { textContent: "", firstChild: null };
+  const document = {
+    readyState: "complete",
+    getElementById(id) { return id === "pacificEducationTermBaseline" ? target : null; },
+    createElement() { return {}; },
+    addEventListener() {},
+    dispatchEvent() {}
+  };
+  const store = new Map([
+    ["pacificEducationLevel", "Class 3"],
+    ["pacificEducationSubject", subject],
+    ["pacificEducationTerm", "Term 1"]
+  ]);
+  const localStorage = {
+    getItem(key) { return store.has(key) ? store.get(key) : null; },
+    setItem(key, value) { store.set(key, String(value)); }
+  };
+  const window = {};
+  if (bank) window.PacificEducationSubjectBaselineBank = bank;
+  const context = {
+    window, document, localStorage, Object, Array, String, Number, Math, Date,
+    SpeechSynthesisUtterance: function (text) { this.text = text; },
+    CustomEvent: function (name, options) { this.type = name; this.detail = options.detail; }
+  };
+  vm.runInNewContext(source, context);
+  return { api: window.PacificEducationTermBaselineAssessment, target, store };
+}
+
+test("baseline refuses generic questions when the selected subject has no subject-specific bank", () => {
+  const { api, target, store } = load("Science");
+  assert.equal(api.hasSubjectSpecificAssessment(), false);
+  assert.equal(api.start(), false);
+  assert.match(target.textContent, /subject-specific Day 1 assessment/i);
+  assert.match(target.textContent, /No generic substitute/i);
+  assert.equal(store.get("pacificEducationTermBaselineAssessments"), undefined);
+});
+
+test("baseline provider must return matching level and subject with non-empty questions", () => {
+  const invalidSubject = load("Science", {
+    getAssessment() { return { level: "Class 3", subjectId: "English", questions: [{ skill: "x", q: "x" }] }; }
+  });
+  assert.equal(invalidSubject.api.hasSubjectSpecificAssessment(), false);
+  assert.equal(invalidSubject.api.start(), false);
+
+  const invalidLevel = load("Science", {
+    getAssessment() { return { level: "Class 2", subjectId: "Science", questions: [{ skill: "x", q: "x" }] }; }
+  });
+  assert.equal(invalidLevel.api.hasSubjectSpecificAssessment(), false);
+});
