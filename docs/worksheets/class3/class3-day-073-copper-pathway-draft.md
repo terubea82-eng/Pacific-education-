@@ -8,6 +8,10 @@
 **Official curriculum source:** SOURCE_VERIFIED=NO — no official Fiji Ministry indicator/code is asserted in this draft. Teacher must map each section to the current approved Class 3 syllabus/textbook and record exact title, edition, strand/outcome/indicator, page and URL where available. Any interim mapping must be labelled PacEdu-suggested, not official.  
 **Release:** NOT_FOR_RELEASE
 
+## Bloom's taxonomy progression
+
+This pathway emphasises: **Remember → Understand → Apply → Analyse → Evaluate → Create**. The selected pathway tasks prioritise the levels stated in the pathway intent while allowing accessible evidence and appropriate scaffolding.
+
 ## Learner access and instructions
 
 Use word banks, picture cues, adult/teacher read-aloud and oral, pointing, drawing or short written responses. One idea at a time. You may respond in writing, drawing, pointing, demonstration or teacher-authorised voice writing. A helper may read the prompt without supplying an answer. Take breaks as needed. Use only safe, teacher-approved materials. Do not use electrical mains, unknown chemicals, sharp waste or unsafe outdoor locations.
