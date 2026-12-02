@@ -1,39 +1,42 @@
 # Class 3 Healthy Living — Day 005 — Silver
 
-**Topic:** Rest, sleep and daily wellbeing  
+**Topic:** Plan a balanced evening routine  
 **Status:** PACEDU_SUGGESTED_DRAFT · PENDING_TEACHER_REVIEW · NOT FOR LEARNER RELEASE  
-**Curriculum mapping:** Fiji syllabus/edition/page and achievement indicator: NOT VERIFIED; record exact source before approval.  
+**Curriculum mapping:** Fiji syllabus/edition/page and achievement indicator: NOT VERIFIED.  
 **Suggested time:** 20 minutes total (PACEDU_SUGGESTED_TIME; teacher may adjust).  
-**Learner:** __________________  **Class:** 3  **Date:** __________
+**Learner:** __________________  **Class:** 3  **Subject:** Healthy Living  **Term:** ____  **Week:** ____  **Day:** 5  **Date:** ____  **Ability:** Silver
 
 ## Learning intention
-Explore rest, sleep and daily wellbeing and show understanding through a supported task.
+Create a sensible evening routine that includes responsibilities, rest and a calm transition to sleep.
 
 ## Instructions
-1. Listen to or read the prompt. Ask for it to be repeated or presented in an accessible format.
-2. Complete the task below. You may respond in writing, orally with a scribe, by practical demonstration, picture/object choice, or AAC.
-3. Try the exit check. Your teacher will review your work.
+Use the situation below. Write, draw or arrange picture cards. Family routines can differ; choose a safe and realistic plan.
 
 ## Explore
-A learner has school tomorrow. They feel tired after play and still have homework and screen time.
+A learner has played after school, has some homework to finish and needs to prepare for school tomorrow.
 
 ## Your Silver task
-Create a simple evening routine with time for homework, a calm activity and sleep.
+Put these activities into a sensible order. Add one activity of your own.
 
-**Response space / evidence:**
+- Take a short rest or break after play.
+- Complete a manageable amount of homework; ask for help if needed.
+- Prepare school items for tomorrow.
+- Choose a calm activity and get ready for sleep.
 
-________________________________________________________________
+My added activity: ______________________________________________
+
+Why is one part of your routine helpful?
 
 ________________________________________________________________
 
 ## Exit check
-Show or tell one thing you learned today and one safe/helpful action connected to the topic.
+Which activity helps you get ready for the next school day?
 
 ## Teacher guide — not learner-facing
-**Expected evidence / marking guidance:** Accept routines with balanced homework, winding down and adequate age-appropriate sleep; avoid prescribing an exact sleep duration without an approved source.
+**Expected evidence / marking guidance:** Accept more than one sensible order. Look for a break after active play, manageable homework, preparation for school and a calm transition before sleep. The added activity should be safe and realistic. Do not insist on a fixed clock time or exact sleep duration.
 
-Mark each: (1) task attempted; (2) subject understanding shown; (3) safe/access-appropriate method used. Record brief evidence, not just a score. Adapt materials and response mode without changing the learning goal. This draft is not an official Fiji curriculum indicator and has not been teacher-reviewed.
+Assess: (1) includes the four routine elements; (2) gives a relevant reason; (3) chooses a safe added activity. This is suggested guidance, not an official indicator or approved answer key.
 
-**Source record:** Official Fiji curriculum source, edition, page and indicator: PENDING VERIFICATION. This lesson does not require external research; if a teacher or learner adds researched facts, apply Harvard author–date referencing in the teacher guide and learner example. Never invent bibliographic details.
+**Source record:** Official Fiji curriculum source, edition, page and indicator: PENDING VERIFICATION. Do not invent source details. Harvard author–date referencing is required only if research-derived content is later added.
 
 **Release gate:** source verified; applicability confirmed; teacher review recorded; answer guidance checked; subject-box route and learner/teacher display tested. Until then: releaseEligible=false.
