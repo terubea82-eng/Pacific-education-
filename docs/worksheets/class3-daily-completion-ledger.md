@@ -431,3 +431,15 @@ Each pathway file includes learner tasks/response spaces, teacher guidance and e
 - Day 64: [Copper](class3/class3-day-064-copper-pathway-draft.md) | [Bronze](class3/class3-day-064-bronze-pathway-draft.md) | [Silver](class3/class3-day-064-silver-pathway-draft.md) | [Gold](class3/class3-day-064-gold-pathway-draft.md) — Healthy habitats and care; pending teacher review and official source verification.
 
 **Verification:** 16/16 files fetched back; structural checks passed. **Review:** PENDING_TEACHER_REVIEW. **Official curriculum:** SOURCE_VERIFIED=NO pending exact Fiji Ministry source mapping. **Release:** NOT_FOR_RELEASE. No merge or production deployment performed.
+
+
+## Class 3 Days 65–68 production batch (2 December 2026)
+
+- Day 65: [Copper](class3-day-065-copper-pathway-draft.md) | [Bronze](class3-day-065-bronze-pathway-draft.md) | [Silver](class3-day-065-silver-pathway-draft.md) | [Gold](class3-day-065-gold-pathway-draft.md) — Changes in materials; pending teacher review and official source verification.
+- Day 66: [Copper](class3-day-066-copper-pathway-draft.md) | [Bronze](class3-day-066-bronze-pathway-draft.md) | [Silver](class3-day-066-silver-pathway-draft.md) | [Gold](class3-day-066-gold-pathway-draft.md) — Daylight and weather patterns; pending teacher review and official source verification.
+- Day 67: [Copper](class3-day-067-copper-pathway-draft.md) | [Bronze](class3-day-067-bronze-pathway-draft.md) | [Silver](class3-day-067-silver-pathway-draft.md) | [Gold](class3-day-067-gold-pathway-draft.md) — Needs, wants and resources; pending teacher review and official source verification.
+- Day 68: [Copper](class3-day-068-copper-pathway-draft.md) | [Bronze](class3-day-068-bronze-pathway-draft.md) | [Silver](class3-day-068-silver-pathway-draft.md) | [Gold](class3-day-068-gold-pathway-draft.md) — Local stories and evidence; pending teacher review and official source verification.
+
+16 separate learner worksheets (four pathways per day) were fetched back and passed structural checks for seven subject sections, teacher guide, suggested timing, review/source flags, release restriction and Harvard guidance. Draft only; exact Fiji Ministry source mapping, teacher review and QA remain outstanding.
+
+**Release:** NOT_FOR_RELEASE. No merge or production deployment performed.
