@@ -285,3 +285,19 @@ User review signal received on 2026-12-02. Recorded as USER_REVIEWED for the fou
 Each pathway contains seven coordinated subject tasks: Science (ice melting observations), Social Studies (fair class meetings), Healthy Living (safe response to playground incidents), PE (movement pathways), Arts and Crafts (paper weaving), Music (call-and-response), and Digital Literacy (accessible titles/headings). Complete learner tasks, response spaces, teacher-only expected evidence, marking guidance, accessibility, safety, suggested timings, Harvard referencing policy for added research, and draft/release controls are included.
 
 **Day 31 state:** PENDING_TEACHER_REVIEW; SOURCE_VERIFIED=NO; QA not run/passed; NOT_FOR_RELEASE. Day 30 USER_REVIEWED does not transfer to Day 31.
+
+
+## Day 31 — USER_REVIEWED
+
+User review signal received on 2026-12-02. Recorded as USER_REVIEWED for the four Day 31 pathway drafts. This does not imply SOURCE_VERIFIED, teacher moderation, QA pass, or release approval.
+
+## Day 32 — four pathway drafts created
+
+- Copper: [Day 32 Copper](class3/class3-day-032-all-subjects-copper-pathway-draft.md)
+- Bronze: [Day 32 Bronze](class3/class3-day-032-all-subjects-bronze-pathway-draft.md)
+- Silver: [Day 32 Silver](class3/class3-day-032-all-subjects-silver-pathway-draft.md)
+- Gold: [Day 32 Gold](class3/class3-day-032-all-subjects-gold-pathway-draft.md)
+
+Seven coordinated subjects: Science (plant growth), Social Studies (community notices), Healthy Living (food variety and safe water), PE (safe jumping and landing), Arts and Crafts (overlap/foreground/background), Music (repetition and variation), Digital Literacy (suspicious messages). All four packs include differentiated tasks, response spaces, teacher-only expected evidence, marking guidance, accessibility/safety, suggested timing, Harvard policy for added research, and release controls.
+
+**Day 32 state:** PENDING_TEACHER_REVIEW; SOURCE_VERIFIED=NO; QA not run/passed; NOT_FOR_RELEASE.
