@@ -1450,3 +1450,15 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - Re-fetched all 8 files. Checks passed for learner metadata, PACEDU_SUGGESTED_TIME, teacher-only guidance, safety/access guidance, curriculum-source hold, PENDING_TEACHER_REVIEW and releaseEligible=false.
 - Day 10 cumulative standalone drafts now recorded: 16 across four candidate subjects (English, Mathematics, Elementary Science and Healthy Living). This is a partial day set, not a complete Class 3 daily pack or confirmed official subject list.
 - Fiji Ministry source/edition/indicator mapping, subject applicability, teacher approval and subject-box/UI validation remain outstanding release gates. Vosa Vakaviti remains held for fluent review; Fiji Hindi remains subject to fluent review.
+
+
+## Class 3 Day 10 additional bulk draft batch — 2026-12-03 (batch 2)
+
+- Added 16 standalone drafts: Social Studies × 4 pathways, Physical Education × 4, Arts and Crafts × 4, and Music × 4.
+- Social Studies: community places, services and access needs.
+- Physical Education: safe movement, stopping and personal space, with seated/low-movement alternatives.
+- Arts and Crafts: clear signs using shape and contrast, with accessible design alternatives.
+- Music: repeated sound patterns using original body percussion, instruments, voice or symbols; no copyrighted song is required.
+- Re-fetched all 16 files. Checks passed for learner metadata, PACEDU_SUGGESTED_TIME, teacher-only guidance, safety/access guidance, curriculum-source hold, PENDING_TEACHER_REVIEW and releaseEligible=false.
+- Day 10 cumulative standalone drafts: 32 across eight candidate subjects. This remains a partial day set and not a confirmed official subject list or complete Class 3 daily pack.
+- Fiji Ministry source/edition/indicator mapping, subject applicability, teacher approval and subject-box/UI validation remain outstanding release gates. Fiji Hindi requires fluent language review; Vosa Vakaviti remains held for fluent iTaukei-language review.
