@@ -1,39 +1,39 @@
 # Class 3 Healthy Living — Day 005 — Copper
 
-**Topic:** Rest, sleep and daily wellbeing  
+**Topic:** Rest after play  
 **Status:** PACEDU_SUGGESTED_DRAFT · PENDING_TEACHER_REVIEW · NOT FOR LEARNER RELEASE  
-**Curriculum mapping:** Fiji syllabus/edition/page and achievement indicator: NOT VERIFIED; record exact source before approval.  
+**Curriculum mapping:** Fiji syllabus/edition/page and achievement indicator: NOT VERIFIED.  
 **Suggested time:** 20 minutes total (PACEDU_SUGGESTED_TIME; teacher may adjust).  
-**Learner:** __________________  **Class:** 3  **Date:** __________
+**Learner:** __________________  **Class:** 3  **Subject:** Healthy Living  **Term:** ____  **Week:** ____  **Day:** 5  **Date:** ____  **Ability:** Copper
 
 ## Learning intention
-Explore rest, sleep and daily wellbeing and show understanding through a supported task.
+Choose a safe action when feeling tired after play.
 
 ## Instructions
-1. Listen to or read the prompt. Ask for it to be repeated or presented in an accessible format.
-2. Complete the task below. You may respond in writing, orally with a scribe, by practical demonstration, picture/object choice, or AAC.
-3. Try the exit check. Your teacher will review your work.
+Look at or listen to the situation. Point, look towards a picture, say the answer, use an object choice or AAC.
 
 ## Explore
-A learner has school tomorrow. They feel tired after play and still have homework and screen time.
+A learner has been running and playing. The learner feels tired.
 
 ## Your Copper task
-Choose one helpful action: rest, drink water, or continue playing without a break. Explain by pointing or speaking.
+Choose the helpful action:
 
-**Response space / evidence:**
+- **A.** Stop and rest for a while.
+- **B.** Keep running even when very tired.
+- **C.** Push another learner to make them stop.
 
-________________________________________________________________
+My choice: ______
 
-________________________________________________________________
+Show or tell one other helpful action, such as asking an adult for help or drinking water when thirsty.
 
 ## Exit check
-Show or tell one thing you learned today and one safe/helpful action connected to the topic.
+Point to the picture or word that means **rest**.
 
 ## Teacher guide — not learner-facing
-**Expected evidence / marking guidance:** Accept routines with balanced homework, winding down and adequate age-appropriate sleep; avoid prescribing an exact sleep duration without an approved source.
+**Expected evidence / marking guidance:** A is the best answer. Accept a non-speaking response such as pointing, eye gaze, gesture, picture selection or AAC. A learner may also identify asking a trusted adult for help or drinking water when thirsty. Do not require the learner to explain verbally.
 
-Mark each: (1) task attempted; (2) subject understanding shown; (3) safe/access-appropriate method used. Record brief evidence, not just a score. Adapt materials and response mode without changing the learning goal. This draft is not an official Fiji curriculum indicator and has not been teacher-reviewed.
+Assess: (1) selects rest; (2) recognises one other safe action if able; (3) communicates using an accessible response mode. This is suggested guidance, not an official indicator or approved answer key.
 
-**Source record:** Official Fiji curriculum source, edition, page and indicator: PENDING VERIFICATION. This lesson does not require external research; if a teacher or learner adds researched facts, apply Harvard author–date referencing in the teacher guide and learner example. Never invent bibliographic details.
+**Source record:** Official Fiji curriculum source, edition, page and indicator: PENDING VERIFICATION. Do not invent source details. Harvard author–date referencing is required only if research-derived content is later added.
 
 **Release gate:** source verified; applicability confirmed; teacher review recorded; answer guidance checked; subject-box route and learner/teacher display tested. Until then: releaseEligible=false.
