@@ -71,3 +71,10 @@ Response: ___________________________________________
 **Accessibility:** Read aloud; high contrast/large print; tactile counters or objects; accept pointing, AAC/sign, oral response, dictation or writing. Do not rely on vision alone.
 
 **Curriculum review:** Confirm this skill and sequence in the current authorized Fiji Ministry Class 3 Mathematics syllabus before release. Do not invent an official code or indicator; source edition/page and exact outcome remain pending.
+
+
+**Curriculum source hold:** Current authorized Fiji Ministry syllabus, edition, page and exact achievement indicator are not yet verified. Do not treat this suggested progression as an official indicator.
+
+**Teacher review:** PENDING_TEACHER_REVIEW. Check mathematical accuracy, pathway suitability, answer key and Class 3 syllabus alignment before approval.
+
+**Release gate:** releaseEligible=false. Do not release to learners until source verification, teacher approval and subject-box/UI validation are recorded.
