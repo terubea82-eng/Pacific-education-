@@ -534,12 +534,26 @@ The user confirmed **Reviewed** for Days 73–76. All 16 pathway files now recor
 
 | Day | Theme | Pathway files | Verification | Review/source/release |
 |---|---|---|---|---|
-| 93 | Soil health, erosion and conservation | [Copper](class3-day-093-copper-pathway-draft.md) · [Bronze](class3-day-093-bronze-pathway-draft.md) · [Silver](class3-day-093-silver-pathway-draft.md) · [Gold](class3-day-093-gold-pathway-draft.md) | 4/4 fetched; seven subjects and control markers passed | USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE |
-| 94 | Community resources and sustainable livelihoods | [Copper](class3-day-094-copper-pathway-draft.md) · [Bronze](class3-day-094-bronze-pathway-draft.md) · [Silver](class3-day-094-silver-pathway-draft.md) · [Gold](class3-day-094-gold-pathway-draft.md) | 4/4 fetched; seven subjects and control markers passed | USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE |
-| 95 | Safe water, hygiene and conservation | [Copper](class3-day-095-copper-pathway-draft.md) · [Bronze](class3-day-095-bronze-pathway-draft.md) · [Silver](class3-day-095-silver-pathway-draft.md) · [Gold](class3-day-095-gold-pathway-draft.md) | 4/4 fetched; seven subjects and control markers passed | USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE |
-| 96 | Habitats, biodiversity and human impact | [Copper](class3-day-096-copper-pathway-draft.md) · [Bronze](class3-day-096-bronze-pathway-draft.md) · [Silver](class3-day-096-silver-pathway-draft.md) · [Gold](class3-day-096-gold-pathway-draft.md) | 4/4 fetched; seven subjects and control markers passed | USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE |
+| 93 | Soil health, erosion and conservation | [Copper](class3-day-093-copper-pathway-draft.md) · [Bronze](class3-day-093-bronze-pathway-draft.md) · [Silver](class3-day-093-silver-pathway-draft.md) · [Gold](class3-day-093-gold-pathway-draft.md) | 4/4 fetched; seven subjects and control markers passed | USER_REVIEWED=YES; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE |
+| 94 | Community resources and sustainable livelihoods | [Copper](class3-day-094-copper-pathway-draft.md) · [Bronze](class3-day-094-bronze-pathway-draft.md) · [Silver](class3-day-094-silver-pathway-draft.md) · [Gold](class3-day-094-gold-pathway-draft.md) | 4/4 fetched; seven subjects and control markers passed | USER_REVIEWED=YES; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE |
+| 95 | Safe water, hygiene and conservation | [Copper](class3-day-095-copper-pathway-draft.md) · [Bronze](class3-day-095-bronze-pathway-draft.md) · [Silver](class3-day-095-silver-pathway-draft.md) · [Gold](class3-day-095-gold-pathway-draft.md) | 4/4 fetched; seven subjects and control markers passed | USER_REVIEWED=YES; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE |
+| 96 | Habitats, biodiversity and human impact | [Copper](class3-day-096-copper-pathway-draft.md) · [Bronze](class3-day-096-bronze-pathway-draft.md) · [Silver](class3-day-096-silver-pathway-draft.md) · [Gold](class3-day-096-gold-pathway-draft.md) | 4/4 fetched; seven subjects and control markers passed | USER_REVIEWED=YES; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE |
 
 Each pathway includes learner tasks and response space, a teacher guide/marking guide, suggested timing, access and safety notes, and Harvard research guidance. Structural verification does not establish official Fiji curriculum alignment or classroom approval. Do not mark source verified or release until the official source mapping and required review are complete.
 
 
 **Days 93–96 quality follow-up:** Explicit teacher-guide Bloom progression (Remember → Understand → Apply → Analyze → Evaluate → Create) was added to all 16 pathway files. All 16 files were fetched again after the update; every file passed all 15 required structural/control checks. Source verification, independent teacher review and release remain outstanding.
+
+
+**User review recorded — Class 3 Days 93–96:** All 16 pathway files are now USER_REVIEWED=YES. SOURCE_VERIFIED=NO, PENDING_TEACHER_REVIEW and NOT_FOR_RELEASE remain unchanged.
+
+## Class 3 daily pack — Days 97–100
+
+| Day | Theme | Pathway files | Verification | Review/source/release |
+|---|---|---|---|---|
+| 97 | Weather patterns, climate awareness and preparedness | [Copper](class3-day-097-copper-pathway-draft.md) · [Bronze](class3-day-097-bronze-pathway-draft.md) · [Silver](class3-day-097-silver-pathway-draft.md) · [Gold](class3-day-097-gold-pathway-draft.md) | 4/4 fetched; all required checks passed | USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE |
+| 98 | Materials, waste and responsible reuse | [Copper](class3-day-098-copper-pathway-draft.md) · [Bronze](class3-day-098-bronze-pathway-draft.md) · [Silver](class3-day-098-silver-pathway-draft.md) · [Gold](class3-day-098-gold-pathway-draft.md) | 4/4 fetched; all required checks passed | USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE |
+| 99 | Food systems, nutrition and safe choices | [Copper](class3-day-099-copper-pathway-draft.md) · [Bronze](class3-day-099-bronze-pathway-draft.md) · [Silver](class3-day-099-silver-pathway-draft.md) · [Gold](class3-day-099-gold-pathway-draft.md) | 4/4 fetched; all required checks passed | USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE |
+| 100 | Local history, identity and shared heritage | [Copper](class3-day-100-copper-pathway-draft.md) · [Bronze](class3-day-100-bronze-pathway-draft.md) · [Silver](class3-day-100-silver-pathway-draft.md) · [Gold](class3-day-100-gold-pathway-draft.md) | 4/4 fetched; all required checks passed | USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE |
+
+Each pathway includes seven subject tasks, response space, teacher guide/marking guidance, suggested timing, access/safety notes, Harvard research guidance and explicit Bloom progression. Structural checks do not certify official Fiji curriculum alignment.
