@@ -1410,3 +1410,13 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - Arts and Crafts progression: complete an alternating shape pattern; extend a three-shape unit; design and explain a repeating border; plan an accessible visual pattern. Teacher-approved paper/large shape cards only; no blades, knives or hot glue.
 - Re-fetched all 16 exact files. PACEDU_SUGGESTED_TIME, teacher-only guidance, curriculum-source hold, PENDING_TEACHER_REVIEW and releaseEligible=false were verified. The Fiji Hindi metadata uses Devanagari labels and was checked separately from English-label templates.
 - Official Fiji syllabus/edition/page/achievement-indicator mapping, subject applicability, language review where relevant, teacher approval, answer guidance and subject-box/UI validation remain outstanding. These drafts do not authorize learner release.
+
+
+## Class 3 Day 8 bulk draft batch — 2026-12-03
+
+- Added four standalone pathway drafts for English, Mathematics, Elementary Science, Healthy Living, Social Studies, Physical Education, Arts and Crafts, Music, Digital Literacy / Technology and Fiji Hindi: 40 standalone files total.
+- Mathematics uses the established arrays/multiplication filenames. Removed duplicate generic Mathematics filenames. Corrected duplicate multiple-choice distractors and literal newline formatting in the four Mathematics Day 8 files; added explicit source, teacher-review and release gates.
+- English uses an informational passage about saving water and evidence-based comprehension. Science compares light transmission with strict torch safety. Healthy Living addresses safe drinking-water habits. Social Studies explores community helpers and services. PE focuses on gentle inclusive warm-ups. Arts and Crafts explores color/shape patterns, balance and accessible signs. Music develops steady beat and tempo. Digital Literacy uses fictional suspicious-message examples only. Fiji Hindi learner content is in Devanagari and covers water conservation.
+- All new Day 8 files include four separate ability pathways, learner details, suggested timing and teacher guidance. Drafts remain PENDING_TEACHER_REVIEW; curriculum sources and achievement indicators are not yet verified; release remains blocked.
+- Fiji Hindi requires fluent language review. Vosa Vakaviti remains held for fluent iTaukei/Vosa Vakaviti review; no Day 8 Vosa Vakaviti worksheet is counted.
+- Subject applicability at Class 3, official Fiji curriculum source/edition/page/indicator mapping, teacher approval, and subject-box/UI validation remain outstanding. This is a draft-production batch, not an approved or released pack.
