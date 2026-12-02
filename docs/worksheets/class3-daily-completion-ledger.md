@@ -942,3 +942,10 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - English: infer from text clues; Mathematics: place value and expanded form; Science: melting/freezing and safe observation.
 - Back-fetch check passed for all 12; source verification and user/teacher review pending; NOT_FOR_RELEASE.
 - No official indicator code claimed; no merge or deployment authorized.
+
+
+## Class 2 Day 37 — 2026-12-03
+- 12 worksheets added: English, Mathematics and Science × four differentiated pathways.
+- English: question words; Mathematics: compare/order 3-digit numbers; Science: air occupies space, using a teacher-supervised demonstration.
+- All 12 back-fetched and structural/release markers checked. Official indicator/source verification and user/teacher review pending; NOT_FOR_RELEASE.
+- No merge or deployment authorized.
