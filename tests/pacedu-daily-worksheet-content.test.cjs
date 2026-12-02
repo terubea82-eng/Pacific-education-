@@ -547,3 +547,23 @@ test("non-Mathematics repeated sample rotation is explicitly marked incomplete a
     assert.equal(later.releaseEligible, false, subject);
   }
 });
+
+test("every staged non-Mathematics level and ability exposes repeated days as incomplete", () => {
+  const api = load().PacEduDailyWorksheetContent;
+  const abilities = ["support", "developing", "expected", "extension"];
+  for (const level of api.levels) {
+    for (const subject of api.subjects.filter(name => name !== "Mathematics")) {
+      for (const ability of abilities) {
+        const early = api.getWorksheet(level, subject, 2, ability);
+        const repeated = api.getWorksheet(level, subject, 40, ability);
+        assert.equal(early.releaseEligible, false, `${level}/${subject}/${ability} early`);
+        assert.equal(repeated.releaseEligible, false, `${level}/${subject}/${ability} repeated`);
+        assert.equal(repeated.uniqueDailyContentVerified, false, `${level}/${subject}/${ability}`);
+        assert.equal(repeated.contentCompleteness, "REUSED_SAMPLE_NOT_UNIQUE_DAILY_CONTENT", `${level}/${subject}/${ability}`);
+        assert.equal(repeated.subject, subject);
+        assert.equal(repeated.level, level);
+        assert.equal(repeated.ability, ability);
+      }
+    }
+  }
+});
