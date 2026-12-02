@@ -193,3 +193,12 @@ Class 3 Day 22: four separate Copper/Bronze/Silver/Gold pathway draft packs adde
 - Day 29 themes: classifying materials by observable properties; fair rules for shared spaces; responding safely to strong feelings; balance and body shape; repeated visual motifs; high/low pitch patterns; checking whether information sources are suitable.
 - Each pathway includes differentiated learner tasks, response spaces, teacher-only expected evidence and marking guidance, suggested timing, accessibility, safety/privacy controls, and Harvard author–date policy for any added research.
 - Day 29 status: `PENDING_TEACHER_REVIEW`; exact official Fiji syllabus/strand/outcome/indicator/source mapping remains pending; `SOURCE_VERIFIED=NO`; `releaseEligible=false`.
+
+
+## Class 3 Day 29–30 update — 2026-12-02
+
+- Day 29 (Copper, Bronze, Silver, Gold): user response recorded as **USER_REVIEWED**. This is not official source verification, teacher moderation, QA, or release approval.
+- Day 30: four separate all-subject pathway drafts created: Copper, Bronze, Silver, Gold. Each includes seven subject tasks (Science, Social Studies, Healthy Living, PE, Arts and Crafts, Music, Digital Literacy), differentiated learner work, response spaces, teacher-only expected evidence and marking guidance, accessibility and safety notes, suggested timing, Harvard author–date policy for any added research, and explicit release controls.
+- Day 30 topics: conductors/insulators (teacher-only sealed low-voltage demonstration); local maps and symbols; pedestrian safety; soft-ball catching; repeated printmaking patterns; timbre/sound sources; accessible response methods and privacy.
+- Day 30 status: **PENDING_TEACHER_REVIEW**; **SOURCE_VERIFIED=NO**; QA not run/passed; subject-box routing not verified; **NOT_FOR_RELEASE**.
+- Class 3 production remains partial. Other levels/subjects and Day 1 baselines remain incomplete; no whole-programme completion claim.
