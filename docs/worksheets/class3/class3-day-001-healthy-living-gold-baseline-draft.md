@@ -16,7 +16,30 @@ This is a brief starting-point check, not a graded examination. It helps the tea
 Listen to or read each task. You may write, draw, point, use real objects, dictate to an approved adult, or use an approved communication method. Try each task. It is acceptable to say “I am not sure”.
 
 ## Baseline tasks
-### 1. A younger learner often forgets to wash hands before eating. Create a simple reminder routine and explain how it reduces the spread of germs.\n\nResponse / drawing space:\n\n__________________________________________________\n\n__________________________________________________\n\n### 2. Plan a balanced school-day meal using familiar Fiji foods. Explain how at least three food groups support the body.\n\nResponse / drawing space:\n\n__________________________________________________\n\n__________________________________________________\n\n### 3. Read the situation: a stranger asks you to leave school grounds. State safe actions and identify a trusted adult.\n\nResponse / drawing space:\n\n__________________________________________________\n\n__________________________________________________\n
+### 1. A younger learner often forgets to wash hands before eating. Create a simple reminder routine and explain how it reduces the spread of germs.
+
+Response / drawing space:
+
+__________________________________________________
+
+__________________________________________________
+
+### 2. Plan a balanced school-day meal using familiar Fiji foods. Explain how at least three food groups support the body.
+
+Response / drawing space:
+
+__________________________________________________
+
+__________________________________________________
+
+### 3. Read the situation: a stranger asks you to leave school grounds. State safe actions and identify a trusted adult.
+
+Response / drawing space:
+
+__________________________________________________
+
+__________________________________________________
+
 
 ## Quick reflection
 One thing I already know: __________________________________________
