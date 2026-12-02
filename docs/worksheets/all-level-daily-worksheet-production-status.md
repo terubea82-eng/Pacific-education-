@@ -436,3 +436,15 @@ The user confirmed **Reviewed** for Days 73–76. All 16 pathway files now recor
 
 
 **Days 93–96 quality follow-up:** Added an explicit teacher-guide section for the revised Bloom progression (Remember, Understand, Apply, Analyze, Evaluate, Create) to all 16 pathway files. Re-fetched all 16 after the update; all 15 required structural/control checks passed for every file. This is structural verification only, not Fiji source verification.
+
+
+**User review recorded — Class 3 Days 93–96:** All 16 Copper/Bronze/Silver/Gold files updated to USER_REVIEWED=YES following the user's explicit review confirmation. SOURCE_VERIFIED=NO, PENDING_TEACHER_REVIEW and NOT_FOR_RELEASE remain unchanged.
+
+## Class 3 daily pack — Days 97–100
+- Day 97: Weather patterns, climate awareness and preparedness.
+- Day 98: Materials, waste and responsible reuse.
+- Day 99: Food systems, nutrition and safe choices.
+- Day 100: Local history, identity and shared heritage.
+- Four separate pathway files per day: Copper, Bronze, Silver and Gold (16 files), each covering Science, Social Studies, Healthy Living, PE, Arts and Crafts, Music and Digital Literacy.
+- All 16 files fetched back after creation. All seven subject headings, teacher guide, suggested timing, explicit Bloom progression, Harvard research guidance and review/source/release flags passed structural checks.
+- All remain USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE. Official Fiji curriculum source mapping remains outstanding.
