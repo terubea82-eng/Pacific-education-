@@ -949,3 +949,10 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - English: question words; Mathematics: compare/order 3-digit numbers; Science: air occupies space, using a teacher-supervised demonstration.
 - All 12 back-fetched and structural/release markers checked. Official indicator/source verification and user/teacher review pending; NOT_FOR_RELEASE.
 - No merge or deployment authorized.
+
+
+## Class 2 Day 38 — 2026-12-03
+- 12 worksheets added: English, Mathematics and Science × four pathways.
+- English: complete/compound sentences; Mathematics: addition with regrouping; Science: soil components and properties, with hygiene/safety precautions.
+- All 12 back-fetched and required markers checked. Curriculum source verification and user/teacher review pending; NOT_FOR_RELEASE.
+- No merge or deployment authorized.
