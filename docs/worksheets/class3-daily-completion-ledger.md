@@ -1242,3 +1242,12 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - The PR changed-file inventory contains four consolidated all-subject Day 5 pathway packs, but no separate Class 3 Day 5 Music or Digital Literacy pathway files were found in that inventory.
 - Separate Music Day 1 baseline drafts exist; this does not establish a Day 5 Music worksheet. Do not count the consolidated pack as a completed subject-specific worksheet.
 - Music and Digital Literacy Day 5 standalone worksheet production remains outstanding, including separate Copper/Bronze/Silver/Gold files, curriculum mapping and teacher review. Confirm subject applicability before release.
+
+
+## Class 3 Day 5 Music and Digital Literacy standalone drafts — 2026-12-03
+
+- Created four separate Music pathway drafts: Copper copies a four-pulse visual/sound pattern; Bronze follows eight evenly spaced beats and a stop/restart cue; Silver creates and repeats a four-pulse pattern; Gold compares and composes two patterns.
+- Created four separate Digital Literacy pathway drafts using fictional examples only: Copper recognises private information; Bronze sorts private/not-usually-private details; Silver responds safely to a fictional request for a password/address; Gold audits and sanitises a fictional profile and identifies next steps if information was shared.
+- Re-fetched all eight files. Each contains learner name/class/subject/term/week/day/date/ability fields, a teacher guide, PENDING_TEACHER_REVIEW and releaseEligible=false.
+- Music tasks require no instruments or copyrighted songs; quiet visual and movement alternatives are accepted. Digital Literacy tasks prohibit use of real learner personal information and use fictional credentials only.
+- These are suggested drafts, not official Fiji curriculum mappings or approved answer keys. Verify subject applicability, official syllabus/edition/page/achievement indicators, teacher review, privacy/safety guidance, and subject-box/UI behaviour before release.
