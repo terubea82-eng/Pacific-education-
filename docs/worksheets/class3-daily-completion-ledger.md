@@ -1380,3 +1380,12 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - Each file includes learner metadata, PACEDU_SUGGESTED_TIME, a complete passage, differentiated questions, response space, accessible response alternatives and a teacher-only suggested marking guide.
 - Re-fetched all four exact files. Metadata, passage/tasks, timing, teacher guide, PENDING_TEACHER_REVIEW, source-not-verified and releaseEligible=false were verified.
 - Official Fiji syllabus/edition/page/achievement-indicator mapping, subject applicability, teacher review, answer guidance and subject-box/UI validation remain outstanding. This four-file set is draft-only and does not complete the English daily pack or authorize learner release.
+
+
+## Class 3 Elementary Science Day 7 standalone drafts — 2026-12-03
+
+- Created four separate Science pathway drafts for Copper, Bronze, Silver and Gold, focused on comparing how materials affect the passage of light.
+- Pathway progression: Copper identifies a clear material versus an opaque object; Bronze sorts clear, partly light-transmitting and opaque examples; Silver compares teacher-led observations; Gold plans a fair comparison and identifies controlled variables.
+- Safety controls: teacher controls the torch; learners never look into the torch or point it at eyes; no direct sunlight/Sun viewing, glass, hot lamps or lasers. Picture-based observation and no-handling participation are accepted.
+- Re-fetched all four exact files. Learner metadata, PACEDU_SUGGESTED_TIME, teacher-only suggested marking guidance, torch/Sun safety statements, source hold, PENDING_TEACHER_REVIEW and releaseEligible=false were verified.
+- Official Fiji syllabus/edition/page/achievement-indicator mapping, Class 3 subject applicability, scientific/safety review, teacher approval and subject-box/UI validation remain outstanding. These four files are draft-only and do not complete the Science daily pack or authorize learner release.
