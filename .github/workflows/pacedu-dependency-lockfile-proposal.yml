@@ -33,10 +33,10 @@ jobs:
           cache: npm
       - name: Regenerate lockfile with npm (no lifecycle scripts)
         run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-      - name: Confirm resolved websocket-driver version
-        run: npm ls websocket-driver --all
       - name: Verify clean install
         run: npm ci --ignore-scripts
+      - name: Confirm resolved websocket-driver version
+        run: npm ls websocket-driver --all
       - name: Run high-severity dependency audit
         run: npm audit --audit-level=high
       - name: Upload generated candidate files for review
