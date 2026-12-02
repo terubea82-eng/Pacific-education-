@@ -216,3 +216,8 @@ One safe or helpful action I can take: _________________________________
 **Curriculum mapping:** Fiji Ministry source, edition, strand/outcome/indicator/code and page: PENDING SOURCE VERIFICATION.
 
 **Workflow flags:** USER_REVIEWED=NO | SOURCE_VERIFIED=NO | PENDING_TEACHER_REVIEW | NOT_FOR_RELEASE
+
+
+### Bloom's taxonomy progression
+
+Use the pathway's level to select an appropriate depth while retaining a progression across the learning sequence: **Remember** key terms and facts; **Understand** explain or represent an idea; **Apply** use it in a familiar task; **Analyze** compare evidence, relationships or viewpoints; **Evaluate** justify a decision against criteria; **Create** design or communicate a new response. Do not force six low-quality questions; assess the quality of the learner's evidence and reasoning. Across this daily pack, identify which thinking processes the learner demonstrates and note the next achievable step.
