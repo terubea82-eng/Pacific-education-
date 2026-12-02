@@ -9,6 +9,10 @@
 **PENDING_TEACHER_REVIEW**  
 **NOT_FOR_RELEASE**
 
+## Bloom's taxonomy progression
+
+The full progression is **Remember → Understand → Apply → Analyse → Evaluate → Create**. Tasks are scaffolded to emphasise the pathway's stated levels while retaining meaningful reasoning and accessible evidence.
+
 ## Learner instructions and access
 
 Use picture cues, a small word bank and teacher read-aloud. Respond by pointing, drawing, demonstrating, oral response or short writing. A helper may read the prompt but must not supply answers. Teacher-authorised voice writing is allowed. Take breaks as needed. Use only safe, teacher-approved materials. Do not handle powered tools, sharp objects, unknown plants or substances.
