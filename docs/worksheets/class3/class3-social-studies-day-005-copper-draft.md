@@ -1,39 +1,36 @@
 # Class 3 Social Studies — Day 005 — Copper
 
-**Topic:** Community places and how people use them  
+**Topic:** A place that helps the community  
 **Status:** PACEDU_SUGGESTED_DRAFT · PENDING_TEACHER_REVIEW · NOT FOR LEARNER RELEASE  
-**Curriculum mapping:** Fiji syllabus/edition/page and achievement indicator: NOT VERIFIED; record exact source before approval.  
+**Curriculum mapping:** Fiji syllabus/edition/page and achievement indicator: NOT VERIFIED.  
 **Suggested time:** 20 minutes total (PACEDU_SUGGESTED_TIME; teacher may adjust).  
-**Learner:** __________________  **Class:** 3  **Date:** __________
+**Learner:** __________________  **Class:** 3  **Subject:** Social Studies  **Term:** ____  **Week:** ____  **Day:** 5  **Date:** ____  **Ability:** Copper
 
 ## Learning intention
-Explore community places and how people use them and show understanding through a supported task.
+Recognise one community place or service and the need it helps meet.
 
 ## Instructions
-1. Listen to or read the prompt. Ask for it to be repeated or presented in an accessible format.
-2. Complete the task below. You may respond in writing, orally with a scribe, by practical demonstration, picture/object choice, or AAC.
-3. Try the exit check. Your teacher will review your work.
-
-## Explore
-Read the situations: a person is ill; a child needs a book; a family needs to post a letter; people need clean water.
+Look at or listen to the question. Point, use eye gaze, choose a picture/object, speak or use AAC.
 
 ## Your Copper task
-Match each need to a place: clinic, library, post office, water point.
+A child wants to borrow a storybook. Which place could help?
 
-**Response space / evidence:**
+- **A.** Library or school reading area
+- **B.** Road crossing
+- **C.** Playground slide
 
-________________________________________________________________
+My choice: ______
 
-________________________________________________________________
+Show one respectful action when using the library or reading area. You may choose: **look after the book** / **tear the book**.
 
 ## Exit check
-Show or tell one thing you learned today and one safe/helpful action connected to the topic.
+Point to or choose the library/reading-area picture.
 
 ## Teacher guide — not learner-facing
-**Expected evidence / marking guidance:** Illness—clinic; book—library; letter—post office; clean water—safe water point. Answers to improvement task vary; accept feasible, reasoned ideas.
+**Expected evidence / marking guidance:** A is the best answer. “Look after the book” is the respectful action. Accept pointing, eye gaze, gesture, picture selection, object choice or AAC; do not require speech. Use familiar local images and explain that services may be provided in different ways in different communities.
 
-Mark each: (1) task attempted; (2) subject understanding shown; (3) safe/access-appropriate method used. Record brief evidence, not just a score. Adapt materials and response mode without changing the learning goal. This draft is not an official Fiji curriculum indicator and has not been teacher-reviewed.
+Assess: (1) recognises the reading place; (2) selects a respectful action; (3) responds using an accessible method. This is suggested guidance, not an official indicator or approved answer key.
 
-**Source record:** Official Fiji curriculum source, edition, page and indicator: PENDING VERIFICATION. This lesson does not require external research; if a teacher or learner adds researched facts, apply Harvard author–date referencing in the teacher guide and learner example. Never invent bibliographic details.
+**Source record:** Official Fiji curriculum source, edition, page and indicator: PENDING VERIFICATION. Do not invent source details. Harvard author–date referencing is required only if research-derived content is later added.
 
 **Release gate:** source verified; applicability confirmed; teacher review recorded; answer guidance checked; subject-box route and learner/teacher display tested. Until then: releaseEligible=false.
