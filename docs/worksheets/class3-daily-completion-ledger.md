@@ -914,3 +914,10 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - Official Fiji Ministry curriculum source/indicator alignment remains unverified. Learning focuses are explicitly PacEdu-suggested; no official code is claimed.
 - No external research used; no Harvard references fabricated. If research is introduced, cite Harvard author-date sources in teacher guidance and learner examples.
 - Merge/release: NOT AUTHORIZED. Keep PR #406 open and unmerged pending user/teacher review, primary-source verification and package QA.
+
+
+## Class 2 Day 33 — 2026-12-03
+- 12 drafts added: English × 4 pathways; Mathematics × 4 pathways; Science × 4 pathways.
+- Back-fetch verification completed for all 12 files; structural markers present.
+- Source verification: pending. User review: pending. Teacher review: pending. Release: blocked / not for release.
+- Topics: fact and opinion; equal groups/arrays/repeated addition; sound sources and safe listening.
