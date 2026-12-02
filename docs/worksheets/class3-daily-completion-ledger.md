@@ -921,3 +921,9 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - Back-fetch verification completed for all 12 files; structural markers present.
 - Source verification: pending. User review: pending. Teacher review: pending. Release: blocked / not for release.
 - Topics: fact and opinion; equal groups/arrays/repeated addition; sound sources and safe listening.
+
+
+## Class 2 Day 34 — 2026-12-03
+- 12 worksheets: English × 4 pathways; Mathematics × 4 pathways; Science × 4 pathways.
+- Back-fetch and required-marker checks completed for all 12 files.
+- Curriculum source verification and teacher/user review pending; all files remain not for release.
