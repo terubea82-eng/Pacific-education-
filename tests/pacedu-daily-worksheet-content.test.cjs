@@ -567,3 +567,27 @@ test("every staged non-Mathematics level and ability exposes repeated days as in
     }
   }
 });
+
+test("Class 3 Day 2 has distinct subject-specific drafts for seven English-delivery subjects", () => {
+  const api = load().PacEduDailyWorksheetContent;
+  const subjects = ["Science", "Social Studies", "Healthy Living", "Physical Education", "Arts and Crafts", "Music", "Digital Literacy"];
+  const abilities = ["support", "developing", "expected", "extension"];
+  for (const subject of subjects) {
+    for (const ability of abilities) {
+      const worksheet = api.getWorksheet("Class 3", subject, 2, ability);
+      assert.equal(worksheet.level, "Class 3", subject);
+      assert.equal(worksheet.subject, subject);
+      assert.equal(worksheet.day, 2);
+      assert.equal(worksheet.ability, ability);
+      assert.equal(worksheet.contentCompleteness, "AUTHORED_SAMPLE");
+      assert.equal(worksheet.uniqueDailyContentVerified, true);
+      assert.equal(worksheet.releaseEligible, false);
+      assert.equal(worksheet.status, "PENDING_TEACHER_REVIEW");
+      assert.equal(worksheet.questions.length, 4);
+      assert.equal(worksheet.answerKey.length, 4);
+      assert.ok(worksheet.readingText.length > 80, subject);
+      assert.ok(worksheet.tasks.length >= 3, subject);
+      assert.ok(worksheet.questions.every(q => q.options.length === 4 && q.options[q.correctOption] === q.answer && q.why), subject);
+    }
+  }
+});
