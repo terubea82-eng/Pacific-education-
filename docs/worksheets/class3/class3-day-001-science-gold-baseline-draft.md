@@ -16,7 +16,30 @@ This is a brief starting-point check, not a graded examination. It helps the tea
 Listen to or read each task. You may write, draw, point, use real objects, dictate to an approved adult, or use an approved communication method. Try each task. It is acceptable to say “I am not sure”.
 
 ## Baseline tasks
-### 1. Classify these: fern, stone, butterfly, water. Explain two choices using evidence.\n\nResponse / drawing space:\n\n__________________________________________________\n\n__________________________________________________\n\n### 2. Design a fair test to find out whether a plant grows better with light or without light. Name what you change, what you keep the same, and what you observe.\n\nResponse / drawing space:\n\n__________________________________________________\n\n__________________________________________________\n\n### 3. A learner says all shiny objects are metals. Explain why this may be an unreliable conclusion and suggest a test.\n\nResponse / drawing space:\n\n__________________________________________________\n\n__________________________________________________\n
+### 1. Classify these: fern, stone, butterfly, water. Explain two choices using evidence.
+
+Response / drawing space:
+
+__________________________________________________
+
+__________________________________________________
+
+### 2. Design a fair test to find out whether a plant grows better with light or without light. Name what you change, what you keep the same, and what you observe.
+
+Response / drawing space:
+
+__________________________________________________
+
+__________________________________________________
+
+### 3. A learner says all shiny objects are metals. Explain why this may be an unreliable conclusion and suggest a test.
+
+Response / drawing space:
+
+__________________________________________________
+
+__________________________________________________
+
 
 ## Quick reflection
 One thing I already know: __________________________________________
