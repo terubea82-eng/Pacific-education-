@@ -1137,3 +1137,12 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - All 24 files were created. The 20 non-Hindi files and the four Fiji Hindi files were fetched back; required suggested-time, source/review, teacher-guide and NOT_FOR_RELEASE markers were checked. Fiji Hindi content uses Devanagari; Vosa Vakaviti learner-facing content was revised into Vosa Vakaviti.
 - These are baseline drafts only. Subject applicability for Class 3, current Fiji Ministry syllabus/outcome/indicator mapping, teacher review and subject-box integration remain pending. Do not assume these six candidate subjects are required in every school.
 - No merge, deployment, APK replacement or learner-data change authorized.
+
+
+## Class 3 Day 1 baseline completion batch 3 — 2026-12-03
+
+- Added eight separate Day 1 baseline drafts: English and Mathematics × Gold, Copper, Bronze and Silver.
+- All eight files were fetched back and checked for suggested timing, teacher-only diagnostic marking guide, source/review controls and NOT_FOR_RELEASE status.
+- English and Mathematics now have explicit baseline-specific drafts in addition to their earlier one-off ability practice packs. This does not complete either 115-day subject bank.
+- Current syllabus/outcome mapping, school subject applicability, teacher review, diagnostic-flow integration and subject-box routing remain pending.
+- No merge, deployment, APK replacement, learner-data change or protected voice/navigation change authorized.
