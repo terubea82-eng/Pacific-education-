@@ -45,6 +45,62 @@ Every learner worksheet uses the same metadata and quality framework:
 10. Teacher administration, safety, adjustment and follow-up notes.
 11. Explicit source, review, quality and release statuses.
 
+## Harvard referencing for research-based worksheets
+
+**Mandatory rule:** Every worksheet or lesson component that asks learners or teachers to research, investigate, gather information, use source-derived facts, consult a book/report/website, or support a claim with evidence must follow Harvard author–date referencing. Apply it in both the teacher's guide and the learner-facing worked example/model answer.
+
+This requirement is for source-based work; it does not require artificial references on every simple practice worksheet where no external source is used.
+
+### Teacher's guide requirements
+
+- Identify which learner tasks require sources and what counts as an acceptable source for that age, subject and task.
+- Model Harvard author–date in-text citations and a matching reference list.
+- Provide the full reference details for every source used in the teacher's explanation, examples, worksheet passage, answer guide, diagram, image or assessment stimulus, unless it is original PacEdu content clearly labelled as such.
+- Cite source-specific claims, quotations, paraphrases, statistics, tables, images and adapted materials. Use quotation marks and a page number for direct quotations where available; paraphrased ideas still need an author–date citation.
+- Ensure every in-text citation has a matching reference-list entry and every reference-list entry is actually cited or clearly labelled as further reading.
+- Prefer current, authoritative Fiji Ministry/government curriculum and subject sources; use credible, age-appropriate sources for additional research. Record source status and edition.
+- For websites, record author/organisation, year or n.d., page/title, URL and date accessed. Include DOI for journal articles when available.
+- Do not fabricate authors, dates, titles, page numbers, URLs, indicators or citations. If details cannot be verified, mark the reference `PENDING_SOURCE_VERIFICATION` and do not claim the worksheet is source-verified.
+- Keep a teacher-only source/reference audit separate from the learner worksheet where needed, while ensuring learner examples show how to cite.
+
+### Learner examples and scaffolding
+
+Use the same Harvard author–date principle at every level, with the amount of detail scaffolded to learner age and ability:
+
+- ECE / early primary: teacher-led source naming; show “Who made it? When? What is it called?” with a picture/book label. Do not demand a full bibliography beyond the learner's developmental level.
+- Classes 1–2: simple author or organisation + year citation, supported by a sentence frame and a short source list.
+- Classes 3–6: author/organisation + year in the text; provide a simple reference list with title and publication/source details; include page numbers when quoting.
+- Classes 7–8 and Forms 3–7: full Harvard author–date citations and reference list appropriate to source type, including page numbers for direct quotations and access dates for web pages.
+
+These are PacEdu teaching scaffolds, not official Fiji curriculum rules. Align the expected referencing depth to the learner's age, task and verified syllabus requirements.
+
+### Harvard format templates
+
+In-text paraphrase: `(Author/Organisation, Year)`
+
+Direct quotation: `(Author/Organisation, Year, p. 12)` — use the actual page number.
+
+Book reference: `Surname, Initial. (Year) *Title*. Edition if applicable. Place: Publisher.`
+
+Organisation report: `Organisation (Year) *Title of report*. Place: Publisher.`
+
+Web page: `Author/Organisation (Year or n.d.) *Title of page*. Available at: URL (Accessed: Day Month Year).`
+
+Journal article: `Surname, Initial. (Year) ‘Article title’, *Journal Title*, volume(issue), pp. xx–xx. doi: DOI.`
+
+Treat these as format templates; fill them only with source details that have been checked. Use the Harvard variant required by the school if one is specified, and apply it consistently.
+
+### Required research worksheet components
+
+Where research is required, include:
+1. A learner-friendly research question.
+2. Source-selection and safe-use instructions.
+3. A worked example showing a claim with an in-text citation.
+4. A learner task requiring evidence and citation.
+5. A sample/reference-list model in the teacher guide and learner example.
+6. A teacher marking criterion for source relevance, accuracy, citation matching and reference-list completeness, appropriate to the level.
+7. Source details and verification status in the worksheet record.
+
 ## Fiji level-structure alignment
 
 The level and subject mapping must reflect the authorized framework: pre-primary/ECE is not interchangeable with Years 1–8 primary; the official 2025 PPE policy describes one pre-primary year for five-year-olds and primary Years 1–8. The 2009 *Na Noda Mataniciva* guidelines describe FALD as informing Classes 1–2 and linking to KLAs from Class 3 onwards. Apply those distinctions while retaining PacEdu's required `ECE` display label. Do not invent a class-level subject list from the six FALD headings.
@@ -86,6 +142,7 @@ A subject-level-day-ability cell is complete only when:
 - answers / rubric are checked independently;
 - age, ability and language are appropriate;
 - accessibility and safety have been checked;
+- research tasks, where present, have checked Harvard citations and references in the teacher guide and learner example;
 - teacher review status is recorded;
 - the correct subject-box route is tested without cross-subject or cross-level substitution.
 
@@ -94,7 +151,7 @@ File existence, a reusable template, a generated placeholder, or a passing softw
 ## Master register fields
 
 Track one row per level × applicable subject × day × ability:
-`level, subject, subject_applicability_source, term, week, day, ability, worksheet_path_or_generator_key, curriculum_source, strand, outcome_or_indicator, source_status, user_review_status, teacher_review_status, answer_key_check, accessibility_check, safety_check, subject_box_route_check, release_status, notes`.
+`level, subject, subject_applicability_source, term, week, day, ability, worksheet_path_or_generator_key, curriculum_source, strand, outcome_or_indicator, source_status, harvard_reference_check, user_review_status, teacher_review_status, answer_key_check, accessibility_check, safety_check, subject_box_route_check, release_status, notes`.
 
 Use explicit values such as `NOT_STARTED`, `DRAFTED`, `PENDING_SOURCE_VERIFICATION`, `PENDING_TEACHER_REVIEW`, `CHECK_FAILED`, `VERIFIED`, and `NOT_APPLICABLE`. Never silently convert a missing value to verified.
 
