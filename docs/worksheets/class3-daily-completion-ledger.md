@@ -1335,3 +1335,13 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - Safety controls: teacher checks and supervises the activity area; no running, jumping from heights, pushing, contact or forced balance challenges. Learners may use seated/observational/picture/AAC alternatives and must stop and tell the teacher if uncomfortable.
 - Re-fetched all four exact files. Each contains learner/class/subject/term/week/day/date/ability fields, PACEDU_SUGGESTED_TIME, a teacher-only suggested marking guide, SOURCE_VERIFIED: NO, USER_REVIEWED: NO, PENDING_TEACHER_REVIEW, NOT FOR LEARNER RELEASE and releaseEligible=false.
 - Official Fiji syllabus/edition/page/achievement-indicator mapping, Class 3 subject applicability, teacher review, safety/adaptation review and subject-box/UI validation remain outstanding. These four files are draft-only and do not complete the Physical Education daily pack or authorize learner release.
+
+
+
+## Class 3 Arts and Crafts Day 6 standalone drafts — 2026-12-03
+
+- Created four separate Arts and Crafts pathway drafts for Copper, Bronze, Silver and Gold, focused on recognising, continuing and designing repeating visual patterns.
+- Pathway progression: Copper completes a two-shape sequence; Bronze extends a three-element repeating unit and creates a simple pattern; Silver identifies and extends a shape/colour unit and explains checking; Gold designs a border with a three-element unit and plans an accessible adaptation.
+- Materials/safety: teacher-approved paper, large shape cards and crayons/pencils only; no blades, knives, hot glue or small loose pieces. Teacher prepares/pre-cuts materials where needed. Accessible card arrangement, pointing and scribed responses are accepted; neatness and fine-motor precision are not graded.
+- Re-fetched all four exact files. Each contains learner/class/subject/term/week/day/date/ability fields, PACEDU_SUGGESTED_TIME, a teacher-only suggested marking guide, SOURCE_VERIFIED: NO, USER_REVIEWED: NO, PENDING_TEACHER_REVIEW, NOT FOR LEARNER RELEASE and releaseEligible=false.
+- Official Fiji syllabus/edition/page/achievement-indicator mapping, Class 3 subject applicability, teacher review, materials/accessibility review and subject-box/UI validation remain outstanding. These four files are draft-only and do not complete the Arts and Crafts daily pack or authorize learner release.
