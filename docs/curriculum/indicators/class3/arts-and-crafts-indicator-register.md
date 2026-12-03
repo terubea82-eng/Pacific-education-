@@ -63,3 +63,21 @@ All four pathways address the same candidate indicator with differentiated scaff
 | Source verification | SOURCE_VERIFIED: NO |
 
 **Language/safety note:** Retain subject-specific safety and accessibility controls in each pathway draft.
+
+
+## Day 13 candidate indicator
+
+| Field | Record |
+|---|---|
+| PacEdu tracking ID | PACEDU-C3-ART-SUG-003 |
+| Official indicator code | PENDING_OFFICIAL_SOURCE_CHECK |
+| Strand / domain | PENDING official syllabus check |
+| PacEdu suggested indicator | Identify a repeating unit, continue a visual pattern and create a new pattern using shapes, colours, textures or symbols. |
+| Status | PACEDU_SUGGESTED — NOT OFFICIAL |
+| Day 13 worksheet alignment | repeating visual patterns; four pathway draft files are listed in the staging inventory. |
+| Evidence of learning | Pathway task responses, performance or explanation, with accessible response options |
+| Official source title / edition / page / URL | PENDING — current authorized Fiji source required |
+| Reviewer / date | PENDING |
+| Source verification | SOURCE_VERIFIED: NO |
+
+**Review note:** Teacher moderation, source verification and school subject-applicability confirmation remain pending.
