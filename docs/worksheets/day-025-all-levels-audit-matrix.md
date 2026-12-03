@@ -19,7 +19,7 @@
 | Level | Observed Day 25 files | Audit treatment | Remaining evidence / status |
 |---|---:|---|---|
 | ECE | 2 | One play-based observation record and one educator guide are present. | Partial only: complete ECE programme/FALD coverage, current source mapping and specialist/teacher review remain outstanding. |
-| Class 1 | 0 | No Day 25 files found in this PR file listing. | Not evidenced; subject applicability and school offering pending. |
+| Class 1 | 5 | Four separate Mathematics candidate learner drafts (Copper, Bronze, Silver, Gold) and one separate teacher guide are present. The Class 1 Mathematics candidate indicator register also exists as a companion file outside the Day-25 filename filter. | Partial only: candidate indicator is PACEDU_SUGGESTED, not official; current subject prescription, actual school offering, teacher review, quality review and calendar remain pending. Internal variants must not be shown as learner ranks. |
 | Class 2 | 12 | 8 non-language learner pathway drafts across Mathematics and Science; 4 English pathway drafts are excluded under the user language hold. | Partial only: the sampled Mathematics/Science files embed teacher guidance inside learner documents; separate teacher-only guides and indicator-register traceability must be verified/created. Official source and applicability remain pending. |
 | Class 3 | 44 | 32 separate learner pathway drafts across eight candidate non-language subjects and 8 separate teacher-only guides. Four generic “all-subjects pathway” files are excluded because they combine subjects and do not meet the separate-subject-file rule. | Partial only: candidate indicator registers exist but indicators are not official/source-verified; subject applicability and school offering pending. |
 | Class 4 | 0 | No Day 25 files found in this PR file listing. | Not evidenced; subject applicability and school offering pending. |
@@ -35,12 +35,12 @@
 
 ## File-count reconciliation
 
-- PR changed-file list contains **58 paths matching `day-025`**.
+- PR changed-file list currently contains **64 paths matching `day-025`**, including this audit matrix itself. The 63 worksheet/support files break down as ECE 2 + Class 1 5 + Class 2 12 + Class 3 44; the 64th path is this audit matrix. The Class 1 Mathematics indicator register is a companion file whose path does not contain `day-025`.
 - ECE: 2 files.
 - Class 2: 12 files, of which 4 English files are deferred by user instruction; 8 non-language learner drafts remain partial and do not yet meet the separate teacher-guide requirement.
 - Class 3: 44 files, of which 4 combined all-subject pathway files are excluded; 40 subject-specific files remain (32 learner pathway drafts + 8 teacher-only guides).
 - Total files present: 58. This is not a completion count.
-- No Day 25 files were found in the PR listing for Class 1, Classes 4–8 or Forms 3–7.
+- No Day 25 files were found in the PR listing for Classes 4–8 or Forms 3–7.
 - Official subject applicability and actual school offerings are still pending for every level. The 2025 pre-primary policy, 2009 ECE guidelines, 2022 assessment policy and other framework documents establish structural context but do not supply a complete current subject-by-level list.
 
 ## Release and progression decision
