@@ -17,3 +17,14 @@ Look for correct identification of sequence type, indexing, formula use, distinc
 
 ## Source and release controls
 No current official Fiji Form 6 Mathematics syllabus, edition/page, prescribed outcome or achievement indicator has been verified for this candidate. This is not an official marking scheme. Confirm Mathematics is among the learner's selected and school-approved Form 6 subjects before use. Teacher/specialist review, source verification, quality check and release approval remain pending.
+
+
+## Curriculum traceability — teacher reference
+- Level / subject: Form 6 Mathematics (candidate only; actual learner selection and school offering NOT CONFIRMED)
+- Strand / domain: Number and Algebra — arithmetic/geometric sequences and series (provisional PacEdu categorisation)
+- Official outcome and indicator code: PENDING verification; no official code or wording asserted
+- Official source title / edition / page / section / URL: PENDING current Ministry syllabus check
+- PacEdu suggested indicator (NON-OFFICIAL): Identify, model and calculate terms and finite sums of arithmetic/geometric sequences
+- Learner tracking IDs: PACEDU-F6-MATH-D025-02, PACEDU-F6-MATH-D025-01, PACEDU-F6-MATH-D025-04, PACEDU-F6-MATH-D025-03
+- Source status: SOURCE_VERIFIED = NO; NOT_FOR_RELEASE
+- Teacher/specialist review, learner subject selection, quality check and release approval: PENDING
