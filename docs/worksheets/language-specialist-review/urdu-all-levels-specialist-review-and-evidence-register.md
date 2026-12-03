@@ -30,6 +30,10 @@ Source: Fiji Ministry, *Policy on Free Educational Resources*, Appendix A: https
 Telecom Fiji Learning Hub lists Urdu secondary lessons and worksheets, including grammar, culture, comprehension, writing, idioms and summarising. Treat these as teaching-resource leads only; verify the current Ministry syllabus and exact level before mapping outcomes.
 Sources: https://learninghub.telecom.com.fj/category/8 and https://learninghub.telecom.com.fj/worksheet
 
+### Ministry primary textbook inventory (2016)
+The Ministry's *Policy on Free Educational Resources*, Appendix A, Year One list names *Fiji Urdu Reader Book 1*, *Urdu Phonic Oral Scripts and Reading Charts*, *Oral Urdu Book 1*, *Urdu Textbook 1* and *Urdu Activity Book 1*. The Year Three list names *Fiji Urdu Reader Book 3* and several additional Urdu reading/culture titles. These are historical resource-list entries, not a current syllabus or official indicator set; inspect the original editions and confirm present approval and school use.
+Source: Fiji Ministry of Education, *Policy on Free Educational Resources*, Appendix A, Year One and Year Three entries: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf (PDF pages 7 and 9).
+
 ### Evidence interpretation
 
 The sources above are evidence leads of differing dates and scope. Historical textbook/resource lists establish that resources were documented; they do not prove current prescription, present availability, current school offering, complete year-by-year coverage, or the exact official learning outcomes. Secondary learning hubs and uploaded copies are discovery aids only unless the source's Ministry provenance, edition and integrity are independently authenticated.
