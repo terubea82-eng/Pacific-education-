@@ -34,6 +34,10 @@ Sources: https://learninghub.telecom.com.fj/category/8 and https://learninghub.t
 The Ministry's *Policy on Free Educational Resources*, Appendix A, Year One list names *Fiji Urdu Reader Book 1*, *Urdu Phonic Oral Scripts and Reading Charts*, *Oral Urdu Book 1*, *Urdu Textbook 1* and *Urdu Activity Book 1*. The Year Three list names *Fiji Urdu Reader Book 3* and several additional Urdu reading/culture titles. These are historical resource-list entries, not a current syllabus or official indicator set; inspect the original editions and confirm present approval and school use.
 Source: Fiji Ministry of Education, *Policy on Free Educational Resources*, Appendix A, Year One and Year Three entries: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf (PDF pages 7 and 9).
 
+### Additional Ministry primary resource entries (2016)
+Appendix A lists *Fiji Urdu Reader 5*, *Geet Aur Nazam*, *Urdu kay bag* and *Imaan-o-Akhlaq* in the Year Five section, and *Fiji Urdu Reader Book 6* in the Year Six section. These are historical resource-list entries, not current syllabus outcomes; obtain the actual books and verify edition, script, current approval and school use.
+Source: Fiji Ministry, *Policy on Free Educational Resources*, Appendix A, Year Five and Six entries (PDF page 11): https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf.
+
 ### Evidence interpretation
 
 The sources above are evidence leads of differing dates and scope. Historical textbook/resource lists establish that resources were documented; they do not prove current prescription, present availability, current school offering, complete year-by-year coverage, or the exact official learning outcomes. Secondary learning hubs and uploaded copies are discovery aids only unless the source's Ministry provenance, edition and integrity are independently authenticated.
