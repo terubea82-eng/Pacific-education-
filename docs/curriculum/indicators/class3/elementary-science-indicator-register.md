@@ -135,3 +135,21 @@ All four pathways address the same candidate indicator with differentiated scaff
 | Source verification | SOURCE_VERIFIED: NO |
 
 **Review note:** Teacher moderation, official source mapping and school subject-applicability confirmation remain pending.
+
+
+## Day 17 candidate indicator
+
+| Field | Record |
+|---|---|
+| PacEdu tracking ID | PACEDU-C3-SCI-SUG-007 |
+| Official indicator code | PENDING_OFFICIAL_SOURCE_CHECK |
+| Strand/domain | PENDING official syllabus check |
+| PacEdu suggested indicator | Observe and group safe familiar materials by observable properties, explain the grouping rule and record evidence. |
+| Status | PACEDU_SUGGESTED — NOT OFFICIAL |
+| Day 17 alignment | Candidate subject worksheet on the topic stated in the four linked pathway drafts. |
+| Evidence of learning | Pathway-specific learner task responses and formative check |
+| Official source title/edition/page/URL | PENDING current authorized Fiji source |
+| Source verification | SOURCE_VERIFIED: NO |
+| Reviewer/date | PENDING |
+
+**Day 17 pathway files:** Copper, Bronze, Silver and Gold standalone drafts at `docs/worksheets/class3/class3-science-day-017-{copper,bronze,silver,gold}-draft.md`. These suggested indicators are internal PacEdu wording, not Ministry codes. School subject applicability and teacher moderation remain pending.
