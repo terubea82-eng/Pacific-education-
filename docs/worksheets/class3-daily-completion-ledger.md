@@ -1741,3 +1741,29 @@ Created **eight separate teacher-only marking guides** and recorded Day 24 candi
 - Language worksheet production remains paused by user instruction. Day 24 represents only the eight non-language candidate subjects, not a complete all-subject day.
 - This entry does not certify Day 20 or Day 21 complete, does not complete the 50-day Batch A, and does not establish completion for other classes or levels.
 - No merge, production deployment, APK replacement or learner-data change is authorised.
+
+
+## Class 3 Day 25 non-language draft batch — 2026-12-03
+
+Created **32 separate learner worksheet drafts** across eight candidate non-language subjects, each with Copper, Bronze, Silver and Gold versions:
+
+- Mathematics — comparing and measuring mass
+- Elementary Science — habitats and how living things suit their environment
+- Social Studies — community services and safe access
+- Healthy Living — everyday food choices and balanced meals
+- Physical Education — static and dynamic balance
+- Arts and Crafts — warm and cool colours
+- Music — timbre and different sound qualities
+- Digital Literacy — input, process and output using an unplugged example
+
+Created **eight separate teacher-only marking guides** and added Day 25 candidate-indicator entries to the eight matching Class 3 subject indicator registers.
+
+### Day 25 audit limits
+
+- All eight indicators are PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED: NO. No Ministry indicator code or official outcome is claimed.
+- Subject applicability remains pending verification against current official prescriptions and actual school offerings.
+- Monday 1 March 2027 is provisional, assuming learner Day 1 = 26 January 2027 and weekends excluded; approved Fiji school calendar confirmation is required.
+- All drafts remain USER_REVIEWED: NO, TEACHER_REVIEWED: NO, QUALITY_CHECKED: NO, RELEASE_APPROVED: NO and NOT_FOR_RELEASE.
+- Language worksheet production remains paused by user instruction. Day 25 represents only these eight candidate non-language subjects, not a complete all-subject day.
+- This entry does not certify Day 20 or Day 21 complete, does not complete the 50-day Batch A, and does not establish completion for other classes or levels.
+- No merge, production deployment, APK replacement or learner-data change is authorised.
