@@ -1,6 +1,6 @@
 # Class 2 — Day 25 Science (Silver)
 
-Learner: __________________ Class: 2 Term/Week/Date: __________________ Pathway: silver
+Learner: __________________ Class: 2 Term/Week/Date: __________________ Tracking ID: PACEDU-C2-SCI-D025-03
 
 Status: PENDING_TEACHER_REVIEW · USER_REVIEWED=NO · SOURCE_VERIFIED=NO · NOT_FOR_RELEASE
 
@@ -28,15 +28,9 @@ ________________________________________________________
 
 ________________________________________________________
 
-## Teacher-only marking guide
+## Accessibility and safety
 
-Check accurate matching of body structures and movement, appropriate habitat reasoning and evidence-based comparison. Avoid overgeneralising; accept that some birds do not fly. Accept labelled diagrams or accessible oral explanations.
-
-Suggested formative feedback only; not an official Ministry scoring scheme. Record a strength and one next step.
-
-## Access and safety
-
-Offer large print, high contrast, braille/tactile materials, extra processing time, oral response or scribing as appropriate. For any food-related extension, check allergies and hygiene; adult handles knives and food preparation. Science uses pictures or teacher-provided models; do not handle wildlife.
+Offer large print, high contrast, tactile or picture-based materials, extra processing time, oral response, pointing, AAC or scribing as appropriate. Use teacher-selected pictures or models; do not capture or handle wild animals. Observe animals only from a safe distance with adult supervision.
 
 ## Curriculum / references
 
