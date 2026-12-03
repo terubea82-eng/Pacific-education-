@@ -25,6 +25,10 @@
 
 These all-level registers cover ECE, Classes 1–8 and Forms 3–7 as a review scope, **not** as a claim that every language is offered or prescribed at every level. Each language requires its own fluent specialist, exact language/variety/script checks and source verification. No all-level register by itself constitutes worksheet completion or release approval.
 
+## Newly verified Ministry resource-list evidence
+
+The Ministry's *Policy on Free Educational Resources* (approved 1 December 2015; Appendix A, 2016 textbook list) names Vosa Vakaviti, Hindi and Urdu materials in the Year One and Year Three inventories. This confirms historical resource-list entries only; it does not establish current approval, current school use, Fiji Hindi language variety, or official learning indicators. See each language's all-level register for the exact titles and limits.
+
 ## Control rules
 
 1. Each language requires a suitably qualified, fluent specialist for its own language. One specialist's approval must not be assumed to cover another language.
