@@ -153,3 +153,21 @@ All four pathways address the same candidate indicator with differentiated scaff
 | Reviewer/date | PENDING |
 
 **Day 17 pathway files:** Copper, Bronze, Silver and Gold standalone drafts at `docs/worksheets/class3/class3-social-studies-day-017-{copper,bronze,silver,gold}-draft.md`. These suggested indicators are internal PacEdu wording, not Ministry codes. School subject applicability and teacher moderation remain pending.
+
+
+## Day 18 candidate indicator
+
+| Field | Record |
+|---|---|
+| PacEdu tracking ID | PACEDU-C3-SS-SUG-008 |
+| Official indicator code | PENDING_OFFICIAL_SOURCE_CHECK |
+| Strand/domain | PENDING official syllabus check |
+| PacEdu suggested indicator | Describe how people contribute to shared places, identify a responsibility and suggest an inclusive way to participate. |
+| Status | PACEDU_SUGGESTED — NOT OFFICIAL |
+| Day 18 worksheet alignment | Four standalone pathway drafts: Copper, Bronze, Silver and Gold |
+| Evidence of learning | Pathway-specific learner responses and formative check |
+| Official source title/edition/page/URL | PENDING current authorized Fiji source |
+| Source verification | SOURCE_VERIFIED: NO |
+| Reviewer/date | PENDING |
+
+All four linked drafts remain pending official source verification, teacher moderation, school applicability confirmation and release approval. 
