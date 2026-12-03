@@ -1462,3 +1462,14 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - Re-fetched all 16 files. Checks passed for learner metadata, PACEDU_SUGGESTED_TIME, teacher-only guidance, safety/access guidance, curriculum-source hold, PENDING_TEACHER_REVIEW and releaseEligible=false.
 - Day 10 cumulative standalone drafts: 32 across eight candidate subjects. This remains a partial day set and not a confirmed official subject list or complete Class 3 daily pack.
 - Fiji Ministry source/edition/indicator mapping, subject applicability, teacher approval and subject-box/UI validation remain outstanding release gates. Fiji Hindi requires fluent language review; Vosa Vakaviti remains held for fluent iTaukei-language review.
+
+
+## Class 3 Day 10 additional bulk draft batch — 2026-12-03 (batch 3)
+
+- Added 8 standalone drafts: Digital Literacy / Technology × Copper/Bronze/Silver/Gold and Fiji Hindi × Copper/Bronze/Silver/Gold.
+- Digital Literacy focus: evaluate a fictional unexpected message requesting private information; identify warning signs, stop and seek help from a trusted adult, and create an accessible safety reminder. No real accounts, devices, websites, links, messages or learner personal information are used.
+- Fiji Hindi focus: water conservation and safe everyday actions. Learner-facing content is in Devanagari, with separate Copper/Bronze/Silver/Gold progression.
+- Re-fetched all 8 exact files. Checks passed for learner metadata, PACEDU_SUGGESTED_TIME, teacher-only suggested marking guidance, explicit curriculum-source hold, PENDING_TEACHER_REVIEW and releaseEligible=false. Devanagari script was confirmed in all four Fiji Hindi files.
+- Day 10 cumulative standalone drafts: 40 across ten candidate subjects (English, Mathematics, Elementary Science, Healthy Living, Social Studies, Physical Education, Arts and Crafts, Music, Digital Literacy / Technology and Fiji Hindi). This is a draft inventory, not confirmation that all ten subjects apply to every Class 3 school or learner.
+- Fiji Hindi still requires fluent Fiji Hindi review for spelling, grammar, idiom, register and Class 3 suitability. Vosa Vakaviti remains held and is not counted until fluent iTaukei/Vosa Vakaviti review is available.
+- Official Fiji syllabus/edition/page/achievement-indicator mapping, Class 3 subject applicability, teacher approval, and subject-box/UI validation remain outstanding. These drafts are not approved or released to learners.
