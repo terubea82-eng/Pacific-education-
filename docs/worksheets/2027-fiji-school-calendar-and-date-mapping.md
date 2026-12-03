@@ -29,7 +29,7 @@ Girmit Day, 14 May, falls in the Term 1 break. New Year's Day, 1 January, falls 
 
 ## Critical programme-duration check
 
-The reported school calendar covers 41 term-weeks (14 + 14 + 13), not the PacEdu 23-week / 115-day structure (9 + 9 + 5). A 115-day pack is therefore **not automatically a full 2027 Fiji school-year pack**. The official calendar spans approximately 200 weekday term slots before accounting for the teacher-only day and school-specific closures; the exact learner contact-day count must be confirmed from the circular and school calendar.
+The reported school calendar covers 41 term-weeks (14 + 14 + 13), not the PacEdu 23-week / 115-day structure (9 + 9 + 5). A 115-day pack is therefore **not automatically a full 2027 Fiji school-year pack**. A calendar calculation gives 198 expected learner weekdays before any additional school-specific closures: Term 1 has 70 weekdays less Good Friday, Easter Monday and the reported 25 January teacher-only day (67); Term 2 has 70 weekdays less Ratu Sir Lala Sukuna Day and Prophet Mohammed's Birthday (68); Term 3 has 65 weekdays less Fiji Day (observed) and Diwali (63). This is a planning calculation from the reported term dates and Fiji Government holiday list, not a substitute for the circular or school-specific calendar.
 
 Do not label Days 1–115 as the complete 2027 legal school year unless the school has explicitly adopted a 115-day programme. Recommended: retain the user's three production batches (50 + 50 + 15) as the first 115-day core pack, and plan the remaining 2027 dates/days separately if the goal is full-year coverage.
 
