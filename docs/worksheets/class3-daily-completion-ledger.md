@@ -1506,3 +1506,8 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - Added the 2027 Fiji term-date mapping. Reported term dates under Circular No. 105/2026 are 25 Jan–30 Apr, 17 May–20 Aug and 6 Sep–3 Dec 2027; 25 Jan is reported as a teacher Student Free Day. Day 11 currently shows 9 Feb 2027 only as a PROVISIONAL date, assuming learner Day 1 is 26 Jan and no school-specific closure. Calendar status remains PENDING_SCHOOL_CONFIRMATION until the circular and school calendar are checked.
 - Important duration conflict: the reported Fiji calendar spans 41 term-weeks (14 + 14 + 13), while PacEdu's 9 + 9 + 5 = 23 weeks / 115 days is not automatically a complete 2027 school-year programme. Retain 50 + 50 + 15 as production batch sizes, but do not claim the 115-day set covers the whole 2027 school year without an approved school-specific 115-day calendar.
 - All Day 11 worksheets remain NOT_FOR_RELEASE. User review, teacher review, official curriculum mapping, language review (Fiji Hindi; Vosa Vakaviti held), exact school-day date confirmation and final quality gates remain outstanding.
+
+
+## 2027 learner-day count clarification
+
+The 2027 calendar working document calculates approximately 198 learner weekdays before school-specific closures: Term 1 67, Term 2 68 and Term 3 63, assuming 25 January is teacher-only and the six listed weekday public holidays are observed as shown. This is a calculated planning figure, not a certified Ministry contact-day total. Use the actual Circular No. 105/2026 and school calendar for final day numbering.
