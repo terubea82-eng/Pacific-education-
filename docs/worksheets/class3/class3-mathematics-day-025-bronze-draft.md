@@ -13,6 +13,16 @@
 - Applicability: PENDING verification against current Ministry prescriptions and the school's actual subject offering
 - Suggested time: PACEDU_SUGGESTED_TIME — 20 minutes total (adjust for access needs and school timetable)
 - Materials: paper, pencil and locally available safe materials only; see safety note
+- Strand / domain: PENDING official syllabus check; no strand is claimed
+- Official learning outcome / achievement indicator: PENDING current authorized Fiji source; none claimed
+- Official indicator code: PENDING_OFFICIAL_SOURCE_CHECK (no official code claimed)
+- Source title / edition / page / section / URL: PENDING current authorized Ministry source
+- Source status: PENDING_SOURCE_VERIFICATION; SOURCE_VERIFIED: NO
+- PacEdu suggested indicator: Compare and measure mass using balance observations and suitable units, record results and explain comparisons (PACEDU_SUGGESTED — NOT OFFICIAL)
+- PacEdu tracking ID: PACEDU-C3-MATH-D025-02 (internal ID, not a Ministry code)
+- Indicator register: docs/curriculum/indicators/class3/mathematics-indicator-register.md — Day 25 candidate entry
+- Aligned worksheet day(s): Day 25 only
+- Evidence of learning: balance observation/comparison, measurement record, calculation or reasoned procedure as specified in this variant
 
 ## Learning intention
 I am learning to compare the mass of familiar objects using balance language and suitable units where taught; record and explain a comparison.
@@ -21,47 +31,28 @@ I am learning to compare the mass of familiar objects using balance language and
 Listen to the teacher or reader, or read each task. You may answer by speaking, pointing, drawing, choosing symbols/AAC, eye gaze, or dictating to a scribe. Use the response spaces. You may take a rest break.
 
 ## Tasks
-### 1. Look at a school bag and an eraser. Circle the heavier object and explain how you know.
 
-Write a word, phrase or draw and label your answer.
+### 1. Use the supplied balance results.
+- Bag: 6 equal mass units
+- Book: 4 equal mass units
+Which has greater mass? How many units greater?
 
-Response:
+Working / response: ______________________________________
 
-____________________________________________________________
+### 2. Compare the next pair.
+- Water bottle: 5 equal mass units
+- Lunch box: 7 equal mass units
+Which has less mass? How many units less?
 
-____________________________________________________________
+Working / response: ______________________________________
 
-### 2. Use a balance drawing: place a book on one side and a pencil case on the other. Draw or write which side goes down.
+### 3. Put these objects in order from least to greatest mass.
+Eraser: 2 units; book: 4 units; bag: 6 units.
 
-Write a word, phrase or draw and label your answer.
+Response: ______________________________________________
 
-Response:
-
-____________________________________________________________
-
-____________________________________________________________
-
-### 3. Record three familiar objects as lighter than, heavier than or about the same mass as a chosen object.
-
-Write a word, phrase or draw and label your answer.
-
-Response:
-
-____________________________________________________________
-
-____________________________________________________________
-
-### 4. A learner says a large empty box must be heavier than a small full tin. Explain why size alone does not prove mass.
-
-Write a word, phrase or draw and label your answer.
-
-Response:
-
-____________________________________________________________
-
-____________________________________________________________
-
-
+### 4. Explain why the same unit must be used for a fair comparison.
+Response: ______________________________________________
 ## Check your learning
 One thing I can explain or show: __________________________________________
 
