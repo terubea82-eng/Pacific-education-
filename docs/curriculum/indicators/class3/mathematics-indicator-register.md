@@ -70,3 +70,21 @@ All four pathways address the same candidate indicator with differentiated scaff
 - `docs/worksheets/class3/class3-mathematics-day-012-gold-subtraction-strategies.md`
 
 All four remain draft-only pending official source verification, teacher moderation, user review and release checks.
+
+
+## Day 13 candidate indicator
+
+| Field | Record |
+|---|---|
+| PacEdu tracking ID | PACEDU-C3-MATH-SUG-003 |
+| Official indicator code | PENDING_OFFICIAL_SOURCE_CHECK |
+| Strand / domain | PENDING official syllabus check |
+| PacEdu suggested indicator | Use and explain a suitable multiplication strategy, including equal groups, partitioning or partial products as appropriate. |
+| Status | PACEDU_SUGGESTED — NOT OFFICIAL |
+| Day 13 worksheet alignment | multiplication strategies; four pathway draft files are listed in the staging inventory. |
+| Evidence of learning | Pathway task responses, performance or explanation, with accessible response options |
+| Official source title / edition / page / URL | PENDING — current authorized Fiji source required |
+| Reviewer / date | PENDING |
+| Source verification | SOURCE_VERIFIED: NO |
+
+**Review note:** Teacher moderation, source verification and school subject-applicability confirmation remain pending.
