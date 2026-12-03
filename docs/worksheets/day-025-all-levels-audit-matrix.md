@@ -181,3 +181,12 @@ Re-fetched the four separate Class 5 Mathematics Day 25 learner drafts, the teac
 All four learner files and the separate teacher guide were re-fetched after edits. Each was checked for the internal tracking ID, full alignment/traceability section, pending official source status and NOT_FOR_RELEASE. The indicator register was also re-fetched and remains candidate-only with SOURCE_VERIFIED: NO. Teacher review, quality review and release approval remain pending.
 
 **Fifth-tranche result:** traceability corrections are present and spot-checked for the Class 5 candidate pack. This does not verify that Mathematics is prescribed or offered at the target school, does not establish full subject coverage, and does not close the all-file audit. Day 25 remains NOT COMPLETE; Batch A remains NOT CERTIFIED; do not start Day 26.
+
+
+## Sixth reconciliation tranche — Class 6 Mathematics — 2026-12-04
+
+Re-fetched the four separate Class 6 Mathematics Day 25 learner drafts, the teacher-only guide and the candidate indicator register. Added complete curriculum traceability blocks to all four learner drafts and the guide, preserving the existing unique tracking IDs and linking each file to the Class 6 Mathematics Day 25 candidate register row. Official strand, outcome/code, controlled syllabus edition, page and URL remain explicitly pending; official subject applicability and the school's approved offering remain unverified.
+
+During the file check, the learner task lists were found to contain literal escaped newline sequences. These were converted to normal line breaks so the task numbering and instructions render as intended. The teacher guide now provides task-specific expected responses and criteria for all four variants. All four learner files and the guide were re-fetched after edits and checked for tracking ID, traceability, pending source status, NOT_FOR_RELEASE and corrected line formatting. The indicator register was re-fetched and remains candidate-only with source verification NO.
+
+**Sixth-tranche result:** traceability and formatting corrections are present and spot-checked for the Class 6 candidate pack. Teacher review, quality review, official source verification, subject applicability and release approval remain pending. Day 25 remains NOT COMPLETE; Batch A remains NOT CERTIFIED; do not start Day 26.
