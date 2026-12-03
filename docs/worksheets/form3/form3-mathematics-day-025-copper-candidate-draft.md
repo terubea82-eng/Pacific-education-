@@ -33,3 +33,18 @@ ____________________________________________________________
 ____________________________________________________________
 
 ____________________________________________________________
+## Curriculum alignment and traceability — Day 25
+
+- **Level / subject:** Form 3 / Mathematics (candidate only; actual school subject offering pending)
+- **Strand/domain:** PENDING_OFFICIAL_SOURCE_VERIFICATION
+- **Official achievement outcome:** PENDING_OFFICIAL_SOURCE_VERIFICATION; no official wording is claimed.
+- **Official indicator code:** PENDING_OFFICIAL_SOURCE_VERIFICATION; no code is invented or claimed.
+- **Official syllabus/source title, edition/year, issuing authority:** PENDING verification against the current Ministry-prescribed Form 3 programme.
+- **Page / section / stable source URL or file:** PENDING verification; no exact source page or URL has been confirmed for this candidate.
+- **Source verification status:** PENDING_SOURCE_VERIFICATION (not SOURCE_VERIFIED).
+- **PacEdu suggested indicator — NOT OFFICIAL:** Solve one-step linear equations using inverse operations and verify a solution by substitution.
+- **Indicator register:** `docs/curriculum/indicators/form3/mathematics-indicator-register.md`
+- **Tracking ID:** PACEDU-F3-MATH-D025-01
+- **Aligned worksheet day:** Provisional Day 25 only; calendar mapping pending.
+- **Evidence of learning:** Correct inverse operation, a valid solution, and substitution into the original equation.
+- **Review status:** USER_REVIEWED not recorded; TEACHER_REVIEWED PENDING; quality check and release approval PENDING.
