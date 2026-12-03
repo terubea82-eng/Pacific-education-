@@ -7,44 +7,53 @@
 
 ## Scope and evidence rules
 
-- Levels in scope: ECE, Classes 1–8, Forms 3–7.
+- Levels in scope: ECE, Classes 1–8, Forms 3–7 (14 level labels).
 - School-age subject files must be separate Copper, Bronze, Silver and Gold learner documents, with separate teacher-only marking guides and indicator-register entries.
 - ECE must use developmentally appropriate play-based observation, not ranked ability bands.
-- Language worksheets are **DEFERRED_BY_USER** and excluded from production counts. This includes English, Vosa Vakaviti, Fiji Hindi, Rotuman, Urdu and other language worksheets.
+- Language worksheets are **DEFERRED_BY_USER** and excluded from production counts. This includes English, Vosa Vakaviti, Fiji Hindi, Rotuman, Urdu and other language worksheets. The Class 2 English files below are present in the branch but remain deferred and are not counted as production.
 - A file's presence does not establish source verification, curriculum applicability, quality approval or release eligibility.
 - No subject applicability is approved by this audit.
 
 ## Day 25 observed file inventory
 
-| Level | Observed Day 25 files | Audit treatment | Remaining evidence / status |
+| Level | Paths matching day-025 | Observed content | Audit treatment |
 |---|---:|---|---|
-| ECE | 2 | One play-based observation record and one educator guide are present. | Partial only: complete ECE programme/FALD coverage, current source mapping and specialist/teacher review remain outstanding. |
-| Class 1 | 5 | Four separate Mathematics candidate learner drafts (Copper, Bronze, Silver, Gold) and one separate teacher guide are present. The Class 1 Mathematics candidate indicator register also exists as a companion file outside the Day-25 filename filter. | Partial only: candidate indicator is PACEDU_SUGGESTED, not official; current subject prescription, actual school offering, teacher review, quality review and calendar remain pending. Internal variants must not be shown as learner ranks. |
-| Class 2 | 14 | 8 non-language learner drafts across Mathematics and Science, 4 English files deferred by user language hold, and 2 separate teacher-only guides added. Separate candidate indicator registers now exist for Mathematics and Science. | Partial only: all eight learner files remain candidate drafts with PACEDU_SUGGESTED indicators, SOURCE_VERIFIED: NO, subject applicability pending, and teacher/quality/release review pending. Embedded teacher-only sections were removed from learner copies. |
-| Class 3 | 44 | 32 separate learner pathway drafts across eight candidate non-language subjects and 8 separate teacher-only guides. Four generic “all-subjects pathway” files are excluded because they combine subjects and do not meet the separate-subject-file rule. | Partial only: candidate indicator registers exist but indicators are not official/source-verified; subject applicability and school offering pending. |
-| Class 4 | 0 | No Day 25 files found in this PR file listing. | Not evidenced; subject applicability and school offering pending. |
-| Class 5 | 0 | No Day 25 files found in this PR file listing. | Not evidenced; subject applicability and school offering pending. |
-| Class 6 | 0 | No Day 25 files found in this PR file listing. | Not evidenced; subject applicability and school offering pending. |
-| Class 7 | 0 | No Day 25 files found in this PR file listing. | Not evidenced; subject applicability and school offering pending. |
-| Class 8 | 0 | No Day 25 files found in this PR file listing. | Not evidenced; subject applicability and school offering pending. |
-| Form 3 | 0 | No Day 25 files found in this PR file listing. | Not evidenced; actual selected/approved subjects pending. |
-| Form 4 | 0 | No Day 25 files found in this PR file listing. | Not evidenced; actual selected/approved subjects pending. |
-| Form 5 | 0 | No Day 25 files found in this PR file listing. | Not evidenced; actual selected/approved subjects pending. |
-| Form 6 | 0 | No Day 25 files found in this PR file listing. | Not evidenced; actual selected/approved subjects pending. |
-| Form 7 | 0 | No Day 25 files found in this PR file listing. | Not evidenced; actual selected/approved subjects pending. |
+| ECE | 2 | One play-based observation record and one educator guide. | Partial; FALD/source mapping and specialist/teacher review remain outstanding. |
+| Class 1 | 5 | Four separate Mathematics learner drafts and one teacher guide. | Partial; candidate indicator only, current subject prescription and school offering pending. |
+| Class 2 | 14 | Eight non-language learner drafts (Mathematics and Science), four English learner files deferred by user instruction, and two teacher-only guides. | Count includes deferred English files; only eight non-language learner drafts are in current production scope. |
+| Class 3 | 44 | 32 subject-specific learner drafts across eight candidate non-language subjects, eight teacher-only guides, and four combined all-subject pathway files. | Combined files are excluded from compliant subject-specific production; 40 subject-specific paths remain. |
+| Class 4 | 6 | Four Mathematics candidate learner drafts, one teacher guide, one audit addendum. | Partial; only one candidate subject, official applicability pending. |
+| Class 5 | 5 | Four Mathematics candidate learner drafts and one teacher guide. | Partial; only one candidate subject, official applicability pending. |
+| Class 6 | 5 | Four Mathematics candidate learner drafts and one teacher guide. | Partial; only one candidate subject, official applicability pending. |
+| Class 7 | 5 | Four Mathematics candidate learner drafts and one teacher guide. | Partial; only one candidate subject, official applicability pending. |
+| Class 8 | 5 | Four Mathematics candidate learner drafts and one teacher guide. | Partial; only one candidate subject, official applicability pending. |
+| Form 3 | 5 | Four Mathematics candidate learner drafts and one teacher guide. | Partial; learner subject selection and official applicability pending. |
+| Form 4 | 5 | Four Mathematics candidate learner drafts and one teacher guide. | Partial; learner subject selection and official applicability pending. |
+| Form 5 | 5 | Four Mathematics candidate learner drafts and one teacher guide. | Partial; actual selected/approved subjects and official applicability pending. |
+| Form 6 | 5 | Four Mathematics candidate learner drafts and one teacher guide. | Partial; actual selected/approved subjects and official applicability pending. |
+| Form 7 | 5 | Four Mathematics candidate learner drafts and one teacher guide. | Partial; actual selected/approved subjects and official applicability pending. |
+| Audit matrix | 1 | This audit matrix. | Included in the filename-filter count, not a worksheet. |
 
 ## File-count reconciliation
 
-- PR changed-file list currently contains **66 paths matching `day-025`**, including this audit matrix itself. The 65 worksheet/support files break down as ECE 2 + Class 1 5 + Class 2 14 + Class 3 44; the 66th path is this audit matrix. The Class 1 Mathematics indicator register is a companion file whose path does not contain `day-025`.
-- ECE: 2 files.
-- Class 2: 14 files (8 non-language learner drafts, 4 English files deferred by user instruction, and 2 separate teacher-only guides). Mathematics and Science candidate indicator registers now exist as companion files; the eight learner files remain source/applicability and review pending.
-- Class 3: 44 files, of which 4 combined all-subject pathway files are excluded; 40 subject-specific files remain (32 learner pathway drafts + 8 teacher-only guides).
-- Total files present: 58. This is not a completion count.
-- No Day 25 files were found in the PR listing for Classes 4–8 or Forms 3–7.
-- Official subject applicability and actual school offerings are still pending for every level. The 2025 pre-primary policy, 2009 ECE guidelines, 2022 assessment policy and other framework documents establish structural context but do not supply a complete current subject-by-level list.
+- The current PR changed-file list contains **117 paths matching `day-025`**: 116 worksheet/support paths plus this audit matrix.
+- The 116 worksheet/support paths reconcile as ECE 2 + Class 1 5 + Class 2 14 + Class 3 44 + Class 4 6 + Classes 5–8 20 + Forms 3–7 25.
+- Class 2's four English learner files are present but deferred by the user's language hold; they are not completed production.
+- Class 3's four combined all-subject pathway files do not meet the separate-subject-file requirement and are excluded from compliant worksheet production.
+- Companion indicator registers may have filenames that do not contain `day-025`; they must be checked separately and are not included in the 117-path count.
+- This is a filename/path count, not a count of approved subjects, fully compliant worksheet packs, verified indicators or completed levels.
+
+## Curriculum, review and release status
+
+- The subject-applicability register still has all 14 level rows pending official source and school-offering audit.
+- Forms 3–7 require the actual approved subject offering and, especially for Forms 5–7, each learner's selected subjects.
+- Candidate Mathematics packs for Classes 4–8 and Forms 3–7 do not establish that Mathematics is the only or the complete applicable subject set.
+- All candidate files remain NOT_FOR_RELEASE pending current official syllabus/indicator mapping, teacher/specialist review, quality checks and release approval.
+- Keep internal differentiation pathways out of learner-facing rank/selection language, consistent with the Ministry assessment policy.
+- No language worksheet generation or counting is authorized while the user's language hold remains active.
 
 ## Release and progression decision
 
 **Day 25: NOT COMPLETE. Batch A Days 1–50: NOT CERTIFIED. Do not start Day 26.**
 
-All observed files remain drafts pending the applicable official syllabus/indicator mapping, teacher/specialist review, quality check and release approval. Do not merge this PR, deploy production, replace an APK or modify learner data. The language hold remains in force and is not to be silently cleared or counted as completed work.
+The path inventory has now been reconciled across all 14 level labels, but subject applicability, subject coverage, indicator traceability, teacher review and release checks are not complete. Do not merge this PR, deploy production, replace an APK or modify learner data.
