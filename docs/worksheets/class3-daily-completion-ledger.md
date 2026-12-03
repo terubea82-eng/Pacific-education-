@@ -1558,3 +1558,12 @@ The 2027 calendar working document calculates approximately 198 learner weekdays
 - Gold samples inspected: English (cause and effect in a school-safety passage), Mathematics (multiplication word problems; separate pathway files), Elementary Science (safe teacher-led observation of water changing state), Healthy Living (help-seeking when unwell), Social Studies (community preparation for heavy rain), Physical Education (adapted movement circuit), Arts and Crafts (foreground/background), Music (repeating pattern with changed ending), Digital Literacy (private versus general information), and Fiji Hindi (heavy-rain safety in Devanagari).
 - Fiji Hindi remains pending fluent language review. Vosa Vakaviti remains held and is not included in the 40-file count.
 - This is a filename inventory plus Gold-sample spot check, not a full 40-file content audit. Official curriculum verification, independent teacher moderation, school applicability and calendar confirmation remain outstanding. All files remain `NOT_FOR_RELEASE`.
+
+
+## Class 3 Day 15 — subject-register traceability update — 2026-12-03
+
+- The PR changed-file inventory contains **40 standalone Day 15 pathway files** across 10 candidate subject areas (Copper, Bronze, Silver and Gold for each), plus four combined all-subject pathway packs. Only the 40 standalone files count toward the subject/day/pathway target.
+- Added a separate Day 15 candidate indicator record to each of the 10 Class 3 subject registers. All are internal PacEdu suggestions, not official Ministry indicators; `SOURCE_VERIFIED: NO`.
+- Gold samples inspected: English (reasoned suggestion for improving a shared reading area), Mathematics (equal sharing; four separate pathway files), Elementary Science (materials dissolving in water), Healthy Living (sun-safety habits), Social Studies (community workers/services), Physical Education (safe balance), Arts and Crafts (collage of a public place), Music (loud/soft dynamics), Digital Literacy (password privacy), and Fiji Hindi (healthy eating habits in Devanagari).
+- Fiji Hindi remains pending fluent language review. Vosa Vakaviti remains held and is not included in the 40-file count.
+- This is a filename inventory and Gold-sample spot check, not a full 40-file content audit. Official curriculum source verification, teacher moderation, school applicability and date confirmation remain outstanding. All files remain `NOT_FOR_RELEASE`.
