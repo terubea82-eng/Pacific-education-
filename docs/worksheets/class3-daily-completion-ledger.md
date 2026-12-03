@@ -1540,3 +1540,12 @@ The 2027 calendar working document calculates approximately 198 learner weekdays
 - Fiji Hindi remains Devanagari and requires fluent Fiji Hindi review. No Vosa Vakaviti Day 12 drafts are counted; those remain held pending fluent Vosa Vakaviti review.
 - Day 12 date of 10 February 2027 remains provisional only. The 2027 calendar document is a working date control; Circular No. 105/2026 and the school's own calendar still need direct verification.
 - All Day 12 materials remain `PENDING_SOURCE_VERIFICATION`, `PENDING_TEACHER_REVIEW`, `USER_REVIEWED: NO`, and `NOT_FOR_RELEASE`. No learner release, merge, production deployment, APK replacement or Firebase learner-data change was performed.
+
+
+## Class 3 Day 13 — subject-register traceability update — 2026-12-03
+
+- The PR changed-file inventory contains **40 standalone Day 13 pathway files** across the same 10 candidate subject areas, with Copper, Bronze, Silver and Gold versions for each. This confirms filename presence only; the full 40-file content audit is still outstanding.
+- Added a separate Day 13 candidate indicator record to each of the 10 Class 3 subject registers. All 10 use internal PacEdu IDs and **PACEDU_SUGGESTED — NOT OFFICIAL** wording. No Ministry code, strand or official outcome has been invented.
+- Gold samples were inspected for English (compare informational approaches to reducing waste), Elementary Science (magnetic attraction), Healthy Living (safe food storage), Social Studies (map keys/routes), Physical Education (safe object control), Arts and Crafts (repeating visual patterns), Music (tempo contrasts), Digital Literacy (checking a fictional online claim), and Fiji Hindi (water conservation in Devanagari).
+- Mathematics Day 13 uses four separate multiplication-strategy files. Fiji Hindi requires fluent language review. Vosa Vakaviti remains held and is not counted in the 40-file total.
+- Source verification, independent teacher review, school subject-applicability confirmation and date confirmation remain pending. All files remain drafts and `NOT_FOR_RELEASE`.
