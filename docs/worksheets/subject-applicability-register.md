@@ -73,3 +73,44 @@ This is an inventory of project material and candidates for verification only. I
 For every confirmed applicable subject-level pairing, plan 115 days × 4 pathways = 460 worksheet-day versions. Day 1 is the subject-specific baseline; Days 2–115 are the teaching sequence. The whole-programme total is the sum of confirmed applicable subject-level pairings × 460. Do not publish a total until the applicability register is verified.
 
 Agriculture must not be added to Class 1. Its correct starting level is still to be verified against an authorized source.
+
+
+## Additional official Ministry evidence review — 2026-12-04
+
+This section adds evidence found in Ministry-hosted documents. It deliberately distinguishes historical resource lists and annual-report evidence from current adopted syllabuses. **It does not approve any subject-level applicability row.**
+
+### Primary-level resource evidence (historical 2016 list)
+
+The Ministry's *Policy on Free Educational Resources* reproduces a 2016 textbook list. Its Year 1 appendix includes English, Mathematics, Healthy Living, Elementary Science, Social Studies, Vosa Vakaviti, Hindi, Urdu and Rotuman resources (Appendix A, p. 7). The Year 8 list includes English, Mathematics, Healthy Living, Basic Science, Social Science, Vosa Vakaviti, Hindi, Rotuman, Urdu, Performing Arts/Music and Visual Arts (Appendix A, p. 13). These entries establish that the Ministry listed resources under those headings in 2016; they do **not** prove that every subject is currently compulsory, offered at every school, or taught in the same form at every year level. The resource list is not a substitute for current syllabuses or a school's approved timetable.
+
+Official source: [Ministry Policy on Free Educational Resources, Appendix A, pp. 7 and 13](https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf).
+
+### Secondary-level resource evidence (historical 2016 list)
+
+The same Ministry publication's Appendix B is headed *Secondary School Prescribed Textbook List 2016*. Its Year 9 page includes resource headings such as English, Mathematics, Basic Science, Social Science and Commercial Studies, alongside language resources. Other pages list subject resources such as Geography, History, Vosa Vakaviti, Hindi, Urdu and Family Life Education. These are historical textbook-list entries, not a complete current subject prescription and not proof that each is selected or compulsory for every student.
+
+Official source: [Ministry Policy on Free Educational Resources, Appendix B, pp. 14 onward](https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf).
+
+### Agricultural Education and other technical/vocational subject leads
+
+The Ministry's 2018–2019 Annual Report records curriculum review work for Year 9 Home Economics, Basic Technology, Basic Graphics Technology and Agricultural Science, and Year 11 resource development for some of these subject areas. This is useful evidence that these subject/resource streams existed in Ministry curriculum-development work at those levels and years. It is not proof of the current start year, present syllabus, or universal school offering. In particular, it does not support adding Agriculture to Class 1; the current applicability and correct year-level label still require the current authorized syllabus/prescription.
+
+Official source: [Ministry Annual Report 2018–2019, curriculum review table](https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2018%E2%80%932019.pdf).
+
+The Ministry's 2019–2020 Annual Report also records review of Year 9 and Year 11 TEST subject syllabi and development of Year 9 textbooks, with the Year 9 curriculum and textbooks described as implemented in secondary schools in 2019. This confirms historical implementation activity, but a current syllabus/version and current school offering must still be obtained before worksheet alignment.
+
+Official source: [Ministry Annual Report 2019–2020, curriculum review/textbooks section](https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2019%E2%80%932020.pdf).
+
+### Assessment-policy implications for worksheet design
+
+The Ministry's *Policy in National Curriculum Assessment and Reporting* states that reports from Preschool to Class 2 should cover progress in all FALD, while Class 3 onwards reporting relates to KLA subject outcomes from appropriate syllabuses. It also says assessment from Preschool to Class 2 should be used to support learning and development and not to select or rank children (clauses 6.6.2.3–6.6.2.4 and 6.8.1–6.8.2). This supports keeping formal Copper/Bronze/Silver/Gold ranked pathways out of ECE and avoiding learner ranking in Classes 1–2. PacEdu differentiation may be used privately for instructional adaptation only if it does not become a ranking or selection mechanism and is consistent with Ministry policy.
+
+Official source: [Ministry Policy in National Curriculum Assessment and Reporting, pp. 7–8](https://www.education.gov.fj/wp-content/uploads/2022/11/POLICY-IN-NATIONAL-CURRICULUM-ASSESSMENT-AND-REPORTING.pdf).
+
+### Audit outcome and next evidence required
+
+- The evidence reviewed is either framework/policy material, a 2016 textbook/resource list, or 2018–2020 annual-report evidence. It does not provide a current, complete, authoritative subject-by-level prescription for ECE, Classes 1–8 and Forms 3–7.
+- **No level-by-level row is promoted to SOURCE_VERIFIED or SCHOOL_OFFERING_CONFIRMED.**
+- The actual school/programme and its approved subject offering remain unknown. Forms 5–7 in particular must be based on the learner's selected/approved subjects, not a universal assumed list.
+- Obtain current Ministry-authorized syllabuses/prescriptions with version, level, subject, strands and outcome/indicator pages, then reconcile them against the approved school timetable/subject offering.
+- Until that evidence is obtained, production may prepare clearly labelled provisional drafts only; do not certify completeness, calculate programme totals or release worksheets from historical resource lists alone.
