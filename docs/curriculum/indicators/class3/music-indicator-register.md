@@ -45,3 +45,21 @@ All four pathways address the same candidate indicator with differentiated scaff
 - Record teacher/user review separately from official source verification.
 - Keep this register separate from all other class and subject registers.
 - Worksheets remain NOT_FOR_RELEASE until curriculum, teacher, language (where applicable), safety, answer-key and date checks are complete.
+
+
+## Day 12 candidate indicator
+
+| Field | Record |
+|---|---|
+| PacEdu tracking ID | PACEDU-C3-MUS-SUG-002 |
+| Official indicator code | PENDING_OFFICIAL_SOURCE_CHECK |
+| Strand / domain | PENDING official syllabus check |
+| PacEdu suggested indicator | Recognise, maintain or represent a steady beat using body percussion, safe objects or symbols. |
+| Status | PACEDU_SUGGESTED — NOT OFFICIAL |
+| Day 12 worksheet alignment | steady beat; see the Day 12 pathway drafts and their teacher-only evidence guidance. |
+| Evidence of learning | Learner task response, performance or explanation, with accessible response options |
+| Official source title / edition / page / URL | PENDING — current authorized Fiji source required |
+| Reviewer / date | PENDING |
+| Source verification | SOURCE_VERIFIED: NO |
+
+**Language/safety note:** Retain subject-specific safety and accessibility controls in each pathway draft.
