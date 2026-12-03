@@ -81,3 +81,21 @@ All four pathways address the same candidate indicator with differentiated scaff
 | Source verification | SOURCE_VERIFIED: NO |
 
 **Review note:** Fiji Hindi is written in Devanagari; fluent Fiji Hindi review remains mandatory.
+
+
+## Day 14 candidate indicator
+
+| Field | Record |
+|---|---|
+| PacEdu tracking ID | PACEDU-C3-FH-SUG-004 |
+| Official indicator code | PENDING_OFFICIAL_SOURCE_CHECK |
+| Strand / domain | PENDING official syllabus check |
+| PacEdu suggested indicator | बारिश और बाढ़ के समय सुरक्षित रहने के बारे में सरल जानकारी पढ़ना, समझना और बताना। |
+| Status | PACEDU_SUGGESTED — NOT OFFICIAL |
+| Day 14 worksheet alignment | बारिश में सुरक्षित रहना; four pathway draft files are present in the staging inventory. |
+| Evidence of learning | Pathway-specific learner responses, performance or explanation with accessible response options |
+| Official source title / edition / page / URL | PENDING — current authorized Fiji source required |
+| Reviewer / date | PENDING |
+| Source verification | SOURCE_VERIFIED: NO |
+
+**Review note:** Fiji Hindi is in Devanagari and requires fluent Fiji Hindi review.
