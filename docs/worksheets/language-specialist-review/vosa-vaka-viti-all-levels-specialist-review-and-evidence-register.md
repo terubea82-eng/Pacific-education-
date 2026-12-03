@@ -34,6 +34,10 @@ Source: https://learninghub.telecom.com.fj/category/8 and https://learninghub.te
 The Ministry's *Policy on Free Educational Resources*, Appendix A, Year One list names *Na Salavata Dua* and *Viti Dua* under VVAKAVITI. The Year Three list names *Na Salavata Tolu* and *Na Viti Tolu*. These entries are evidence that named materials appeared in the Ministry's 2016 resource inventory; they do not supply learning indicators or establish current prescription.
 Source: Fiji Ministry of Education, *Policy on Free Educational Resources*, Appendix A, Year One and Year Three entries: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf (PDF pages 7 and 9).
 
+### Additional Ministry primary resource entries (2016)
+Appendix A also lists *Na Salavata Lima* and *Na Viti Lima* for Year Five, and *Na Salavata Ono* and *Na Viti Ono* for Year Six. The historical Year Nine secondary list includes *Kalokalo Serau*, *Moli Koula* reader/teacher guide/student activity book, *Na i Vosavosa vakaviti*, *Na Vula vakaviti* and *Nai Tovo vakavanua*. These titles are source-retrieval leads only; obtain and inspect the actual books and current syllabus before extracting outcomes.
+Source: Fiji Ministry, *Policy on Free Educational Resources*, Appendix A, Year Five and Six entries (PDF page 11) and Appendix B, Year Nine entry (PDF page 14): https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf.
+
 ### Evidence interpretation
 
 The sources above are evidence leads of differing dates and scope. Historical textbook/resource lists establish that resources were documented; they do not prove current prescription, present availability, current school offering, complete year-by-year coverage, or the exact official learning outcomes. Secondary learning hubs and uploaded copies are discovery aids only unless the source's Ministry provenance, edition and integrity are independently authenticated.
