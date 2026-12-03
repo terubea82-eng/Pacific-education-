@@ -155,3 +155,20 @@ All eight separate guides are present, one per candidate subject, but all remain
 7. Reconcile all edits against the indicator registers, then repeat file-by-file audit and quality review.
 
 **Day 25 remains NOT COMPLETE. Batch A Days 1–50 remains NOT CERTIFIED. Do not start Day 26, merge PR #406, deploy production, replace an APK or modify learner data.**
+
+
+## Fourth reconciliation tranche — ECE and Class 4 — 2026-12-04
+
+### ECE Day 25
+
+Re-fetched and revised the play-based observation record and separate educator guide. Both now carry internal tracking ID `PACEDU-ECE-OBS-D025-01`, identify the Ministry's 2009 *Na Noda Mataniciva* source and its six FALD headings, distinguish framework headings from official achievement indicators, and explicitly leave current adoption and exact outcome/page mapping pending specialist verification. The record now provides optional evidence capture under each FALD without requiring evidence in every area. The educator guide adds observation-versus-inference calibration and a non-ranking quality check. The activity remains voluntary, accessible, child-led play; no Copper/Bronze/Silver/Gold pathways are used. Both files were re-fetched after edits and checked for the tracking ID, six FALD headings, pending source status and NOT_FOR_RELEASE. Specialist, teacher, local safety and release reviews remain outstanding.
+
+### Class 4 Mathematics Day 25
+
+Re-fetched four separate learner drafts, the teacher-only guide, the candidate indicator register and the Class 4 audit addendum. Added complete traceability blocks to all four learner drafts and the guide, preserving the existing internal tracking IDs and linking each file to the Class 4 Mathematics candidate register row. Official strand, outcome/code, controlled syllabus edition, page and URL remain explicitly pending; subject applicability and school offering remain unverified. The Silver learner prompt and teacher answer key were reconciled: the task now asks for the expanded form of 4,809, with expected response 4,000 + 800 + 9 and zero holding the tens place. All four learner drafts and the teacher guide were re-fetched after edits and checked for tracking ID, alignment block, source-pending status and NOT_FOR_RELEASE. The indicator register remains candidate-only; teacher, quality and release reviews are pending.
+
+### Count reconciliation after these edits
+
+The complete PR changed-file listing contains 2,207 changed paths; exactly **117 paths match the `day-025` filename filter**. The per-level matching counts remain ECE 2, Class 1 5, Class 2 14, Class 3 44, Class 4 6, Classes 5–8 five each, and Forms 3–7 five each, plus the single audit matrix path. Class 4's six paths include four learner drafts, one teacher guide and one addendum. The companion Class 4 indicator register does not contain `day-025` in its filename and is not included in that count. This is a path count only, not a count of approved subjects or completed packs.
+
+**Fourth-tranche result:** ECE and Class 4 traceability/record-quality corrections are now present and spot-checked. They do not close source verification, current subject applicability, school offering, complete all-file review, teacher/specialist approval or release gates. Day 25 remains NOT COMPLETE; Batch A remains NOT CERTIFIED; do not start Day 26.
