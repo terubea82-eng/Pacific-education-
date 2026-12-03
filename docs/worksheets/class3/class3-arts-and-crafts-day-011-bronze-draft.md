@@ -1,6 +1,32 @@
 # Class 3 Arts and Crafts — Day 11 — Bronze
 
-**Learner name:** __________ **Class:** 3 **Subject:** Arts and Crafts **Term:** ___ **Week:** ___ **Date:** ___ **Ability pathway:** Bronze
+**Learner name:** __________ **Class:** 3 **Subject:** Arts and Crafts **Term:** 1 (provisional) **Week:** 3 (provisional) **Date:** 09 February 2027 (provisional; school calendar confirmation pending) **Ability pathway:** Bronze
+
+## Curriculum alignment — audit record
+
+- **Class/Level:** Class 3
+- **Subject:** Arts and Crafts
+- **Strand / domain:** PENDING official syllabus verification
+- **Official learning outcome / achievement indicator:** PENDING official source verification
+- **Official code:** PENDING — do not infer or invent
+- **Official source title / edition / page:** PENDING
+- **Source URL / file:** PENDING current authorized Class 3 syllabus
+- **Source status:** SOURCE_VERIFIED: NO; PENDING_SOURCE_VERIFICATION
+- **PacEdu suggested indicator:** Communicate a simple message through visual design by selecting suitable symbols, shapes, words, contrast and layout for an intended audience. (**PACEDU_SUGGESTED — NOT OFFICIAL**)
+- **PacEdu tracking ID:** PACEDU-C3-ART-SUG-001 (internal tracking ID, not a Ministry code)
+- **Separate subject register:** docs/curriculum/indicators/class3/arts-and-crafts-indicator-register.md
+- **Aligned worksheet day:** 11
+- **Ability pathway:** Bronze
+- **Evidence of learning:** Learner response and teacher-only marking/observation guide.
+
+## 2027 school-date mapping
+
+- **Academic year:** 2027
+- **Term / week:** Term 1 / Week 3 (provisional)
+- **PacEdu teaching day:** 011
+- **Worksheet date:** 09 February 2027 (PROVISIONAL — assumes learner Day 1 is 26 January and no school-specific closure; verify Circular No. 105/2026 and the school's calendar)
+- **Calendar status:** PENDING_SCHOOL_CONFIRMATION
+- **Calendar register:** docs/worksheets/2027-fiji-school-calendar-and-date-mapping.md
 
 ## Learning focus
 Communicate a clear message using shape, contrast and layout.
