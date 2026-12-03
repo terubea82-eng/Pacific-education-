@@ -207,6 +207,6 @@ All four pathways address the same candidate indicator with differentiated scaff
 | Strand / domain | PENDING official syllabus check |
 | PacEdu suggested indicator | Make a prediction, observe a simple material property, record evidence and use observations to make a reasoned choice. |
 | Status | PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED: NO |
-| Day 20 worksheet alignment | Separate Copper, Bronze, Silver and Gold drafts created; see `docs/worksheets/class3/class3-elementary-science-day-020-{copper,bronze,silver,gold}-draft.md`. |
+| Day 20 worksheet alignment | Separate Copper, Bronze, Silver and Gold drafts created; see `docs/worksheets/class3/class3-science-day-020-{copper,bronze,silver,gold}-draft.md`. |
 | Official source title / edition / page / URL | PENDING — current authorized Fiji source required |
 | Reviewer / date | PENDING; USER_REVIEWED: NO; PENDING_TEACHER_REVIEW |
