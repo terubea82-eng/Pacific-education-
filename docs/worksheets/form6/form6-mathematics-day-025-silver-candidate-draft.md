@@ -33,3 +33,17 @@ ____________________________________________________________
 ____________________________________________________________
 
 ____________________________________________________________
+
+
+## Curriculum traceability — candidate only
+- Level / subject: Form 6 Mathematics (candidate only; actual learner selection and school offering NOT CONFIRMED)
+- Strand / domain: Number and Algebra — arithmetic/geometric sequences and series (PacEdu provisional categorisation; official strand mapping pending)
+- Official achievement outcome: PENDING — exact current Ministry wording not verified
+- Official indicator code: NOT_FOUND IN SOURCES CHECKED — not a claim that no code exists
+- Official source title / edition / year / authority / page / section / stable URL: PENDING verification against the current prescribed Form 6 Mathematics syllabus
+- Source verification status: PENDING; SOURCE_VERIFIED = NO
+- PacEdu suggested indicator (NON-OFFICIAL): Identify arithmetic and geometric sequences, determine nth-term rules, calculate finite sums and interpret sequence models with stated assumptions
+- Tracking ID: PACEDU-F6-MATH-D025-03
+- Aligned day: Provisional Day 25; calendar mapping not approved
+- Evidence: sequence classification, correct indexing, term and sum calculations, formula selection and interpretation
+- Review status: PENDING teacher/specialist review; NOT_FOR_RELEASE
