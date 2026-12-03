@@ -17,3 +17,17 @@ Check variable definition, equation formation, distribution, inverse operations,
 
 ## Source and release controls
 No current official Fiji Form 3 Mathematics syllabus, edition/page, prescribed outcome or achievement indicator has been verified for this candidate. This is not an official marking scheme. Confirm Mathematics is an approved Form 3 subject for the target school/programme. Teacher/specialist review, source verification, subject-box validation, quality check and release approval remain pending.
+## Curriculum traceability and administration controls
+
+- **Level / subject:** Form 3 / Mathematics (candidate only; confirm actual school offering)
+- **Strand/domain and official outcome:** PENDING_OFFICIAL_SOURCE_VERIFICATION.
+- **Official indicator code:** PENDING_OFFICIAL_SOURCE_VERIFICATION; no official code or outcome wording is claimed.
+- **Official syllabus title, edition/year, authority, page/section and stable URL/file:** PENDING verification against the current Ministry-prescribed programme.
+- **Source status:** PENDING_SOURCE_VERIFICATION; this guide is not SOURCE_VERIFIED.
+- **PacEdu suggested focus — NOT OFFICIAL:** Form, solve and verify linear equations, progressing from inverse operations to brackets, variables on both sides, contextual modelling and error analysis.
+- **Register:** `docs/curriculum/indicators/form3/mathematics-indicator-register.md`
+- **Tracking IDs:** PACEDU-F3-MATH-D025-01, -02, -03 and -04.
+- **Aligned day:** Provisional Day 25; calendar mapping pending.
+- **Evidence:** Learner working, valid equivalent transformations, substitution checks, equation modelling and interpretation.
+- **Review:** USER_REVIEWED not recorded; teacher/specialist review, quality check and release approval PENDING.
+- **Administration:** Keep this guide teacher-only. The four task variants are private instructional differentiation, not public grades, ranks or fixed learner labels. Confirm the subject is actually offered before assigning this candidate pack.
