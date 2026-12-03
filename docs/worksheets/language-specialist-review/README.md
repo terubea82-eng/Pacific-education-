@@ -1,8 +1,8 @@
-# PacEdu Class 3 — Language Specialist Review Register
+# PacEdu Language Specialist Review and Evidence Register
 
 **Programme:** 2027 pilot worksheet drafts  
 **Status:** STAGING ONLY — NOT_FOR_RELEASE  
-**Purpose:** Index and control the independent specialist review of Fiji Hindi, Vosa Vakaviti and Rotuman materials.
+**Purpose:** Index and control independent specialist review and source verification for Fiji Hindi, Vosa Vaka Viti and Rotuman across all PacEdu levels.
 
 ## Specialist review packs
 
@@ -11,6 +11,19 @@
 | Fiji Hindi (Devanagari) | [Fiji Hindi and Vosa Vakaviti specialist review pack](class3-fiji-hindi-vosa-vakaviti-specialist-review-pack.md) | PENDING_FLUENT_FIJI_HINDI_REVIEW |
 | Vosa Vakaviti | [Fiji Hindi and Vosa Vakaviti specialist review pack](class3-fiji-hindi-vosa-vakaviti-specialist-review-pack.md) | PENDING_FLUENT_VOSA_VAKAVITI_REVIEW |
 | Rotuman | [Rotuman specialist review pack](class3-rotuman-language-specialist-review-pack.md) | PENDING_ROTUMAN_SPECIALIST_REVIEW |
+
+
+
+## All-level evidence and specialist registers
+
+| Language | All-level register | Current evidence position |
+|---|---|---|
+| Vosa Vaka Viti / Vosa Vakaviti | [All-level evidence and specialist register](vosa-vaka-viti-all-levels-specialist-review-and-evidence-register.md) | Historical Ministry resource evidence for selected primary years, Year 9 resources and Year 13 learning resources located; current level-specific syllabus indicators still require verification |
+| Fiji Hindi | [All-level evidence and specialist register](fiji-hindi-all-levels-specialist-review-and-evidence-register.md) | Ministry conversational materials for Years 1–3 and 6–8 located; Hindi-labelled resources must be checked to distinguish Fiji Hindi from Standard Hindi |
+| Urdu | [All-level evidence and specialist register](urdu-all-levels-specialist-review-and-evidence-register.md) | Ministry resource evidence for Years 1–3 and Year 8, plus historic Year 13 syllabus-development record located; current editions and level-specific indicators require verification |
+| Rotuman | [All-level evidence and specialist register](rotuman-all-levels-specialist-review-and-evidence-register.md) | Historical Ministry resource evidence for selected primary years and Year 13 syllabus-development record located; current level-specific indicators still require verification |
+
+These all-level registers cover ECE, Classes 1–8 and Forms 3–7 as a review scope, **not** as a claim that every language is offered or prescribed at every level. Each language requires its own fluent specialist, exact language/variety/script checks and source verification. No all-level register by itself constitutes worksheet completion or release approval.
 
 ## Control rules
 
