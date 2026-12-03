@@ -1,4 +1,4 @@
-# Class 2 — Day 25 Mathematics (Copper)
+# Class 2 — Day 25 Mathematics 
 
 Learner: __________________ Class: 2 Term/Week/Date: __________________ Tracking ID: PACEDU-C2-MATH-D025-01
 
@@ -16,7 +16,17 @@ A class has 12 pencils. The teacher gives 5 more pencils. Addition joins amounts
 
 ## Tasks
 
-1. How many pencils are there now? 2. Write 12 + 5 = ___. 3. Draw or use counters to show the total.
+1. A class has 12 pencils. The teacher gives 5 more. Use counters, a drawing or counting on to find the total.
+2. Write the number sentence: 12 + 5 = ____.
+3. Show the total in a different way.
+4. Check by taking away the 5 new pencils from your total. What number is left?
+
+**Working / response spaces**
+
+1. ____________________
+2. ____________________
+3. ____________________
+4. ____________________
 
 ## Answer / working space
 
@@ -31,6 +41,23 @@ ________________________________________________________
 ## Accessibility and safety
 
 Offer large print, high contrast, tactile counters, extra processing time, oral response, pointing, AAC or scribing as appropriate. Use counters large enough to avoid choking hazards and supervise their use. Accept drawings or physical models as mathematical evidence.
+
+
+## Curriculum alignment
+- Class/Level: Class 2
+- Subject: Mathematics (candidate; applicability and school offering pending)
+- Strand/Domain: PENDING current authorized Fiji syllabus
+- Official outcome/achievement indicator: PENDING official source verification
+- Official code: PENDING_OFFICIAL_SOURCE_CHECK
+- Source title and edition: PENDING current authorized Fiji source
+- Page/section and stable source URL/file: PENDING
+- Source status: PENDING_SOURCE_VERIFICATION
+- PacEdu suggested indicator (nonofficial): Use addition and subtraction to represent and solve everyday joining and separating situations, and check a result using a suitable representation or inverse operation.
+- PacEdu tracking ID: PACEDU-C2-MATH-D025-01
+- Indicator-register reference: `docs/curriculum/indicators/class2/mathematics-indicator-register.md` — Day 25 candidate entry
+- Aligned worksheet days: Day 25
+- Internal differentiation: supported concrete representation; flexible support, not rank or grade
+- Evidence of learning: operation choice, accurate result, representation and check
 
 ## Curriculum / references
 
