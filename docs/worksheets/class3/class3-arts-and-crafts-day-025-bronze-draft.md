@@ -13,6 +13,16 @@
 - Applicability: PENDING current Ministry prescription and actual school-offering verification
 - Suggested time: PACEDU_SUGGESTED_TIME — 20 minutes total; adjust for access needs
 - Materials: paper, pencil and safe locally available materials only
+- Strand / domain: PENDING official syllabus check; no strand is claimed
+- Official learning outcome / achievement indicator: PENDING current authorized Fiji source; none claimed
+- Official indicator code: PENDING_OFFICIAL_SOURCE_CHECK (no official code claimed)
+- Source title / edition / page / section / URL: PENDING current authorized Ministry source
+- Source status: PENDING_SOURCE_VERIFICATION; SOURCE_VERIFIED: NO
+- PacEdu suggested indicator: Identify warm/cool colour groupings and select, compare or justify palettes for a visual purpose (PACEDU_SUGGESTED — NOT OFFICIAL)
+- PacEdu tracking ID: PACEDU-C3-ART-D025-02 (internal ID, not a Ministry code)
+- Indicator register: docs/curriculum/indicators/class3/arts-and-crafts-indicator-register.md — Day 25 candidate entry
+- Aligned worksheet day(s): Day 25 only
+- Evidence of learning: colour grouping and palette selection; compare/justify visual effect; design planning and revision as specified in this variant
 
 ## Learning intention
 I am learning to identify warm and cool colour groups and use colour choices intentionally in a simple composition.
@@ -21,46 +31,23 @@ I am learning to identify warm and cool colour groups and use colour choices int
 Listen to the teacher or reader, or read each task. You may answer by speaking, pointing, drawing, choosing symbols/AAC, eye gaze or dictating to a scribe. Use the response spaces and take a rest break if needed.
 
 ## Tasks
-### 1. Name two colours often described as warm.
 
-Write a word, phrase or labelled drawing.
+### 1. Sort these colours into two groups.
+Red, yellow, blue, green, orange, violet. Write or place each under Warm or Cool using the usual classroom colour-wheel grouping.
 
-Response:
+Warm: ____________________  Cool: ____________________
 
-____________________________________________________________
+### 2. A poster shows a sunny beach. Select a suitable group of three colours and explain one choice.
 
-____________________________________________________________
+Response: ______________________________________________
 
-### 2. Name two colours often described as cool.
+### 3. A poster shows a shaded forest stream. Select a suitable group of three colours and explain one choice.
 
-Write a word, phrase or labelled drawing.
+Response: ______________________________________________
 
-Response:
+### 4. Compare the two palettes. How does changing the colour group change the feeling or message?
 
-____________________________________________________________
-
-____________________________________________________________
-
-### 3. Create or describe a picture of a place using a chosen warm or cool colour group.
-
-Write a word, phrase or labelled drawing.
-
-Response:
-
-____________________________________________________________
-
-____________________________________________________________
-
-### 4. Explain how your colour choices help communicate the feeling or idea of the picture.
-
-Write a word, phrase or labelled drawing.
-
-Response:
-
-____________________________________________________________
-
-____________________________________________________________
-
+Response: ______________________________________________
 ## Check your learning
 One thing I can explain or show: __________________________________________
 
