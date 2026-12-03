@@ -171,3 +171,28 @@ All four pathways address the same candidate indicator with differentiated scaff
 | Reviewer/date | PENDING |
 
 All four linked drafts remain pending official source verification, teacher moderation, school applicability confirmation and release approval. 
+
+
+## Day 19 candidate indicator
+
+| Field | Record |
+|---|---|
+| PacEdu tracking ID | PACEDU-C3-DL-SUG-009 |
+| Official indicator code | PENDING_OFFICIAL_SOURCE_CHECK |
+| Strand / domain | PENDING official syllabus check |
+| PacEdu suggested indicator | Represent a simple task as an ordered set of instructions, identify a sequence error, and revise the steps using an unplugged flowchart or symbols. |
+| Status | PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED: NO |
+| Day 19 worksheet alignment | Create and check a step-by-step algorithm without using a device. |
+| Evidence of learning | Responses, observations/representations and formative check in each pathway file |
+| Official source title / edition / page / URL | PENDING — verify against current authorized Fiji source |
+| Applicability | PENDING official subject prescription and school-offering confirmation |
+| Reviewer / date | PENDING |
+
+## Linked Day 19 pathway worksheets
+
+- `docs/worksheets/class3/class3-digital-literacy-day-019-copper-draft.md`
+- `docs/worksheets/class3/class3-digital-literacy-day-019-bronze-draft.md`
+- `docs/worksheets/class3/class3-digital-literacy-day-019-silver-draft.md`
+- `docs/worksheets/class3/class3-digital-literacy-day-019-gold-draft.md`
+
+All four pathways address the same candidate indicator with differentiated scaffolding, task complexity and independence. These are draft files only; official source verification and teacher review remain pending. 
