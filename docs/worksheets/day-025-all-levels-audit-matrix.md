@@ -112,3 +112,46 @@ Re-fetched and inspected ten additional learner files: the remaining three Class
 - None of these guides closes the curriculum source, school subject applicability, teacher review, quality or release gates.
 
 **Second-tranche result: FAIL / TRACEABILITY AND EDITING CORRECTIONS REQUIRED.** The Class 2 Mathematics and Science tracking IDs and separate answer guides are present, but the complete official alignment block is absent. Class 1 Mathematics also lacks unique tracking IDs. Class 2 learner instructions need subject-specific editing. All inspected material remains NOT_FOR_RELEASE; Day 25 and Batch A remain incomplete.
+
+
+## Third actual learner-file and teacher-guide audit tranche — 2026-12-04
+
+Re-fetched and inspected all 32 Class 3 Day 25 subject-specific learner drafts (four variants each for Arts and Crafts, Digital Literacy, Elementary Science, Healthy Living, Mathematics, Music, Physical Education and Social Studies) and all eight separate teacher-only marking guides from the current PR head. The four combined all-subject pathway files were not treated as compliant subject-specific learner worksheets.
+
+### Cross-cutting findings
+
+- All 32 learner files explicitly state `SOURCE_VERIFIED: NO`, `NOT_FOR_RELEASE`, and pending teacher review. They identify a PacEdu suggested indicator as non-official and state that current Ministry prescription and actual school offering are pending.
+- None of the 32 learner files displays the complete required curriculum alignment block: strand/domain; official outcome and exact code status; source title/edition/page/section/URL; source verification status; register reference/tracking ID; and aligned worksheet days.
+- No unique PacEdu tracking ID or exact indicator-register row reference is displayed in these 32 files. The task files therefore cannot yet be reliably traced back to a specific register row.
+- The four versions within each subject generally retain the same four questions and alter only the response instruction (for example, point/draw, write, explain/give an example, or justify/check an alternative). This is a response-mode and prompt adjustment, not sufficiently distinct subject-specific task progression on its own. The Gold prompt is sometimes generic and does not create a genuinely more demanding task.
+- All eight teacher guides use broad pathway descriptors (participation/basic evidence; simple reason/example; accurate explanation; justified reasoning), but do not provide sufficiently specific task-by-task expected responses, success criteria or worked exemplars for each subject. All eight also state official source verification and teacher review are pending.
+- Each guide says it applies to the four variants, but no verified subject-level register reference or aligned worksheet-day link is provided. No guide authorises release.
+
+### Subject-specific findings
+
+- **Arts and Crafts:** Tasks address warm/cool colour groups and composition. The four versions repeat the same tasks, with only response-prompt wording changed. The guide provides broad assessment principles but no task-specific exemplars or criteria for judging colour grouping/composition. Official source, strand and applicability remain unverified.
+- **Digital Literacy:** The unplugged input-process-output focus is coherent and the no-device/no-personal-data safeguard is appropriate. However, the pencil-sharpener task assumes a familiar mechanism and the final sorting task is not sufficiently specified (what items/rule are being used). The four versions repeat the same task set. The guide does not provide specific expected input/process/output responses or a worked sorting example. Source and applicability remain unverified.
+- **Elementary Science:** Habitat tasks are broadly coherent and include safe-distance observation; no contact with unknown plants, animals or insects is required. The four variants repeat the same tasks with response-prompt changes. The guide's expected evidence is broad and lacks examples tied to the exact prompts. All files say source verification NO, notwithstanding an earlier conversational “Verified” confirmation; that confirmation does not establish an official source check for these actual files.
+- **Healthy Living:** Food variety and meal-planning tasks are broadly suitable as a draft. The no-tasting, allergy/cultural-respect and non-stigmatising safeguards are appropriate. The four versions repeat the same questions with only response-prompt changes. The guide needs task-specific examples that do not assume equal food availability or prescribe a single culturally narrow meal. Source and applicability remain unverified.
+- **Mathematics:** The topic is comparing/measuring mass, but Tasks 1 and 2 ask learners to decide which named objects are heavier without supplying measured data, a balance result or requiring an actual fair comparison. Object contents vary, so answers cannot be uniquely determined from the prompt. Revise to use an actual balance observation or supplied measurements. The four variants repeat the same tasks with response-prompt changes. The guide correctly says comparisons should be based on fair balance/known measurement, but this conflicts with the underspecified learner questions.
+- **Music:** Timbre/sound-quality tasks are relevant, and quiet-volume/silent-representation safeguards are useful. The four variants repeat the same tasks with response-prompt changes. The guide gives broad criteria but no examples of sound-source comparisons or acceptable sorting rules.
+- **Physical Education:** Static/dynamic balance tasks include supported and seated alternatives, a clear-space requirement and adult supervision. The four variants repeat the same activity prompts with response-prompt changes. The guide needs more explicit observable, safe success criteria and individual adaptation notes; no learner should be pushed into a balance position or penalised for disability-related movement differences.
+- **Social Studies:** Community-service identification and safe help-seeking are relevant draft themes; the files correctly avoid collecting private addresses/phone numbers. The four variants repeat the same questions with response-prompt changes. The guide should define safe, context-appropriate help-seeking (trusted staff/officials and staying in a safe public place) rather than accepting an ambiguous adult choice without context.
+
+### Teacher-guide audit
+
+All eight separate guides are present, one per candidate subject, but all remain draft-only. They contain broad marking principles, pathway-level evidence descriptions, feedback fields and non-ranking safeguards. They do not contain a detailed marking key or sufficiently precise task-by-task success criteria for each of the four learner variants. They also lack verified official source, edition/page, official indicator, register-row reference and approved subject-applicability evidence.
+
+**Third-tranche result: FAIL / TRACEABILITY, DIFFERENTIATION AND SUBJECT-EDITING CORRECTIONS REQUIRED.** All 32 Class 3 learner drafts and all eight guides remain NOT_FOR_RELEASE. The 40 files are present as separate paths, but their presence does not establish compliant differentiated worksheets, official alignment, subject applicability, teacher approval or release eligibility.
+
+### Required corrections before this tranche can pass
+
+1. Add the complete curriculum alignment block and a unique PacEdu tracking ID/register-row reference to every learner file; explicitly mark official source details pending where they have not been verified.
+2. Rebuild the four variants with meaningful, subject-specific progression in the learning demand, evidence and scaffolding—not only different response wording. Keep pathway labels out of learner-facing rank/grade framing.
+3. Add task-by-task expected responses, acceptable alternatives, success criteria and access adjustments to each teacher guide.
+4. Correct the Mathematics mass tasks so every answer can be supported by supplied measurements or an actual fair balance comparison.
+5. Specify the Digital Literacy sorting activity and pencil-sharpener input/process/output evidence; retain the unplugged privacy safeguard.
+6. Confirm current Fiji Ministry subject prescription and actual school offering independently for each subject-level pair. Do not treat the prototype subject list or earlier conversational “Verified” response as official verification.
+7. Reconcile all edits against the indicator registers, then repeat file-by-file audit and quality review.
+
+**Day 25 remains NOT COMPLETE. Batch A Days 1–50 remains NOT CERTIFIED. Do not start Day 26, merge PR #406, deploy production, replace an APK or modify learner data.**
