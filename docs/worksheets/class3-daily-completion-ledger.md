@@ -1511,3 +1511,13 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 ## 2027 learner-day count clarification
 
 The 2027 calendar working document calculates approximately 198 learner weekdays before school-specific closures: Term 1 67, Term 2 68 and Term 3 63, assuming 25 January is teacher-only and the six listed weekday public holidays are observed as shown. This is a calculated planning figure, not a certified Ministry contact-day total. Use the actual Circular No. 105/2026 and school calendar for final day numbering.
+
+
+## Class 3 Days 12–13 standalone draft batch — 2026-12-03
+
+- Day 12: 40 standalone pathway drafts are present across ten candidate subject workstreams: English, Mathematics, Elementary Science, Healthy Living, Social Studies, Physical Education, Arts and Crafts, Music, Digital Literacy / Technology, and Fiji Hindi. Mathematics uses its separately authored Day 12 subtraction-strategy pathway files. The other nine subjects each have four separate Copper, Bronze, Silver and Gold files.
+- Day 13: 40 standalone pathway drafts are present across the same ten candidate workstreams. Mathematics uses its separately authored Day 13 multiplication-strategy pathway files. The other nine subjects each have four separate Copper, Bronze, Silver and Gold files.
+- Vosa Vakaviti remains held and is not counted pending fluent iTaukei/Vosa Vakaviti review. The ten Class 3 subject workstreams remain candidate subjects, not an approved universal or official subject list.
+- Day 12 and Day 13 drafts carry visible curriculum/date/review controls; the proposed calendar dates remain provisional pending official circular and school confirmation. Suggested indicators are not Ministry indicators.
+- Content quality, official curriculum mapping, subject applicability, Fiji Hindi language review, teacher review, and in-app subject-box routing remain pending. These files are not release-approved.
+- Day 12–13 status: draft file existence recorded; not source-verified or teacher-approved. No consolidated pathway file is counted as a standalone learner worksheet.
