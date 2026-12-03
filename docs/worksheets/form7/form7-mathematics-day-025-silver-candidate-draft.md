@@ -33,3 +33,18 @@ ____________________________________________________________
 ____________________________________________________________
 
 ____________________________________________________________
+
+**Curriculum alignment / traceability — candidate only**
+- Level: Form 7
+- Subject: Mathematics — candidate only; learner's selected subject and school offering NOT CONFIRMED
+- Strand/domain: Differentiation and optimisation (PacEdu draft focus; official strand mapping PENDING)
+- Official achievement indicator/outcome: PENDING OFFICIAL SOURCE VERIFICATION; no official wording claimed
+- Official indicator code: NOT_VERIFIED; no code claimed
+- Official source title / edition / year / authority / page / section / URL: PENDING current Fiji Ministry Form 7 Mathematics syllabus verification
+- Source status: SOURCE_VERIFIED: NO
+- PacEdu suggested indicator (NOT OFFICIAL): Learner differentiates polynomial functions, determines and classifies stationary points, and applies derivative reasoning to optimisation within a stated feasible domain.
+- Indicator register: `docs/curriculum/indicators/form7/mathematics-indicator-register.md`
+- Aligned day: Day 25 (provisional sequence; school calendar mapping pending)
+- Evidence: written/oral/graphical derivative working, stationary-point coordinates and classification, feasible-domain reasoning and contextual interpretation
+- Review/release: USER_REVIEWED: NO; TEACHER_REVIEWED: PENDING; QUALITY_CHECKED: PENDING; RELEASE_APPROVED: NO; NOT_FOR_RELEASE
+
