@@ -202,3 +202,21 @@ For every applicable level × subject × day, retain four distinct standalone le
 **Batch completion evidence is mandatory:** inventory and re-fetch the actual files; verify day continuity and uniqueness; confirm all four pathways and teacher guides; audit curriculum/source status, indicator traceability, language review, accessibility, safety, dates/calendar status, teacher review, subject-box routing and relevant tests. Record SOURCE_VERIFIED, USER_REVIEWED, TEACHER_REVIEWED, QUALITY_CHECKED and RELEASE_APPROVED independently. Drafts with pending gates remain NOT_FOR_RELEASE; a suggested indicator is never an official indicator.
 
 The master ledger must expose each batch separately (BATCH_A_50, BATCH_B_50, BATCH_C_15) and may mark a batch complete only after its full evidence audit. A total of 115 days is not to be claimed from partial or reused content. No merge, production activation or release may bypass this rule. This gate does not authorize deployment, APK replacement, learner-data changes, or changes to protected voice/navigation behaviour.
+
+## Fiji assessment-policy safeguard for pathway differentiation — 2026-12-04
+
+The Ministry's *Policy in National Curriculum Assessment and Reporting* (2022), clauses 2.8, 6.6.2.3–6.6.2.5 and 6.8.1–6.8.2, distinguishes developmental assessment from selection/ranking. It says assessment from Preschool to Class 2 should support learning and development and not be used to select or rank children; from Class 3 onwards reporting relates to outcomes in the appropriate syllabuses. It also describes assessment in Classes 3–8 and Forms 3–4 as supporting learning and development rather than selection/ranking, while national examination selection/ranking contexts are identified at Forms 5–6 and Form 7.
+
+Official source: [Ministry Policy in National Curriculum Assessment and Reporting (2022), pp. 2 and 7–8](https://www.education.gov.fj/wp-content/uploads/2022/11/POLICY-IN-NATIONAL-CURRICULUM-ASSESSMENT-AND-REPORTING.pdf).
+
+### Required PacEdu interpretation
+
+- Keep the four requested learner worksheet variants as **internal instructional differentiation**, not public achievement grades, ranking labels, streaming, selection or claims about a child's fixed ability.
+- For ECE and Classes 1–2, do not expose Copper/Bronze/Silver/Gold labels to learners or use them to rank/select children. Use developmentally appropriate, strengths-based task adjustments and teacher/educator observation. ECE remains play-based.
+- For Classes 3–8 and Forms 3–4, any four internal variants must remain flexible task-support options. Do not convert pathway membership or worksheet completion into a rank, grade, selection decision or permanent learner label. Report achievement using the applicable official syllabus outcomes and Ministry reporting rules, not PacEdu pathway names.
+- For Forms 5–7, do not imitate or replace national examination selection/ranking. PacEdu worksheet pathways are practice/differentiation only; official examination and school assessment rules govern formal results.
+- Keep pathway labels out of learner-facing headers where they could stigmatise or imply official grades. Store any mapping privately and accessibly for authorised educators only.
+- Where the four-way split conflicts with a learner's needs, syllabus expectations, school policy or Ministry assessment requirements, adapt the task without forcing the learner into a named band.
+- This safeguard does not alter the user's requested four distinct worksheet files, but it constrains how they may be presented, used and interpreted.
+
+**Release check:** Every batch audit must verify that worksheet variants are not presented as official grades or used for prohibited selection/ranking. A failed check blocks release.
