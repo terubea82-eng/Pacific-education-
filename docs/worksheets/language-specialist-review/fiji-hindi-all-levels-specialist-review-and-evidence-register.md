@@ -30,6 +30,10 @@ Source: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Educ
 The Year 1 and Year 8 sections list Hindi books and learning resources. The list does not by itself confirm that the resources are Fiji Hindi rather than Standard Hindi, nor that they remain current.
 Source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf (Appendix A, Years 1 and 8).
 
+### Ministry primary textbook inventory (2016)
+The Ministry's *Policy on Free Educational Resources*, Appendix A, Year One list names *Shashwat Gyan 1* and several Hindi story/reading resources. The Year Three list names *Shashwat Gyan 3* and additional reading materials. The inventory labels these resources as HINDI; it does not establish that the books use Fiji Hindi rather than Standard Hindi. The actual books, script, vocabulary and variety must be inspected before they are mapped to PacEdu's Fiji Hindi pathway. PacEdu's Devanagari requirement remains a project rule, not evidence that a historical title is Fiji Hindi.
+Source: Fiji Ministry of Education, *Policy on Free Educational Resources*, Appendix A, Year One and Year Three entries: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf (PDF pages 7 and 9).
+
 ### Evidence interpretation
 
 The sources above are evidence leads of differing dates and scope. Historical textbook/resource lists establish that resources were documented; they do not prove current prescription, present availability, current school offering, complete year-by-year coverage, or the exact official learning outcomes. Secondary learning hubs and uploaded copies are discovery aids only unless the source's Ministry provenance, edition and integrity are independently authenticated.
