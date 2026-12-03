@@ -1,0 +1,25 @@
+# Class 3 subject indicator registers
+
+**Status:** Candidate registers only. Class 3 subject applicability and official syllabus mapping remain pending; this folder is not an approved official subject list.
+
+Each subject has its own register. The registers will map official outcomes/achievement indicators to worksheet days and Copper, Bronze, Silver and Gold files. Where official wording has not yet been verified, PacEdu suggestions are clearly marked as non-official.
+
+| Subject register | Day 11 draft coverage | Status |
+|---|---|---|
+| English | Days 1–11 candidate sequence | Official indicator mapping pending |
+| Mathematics | Days 1–11 candidate sequence | Official indicator mapping pending |
+| Elementary Science | Days 1–11 candidate sequence | Official indicator mapping pending |
+| Healthy Living | Days 1–11 candidate sequence | Official indicator mapping pending |
+| Social Studies | Days 1–11 candidate sequence | Official indicator mapping pending |
+| Physical Education | Days 1–11 candidate sequence | Official indicator mapping pending |
+| Arts and Crafts | Days 1–11 candidate sequence | Official indicator mapping pending |
+| Music | Days 1–11 candidate sequence | Official indicator mapping pending |
+| Digital Literacy / Technology | Days 1–11 candidate sequence | Official indicator mapping pending |
+| Fiji Hindi | Days 1–11 candidate sequence | Official indicator mapping and fluent language review pending |
+| Vosa Vakaviti | Not counted | Held pending fluent iTaukei/Vosa Vakaviti reviewer |
+
+## Important scope rule
+
+These 10 subjects are the current Class 3 prototype worksheet subjects, not proof that every subject is required in every Fiji school. Verify the current official curriculum and the school's subject offering before marking a register applicable. Add other verified subjects as separate files. Mark non-applicable subjects with evidence rather than filling them with unrelated worksheets.
+
+See the indicator traceability standard at ../indicator-register-and-worksheet-traceability-standard.md and the 2027 calendar at ../../../worksheets/2027-fiji-school-calendar-and-date-mapping.md.
