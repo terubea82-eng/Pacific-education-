@@ -280,3 +280,22 @@ These are candidate PacEdu learning targets only. They do not establish an offic
 | Reviewer / date | PENDING; USER_REVIEWED: NO; PENDING_TEACHER_REVIEW |
 
 These candidate PacEdu learning targets do not establish an official Ministry outcome or approve learner release.
+
+
+## Day 24 candidate indicator — mathematics
+
+| Field | Record |
+|---|---|
+| PacEdu tracking ID | PACEDU-C3-MATH-SUG-024 |
+| Official indicator code | PENDING_OFFICIAL_SOURCE_CHECK |
+| Strand / domain | PENDING official syllabus check |
+| Learning focus | Measuring and comparing length |
+| PacEdu suggested indicator | Choose suitable non-standard or standard units where taught, measure lengths consistently, compare results, and explain why the same unit must be used. |
+| Status | PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED: NO |
+| Day 24 worksheet alignment | Four standalone Copper, Bronze, Silver and Gold drafts at docs/worksheets/class3/class3-mathematics-day-024-{copper,bronze,silver,gold}-draft.md |
+| Teacher-only guide | docs/worksheets/class3/teacher-only/class3-mathematics-day-024-teacher-marking-guide.md |
+| Official source title / edition / page / URL | PENDING — current authorized Fiji source required |
+| Applicability | PENDING official subject prescription and school-offering confirmation |
+| Reviewer / date | PENDING; USER_REVIEWED: NO; PENDING_TEACHER_REVIEW |
+
+These candidate PacEdu learning targets do not establish an official Ministry outcome or approve learner release.
