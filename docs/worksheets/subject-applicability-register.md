@@ -114,3 +114,13 @@ Official source: [Ministry Policy in National Curriculum Assessment and Reportin
 - The actual school/programme and its approved subject offering remain unknown. Forms 5–7 in particular must be based on the learner's selected/approved subjects, not a universal assumed list.
 - Obtain current Ministry-authorized syllabuses/prescriptions with version, level, subject, strands and outcome/indicator pages, then reconcile them against the approved school timetable/subject offering.
 - Until that evidence is obtained, production may prepare clearly labelled provisional drafts only; do not certify completeness, calculate programme totals or release worksheets from historical resource lists alone.
+
+## User review record — 2026-12-04
+
+- `USER_REVIEWED`: **YES** — user confirmed review of this subject-applicability register.
+- Review scope: acknowledgement of the register and its documented evidence gaps; this does not approve any subject-level applicability row or certify the provisional subject inventories as official.
+- `SOURCE_VERIFIED`: **PENDING** — current authorized Ministry syllabuses/prescriptions and exact subject-level outcomes still need independent evidence.
+- `SCHOOL_OFFERING_CONFIRMED`: **PENDING** — the actual school's approved subject offering has not been supplied or evidenced.
+- Reviewer identity/signature and review timestamp beyond the conversation date: not recorded.
+
+The three statuses above must remain separate. Do not change any level row to approved or release-ready on the strength of this user-review confirmation alone.
