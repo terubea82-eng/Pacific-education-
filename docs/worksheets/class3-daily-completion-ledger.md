@@ -1494,3 +1494,15 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - Re-fetched all 32 newly added files in four verification batches. All passed checks for learner details, tasks, teacher-only suggested marking guidance, PACEDU_SUGGESTED_TIME, SOURCE_VERIFIED: NO, PENDING_TEACHER_REVIEW and releaseEligible=false. Devanagari script was confirmed in the four Fiji Hindi files.
 - This is a candidate-subject draft inventory, not proof that every subject is required in every Class 3 setting. Official Fiji syllabus/edition/page/outcome/achievement-indicator mapping, subject applicability, teacher approval, language review and subject-box/UI validation remain outstanding.
 - All Day 11 drafts remain NOT_FOR_RELEASE; no learner release is authorised by this ledger update.
+
+
+## Class 3 Day 11 — separate subject indicator registers and 2027 date audit — 2026-12-03
+
+- Added the indicator traceability standard and a level-by-level register index for ECE, Classes 1–8 and Forms 3–7.
+- Added ten separate Class 3 candidate subject registers: English, Mathematics, Elementary Science, Healthy Living, Social Studies, Physical Education, Arts and Crafts, Music, Digital Literacy / Technology and Fiji Hindi.
+- Each Day 11 worksheet across these ten candidate subjects and four ability pathways now displays a visible curriculum-alignment block, a subject-register path, an internal PacEdu tracking ID, a clearly labelled PACEDU_SUGGESTED indicator, and an explicit pending official-source status.
+- Re-fetched all 40 Day 11 learner worksheet files in four verification batches. All 40 contain the visible alignment block, the 2027 calendar/date status and the non-official suggestion label. The Fiji Hindi block is in Devanagari.
+- No official Ministry indicator code or exact outcome was invented. Official syllabus title/edition/page/URL, strand/domain, applicability and exact official indicator wording remain pending. The 10 Class 3 registers are candidates, not an approved universal subject list.
+- Added the 2027 Fiji term-date mapping. Reported term dates under Circular No. 105/2026 are 25 Jan–30 Apr, 17 May–20 Aug and 6 Sep–3 Dec 2027; 25 Jan is reported as a teacher Student Free Day. Day 11 currently shows 9 Feb 2027 only as a PROVISIONAL date, assuming learner Day 1 is 26 Jan and no school-specific closure. Calendar status remains PENDING_SCHOOL_CONFIRMATION until the circular and school calendar are checked.
+- Important duration conflict: the reported Fiji calendar spans 41 term-weeks (14 + 14 + 13), while PacEdu's 9 + 9 + 5 = 23 weeks / 115 days is not automatically a complete 2027 school-year programme. Retain 50 + 50 + 15 as production batch sizes, but do not claim the 115-day set covers the whole 2027 school year without an approved school-specific 115-day calendar.
+- All Day 11 worksheets remain NOT_FOR_RELEASE. User review, teacher review, official curriculum mapping, language review (Fiji Hindi; Vosa Vakaviti held), exact school-day date confirmation and final quality gates remain outstanding.
