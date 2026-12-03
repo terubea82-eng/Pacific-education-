@@ -13,6 +13,16 @@
 - Applicability: PENDING verification against current Ministry prescriptions and the school's actual subject offering
 - Suggested time: PACEDU_SUGGESTED_TIME — 20 minutes total (adjust for access needs and school timetable)
 - Materials: paper, pencil and locally available safe materials only; see safety note
+- Strand / domain: PENDING official syllabus check; no strand is claimed
+- Official learning outcome / achievement indicator: PENDING current authorized Fiji source; none claimed
+- Official indicator code: PENDING_OFFICIAL_SOURCE_CHECK (no official code claimed)
+- Source title / edition / page / section / URL: PENDING current authorized Ministry source
+- Source status: PENDING_SOURCE_VERIFICATION; SOURCE_VERIFIED: NO
+- PacEdu suggested indicator: Compare and measure mass using balance observations and suitable units, record results and explain comparisons (PACEDU_SUGGESTED — NOT OFFICIAL)
+- PacEdu tracking ID: PACEDU-C3-MATH-D025-01 (internal ID, not a Ministry code)
+- Indicator register: docs/curriculum/indicators/class3/mathematics-indicator-register.md — Day 25 candidate entry
+- Aligned worksheet day(s): Day 25 only
+- Evidence of learning: balance observation/comparison, measurement record, calculation or reasoned procedure as specified in this variant
 
 ## Learning intention
 I am learning to compare the mass of familiar objects using balance language and suitable units where taught; record and explain a comparison.
@@ -21,47 +31,27 @@ I am learning to compare the mass of familiar objects using balance language and
 Listen to the teacher or reader, or read each task. You may answer by speaking, pointing, drawing, choosing symbols/AAC, eye gaze, or dictating to a scribe. Use the response spaces. You may take a rest break.
 
 ## Tasks
-### 1. Look at a school bag and an eraser. Circle the heavier object and explain how you know.
 
-Circle, point, draw or dictate your answer.
+### 1. Read the balance observations.
+A balance was used safely by the teacher. The book side went down when compared with the eraser. Point to or name the object with greater mass.
 
-Response:
+Response: ______________________________________________
 
-____________________________________________________________
+### 2. Read the next observation.
+The pencil case side went down when compared with the ruler. Point to or name the object with greater mass.
 
-____________________________________________________________
+Response: ______________________________________________
 
-### 2. Use a balance drawing: place a book on one side and a pencil case on the other. Draw or write which side goes down.
+### 3. Complete the comparisons.
+- Book is (heavier / lighter) than eraser.
+- Pencil case is (heavier / lighter) than ruler.
 
-Circle, point, draw or dictate your answer.
+Response: ______________________________________________
 
-Response:
+### 4. Explain or show what a balance tells us.
+Choose, point to, draw or dictate: when one side goes down, that side has (greater / smaller) mass in that comparison.
 
-____________________________________________________________
-
-____________________________________________________________
-
-### 3. Record three familiar objects as lighter than, heavier than or about the same mass as a chosen object.
-
-Circle, point, draw or dictate your answer.
-
-Response:
-
-____________________________________________________________
-
-____________________________________________________________
-
-### 4. A learner says a large empty box must be heavier than a small full tin. Explain why size alone does not prove mass.
-
-Circle, point, draw or dictate your answer.
-
-Response:
-
-____________________________________________________________
-
-____________________________________________________________
-
-
+Response: ______________________________________________
 ## Check your learning
 One thing I can explain or show: __________________________________________
 
