@@ -14,6 +14,24 @@
 - Suggested time: PACEDU_SUGGESTED_TIME — 20 minutes total; adjust for access needs
 - Materials: paper, pencil and safe locally available materials only
 
+## Curriculum alignment and traceability
+- Class/Level: Class 3
+- Subject: Digital Literacy (candidate subject; applicability pending)
+- Strand/Domain: PENDING official syllabus verification
+- Official outcome/achievement indicator: PENDING official source verification
+- Official code: PENDING_OFFICIAL_SOURCE_CHECK (no official code claimed)
+- Source title and edition: PENDING current authorized Fiji Ministry source
+- Page/section: PENDING
+- Source URL/file: PENDING
+- Source status: PENDING_SOURCE_VERIFICATION; SOURCE_VERIFIED: NO
+- PacEdu suggested indicator: Describe a simple input-process-output sequence and identify how changing an input may change an output (nonofficial)
+- PacEdu tracking ID: PACEDU-C3-DL-D025-04
+- Aligned worksheet day(s): Day 25
+- Ability pathway: Internal differentiated draft; not a learner rank or permanent label
+- Evidence of learning: Identify inputs, describe a process and outputs, and apply or evaluate a stated sorting rule
+- Register: `docs/curriculum/indicators/class3/digital-literacy-indicator-register.md`
+
+
 ## Learning intention
 I am learning to describe a simple input-process-output sequence and identify how changing an input may change an output.
 
@@ -21,45 +39,26 @@ I am learning to describe a simple input-process-output sequence and identify ho
 Listen to the teacher or reader, or read each task. You may answer by speaking, pointing, drawing, choosing symbols/AAC, eye gaze or dictating to a scribe. Use the response spaces and take a rest break if needed.
 
 ## Tasks
-### 1. In a hand-operated pencil sharpener, identify an action or item that acts as an input.
 
-Show your reasoning, justify a choice and check an alternative.
+### 1. Model the system
+For a hand-operated pencil sharpener, identify the material input and the energy/action input. Explain the different roles they play.
 
-Response:
+Response: ______________________________________________
 
-____________________________________________________________
+### 2. Analyse the process
+Describe the sequence from inserting the pencil to turning the handle and the blade shaving the pencil. Identify one condition that could prevent the expected result (for example, a blunt/broken pencil or a jam).
 
-____________________________________________________________
+Response: ______________________________________________
 
-### 2. Describe the process that happens inside in simple words.
+### 3. Evaluate the outputs
+Distinguish the intended output from the by-product. Explain how you would check whether the system worked as intended without touching the blade.
 
-Show your reasoning, justify a choice and check an alternative.
+Response: ______________________________________________
 
-Response:
+### 4. Evaluate and improve a sorting rule
+A class sorts paper sheet, cardboard box, plastic bottle, newspaper, metal spoon and paper bag into “paper-based” and “not paper-based.” State the rule precisely, classify each item, and justify the paper bag decision. Identify a possible ambiguous item and revise the rule or add a third category so another learner can apply it consistently.
 
-____________________________________________________________
-
-____________________________________________________________
-
-### 3. Identify the output.
-
-Show your reasoning, justify a choice and check an alternative.
-
-Response:
-
-____________________________________________________________
-
-____________________________________________________________
-
-### 4. For a simple sorting activity, explain what might happen if the input item changes.
-
-Show your reasoning, justify a choice and check an alternative.
-
-Response:
-
-____________________________________________________________
-
-____________________________________________________________
+Response: ______________________________________________
 
 ## Check your learning
 One thing I can explain or show: __________________________________________
