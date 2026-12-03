@@ -2,22 +2,55 @@
 
 **CONFIDENTIAL TEACHER RESOURCE — NOT FOR LEARNER DISTRIBUTION**
 
-- Subject: Digital Literacy
-- Topic: Input-process-output
-- Applies to four separate learner drafts: Copper, Bronze, Silver and Gold
-- Indicator: PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED: NO
+- Subject: Digital Literacy (candidate; applicability pending)
+- Topic: Input-process-output and applying a stated sorting rule
+- Learner drafts: Copper, Bronze, Silver and Gold; IDs PACEDU-C3-DL-D025-01 to -04
+- Candidate indicator: PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED: NO
 - Official Fiji source / edition / page / code: PENDING verification
-- Subject applicability: PENDING official prescription and school-offering check
-- Suggested review time: PACEDU_SUGGESTED_TIME — 10 minutes per learner draft, adaptable
+- Strand/domain: PENDING official syllabus verification
+- Suggested review time: PACEDU_SUGGESTED_TIME — 10 minutes per draft, adaptable
 
-## Marking principles
-Look for a reasonable input, process and output in an unplugged example, plus an explanation of how changed input can affect output. No device or internet use is required.
+## Task-specific expected evidence and criteria
 
-## Pathway-specific evidence
-- **Copper:** recognise participation, matching/selection, oral or non-written response and basic evidence of the learning intention.
-- **Bronze:** recognise a relevant response and one simple reason or example.
-- **Silver:** recognise accurate explanation, a relevant example and a clear connection to the learning intention.
-- **Gold:** recognise justified reasoning, comparison/checking and a thoughtful limitation or alternative.
+### Task 1 — Identify inputs
+- Expected: the unsharpened pencil is the material input; the person's turning action supplies the energy/action input.
+- Copper: points to or selects the pencil from the shown objects.
+- Bronze: names the pencil and turning action.
+- Silver: explains why both material and action are relevant.
+- Gold: distinguishes material input from energy/action input and explains their roles.
+
+### Task 2 — Explain the process
+- Expected sequence: pencil is placed in the sharpener; the handle is turned; the blade removes a small amount of wood/graphite as the pencil rotates or is held in position.
+- Copper: selects the turning action and shows that the sharpener cuts/shaves.
+- Bronze: gives a simple description using turning and cutting/shaving.
+- Silver: describes at least two ordered process steps.
+- Gold: explains the sequence and identifies a plausible condition that could interrupt it.
+
+### Task 3 — Identify outputs
+- Expected: sharpened pencil is the intended output; pencil shavings are a by-product.
+- Copper: selects the sharpened pencil.
+- Bronze: names the sharpened pencil and may identify shavings.
+- Silver: distinguishes intended output from by-product and explains the change.
+- Gold: also gives a safe, non-contact check (e.g. visually or by teacher demonstrating that the pencil point is formed); learner must not touch the blade.
+
+### Task 4 — Apply/evaluate sorting rule
+- Rule: “paper-based” versus “not paper-based.”
+- Expected classification: paper sheet = paper-based; cardboard box = paper-based; plastic bottle = not paper-based; newspaper = paper-based; metal spoon = not paper-based; paper bag = paper-based.
+- Copper: places paper sheet/cardboard together and plastic bottle in the other group; paper bag joins paper-based.
+- Bronze: classifies all four named items and explains paper bag.
+- Silver: classifies all five items and explains that changing the input item changes its destination according to the same rule; may flag that “paper-based” needs a clear definition for coated or composite items.
+- Gold: classifies all six, explains the paper-bag decision, identifies ambiguity (e.g. coated/composite packaging), and proposes a clearer rule or an “needs checking” category.
+- Do not penalise a reasoned alternative if the teacher's actual item differs; use the stated rule and materials provided.
+
+## Overall success criteria
+1. Identifies relevant input(s).
+2. Describes the process in a sensible order.
+3. Distinguishes intended output from by-product.
+4. Applies the stated sorting rule consistently and explains a changed input.
+5. Uses an accessible response mode; handwriting is not required.
+
+## Accessibility, safety and moderation
+Accept speech, pointing, drawing, symbol/AAC, eye gaze or scribed responses. Provide large print, high contrast, uncluttered layout and processing time. Use only a teacher-demonstrated, intact hand-operated sharpener. Learners must not put fingers near blades, dismantle equipment or handle shavings if unsafe. An image/model or verbal description may replace the physical sharpener. Do not use devices, internet or personal data. Adapt examples to available classroom materials.
 
 ## Feedback record
 - Evidence observed: ______________________________________________
@@ -25,9 +58,9 @@ Look for a reasonable input, process and output in an unplugged example, plus an
 - Next teaching step: ______________________________________________
 - Access adjustment used: __________________________________________
 
-Do not convert this draft into a high-stakes grade or permanent ability label. Accept speech, pointing, drawing, AAC, eye gaze and scribed responses. Record only learning evidence necessary for teaching.
+Do not convert this draft into a high-stakes grade, public ranking or permanent ability label.
 
-## Review controls
+## Review and release controls
 - SOURCE_VERIFIED: NO
 - USER_REVIEWED: NO
 - TEACHER_REVIEWED: NO
@@ -35,4 +68,4 @@ Do not convert this draft into a high-stakes grade or permanent ability label. A
 - RELEASE_APPROVED: NO
 - NOT_FOR_RELEASE
 
-This guide requires specialist/teacher review and official Fiji source mapping before approval.
+This guide requires specialist/teacher review, current official Fiji source mapping and school subject-applicability confirmation before approval.
