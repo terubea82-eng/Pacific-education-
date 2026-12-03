@@ -315,3 +315,26 @@ These candidate PacEdu learning targets do not establish an official Ministry ou
 | Reviewer / date | PENDING; USER_REVIEWED: NO; TEACHER_REVIEWED: NO |
 
 This candidate target does not establish an official Ministry outcome or approve learner release.
+
+
+## Day 25 candidate indicator — Mathematics (tracking and task alignment update)
+
+| Field | Entry |
+|---|---|
+| PacEdu suggested indicator | Compare and measure mass using balance observations and suitable units, record results and explain comparisons. |
+| Status | PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED: NO |
+| Official indicator code | PENDING_OFFICIAL_SOURCE_CHECK; no official code claimed |
+| Strand / domain | PENDING official syllabus check |
+| Official source title / edition / page / section / URL | PENDING current authorized Fiji source |
+| Applicability | PENDING current official prescription and school-offering confirmation |
+| Copper tracking ID | PACEDU-C3-MATH-D025-01 |
+| Bronze tracking ID | PACEDU-C3-MATH-D025-02 |
+| Silver tracking ID | PACEDU-C3-MATH-D025-03 |
+| Gold tracking ID | PACEDU-C3-MATH-D025-04 |
+| Aligned day(s) | Day 25 only |
+| Evidence | Copper interprets balance observations; Bronze compares supplied equal-unit measures; Silver converts and compares g/kg; Gold analyses mixed units and designs a fair measurement procedure. |
+| Learner files | docs/worksheets/class3/class3-mathematics-day-025-copper-draft.md; docs/worksheets/class3/class3-mathematics-day-025-bronze-draft.md; docs/worksheets/class3/class3-mathematics-day-025-silver-draft.md; docs/worksheets/class3/class3-mathematics-day-025-gold-draft.md |
+| Teacher-only guide | docs/worksheets/class3/teacher-only/class3-mathematics-day-025-teacher-marking-guide.md |
+| Review status | TEACHER_REVIEWED: NO; QUALITY_CHECKED: NO; RELEASE_APPROVED: NO |
+
+**Traceability note:** The four tracking IDs are internal PacEdu identifiers only. They are not Ministry indicator codes. Current official outcome, strand, syllabus edition/page and school applicability remain unverified. Keep SOURCE_VERIFIED: NO and all files NOT_FOR_RELEASE until the source and review gates are closed.
