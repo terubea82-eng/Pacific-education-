@@ -117,3 +117,21 @@ All four pathways address the same candidate indicator with differentiated scaff
 | Source verification | SOURCE_VERIFIED: NO |
 
 **Review note:** Teacher moderation, official source mapping and school subject-applicability confirmation remain pending.
+
+
+## Day 16 candidate indicator
+
+| Field | Record |
+|---|---|
+| PacEdu tracking ID | PACEDU-C3-SCI-SUG-006 |
+| Official indicator code | PENDING_OFFICIAL_SOURCE_CHECK |
+| Strand / domain | PENDING official syllabus check |
+| PacEdu suggested indicator | Observe a safe demonstration of vibration and describe how a vibrating object can produce sound. |
+| Status | PACEDU_SUGGESTED — NOT OFFICIAL |
+| Day 16 worksheet alignment | vibration and sound; four pathway draft files are present in the staging inventory. |
+| Evidence of learning | Pathway-specific learner responses, performance or explanation with accessible response options |
+| Official source title / edition / page / URL | PENDING — current authorized Fiji source required |
+| Reviewer / date | PENDING |
+| Source verification | SOURCE_VERIFIED: NO |
+
+**Review note:** Teacher moderation, official source mapping and school subject-applicability confirmation remain pending.
