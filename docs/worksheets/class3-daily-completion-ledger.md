@@ -1597,3 +1597,14 @@ The 2027 calendar working document calculates approximately 198 learner weekdays
 - Day 18 date is recorded as 18 February 2027, provisional only; school calendar confirmation is required.
 - Fiji Hindi remains in Devanagari and pending fluent language review. Vosa Vakaviti remains held pending fluent review.
 - Drafts retain suggested timing, accessible response options, teacher-only marking guidance and `NOT_FOR_RELEASE` controls. A full content review of all 40 files is still required; creation success is not a quality or release approval.
+
+
+## Class 3 Day 19 — standalone pathway batch — 2026-12-03
+
+- Created **40 separate standalone Day 19 draft files**: 10 candidate subject areas × four pathways (Copper, Bronze, Silver and Gold). The four all-subject pathway packs are not counted as subject-specific worksheets.
+- Candidate areas: English, Mathematics, Elementary Science, Healthy Living, Social Studies, Physical Education, Arts and Crafts, Music, Digital Literacy / Technology and Fiji Hindi. These remain candidate areas; official subject applicability and school offering are pending.
+- Added a Day 19 candidate indicator record and four direct worksheet links to each of the 10 separate Class 3 subject registers. Tracking IDs end in SUG-009 and are internal PacEdu IDs, not Ministry codes.
+- Fiji Hindi drafts are in Devanagari and require fluent Fiji Hindi review. Vosa Vakaviti remains held and is not included in the count.
+- Date 19 February 2027 / Term 1 Week 4 is provisional only, assuming learner Day 1 is 26 January and weekends are excluded; school calendar confirmation remains pending.
+- Draft status: SOURCE_VERIFIED: NO; USER_REVIEWED: NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE. Official source title/edition/page/outcome, subject applicability, fluent language review, independent teacher review and subject-box validation remain outstanding.
+- The 40 files have been created, but a full 40-file re-fetch and structural audit must be completed before treating this batch as audited. File creation is not curriculum approval or release approval.
