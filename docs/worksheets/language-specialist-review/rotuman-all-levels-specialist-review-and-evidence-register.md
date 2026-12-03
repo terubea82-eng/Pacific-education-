@@ -223,3 +223,24 @@ The Ministry's *Annual Report 2018–2019*, in its section on new Year 13 vernac
 5. Keep all draft worksheets `NOT_FOR_RELEASE` until source, fluent-language, teacher and quality reviews are complete and the full 115-day requirements are met.
 
 **Status:** stronger historic source inventory; no verified indicator register yet; no Rotuman worksheet days counted complete; no release approval.
+
+
+## Additional secondary textbook-list evidence — Years 9 and 10 (3 December 2026)
+
+A further check of Appendix B, the Ministry's *Secondary School Prescribed Textbook List 2016*, located two Rotuman-language entries:
+
+- **Year 9:** the list names *FARAO 1* under “ROTUMAN LANGUAGE” (printed page 15 / PDF page 15).
+- **Year 10:** the list says “Attached to this list” under “ROTUMAN LANGUAGE” (printed page 16 / PDF page 16). The attachment itself has not yet been obtained or inspected, so its title, contents, level scope and relationship to the Year 9 item remain unknown.
+
+**Source:** Fiji Ministry of Education, *Policy on Free Educational Resources*, Appendix B, Secondary School Prescribed Textbook List 2016, printed pages 14–16 / PDF pages 14–16: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf
+
+**Evidence limits:** These are historical prescribed-textbook-list entries. They do not prove current approval, current course availability, the content or outcomes of *FARAO 1*, or that the Year 10 attachment is a complete syllabus. No indicator wording or code has been extracted. Do not treat the “attached” Year 10 reference as a verified resource until the attachment is obtained.
+
+### Updated follow-up priorities
+
+1. Obtain and inspect *FARAO 1*; record author, publication details, intended level, orthography, contents and any explicit learning outcomes/pages.
+2. Obtain the actual Year 10 attachment referenced by Appendix B and verify whether it is a textbook, syllabus, prescription or another resource.
+3. Obtain the Year 13 Rotuman syllabus/textbook mentioned in the Ministry's 2018–2019 Annual Report and verify its current status separately.
+4. Continue to treat Years 4–8 and Forms 3–7 as unverified except for the exact historical resource leads already recorded; do not infer a continuous course or progression.
+
+**Decision:** Historical evidence now includes primary resource entries and Year 9 *FARAO 1* / Year 10 attachment references. Current approved syllabus indicators remain **NOT_YET_VERIFIED**; no Rotuman worksheets are counted complete; all drafts remain **NOT_FOR_RELEASE**.
