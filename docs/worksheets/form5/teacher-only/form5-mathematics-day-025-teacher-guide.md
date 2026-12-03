@@ -17,3 +17,14 @@ Assess correct equation formation, method selection, algebraic accuracy, verific
 
 ## Source and release controls
 No current official Fiji Form 5 Mathematics syllabus, edition/page, prescribed outcome or achievement indicator has been verified for this candidate. This is not an official marking scheme. Confirm Mathematics is among the learner's selected and school-approved Form 5 subjects before use. Teacher/specialist review, source verification, quality check and release approval remain pending.
+
+
+## Curriculum traceability — teacher reference
+- Level / subject: Form 5 Mathematics (candidate only; actual learner selection and school offering NOT CONFIRMED)
+- Strand / domain: Algebra — quadratic equations and roots (provisional PacEdu categorisation)
+- Official outcome and indicator code: PENDING verification; no official code or wording asserted
+- Official source title / edition / page / section / URL: PENDING current Ministry syllabus check
+- PacEdu suggested indicator (NON-OFFICIAL): Solve, verify and interpret quadratic equations and their roots
+- Learner tracking IDs: PACEDU-F5-MATH-D025-02, PACEDU-F5-MATH-D025-01, PACEDU-F5-MATH-D025-04, PACEDU-F5-MATH-D025-03
+- Source status: SOURCE_VERIFIED = NO; NOT_FOR_RELEASE
+- Teacher/specialist review, learner subject selection, quality check and release approval: PENDING
