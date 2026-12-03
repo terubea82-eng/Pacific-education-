@@ -298,3 +298,25 @@ These candidate PacEdu learning targets do not establish an official Ministry ou
 | Reviewer / date | PENDING; USER_REVIEWED: NO; TEACHER_REVIEWED: NO |
 
 This candidate target does not establish an official Ministry outcome or approve learner release.
+
+
+## Day 25 candidate indicator — detailed traceability
+
+| Field | Entry |
+|---|---|
+| Day / topic | Day 25 — input-process-output and sorting rules |
+| PacEdu tracking IDs | PACEDU-C3-DL-D025-01; -02; -03; -04 |
+| Official indicator code | PENDING_OFFICIAL_SOURCE_CHECK |
+| Strand / domain | PENDING official syllabus verification |
+| Official outcome / achievement indicator | PENDING — no official wording claimed |
+| PacEdu suggested indicator | Describe a simple input-process-output sequence and identify how changing an input may change an output; apply a stated sorting rule to changed inputs. |
+| Status | PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED: NO |
+| Source title / edition / page / URL | PENDING current authorized Fiji Ministry source |
+| Applicability | PENDING official prescription and actual school-offering confirmation |
+| Learner drafts | Copper, Bronze, Silver and Gold Day 25 files; each contains its unique ID and full pending-source traceability block |
+| Teacher-only guide | `docs/worksheets/class3/teacher-only/class3-digital-literacy-day-025-teacher-marking-guide.md` |
+| Evidence of learning | Identify material/action inputs; describe ordered process; distinguish intended output/by-product; apply and evaluate a defined sorting rule |
+| Reviewer / date | PENDING; USER_REVIEWED: NO; TEACHER_REVIEWED: NO |
+| Release status | NOT_FOR_RELEASE |
+
+**Day 25 review note:** The four drafts now use progressively more demanding tasks rather than repeating generic prompts. The sorting items and classification rule are explicit. Official syllabus alignment, subject applicability, teacher moderation and release approval remain pending.
