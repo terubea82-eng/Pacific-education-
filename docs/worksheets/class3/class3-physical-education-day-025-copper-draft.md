@@ -4,7 +4,7 @@
 
 - Learner: ____________________  Class: ______  Date: ____________________
 - Subject: Physical Education; Term: ______; Week: ______; Day: 25
-- Ability pathway: Copper (draft differentiation, not a permanent learner label)
+- Ability pathway: Copper (internal draft differentiation only; not a learner rank)
 - Provisional teaching date: Monday 1 March 2027; assumes learner Day 1 = 26 January 2027 and weekends excluded; approved Fiji school calendar must be confirmed
 - Topic: Static and dynamic balance
 - Candidate indicator: Demonstrate or represent safe static and moving balance with control and awareness of personal space.
@@ -20,46 +20,31 @@ I am learning to demonstrate or represent safe static and moving balance with co
 ## Instructions
 Listen to the teacher or reader, or read each task. You may answer by speaking, pointing, drawing, choosing symbols/AAC, eye gaze or dictating to a scribe. Use the response spaces and take a rest break if needed.
 
+## Curriculum alignment — pending official verification
+- Class/Level: Class 3
+- Subject: Physical Education
+- Strand/Domain: PENDING official syllabus check
+- Official outcome/achievement indicator: PENDING_SOURCE_VERIFICATION — do not infer wording
+- Official code: PENDING_OFFICIAL_SOURCE_CHECK
+- Source title and edition: PENDING current authorized Fiji source
+- Page/section: PENDING
+- Source URL/file: PENDING
+- Source status: PENDING_SOURCE_VERIFICATION
+- PacEdu suggested indicator: Demonstrate or represent safe static and moving balance with control and awareness of personal space. (PACEDU_SUGGESTED — NOT OFFICIAL)
+- PacEdu tracking ID: PACEDU-C3-PE-D025-01
+- Indicator-register row: Day 25 candidate indicator — physical education, in `docs/curriculum/indicators/class3/physical-education-indicator-register.md`
+- Aligned worksheet days: Day 25
+- Ability pathway: Copper (internal draft support only; not a learner rank)
+- Evidence of learning: safe stability choices, controlled movement/stopping, personal-space awareness and accessible adaptation
+
 ## Tasks
-### 1. Show or describe a safe still balance using two feet.
+1. Choose or show a stable starting position: seated with feet supported, or standing with both feet comfortably apart.
 
-Choose, point to or draw your answer. A reader may support you.
+2. Identify one safe way to keep your body steady (for example, a comfortable wide base or hands supported on a stable surface).
 
-Response:
+3. Show or describe one small, controlled movement and a safe stop. You may use a seated arm movement or point to picture cards.
 
-____________________________________________________________
-
-____________________________________________________________
-
-### 2. Choose a stable shape using one or more body parts, only if comfortable and supported.
-
-Choose, point to or draw your answer. A reader may support you.
-
-Response:
-
-____________________________________________________________
-
-____________________________________________________________
-
-### 3. Describe how arms, eyes or a wide base can help balance.
-
-Choose, point to or draw your answer. A reader may support you.
-
-Response:
-
-____________________________________________________________
-
-____________________________________________________________
-
-### 4. Plan a short pathway with three safe balance pauses.
-
-Choose, point to or draw your answer. A reader may support you.
-
-Response:
-
-____________________________________________________________
-
-____________________________________________________________
+4. Choose a safe place for a balance pause and show how you would keep enough personal space.
 
 ## Check your learning
 One thing I can explain or show: __________________________________________
@@ -74,6 +59,8 @@ Clear the space. Use a stable surface and adult supervision; learners may descri
 
 ## Review and release controls
 - SOURCE_VERIFIED: NO
+- PacEdu tracking ID: PACEDU-C3-PE-D025-01
+- Indicator register: docs/curriculum/indicators/class3/physical-education-indicator-register.md
 - USER_REVIEWED: NO
 - TEACHER_REVIEWED: NO
 - QUALITY_CHECKED: NO
