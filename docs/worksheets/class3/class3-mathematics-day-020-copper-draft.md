@@ -22,7 +22,7 @@ Measure, add and compare lengths in centimetres.
 Three paper strips measure 6 cm, 9 cm and 13 cm. A ruler helps compare lengths. When strips are joined end to end, their lengths are added.
 
 ## Worked example
-6 cm + 9 cm = 15 cm. The 13 cm strip is 2 cm longer than the 11 cm strip.
+6 cm + 9 cm = 15 cm. The 13 cm strip is 4 cm longer than the 9 cm strip.
 
 ## Highly scaffolded
 Use picture/symbol choices, one step at a time and adult/read-aloud support; keep the same learning focus.
