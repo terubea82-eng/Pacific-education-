@@ -236,3 +236,12 @@ The four candidate tasks progress from one-step inverse operations and substitut
 - Arithmetic spot-checks: Bronze rectangle dimensions 5 m × 8 m; Silver roots −2 and 4/3, and 2 ± √5; Gold quadratic roots (3 ± √65)/4, garden dimensions 8 m × 12 m, discriminant −16 for the stated equation, and positive ball-ground time approximately 3.10 s. These checks do not replace teacher review.
 - Form 5 subject selection and school offering must be confirmed for each learner. Current official Form 5 Mathematics syllabus, exact indicator/outcome, source edition/page/URL remain pending. All files remain NOT_FOR_RELEASE; SOURCE_VERIFIED = NO.
 - This tranche does not certify Day 25 or Batch A Days 1–50.
+
+
+## Twelfth reconciliation tranche — Form 6 Mathematics Day 25 (2026-12-04)
+
+- Four separate learner candidate drafts and one teacher-only guide inspected and updated with individual traceability blocks.
+- Indicator register links PACEDU-F6-MATH-D025-01 through -04 to the four separate learner files.
+- Arithmetic spot-checks: Bronze nth term 4n+1, 12th term −13, first-10 sum 155, geometric 7th term 192; Silver first term 7/difference 4, first-20 sum 650, geometric 6th term 5 and sum 315, theatre total 585; Gold nth term 4n+1, first-25 sum 1325, geometric first term 4/ratio 3, year-5 model value $5,898.24 and year-0–5 total $66,407.04. Teacher review remains required.
+- Form 6 subject selection and school offering must be confirmed for each learner. Current official Form 6 Mathematics syllabus, exact indicator/outcome, source edition/page/URL remain pending. All files remain NOT_FOR_RELEASE; SOURCE_VERIFIED = NO.
+- This tranche does not certify Day 25 or Batch A Days 1–50.
