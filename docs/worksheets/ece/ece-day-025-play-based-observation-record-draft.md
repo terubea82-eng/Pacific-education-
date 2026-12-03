@@ -73,3 +73,38 @@ Use observations to plan a responsive next invitation, not to label or stream a 
 - School calendar/date: PENDING.
 - Safety/material check for local setting: PENDING educator check.
 - This record does not establish a formal subject list or complete ECE Day 25 for every programme component.
+
+
+## PacEdu traceability and observation coverage
+
+**PacEdu internal tracking ID:** `PACEDU-ECE-OBS-D025-01` (internal identifier; not a Ministry code)  
+**Level:** ECE / pre-primary  
+**Learning context:** Integrated child-led community-garden play invitation  
+**Curriculum framework:** Fiji Ministry of Education, *Na Noda Mataniciva: Kindergarten Curriculum Guidelines for the Fiji Islands* (2009), contents p. vii; six Foundation Areas of Learning and Development (FALD).  
+**Issuing authority:** Fiji Ministry of Education  
+**Source URL:** https://www.education.gov.fj/wp-content/uploads/2022/06/Na-Noda-Mataniciva.pdf  
+**Official syllabus/edition status:** 2009 guideline located; current adoption, replacement status and applicable detailed sections must be confirmed by an ECE specialist.  
+**Strand/domain:** Six FALD headings listed above; exact sub-strand mapping PENDING.  
+**Official outcome / achievement indicator:** PENDING specialist verification; no exact outcome wording or Ministry code is claimed.  
+**Official code:** NOT_VERIFIED — do not infer or create a Ministry code.  
+**PacEdu suggested indicator (nonofficial):** During voluntary, accessible play, the child communicates choices, explores materials, interacts with others and expresses ideas in ways meaningful to the child; educator records observable evidence across relevant FALD without requiring evidence in every area.  
+**Aligned day:** Day 25 only; this record does not establish completion of other ECE days.  
+**Pathway:** No ability pathway, bands, grades, ranking or selection.  
+**Evidence:** Dated factual observation, child's communication/choice where appropriate, context and support provided, demonstrated interest/strength, and responsive next invitation.  
+**Register linkage:** ECE FALD observation record and linked teacher-only guide; separate subject indicator register is not currently established for ECE in the level-by-level index.  
+**Source verification:** `PENDING_SOURCE_VERIFICATION` for current adoption and exact outcome mapping.  
+**Review:** USER_REVIEWED: NO · ECE_SPECIALIST_REVIEWED: NO · TEACHER_REVIEWED: NO · QUALITY_CHECKED: NO · RELEASE_APPROVED: NO.  
+**Release gate:** `NOT_FOR_RELEASE` until source mapping, local safety review, specialist/teacher review, privacy check and release approval are complete.
+
+### FALD evidence capture (use only where naturally observed)
+
+| FALD | What was directly observed / communicated | Context and support | Possible next invitation |
+|---|---|---|---|
+| Physical Development, Health and Well-Being | ____________________ | ____________________ | ____________________ |
+| Learning to Know | ____________________ | ____________________ | ____________________ |
+| Language, Literacy and Communication | ____________________ | ____________________ | ____________________ |
+| Living and Learning Together | ____________________ | ____________________ | ____________________ |
+| Aesthetics, Creativity and the Arts | ____________________ | ____________________ | ____________________ |
+| Spiritual and Moral Development | ____________________ | ____________________ | ____________________ |
+
+Leave areas blank when no relevant evidence was naturally observed. Do not turn this table into a checklist that children must complete.
