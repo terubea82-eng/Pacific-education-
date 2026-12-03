@@ -185,3 +185,20 @@ Every learner worksheet must display its exact class, subject, strand/domain, of
 ## 2027 school-date control
 
 Use [Fiji 2027 School Calendar and Worksheet Date Mapping](2027-fiji-school-calendar-and-date-mapping.md). The 2027 Fiji term dates reported under Circular No. 105/2026 span 41 weeks (14 + 14 + 13), whereas the product's 9 + 9 + 5 = 23-week / 115-day plan is not automatically a full school year. Treat the 115 days as a core package unless the Ministry circular and each school's approved calendar establish that it is the full required programme. Every worksheet date must be assigned from a verified learner-attendance calendar, excluding weekends, term breaks, public holidays and student-free days. Keep provisional dates labelled pending confirmation.
+
+
+## Mandatory live-production and merge gate — 50 + 50 + 15 (user-mandated 2026-12-03)
+
+**This is a binding production rule, not an optional target or planning note.** It applies to every officially applicable level × subject pairing across ECE, Classes 1–8 and Forms 3–7. The production sequence is:
+
+1. **Batch A:** Days 1–50.
+2. **Batch B:** Days 51–100.
+3. **Batch C:** Days 101–115.
+
+All three batches (115 teaching days total) must be completed before the related subject-level worksheet set can be activated for live learner use and before any PR/merge that claims or enables that production set is approved. No partial batch, placeholder, generic repeated bank, generator-only output, combined multi-subject pack, or unverified file count may satisfy this gate.
+
+For every applicable level × subject × day, retain four distinct standalone learner pathway versions (Copper, Bronze, Silver, Gold), a separate subject/level indicator register, and a separate teacher-only answer key/marking guide. Preserve the Day 1 assessment distinction: subject-specific baseline evidence for school-age subjects, and developmentally appropriate observation/play evidence for ECE. Subject applicability must be verified before counting a subject as required; do not invent universal subject lists.
+
+**Batch completion evidence is mandatory:** inventory and re-fetch the actual files; verify day continuity and uniqueness; confirm all four pathways and teacher guides; audit curriculum/source status, indicator traceability, language review, accessibility, safety, dates/calendar status, teacher review, subject-box routing and relevant tests. Record SOURCE_VERIFIED, USER_REVIEWED, TEACHER_REVIEWED, QUALITY_CHECKED and RELEASE_APPROVED independently. Drafts with pending gates remain NOT_FOR_RELEASE; a suggested indicator is never an official indicator.
+
+The master ledger must expose each batch separately (BATCH_A_50, BATCH_B_50, BATCH_C_15) and may mark a batch complete only after its full evidence audit. A total of 115 days is not to be claimed from partial or reused content. No merge, production activation or release may bypass this rule. This gate does not authorize deployment, APK replacement, learner-data changes, or changes to protected voice/navigation behaviour.
