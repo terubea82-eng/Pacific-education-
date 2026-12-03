@@ -9,7 +9,7 @@
 - **Source status:** SOURCE_VERIFIED: NO. **Subject applicability:** PENDING official prescription and school-offering confirmation.
 - **PacEdu suggested indicator:** Make a prediction, observe a simple material property, record evidence and use observations to make a reasoned choice. (**PACEDU_SUGGESTED — NOT OFFICIAL**).
 - **Internal tracking ID:** PACEDU-C3-SCI-SUG-010 (internal PacEdu identifier only; not a Ministry code).
-- **Separate subject register:** `docs/curriculum/indicators/class3/science-indicator-register.md`.
+- **Separate subject register:** `docs/curriculum/indicators/class3/elementary-science-indicator-register.md`.
 - **Evidence of learning:** Learner responses, observed/indicated process and formative check.
 
 ## 2027 date mapping
