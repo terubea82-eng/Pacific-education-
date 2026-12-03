@@ -1689,3 +1689,29 @@ Added **eight separate teacher-only marking guides**, and added a Day 22 candida
 - Language worksheet production remains on hold by user instruction. Day 22 therefore represents the eight non-language candidate subjects only, not a complete all-subject day.
 - This does not certify Day 20 or Day 21 complete, does not complete the 50-day Batch A, and does not establish completion for other classes or levels.
 - No merge, production deployment, APK replacement or learner-data change is authorised.
+
+
+## Class 3 Day 23 non-language draft batch — 2026-12-03
+
+Created **32 standalone learner worksheet drafts** across eight candidate non-language subjects, each with separate Copper, Bronze, Silver and Gold files:
+
+- Mathematics — fractions as equal parts of a whole
+- Elementary Science — heating and cooling: observable changes
+- Social Studies — caring for shared local places
+- Healthy Living — safe drinking water and clean containers
+- Physical Education — controlled underarm throwing and receiving
+- Arts and Crafts — real and implied texture
+- Music — tempo: steady, faster and slower patterns
+- Digital Literacy — debugging an ordered sequence
+
+Added **eight separate teacher-only marking guides** and a Day 23 candidate-indicator entry to each corresponding Class 3 subject indicator register. All new learner drafts and guides are intended to remain separate from learner-facing answer guidance.
+
+### Day 23 audit limits
+
+- Candidate indicators are PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED: NO. No Ministry indicator code or official outcome is claimed.
+- Subject applicability remains pending verification against current official prescriptions and school offerings.
+- Thursday 25 February 2027 is provisional, based on the assumed learner Day 1 of 26 January 2027 and weekends excluded; approved school-calendar confirmation is required.
+- All drafts remain USER_REVIEWED: NO, TEACHER_REVIEWED: NO, QUALITY_CHECKED: NO, RELEASE_APPROVED: NO and NOT_FOR_RELEASE.
+- Language worksheet production remains paused by user instruction. Day 23 represents only the eight non-language candidate subjects, not a complete all-subject day.
+- This entry does not certify Day 20 or Day 21 complete, does not complete the 50-day Batch A, and does not establish completion for other classes or levels.
+- No merge, production deployment, APK replacement or learner-data change is authorised.
