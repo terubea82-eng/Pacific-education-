@@ -80,3 +80,35 @@ Eight actual Day 25 learner-facing files were re-fetched from this branch: the E
 5. Keep subject applicability and school offering as independent blockers; traceability improvements alone do not prove that the current subject set is complete.
 
 **Spot-check result: FAIL / CORRECTION REQUIRED.** The sampled school-age drafts contain useful differentiated tasks and accessibility features, but do not yet meet the mandatory on-worksheet curriculum traceability standard. ECE is a separate play-based observation format and remains pending specialist/source review. Day 25 remains NOT COMPLETE; Batch A remains NOT CERTIFIED; do not start Day 26 or release these drafts.
+
+## Second learner-file and teacher-guide audit tranche — 2026-12-04
+
+Re-fetched and inspected ten additional learner files: the remaining three Class 1 Mathematics variants (Bronze, Gold, Silver); all four Class 2 Mathematics variants other than the previously sampled Gold file; and all four Class 2 Science variants. Also re-fetched both Class 2 teacher-only guides and the Class 1 Mathematics teacher-only guide. This expands the direct inspection but is still not a full-file audit.
+
+### Findings — Class 1 Mathematics
+
+- The Bronze, Gold and Silver files contain learner/class/date fields, a candidate learning indicator, suggested time, tasks and response spaces. The candidate indicator is explicitly non-official and source verification is NO.
+- These three files, like the previously sampled Copper file, do not contain a PacEdu tracking ID or the full required alignment block. The Class 1 teacher guide confirms the suggested focus and pending official syllabus/edition/page/indicator mapping, and gives a suitable age-appropriate teaching sequence and assessment evidence.
+- The guide's internal differentiation descriptions are framed as flexible supports rather than fixed categories; keep these labels private and do not display them as grades or rankings.
+
+### Findings — Class 2 Mathematics
+
+- All four learner variants have distinct tracking IDs PACEDU-C2-MATH-D025-01 through -04 and separate task sets. Their contexts and difficulty/support differ; the teacher guide supplies corresponding worked answers and checking methods.
+- The learner files do not display the full alignment block: strand/domain, official indicator/code status, exact source edition/page/URL, register link and aligned days are missing. They state SOURCE_VERIFIED=NO and NOT_FOR_RELEASE; the teacher guide independently confirms the current Ministry syllabus and indicator are unverified.
+- The answer guide's worked results were checked against the listed questions: 17 pencils; 12 books; 41 then 32 books; and 60 exercise books. The guide remains a draft, not teacher approval.
+
+### Findings — Class 2 Science
+
+- All four learner variants have distinct tracking IDs PACEDU-C2-SCI-D025-01 through -04, separate learner tasks, answer spaces and accessible response options. The teacher guide provides variant-specific expected responses and safety guidance.
+- The files do not display the full official curriculum traceability block or exact source details. Their candidate focus is not an official Ministry indicator; source verification and subject applicability remain pending.
+- The Gold task and teacher guide appropriately caution against overgeneralising across animal species and distinguish visible observations from inferences. Use teacher-selected accurate images/models; do not require contact with wild animals.
+- Some instruction text in the Class 2 drafts uses generic wording (for example, 'sequence words or show your number work') that is not well tailored to the Science tasks. Teacher guide content is more subject-specific; learner instructions should be corrected for discipline fit before approval.
+
+### Teacher-guide audit
+
+- The Class 1 Mathematics guide has a coherent teaching sequence, materials, formative evidence and safety controls, but no verified official source/edition/page or official indicator.
+- The Class 2 Mathematics guide has four tracking IDs, variant-specific answer keys, formative assessment and accessibility/safety controls; it explicitly keeps the subject-box manifest staged and uninserted.
+- The Class 2 Science guide has variant-specific answer guidance, species-variation caveats and safe-observation instructions; it also explicitly records source mapping as unverified and the subject-box manifest as staged, not inserted.
+- None of these guides closes the curriculum source, school subject applicability, teacher review, quality or release gates.
+
+**Second-tranche result: FAIL / TRACEABILITY AND EDITING CORRECTIONS REQUIRED.** The Class 2 Mathematics and Science tracking IDs and separate answer guides are present, but the complete official alignment block is absent. Class 1 Mathematics also lacks unique tracking IDs. Class 2 learner instructions need subject-specific editing. All inspected material remains NOT_FOR_RELEASE; Day 25 and Batch A remain incomplete.
