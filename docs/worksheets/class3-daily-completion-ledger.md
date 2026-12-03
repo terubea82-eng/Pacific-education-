@@ -1576,3 +1576,14 @@ The 2027 calendar working document calculates approximately 198 learner weekdays
 - Gold samples inspected: English (retelling events with time-order words), Mathematics (multiplication/division fact families), Elementary Science (vibration and sound), Healthy Living (keeping drinking water clean), Social Studies (caring for the local environment), Physical Education (controlled rolling), Arts and Crafts (texture in visual design), Music (high/low pitch), Digital Literacy (healthy breaks during screen-based work), and Fiji Hindi (keeping surroundings clean, Devanagari).
 - Fiji Hindi remains pending fluent language review. Vosa Vakaviti remains held and is not included in the 40-file count.
 - This is a filename inventory and Gold-sample spot check, not a full 40-file content audit. Official curriculum source verification, teacher moderation, school applicability and date confirmation remain outstanding. All files remain `NOT_FOR_RELEASE`.
+
+
+## Class 3 Day 17 — standalone pathway batch — 2026-12-03
+
+- Created **40 standalone Day 17 drafts**: 10 candidate subject areas × Copper, Bronze, Silver and Gold. This replaces the earlier four combined all-subject Day 17 packs as the standalone audit unit; the combined packs remain supplementary and are not counted.
+- Subjects: English, Mathematics, Elementary Science, Healthy Living, Social Studies, Physical Education, Arts and Crafts, Music, Digital Literacy / Technology and Fiji Hindi.
+- Added a separate Day 17 candidate indicator record to each corresponding Class 3 subject register. All are `PACEDU_SUGGESTED — NOT OFFICIAL`; official codes/strands/outcomes remain pending current Ministry source verification.
+- Re-fetched and spot-checked all 10 Gold files for class/subject metadata, curriculum alignment block, school-calendar status, suggested timing, teacher marking guidance and `NOT_FOR_RELEASE` status. This is a Gold-sample audit, not a full content audit of all 40 files.
+- Fiji Hindi is in Devanagari and remains pending fluent Fiji Hindi review. Vosa Vakaviti remains held pending fluent review and is not included in the 40-file count.
+- Day 17 date is recorded as 17 February 2027, provisional only; school calendar confirmation is still required.
+- All Day 17 files remain `SOURCE_VERIFIED: NO`, `USER_REVIEWED: NO`, `PENDING_TEACHER_REVIEW` and `NOT_FOR_RELEASE`. No official syllabus claim or Ministry indicator code has been invented.
