@@ -245,3 +245,21 @@ All four pathways remain drafts. This candidate record does not create an offici
 | Reviewer / date | PENDING; USER_REVIEWED: NO; PENDING_TEACHER_REVIEW |
 
 These are candidate PacEdu learning targets only. They do not establish an official Ministry outcome or approve learner release.
+
+
+## Day 23 candidate indicator — music
+
+| Field | Record |
+|---|---|
+| PacEdu tracking ID | PACEDU-C3-MUS-SUG-023 |
+| Official indicator code | PENDING_OFFICIAL_SOURCE_CHECK |
+| Strand / domain | PENDING official syllabus check |
+| PacEdu suggested indicator | Recognise, perform or represent changes in tempo while maintaining a clear pulse and using comfortable accessible sound or movement. |
+| Status | PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED: NO |
+| Day 23 worksheet alignment | Four standalone Copper, Bronze, Silver and Gold drafts at docs/worksheets/class3/class3-music-day-023-{copper,bronze,silver,gold}-draft.md |
+| Teacher-only guide | docs/worksheets/class3/teacher-only/class3-music-day-023-teacher-marking-guide.md |
+| Official source title / edition / page / URL | PENDING — current authorized Fiji source required |
+| Applicability | PENDING official subject prescription and school-offering confirmation |
+| Reviewer / date | PENDING; USER_REVIEWED: NO; PENDING_TEACHER_REVIEW |
+
+These candidate PacEdu learning targets do not establish an official Ministry outcome or approve learner release.
