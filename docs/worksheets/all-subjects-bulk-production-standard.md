@@ -174,3 +174,14 @@ A reusable validator is staged at `src/js/paceduHarvardReferencing.js`, with reg
 ## Current implementation boundary (2026-12-02)
 
 The repository has a Mathematics bulk-draft generator and a daily worksheet content bank containing other subject material. That does not yet prove that every applicable subject at all 14 levels has a complete Day 1–115 × four-ability programme, official source mapping, or verified subject-box routing. The master register must be populated from audited evidence; do not infer completion from the existence of a generic subject bank.
+
+
+## Class-by-class subject indicator traceability — required for every batch
+
+Use [Curriculum Indicator Register and Worksheet Traceability Standard](../curriculum/indicators/indicator-register-and-worksheet-traceability-standard.md). Maintain one separate register for each applicable class/level × subject pairing under `docs/curriculum/indicators/<level>/<subject-id>-indicator-register.md`. Do not merge subject indicators across classes.
+
+Every learner worksheet must display its exact class, subject, strand/domain, official outcome/achievement indicator and code (only when verified), official source title/edition/page/URL, source status, PacEdu suggested indicator (if needed, explicitly non-official), internal tracking ID, linked subject register, worksheet day, ability pathway and evidence of learning. Never invent official indicators or codes. A PacEdu-suggested indicator does not become official through repeated use.
+
+## 2027 school-date control
+
+Use [Fiji 2027 School Calendar and Worksheet Date Mapping](2027-fiji-school-calendar-and-date-mapping.md). The 2027 Fiji term dates reported under Circular No. 105/2026 span 41 weeks (14 + 14 + 13), whereas the product's 9 + 9 + 5 = 23-week / 115-day plan is not automatically a full school year. Treat the 115 days as a core package unless the Ministry circular and each school's approved calendar establish that it is the full required programme. Every worksheet date must be assigned from a verified learner-attendance calendar, excluding weekends, term breaks, public holidays and student-free days. Keep provisional dates labelled pending confirmation.
