@@ -1629,3 +1629,32 @@ The 2027 calendar working document calculates approximately 198 learner weekdays
 - The 2022–2023 Ministry Annual Report confirms curriculum documents are uploaded through FEMIS/Moodle for the revised Years 1–4 literacy/numeracy curriculum, but the public search did not return the controlled Year 3 Mathematics syllabus or matching guide. Targeted Ministry-domain searches for Year 3 Mathematics, Elementary Science, Healthy Living and Social Studies exact outcome pages also returned no results.
 - **Next retrieval action:** obtain the actual controlled Year 3 Mathematics syllabus and matching teacher guide through Ministry Moodle/FEMIS/Textbook Drive (or a Ministry/CDU-provided copy), inspect cover and approval/edition status, then extract exact outcomes/pages. Repeat for Elementary Science, Healthy Living and Social Studies. Do not infer indicators from the resource inventory.
 - Day 20 remains PARTIAL: 36 separate drafts across nine candidate subjects are present; Fiji Hindi remains pending fluent Devanagari review and Vosa Vakaviti remains held pending fluent review. Do not mark Day 20 complete or Day 21 complete.
+
+
+## User-directed language-work deferral and Class 3 Day 21 non-language batch — 2026-12-03
+
+The user has directed PacEdu to **leave worksheet production for all languages on hold** and proceed with the other daily subjects. This defers English and all language-subject worksheet production, including Fiji Hindi, Vosa Vakaviti, Rotuman and Urdu, until the user resumes that work. Do not substitute English-language content for any language subject. Existing language evidence registers and review controls remain in place; no language worksheets are counted as produced or approved by this deferral.
+
+### Day 21 non-language drafts created
+
+Created **32 standalone draft files** for Class 3 Day 21: eight candidate non-language subjects × four separate pathways (Copper, Bronze, Silver and Gold):
+
+- Mathematics — money totals and change
+- Elementary Science — fair comparison of safe materials in water
+- Social Studies — shared community resources and care
+- Healthy Living — safe food handling and cross-contamination prevention
+- Physical Education — controlled rolling and target safety
+- Arts and Crafts — foreground, middle ground and background
+- Music — steady pulse, rests and repeated rhythm
+- Digital Literacy — labelled tables using non-personal classroom data
+
+Added a separate Day 21 PACEDU_SUGGESTED — NOT OFFICIAL candidate-indicator record to each of the eight Class 3 subject indicator registers, with links to the four pathway drafts. Internal tracking IDs are not Ministry codes.
+
+### Day 21 audit and limits
+
+- The 32 files are separate learner drafts with pathway-specific scaffolding, task prompts, response space, teacher-only suggested marking guidance, accessibility options, suggested timing and safety notes where applicable.
+- Every file remains SOURCE_VERIFIED: NO, USER_REVIEWED: NO, PENDING_TEACHER_REVIEW, QUALITY_CHECKED: NO, RELEASE_APPROVED: NO and NOT_FOR_RELEASE.
+- The 23 February 2027 date is provisional and requires the school's approved calendar confirmation.
+- Official curriculum outcomes/indicators and subject applicability remain unverified. These are eight candidate workstreams, not an approved universal Class 3 subject list.
+- Day 20 remains PARTIAL because language subjects were not completed. Day 21 is a non-language sub-batch only, not a complete all-subject teaching day. Do not mark the daily programme or the 50-day Batch A complete.
+- This work does not establish completion for other levels, other days, the full 50-day batch, or any production subject box. No merge, production deployment, APK replacement or learner-data change is authorised.
