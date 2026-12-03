@@ -12,7 +12,25 @@
 - Official Fiji source / edition / page / code: NOT YET VERIFIED; no official code is claimed
 - Applicability: PENDING verification against current Ministry prescriptions and the school's actual subject offering
 - Suggested time: PACEDU_SUGGESTED_TIME — 20 minutes total (adjust for access needs and school timetable)
-- Materials: paper, pencil and locally available safe materials only; see safety note
+- Materials: teacher-selected food picture cards or spoken food examples, paper and pencil; no food handling or tasting
+
+## Curriculum alignment and traceability
+- Class/Level: Class 3
+- Subject: Healthy Living (candidate subject; applicability pending)
+- Strand/Domain: PENDING official syllabus verification
+- Official outcome/achievement indicator: PENDING official source verification
+- Official code: PENDING_OFFICIAL_SOURCE_CHECK (no official code claimed)
+- Source title and edition: PENDING current authorized Fiji Ministry source
+- Page/section: PENDING
+- Source URL/file: PENDING
+- Source status: PENDING_SOURCE_VERIFICATION; SOURCE_VERIFIED: NO
+- PacEdu suggested indicator: Recognise that varied foods support health and plan a simple balanced meal using familiar available foods (nonofficial)
+- PacEdu tracking ID: PACEDU-C3-HL-D025-02
+- Aligned worksheet day(s): Day 25
+- Ability pathway: Internal differentiated draft; not a learner rank or permanent label
+- Evidence of learning: Identify food variety, plan a meal, explain choices and adapt respectfully to availability or suitability
+- Indicator register: `docs/curriculum/indicators/class3/healthy-living-indicator-register.md`
+
 
 ## Learning intention
 I am learning to recognise that varied foods support health and plan a simple balanced meal using familiar available foods.
@@ -21,46 +39,28 @@ I am learning to recognise that varied foods support health and plan a simple ba
 Listen to the teacher or reader, or read each task. You may answer by speaking, pointing, drawing, choosing symbols/AAC, eye gaze, or dictating to a scribe. Use the response spaces. You may take a rest break.
 
 ## Tasks
-### 1. Name one familiar food that gives the body energy.
 
-Write a word, phrase or draw and label your answer.
+**Use the teacher's food picture cards or spoken list.** Choose only from examples the teacher has selected as familiar and culturally appropriate; no food is handled or tasted.
 
-Response:
+### 1. Identify variety
+From the cards, name one staple or starchy food, one fruit or vegetable, and one protein-rich food. The teacher may provide other familiar examples.
 
-____________________________________________________________
+Response: ______________________________________________
 
-____________________________________________________________
+### 2. Build a meal
+Choose one item from at least two different types in the cards to plan a meal. Name or draw your choices.
 
-### 2. Name one familiar fruit or vegetable.
+Response: ______________________________________________
 
-Write a word, phrase or draw and label your answer.
+### 3. Explain your choices
+For each food you chose, say why it could be included in the meal. You may describe taste, familiar use or the kind of food; do not make health claims about a person's body.
 
-Response:
+Response: ______________________________________________
 
-____________________________________________________________
+### 4. Make a change
+One food card is not suitable for a learner because of an allergy or family/cultural reason. Choose a different card that keeps variety in the meal and explain your choice.
 
-____________________________________________________________
-
-### 3. Plan a meal with a variety of foods. Draw or list the foods.
-
-Write a word, phrase or draw and label your answer.
-
-Response:
-
-____________________________________________________________
-
-____________________________________________________________
-
-### 4. Explain one reason it is helpful to eat a variety of foods rather than only one type.
-
-Write a word, phrase or draw and label your answer.
-
-Response:
-
-____________________________________________________________
-
-____________________________________________________________
-
+Response: ______________________________________________
 
 ## Check your learning
 One thing I can explain or show: __________________________________________
