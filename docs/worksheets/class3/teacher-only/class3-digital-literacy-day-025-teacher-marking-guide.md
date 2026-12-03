@@ -10,6 +10,21 @@
 - Strand/domain: PENDING official syllabus verification
 - Suggested review time: PACEDU_SUGGESTED_TIME — 10 minutes per draft, adaptable
 
+## Curriculum alignment and traceability
+- Class/Level: Class 3
+- Subject: Digital Literacy (candidate subject; applicability pending)
+- Strand/Domain: PENDING official syllabus verification
+- Official outcome/achievement indicator: PENDING official source verification
+- Official code: PENDING_OFFICIAL_SOURCE_CHECK (no official code claimed)
+- Source title and edition: PENDING current authorized Fiji Ministry source
+- Page/section and source URL/file: PENDING
+- Source status: PENDING_SOURCE_VERIFICATION; SOURCE_VERIFIED: NO
+- PacEdu suggested indicator: Describe a simple input-process-output sequence and identify how changing an input may change an output (nonofficial)
+- PacEdu tracking IDs: PACEDU-C3-DL-D025-01; PACEDU-C3-DL-D025-02; PACEDU-C3-DL-D025-03; PACEDU-C3-DL-D025-04
+- Aligned day: Day 25
+- Learner files: four standalone Copper, Bronze, Silver and Gold drafts
+- Indicator register: `docs/curriculum/indicators/class3/digital-literacy-indicator-register.md`
+
 ## Task-specific expected evidence and criteria
 
 ### Task 1 — Identify inputs
