@@ -192,3 +192,12 @@ The Ministry's Annual Report 2020–2021, p. 50, reports a review of the Literac
 4. Keep all 14 level rows in the applicability table at `PENDING_OFFICIAL_SUBJECT_AUDIT`; keep `SOURCE_VERIFIED` and `SCHOOL_OFFERING_CONFIRMED` separate.
 5. The 2026 Education Commission report is a separate policy input. Review its recommendations separately before deciding whether they affect PacEdu's curriculum evidence register; do not treat Cabinet endorsement of that report as approval of the NCF.
 6. Continue the user's language worksheet pause. This source update does not authorize language worksheet generation or count.
+
+
+## Education Act 2026 commencement cross-check — 2026-12-04
+
+The enacted text of the Education Act 2026 (Act No. 5 of 2026), section 1(2), says commencement is by date(s) appointed by the Minister by notice in the Gazette. The Act itself therefore does not make its commencement date automatic on assent. [Official Act, section 1(2)](https://www.parliament.gov.fj/wp-content/uploads/2026/06/Act-5-Education-Act-2026.pdf).
+
+A Fiji Government/Parliament Gazette listing reviewed for this audit did not expose a commencement notice for Act No. 5 in the publicly listed notices. Separately, the Education Minister was reported on 21 November 2026 as saying the Act would come into force on **1 January 2027**. That is a relevant ministerial public statement, but this audit has not located the actual Gazette commencement notice required by section 1(2). [FBC News, 21 November 2026](https://www.fbcnews.com.fj/news/parents-will/); [Parliament Gazette index](https://www.parliament.gov.fj/gazette/).
+
+**PacEdu legal-status control:** record the announced commencement date as **1 January 2027 — ministerially stated; Gazette notice not independently located in this audit**. Do not mark the Act as already operative on 4 December 2026. Recheck the Gazette after publication and record the notice number/date before treating the National Curriculum and Assessment Authority provisions or section 23 thematic areas as operative requirements. The Act's thematic areas are not, by themselves, a complete subject-by-level syllabus catalogue.
