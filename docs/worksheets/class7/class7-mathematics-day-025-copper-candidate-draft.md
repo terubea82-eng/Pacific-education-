@@ -18,6 +18,25 @@
 
 **Tracking ID:** PACEDU-C7-MATH-D025-01
 
+
+## Curriculum alignment and traceability
+
+- **Class/Level:** Class 7
+- **Subject:** Mathematics — subject applicability and school offering PENDING verification
+- **Strand/Domain:** PENDING verification against the current Ministry-prescribed Class 7 syllabus
+- **Official learning outcome / achievement indicator:** PENDING_SOURCE_VERIFICATION; exact official wording not yet located
+- **Official code:** NOT_FOUND in the sources checked for this draft; do not treat this as proof that no code exists
+- **Official source title / edition / issuing authority:** PENDING — current Fiji Ministry Class 7 Mathematics syllabus/prescription must be obtained and checked
+- **Page / section / stable URL:** PENDING; no page or URL is claimed
+- **Source status:** PENDING_SOURCE_VERIFICATION (SOURCE_VERIFIED: NO)
+- **PacEdu suggested indicator (nonofficial):** Convert and compare equivalent fraction, decimal and percentage representations; use conversions to solve contextual percentage problems and explain the method
+- **PacEdu tracking ID:** Use the unique ID shown above
+- **Indicator register:** `docs/curriculum/indicators/class7/mathematics-indicator-register.md` — Day 25 candidate row; register remains NOT_FOR_RELEASE
+- **Aligned worksheet day(s):** Day 25 candidate only
+- **Evidence of learning:** Accurate equivalent representations, comparison, calculation, and a reasoned explanation or model
+- **Ability pathway:** Internal instructional support variant only; not a learner grade, rank or fixed ability label
+
+
 1. Complete: 1/2 = ____/100 = ____%.  
 2. Complete: 1/4 = ____/100 = ____%.  
 3. Write 0.5 as a percentage.  
