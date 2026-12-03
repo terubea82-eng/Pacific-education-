@@ -1530,3 +1530,13 @@ The 2027 calendar working document calculates approximately 198 learner weekdays
 
 
 - Day 16: four separate Mathematics multiplication/division fact-family drafts and 36 additional standalone drafts across English, Elementary Science, Healthy Living, Social Studies, Physical Education, Arts and Crafts, Music, Digital Literacy / Technology and Fiji Hindi are present (Copper, Bronze, Silver and Gold for each). Vosa Vakaviti remains held pending fluent review. Draft/source/teacher-review gates remain open.
+
+
+## Class 3 Day 12 — subject-register traceability update — 2026-12-03
+
+- The PR changed-file inventory contains **40 standalone Day 12 pathway files** across 10 candidate subject areas: English, Mathematics, Elementary Science, Healthy Living, Social Studies, Physical Education, Arts and Crafts, Music, Digital Literacy / Technology, and Fiji Hindi. Each has Copper, Bronze, Silver and Gold filenames. This is a filename-presence audit, not a full content or release-quality audit.
+- Added a Day 12 candidate indicator record to each of the 10 separate Class 3 subject registers. Tracking IDs are internal PacEdu IDs and all indicators remain explicitly **PACEDU_SUGGESTED — NOT OFFICIAL**. Official source verification remains NO.
+- Day 12 Mathematics four files use the `subtraction-strategies` filename suffix and were fetched individually. Day 12 English four files were fetched individually. Gold pathway files were spot-checked for Science, Healthy Living, Social Studies, Physical Education, Arts and Crafts, Music, Digital Literacy and Fiji Hindi.
+- Fiji Hindi remains Devanagari and requires fluent Fiji Hindi review. No Vosa Vakaviti Day 12 drafts are counted; those remain held pending fluent Vosa Vakaviti review.
+- Day 12 date of 10 February 2027 remains provisional only. The 2027 calendar document is a working date control; Circular No. 105/2026 and the school's own calendar still need direct verification.
+- All Day 12 materials remain `PENDING_SOURCE_VERIFICATION`, `PENDING_TEACHER_REVIEW`, `USER_REVIEWED: NO`, and `NOT_FOR_RELEASE`. No learner release, merge, production deployment, APK replacement or Firebase learner-data change was performed.
