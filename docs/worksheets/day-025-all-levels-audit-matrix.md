@@ -57,3 +57,26 @@
 **Day 25: NOT COMPLETE. Batch A Days 1–50: NOT CERTIFIED. Do not start Day 26.**
 
 The path inventory has now been reconciled across all 14 level labels, but subject applicability, subject coverage, indicator traceability, teacher review and release checks are not complete. Do not merge this PR, deploy production, replace an APK or modify learner data.
+
+## Actual learner-file traceability spot-check — 2026-12-04
+
+Eight actual Day 25 learner-facing files were re-fetched from this branch: the ECE observation record; Class 1 Mathematics Copper; Class 2 Mathematics Gold; Class 3 Elementary Science Silver; Class 3 Mathematics Gold; Class 4 Mathematics Copper; Class 8 Mathematics Gold; and Form 7 Mathematics Silver. This is a targeted cross-level spot-check, not a full audit of all 100+ learner files.
+
+### Findings
+
+- **ECE:** The record is appropriately play-based and includes a garden invitation, educator flow, accessibility, safety, and prompts under the six FALD headings. It cites the 2009 Na Noda Mataniciva framework and contents page vii, but explicitly says exact current outcome/indicator mapping is not verified. It is an educator observation record, not a ranked learner worksheet. Specialist review remains outstanding.
+- **Class 1 Mathematics Copper:** Has learner/class/date fields, a candidate learning indicator, suggested time, tasks and response spaces. It does not show the full required alignment block (strand/domain, official outcome/code status, exact source edition/page/URL, source status, linked register and aligned days). The candidate indicator is explicitly non-official and source verification is NO.
+- **Class 2 Mathematics Gold:** Has a tracking ID, learning focus, tasks, working space, access/safety notes and pending-review status. It lacks the full alignment block and an exact source citation; the document itself says current syllabus/outcome/edition/page mapping is pending. This is a non-language file and remains a draft.
+- **Class 3 Elementary Science Silver and Mathematics Gold:** Both contain learner details, a candidate indicator, provisional date, suggested time, tasks, accessible response options and safety notes. Neither displays a complete traceability block with strand, official indicator/code, exact source edition/page/URL, register link or aligned worksheet days. Both correctly mark the indicator non-official and source verification NO.
+- **Class 4 Mathematics Copper:** Has a tracking ID, focus, objective, tasks, access/safety and review controls. It explicitly says no official outcome/code is claimed, but lacks the exact source edition/page/URL and the full alignment block. Teacher review remains pending.
+- **Class 8 Mathematics Gold and Form 7 Mathematics Silver:** Both have tracking IDs, candidate focus/objectives, tasks and response spaces, with source verification NO and release pending. Neither provides the complete official source/strand/outcome traceability block. Form 7 also correctly flags that the learner's actual selected/approved subject is unconfirmed.
+
+### Required correction before Day 25 can pass
+
+1. Add the prescribed curriculum alignment block to every school-age learner file, drawing from its exact level × subject indicator-register row. Where official evidence is unavailable, state PENDING_SOURCE_VERIFICATION, NOT_FOUND or NOT_PUBLISHED as appropriate; retain the PacEdu focus only as PACEDU_SUGGESTED — NOT OFFICIAL.
+2. Include the exact register reference/tracking ID, strand/domain, aligned worksheet days, evidence of learning, and exact source title/edition/page/section/URL or an explicit pending status. Do not invent missing official details.
+3. Reconcile metadata consistency (including date/calendar status and review-state labels) across all four pathway files for each subject-level-day set.
+4. Repeat this audit across every Day 25 learner file and its separate teacher guide. This spot-check does not establish that unsampled files pass.
+5. Keep subject applicability and school offering as independent blockers; traceability improvements alone do not prove that the current subject set is complete.
+
+**Spot-check result: FAIL / CORRECTION REQUIRED.** The sampled school-age drafts contain useful differentiated tasks and accessibility features, but do not yet meet the mandatory on-worksheet curriculum traceability standard. ECE is a separate play-based observation format and remains pending specialist/source review. Day 25 remains NOT COMPLETE; Batch A remains NOT CERTIFIED; do not start Day 26 or release these drafts.
