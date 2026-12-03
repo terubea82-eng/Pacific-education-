@@ -298,3 +298,25 @@ These candidate PacEdu learning targets do not establish an official Ministry ou
 | Reviewer / date | PENDING; USER_REVIEWED: NO; TEACHER_REVIEWED: NO |
 
 This candidate target does not establish an official Ministry outcome or approve learner release.
+
+
+## Day 25 candidate indicator — Music (revised task progression)
+
+| Field | Record |
+|---|---|
+| Day / topic | Day 25 — timbre and sound qualities |
+| PacEdu tracking IDs | PACEDU-C3-MUS-D025-01; -02; -03; -04 (internal identifiers, not Ministry codes) |
+| Official indicator code | PENDING_OFFICIAL_SOURCE_CHECK |
+| Strand / domain | PENDING official syllabus check |
+| Official outcome / achievement indicator | PENDING_SOURCE_VERIFICATION; no official wording inferred |
+| PacEdu suggested indicator | Notice and compare sound qualities from familiar sources; distinguish timbre from loudness where appropriate; create or represent a short pattern using safe, accessible sound qualities. |
+| Status | PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED: NO |
+| Source title / edition / page / URL | PENDING current authorized Fiji source |
+| Applicability | PENDING official prescription and school-offering confirmation |
+| Learner files | Four separate Day 25 drafts: copper, bronze, silver and gold; see `docs/worksheets/class3/class3-music-day-025-{copper,bronze,silver,gold}-draft.md` |
+| Teacher-only guide | `docs/worksheets/class3/teacher-only/class3-music-day-025-teacher-marking-guide.md` |
+| Evidence / criteria | Source identification; timbre comparison; consistent classification; original pattern with repetition/change at pathway-appropriate complexity. Accept accessible sound, movement, tactile/symbol, AAC or scribed evidence. |
+| Aligned worksheet days | Day 25 |
+| Reviewer / date | PENDING; teacher/specialist review not completed |
+
+**Audit note:** The four tasks now progress from supported source matching and two-part patterning (Copper), through rule-based sorting and three-part patterning (Bronze), to ambiguity analysis/four-part motif (Silver), and independent rule evaluation/six-part composition (Gold). This is a PacEdu draft progression only, not a verified Fiji Ministry progression. All files remain NOT_FOR_RELEASE.
