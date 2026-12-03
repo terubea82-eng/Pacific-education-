@@ -7,12 +7,29 @@
 - Internal differentiation variant: Guided
 - Provisional date: PENDING_SCHOOL_CALENDAR
 - Candidate focus: combining two small groups / introductory addition situations
-- Candidate learning indicator: Combine two small groups and represent the total using objects, drawings, oral language or a number sentence appropriate to taught content.
+- PacEdu suggested indicator (nonofficial): Combine two small groups and represent the total using objects, drawings, oral language or a number sentence appropriate to taught content.
 - Indicator status: PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED: NO
 - Official Fiji source / edition / page / code: NOT YET VERIFIED; no official code is claimed
 - Subject applicability / school offering: PENDING
 - Suggested time: PACEDU_SUGGESTED_TIME — 15 minutes; adjust for learner needs and timetable
 - Materials: safe counters, bottle tops, leaves/seeds only if clean and safe, paper, pencil, ten-frame if familiar
+
+
+## Curriculum alignment
+- Class/Level: Class 1
+- Subject: Mathematics (candidate; official applicability pending)
+- Strand/Domain: PENDING current official syllabus
+- Official outcome/achievement indicator: PENDING official source verification
+- Official code: PENDING_OFFICIAL_SOURCE_CHECK
+- Source title and edition: PENDING current authorized Fiji source
+- Page/section and stable source URL/file: PENDING
+- Source status: PENDING_SOURCE_VERIFICATION
+- PacEdu suggested indicator (nonofficial): Combine two small groups and represent the total using objects, drawings, oral language or a number sentence appropriate to taught content.
+- PacEdu tracking ID: PACEDU-C1-MATH-D025-02
+- Indicator-register reference: `docs/curriculum/indicators/class1/mathematics-indicator-register.md` — Day 25 candidate row
+- Aligned worksheet days: Day 25
+- Internal differentiation variant: Guided — flexible support, not a grade or learner rank
+- Evidence of learning: combine two groups and represent/communicate the total using an accessible method
 
 ## Learning intention
 I am learning to combine two small groups and record the total.
@@ -21,21 +38,19 @@ I am learning to combine two small groups and record the total.
 Use counters or drawings first. Then write a number sentence if you can. You may answer orally, by pointing, with AAC, or through a scribe.
 
 ## Tasks
-1. There are 3 shells. Add 2 shells. Draw both groups and count the total.
+1. Draw two groups: 3 shells and 2 shells. Label each group and the total.
 
-Drawing / answer: ______________________________
+2. Complete 4 + 1 = ____. Show the two parts and total with a drawing or counters.
 
-2. Complete the number sentence: 4 + 1 = ____ . Show your thinking.
+3. A basket has 2 leaves. Add 3 more. Draw a part-part-whole picture and write the total.
 
-Working: ______________________________________
+4. Create a joining story using two groups with a total no greater than 8. Draw and label the groups.
 
-3. Draw a group of 2 leaves and a group of 3 leaves. How many leaves altogether?
+**Response spaces**
 
-Working: ______________________________________
+1. ____________________  2. ____________________
 
-4. Make your own addition story using two groups. Draw or write the story and total.
-
-Working: ______________________________________
+3. ____________________  4. ____________________
 
 ## Check your learning
 One way I showed the total: ______________________________
