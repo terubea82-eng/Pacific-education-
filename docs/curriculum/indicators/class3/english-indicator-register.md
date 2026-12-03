@@ -202,3 +202,17 @@ All four linked drafts remain pending official source verification, teacher mode
 - `docs/worksheets/class3/class3-english-day-019-gold-draft.md`
 
 All four pathways address the same candidate indicator with differentiated scaffolding, task complexity and independence. These are draft files only; official source verification and teacher review remain pending.
+
+
+## Day 20 candidate indicator — English
+
+| Field | Record |
+|---|---|
+| PacEdu tracking ID | PACEDU-C3-ENG-SUG-010 |
+| Official indicator code | PENDING_OFFICIAL_SOURCE_CHECK |
+| Strand / domain | PENDING official syllabus check |
+| PacEdu suggested indicator | Organise a short procedural text with a clear purpose, preparation, sequenced steps and a suitable ending. |
+| Status | PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED: NO |
+| Day 20 worksheet alignment | Separate Copper, Bronze, Silver and Gold drafts created; see `docs/worksheets/class3/class3-english-day-020-{copper,bronze,silver,gold}-draft.md`. |
+| Official source title / edition / page / URL | PENDING — current authorized Fiji source required |
+| Reviewer / date | PENDING; USER_REVIEWED: NO; PENDING_TEACHER_REVIEW |
