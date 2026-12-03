@@ -1788,3 +1788,17 @@ Added one ECE play-based observation record and a separate teacher-only educator
 - Provisional date: Monday 1 March 2027; approved Fiji school calendar and local closure check pending.
 - Both files remain NOT_FOR_RELEASE; ECE specialist review, teacher review, quality check and release approval are outstanding.
 - This is an ECE contribution only. It does not complete ECE Day 25 across all required programme components, does not complete Day 25 across all levels, and does not clear the Class 3 Day 20 language-review hold.
+
+
+## Day 25 all-level file audit — 2026-12-04
+
+Added `docs/worksheets/day-025-all-levels-audit-matrix.md` after reconciling all 58 PR filenames containing `day-025`.
+
+- ECE: 2 files (one observation record and one educator guide); ECE contribution remains partial.
+- Class 2: 12 files; 4 English pathway files are excluded under the user's language hold. Eight Mathematics/Science learner pathway drafts remain partial because the sampled documents include teacher guidance inside learner files rather than separate teacher-only guides; official source/applicability and indicator traceability remain pending.
+- Class 3: 44 files; 32 subject-specific learner pathways and 8 teacher-only guides are retained as partial evidence. Four combined all-subject pathway files are excluded from the separate-subject completion count.
+- No Day 25 files were found in the PR listing for Class 1, Classes 4–8 or Forms 3–7.
+- Subject applicability and actual school offerings remain unverified; no full official subject list is claimed.
+- **Day 25 remains NOT COMPLETE. Batch A is NOT CERTIFIED. Do not advance to Day 26.** Language worksheets remain DEFERRED_BY_USER.
+- All work remains staging-only and NOT_FOR_RELEASE. No merge, production deployment, APK replacement or learner-data change is authorised.
+
