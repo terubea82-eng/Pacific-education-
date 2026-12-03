@@ -7,12 +7,29 @@
 - Internal differentiation variant: Supported
 - Provisional date: PENDING_SCHOOL_CALENDAR
 - Candidate focus: combining two small groups / introductory addition situations
-- Candidate learning indicator: Combine two small groups and represent the total using objects, drawings, oral language or a number sentence appropriate to taught content.
+- PacEdu suggested indicator (nonofficial): Combine two small groups and represent the total using objects, drawings, oral language or a number sentence appropriate to taught content.
 - Indicator status: PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED: NO
 - Official Fiji source / edition / page / code: NOT YET VERIFIED; no official code is claimed
 - Subject applicability / school offering: PENDING
 - Suggested time: PACEDU_SUGGESTED_TIME — 15 minutes; adjust for learner needs and timetable
 - Materials: safe counters, bottle tops, leaves/seeds only if clean and safe, paper, pencil, ten-frame if familiar
+
+
+## Curriculum alignment
+- Class/Level: Class 1
+- Subject: Mathematics (candidate; official applicability pending)
+- Strand/Domain: PENDING current official syllabus
+- Official outcome/achievement indicator: PENDING official source verification
+- Official code: PENDING_OFFICIAL_SOURCE_CHECK
+- Source title and edition: PENDING current authorized Fiji source
+- Page/section and stable source URL/file: PENDING
+- Source status: PENDING_SOURCE_VERIFICATION
+- PacEdu suggested indicator (nonofficial): Combine two small groups and represent the total using objects, drawings, oral language or a number sentence appropriate to taught content.
+- PacEdu tracking ID: PACEDU-C1-MATH-D025-01
+- Indicator-register reference: `docs/curriculum/indicators/class1/mathematics-indicator-register.md` — Day 25 candidate row
+- Aligned worksheet days: Day 25
+- Internal differentiation variant: Supported — flexible support, not a grade or learner rank
+- Evidence of learning: combine two groups and represent/communicate the total using an accessible method
 
 ## Learning intention
 I am learning to combine two small groups and show the total.
@@ -21,29 +38,19 @@ I am learning to combine two small groups and show the total.
 Use counters, draw dots, point, speak, use AAC, or ask for a scribe. You may take a break.
 
 ## Tasks
-1. Put 2 counters together with 1 counter. How many are there altogether?
+1. Put 2 counters beside 1 counter. Push the groups together. Count all. How many?
 
-Response / drawing:
+2. Draw 3 dots, then 2 more dots. Count all the dots.
 
-____________________________________________
+3. Complete with counters or dots: 2 + 2 = ____.
 
-2. Draw 3 dots. Draw 2 more dots. Count all the dots.
+4. Show a joining story with 1 object and 3 more objects. Show the total.
 
-Response / drawing:
+**Response spaces**
 
-____________________________________________
+1. ____________________  2. ____________________
 
-3. Complete: 2 + 2 = ____ . Show it with dots or counters.
-
-Response / drawing:
-
-____________________________________________
-
-4. Tell or show a small story where 1 object joins 3 objects. How many altogether?
-
-Response / drawing:
-
-____________________________________________
+3. ____________________  4. ____________________
 
 ## Check your learning
 One way I showed the total: ______________________________
