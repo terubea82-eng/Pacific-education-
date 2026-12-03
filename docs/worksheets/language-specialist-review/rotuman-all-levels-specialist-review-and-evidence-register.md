@@ -159,3 +159,28 @@ The existing [Class 3 Rotuman specialist review pack](class3-rotuman-language-sp
 ## 10. Governance
 
 This document is documentation-only. Keep changes in the existing staging branch. Do not merge PR #406, do not deploy production, do not replace the APK, and do not alter live learner data. The all-level Rotuman scope does not waive the project's 50 + 50 + 15 worksheet completion and audit gate.
+
+
+## Ministry resource-list evidence addendum (3 December 2026)
+
+This addendum records a further Ministry source located during the all-level review. It strengthens the resource inventory but does not establish current approved learning outcomes or indicators.
+
+### Source record
+
+- **Source:** Fiji Ministry of Education, *Policy on Free Educational Resources* (document URL: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf).
+- **Document appendix:** Appendix A, 2016 textbook list.
+- **Evidence located:** The list identifies Rotuman resources for Year 1 (including *Rotuma 1 [T/G]* and a Year 1 workbook), Year 2 (including *Rotuma 2 [T/G]* and alphabet resources), Year 3 (including *Rotuma 3 – a‘fo‘oua* and additional reading/culture resources), and Year 8 (including *Rotuma 8 – a‘fo‘oua*, *Ag Fak Rotuma*, a Rotuman dictionary and Rotuman proverbs).
+- **Evidence limits:** This is a historical resource list, not proof that each item remains current, is still prescribed, is available in every school, or defines the full teaching sequence. It does not provide a complete level-by-level set of measurable learning indicators for all 14 PacEdu levels.
+
+### Required follow-up before drafting
+
+1. Obtain the actual teacher guides, student books/workbooks and any current syllabus or course prescription for each applicable level.
+2. Confirm publication/edition, language orthography, intended level, school availability and whether the resource is still approved.
+3. Extract only outcomes and indicators that are explicitly present in an authoritative source; preserve exact wording and page references.
+4. Where no official indicator is located, label any planning statement `PACEDU_SUGGESTED — NOT OFFICIAL` and keep `SOURCE_VERIFIED: NO`.
+5. Do not infer a Year 4–7 progression, ECE formal course, or Forms 3–7 Rotuman course solely from the Year 1–3 and Year 8 resource entries.
+6. Keep every worksheet and indicator register `NOT_FOR_RELEASE` until fluent Rotuman language review, curriculum verification, teacher review and the full 115-day batch gates are satisfied.
+
+### Current decision
+
+**Evidence inventory updated; curriculum indicators not yet verified; no Rotuman worksheets counted complete; no release approval granted.**
