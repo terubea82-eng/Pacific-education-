@@ -151,3 +151,12 @@ Source: Ministry of Education, *Policy on Free Educational Resources* (2022), Ap
 **Evidence classification:** HISTORICAL RESOURCE-LIST EVIDENCE ONLY. The appendix identifies resources and textbook supply, not a complete current subject prescription, current syllabus/edition, required teaching allocation, school subject offering, or approved subject-by-level indicator map. It must not be used to infer that every listed item is a separately prescribed subject today, that omitted subjects do not exist, or that the Year 1 and Year 8 lists apply unchanged to intervening years. It does not resolve secondary subject choices.
 
 **Audit outcome:** This cross-check strengthens the historical evidence column only. All 14 level rows remain pending current authoritative syllabus/prescription verification and school-offering confirmation. No subject is promoted to approved status; no worksheet scope or programme total is certified from this evidence. The Class 3 candidate subjects remain provisional.
+
+
+### Year 1 historical subject/resource detail — 2026-12-04
+
+A focused review of the Ministry-hosted 2016 Year 1 appendix (Policy on Free Educational Resources, Appendix A, p. 7) confirms the following historical resource headings/titles: English (including thematic/teacher guidance and oral English resources), Mathematics, Healthy Living, Elementary Science, Social Studies, Vosa Vakaviti, Hindi, Urdu and Rotuman. The appendix uses abbreviated labels for some entries (for example `HLIVING`, `ESCIENCE`, `SSTUDIES`) and lists textbook/resource titles rather than a complete current syllabus structure.
+
+**Audit disposition:** record these as historical Year 1 archive-search leads only. Do not infer that every listed language is currently compulsory, that the five non-language areas are the complete Year 1 subject list, or that a historical textbook title establishes current outcomes, strands, teaching time or school offering. The user has paused all language worksheet production; no language worksheets are to be generated or counted. Current Year 1 syllabus/prescription and the relevant school's approved offering remain pending. No Year 1 subject-level row is promoted to `SOURCE_VERIFIED` or `SCHOOL_OFFERING_CONFIRMED` by this evidence.
+
+Source: Fiji Ministry of Education, *Policy on Free Educational Resources* (2022 publication), Appendix A, 2016 Textbook List, Year One, p. 7. [Official Ministry PDF](https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf).
