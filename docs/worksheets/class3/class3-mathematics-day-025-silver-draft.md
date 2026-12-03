@@ -13,6 +13,16 @@
 - Applicability: PENDING verification against current Ministry prescriptions and the school's actual subject offering
 - Suggested time: PACEDU_SUGGESTED_TIME — 20 minutes total (adjust for access needs and school timetable)
 - Materials: paper, pencil and locally available safe materials only; see safety note
+- Strand / domain: PENDING official syllabus check; no strand is claimed
+- Official learning outcome / achievement indicator: PENDING current authorized Fiji source; none claimed
+- Official indicator code: PENDING_OFFICIAL_SOURCE_CHECK (no official code claimed)
+- Source title / edition / page / section / URL: PENDING current authorized Ministry source
+- Source status: PENDING_SOURCE_VERIFICATION; SOURCE_VERIFIED: NO
+- PacEdu suggested indicator: Compare and measure mass using balance observations and suitable units, record results and explain comparisons (PACEDU_SUGGESTED — NOT OFFICIAL)
+- PacEdu tracking ID: PACEDU-C3-MATH-D025-03 (internal ID, not a Ministry code)
+- Indicator register: docs/curriculum/indicators/class3/mathematics-indicator-register.md — Day 25 candidate entry
+- Aligned worksheet day(s): Day 25 only
+- Evidence of learning: balance observation/comparison, measurement record, calculation or reasoned procedure as specified in this variant
 
 ## Learning intention
 I am learning to compare the mass of familiar objects using balance language and suitable units where taught; record and explain a comparison.
@@ -21,47 +31,29 @@ I am learning to compare the mass of familiar objects using balance language and
 Listen to the teacher or reader, or read each task. You may answer by speaking, pointing, drawing, choosing symbols/AAC, eye gaze, or dictating to a scribe. Use the response spaces. You may take a rest break.
 
 ## Tasks
-### 1. Look at a school bag and an eraser. Circle the heavier object and explain how you know.
 
-Explain your answer and give an example.
+### 1. Compare and calculate.
+A book has a mass of 420 g and a pencil case has a mass of 265 g. Find the difference in mass. Show your calculation.
 
-Response:
+Working: ________________________________________________
 
-____________________________________________________________
+### 2. Choose a suitable unit.
+Would you record the mass of a classroom desk in grams or kilograms? Explain why.
 
-____________________________________________________________
+Response: ______________________________________________
 
-### 2. Use a balance drawing: place a book on one side and a pencil case on the other. Draw or write which side goes down.
+### 3. Compare three measured objects.
+- Object A: 1 kg
+- Object B: 750 g
+- Object C: 1 kg 250 g
+Order them from least to greatest mass. Show how you compared the units.
 
-Explain your answer and give an example.
+Working: ________________________________________________
 
-Response:
+### 4. Explain why estimating by size alone can give a wrong comparison.
+Give an example and describe how you would check it fairly.
 
-____________________________________________________________
-
-____________________________________________________________
-
-### 3. Record three familiar objects as lighter than, heavier than or about the same mass as a chosen object.
-
-Explain your answer and give an example.
-
-Response:
-
-____________________________________________________________
-
-____________________________________________________________
-
-### 4. A learner says a large empty box must be heavier than a small full tin. Explain why size alone does not prove mass.
-
-Explain your answer and give an example.
-
-Response:
-
-____________________________________________________________
-
-____________________________________________________________
-
-
+Response: ______________________________________________
 ## Check your learning
 One thing I can explain or show: __________________________________________
 
