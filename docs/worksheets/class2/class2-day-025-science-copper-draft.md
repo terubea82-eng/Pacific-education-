@@ -1,4 +1,4 @@
-# Class 2 — Day 25 Science (Copper)
+# Class 2 — Day 25 Science 
 
 Learner: __________________ Class: 2 Term/Week/Date: __________________ Tracking ID: PACEDU-C2-SCI-D025-01
 
@@ -16,7 +16,17 @@ Some animals have body parts that help them move. A fish uses fins to swim. A bi
 
 ## Tasks
 
-1. Name one animal. 2. Match fish—fins and bird—wings. 3. Draw an animal and label one body part that helps it move.
+1. Point to or name the fish in the picture/model. Point to or name its fins.
+2. Point to or name the bird and its wings.
+3. Match each body part to a movement: fins — swimming; wings — flying (for a bird species that flies).
+4. Draw, model or describe one animal and show one body part it uses to move.
+
+**Response spaces**
+
+1. Animal: ____________________ Body part: ____________________
+2. Animal: ____________________ Body part: ____________________
+3. Fins help with: ____________________ Wings help with: ____________________
+4. My animal / labelled drawing: ____________________
 
 ## Answer / working space
 
@@ -31,6 +41,23 @@ ________________________________________________________
 ## Accessibility and safety
 
 Offer large print, high contrast, tactile or picture-based materials, extra processing time, oral response, pointing, AAC or scribing as appropriate. Use teacher-selected pictures or models; do not capture or handle wild animals. Observe animals only from a safe distance with adult supervision.
+
+
+## Curriculum alignment
+- Class/Level: Class 2
+- Subject: Science (candidate; applicability and school offering pending)
+- Strand/Domain: PENDING current authorized Fiji syllabus
+- Official outcome/achievement indicator: PENDING official source verification
+- Official code: PENDING_OFFICIAL_SOURCE_CHECK
+- Source title and edition: PENDING current authorized Fiji source
+- Page/section and stable source URL/file: PENDING
+- Source status: PENDING_SOURCE_VERIFICATION
+- PacEdu suggested indicator (nonofficial): Describe and compare how visible animal body structures support movement in different environments, using observations from safe pictures or teacher-provided models.
+- PacEdu tracking ID: PACEDU-C2-SCI-D025-01
+- Indicator-register reference: `docs/curriculum/indicators/class2/science-indicator-register.md` — Day 25 candidate entry
+- Aligned worksheet days: Day 25
+- Internal differentiation: supported identification and matching; flexible instructional support, not rank or grade
+- Evidence of learning: accurate observation, structure–movement connection, comparison and age-appropriate explanation
 
 ## Curriculum / references
 
