@@ -13,3 +13,15 @@
 | 25 | Arithmetic and geometric sequences and series | Learner identifies sequence structure, determines nth-term rules, calculates finite sums and interprets sequence models | **PACEDU_SUGGESTED — NOT OFFICIAL**; no official code or outcome claimed | No current official Form 6 syllabus/edition/page verified; source verification pending |
 
 Planning aid only. Confirm this subject is in the individual learner's actual selected and school-approved Form 6 programme. Map to the current Ministry-prescribed syllabus and exact achievement indicators before use. This entry does not establish subject applicability.
+
+
+## Day 25 — separate learner-file traceability
+
+| Tracking ID | Learner file | Candidate evidence | Status |
+|---|---|---|---|
+| PACEDU-F6-MATH-D025-01 | `docs/worksheets/form6/form6-mathematics-day-025-copper-candidate-draft.md` | Sequence patterns, common difference, nth term and classification | PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED NO |
+| PACEDU-F6-MATH-D025-02 | `docs/worksheets/form6/form6-mathematics-day-025-bronze-candidate-draft.md` | Arithmetic/geometric terms and finite sums | PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED NO |
+| PACEDU-F6-MATH-D025-03 | `docs/worksheets/form6/form6-mathematics-day-025-silver-candidate-draft.md` | Sequence rules, finite sums and contextual arithmetic model | PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED NO |
+| PACEDU-F6-MATH-D025-04 | `docs/worksheets/form6/form6-mathematics-day-025-gold-candidate-draft.md` | Derivation, geometric model, finite sum, critique and creation | PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED NO |
+
+**Source record:** Current official Fiji Form 6 Mathematics syllabus, exact outcome/code, edition, page/section and stable source URL remain unverified. “NOT_FOUND IN SOURCES CHECKED” is not a claim that no official indicator exists. Form 6 subjects are individually selected; actual learner selection and school offering must be confirmed. All four files and guide remain NOT_FOR_RELEASE. Teacher/specialist review and release approval pending.
