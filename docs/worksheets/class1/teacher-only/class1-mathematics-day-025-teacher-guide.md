@@ -39,3 +39,30 @@ PENDING — check the learner's actual previous lesson and class record; do not 
 - Historical Ministry resource inventory lists are retrieval leads only; they do not verify the current syllabus or indicator.
 - SOURCE_VERIFIED: NO; USER_REVIEWED: NO; TEACHER_REVIEWED: PENDING; QUALITY_CHECKED: PENDING; RELEASE_APPROVED: NO.
 - NOT_FOR_RELEASE. Do not insert into a live subject box.
+
+
+## Day 25 curriculum traceability
+- Class/Level: Class 1
+- Subject: Mathematics (candidate applicability; school offering pending)
+- Strand/Domain and official outcome/code: PENDING current authorized Fiji syllabus; no official code or wording claimed
+- Source title/edition/page/section/URL: PENDING; SOURCE_VERIFIED: NO
+- PacEdu suggested indicator (nonofficial): Combine two small groups and represent the total using objects, drawings, oral language or a number sentence appropriate to taught content.
+- Tracking IDs: PACEDU-C1-MATH-D025-01; PACEDU-C1-MATH-D025-02; PACEDU-C1-MATH-D025-03; PACEDU-C1-MATH-D025-04
+- Indicator-register reference: `docs/curriculum/indicators/class1/mathematics-indicator-register.md`, Day 25 candidate row
+- Aligned day: Day 25
+
+## Day 25 task-specific answer guide and criteria
+
+**Supported — PACEDU-C1-MATH-D025-01**
+1. 3 counters. 2. Five dots. 3. 4. 4. Four objects. Accept one-to-one counting, pointing, object movement, AAC or oral total. Criteria: joins two groups and counts each item once.
+
+**Guided — PACEDU-C1-MATH-D025-02**
+1. 5 shells. 2. 5. 3. 5 leaves. 4. Any two groups totalling 8 or less, correctly drawn and labelled. Criteria: represents both addends and the combined total.
+
+**Independent — PACEDU-C1-MATH-D025-03**
+1. 7 birds. 2. 4+3=7 in two representations. 3. 6+2=8; accept counting on or combining groups. 4. Any two valid story pairs totalling 8 (e.g. 3+5 and 6+2). Criteria: accurate number sentence and explanation.
+
+**Extension — PACEDU-C1-MATH-D025-04**
+1. Pairs making 7: 0+7, 1+6, 2+5, 3+4 and reversed pairs if order is counted separately; teacher clarifies whether order matters. 2. 9; strategies may include count on or make 5/10-compatible groups, if taught. 3. 3+5=8; numbers represent Monday and Tuesday collections. 4. Any valid pair totalling 9 with a check using a different representation. Criteria: correct result, clear representation and valid check.
+
+**Common safeguards:** Use familiar number range and strategies already taught; do not assume learners know a ten-frame/number line. Use large safe counters; avoid small loose objects for learners who may mouth them. Accept accessible response modes and do not assess handwriting or speech production. Internal variants are flexible supports, not fixed learner categories or grades.
