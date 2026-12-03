@@ -81,3 +81,21 @@ All four pathways address the same candidate indicator with differentiated scaff
 | Source verification | SOURCE_VERIFIED: NO |
 
 **Review note:** Teacher moderation, source verification and school subject-applicability confirmation remain pending.
+
+
+## Day 14 candidate indicator
+
+| Field | Record |
+|---|---|
+| PacEdu tracking ID | PACEDU-C3-SCI-SUG-004 |
+| Official indicator code | PENDING_OFFICIAL_SOURCE_CHECK |
+| Strand / domain | PENDING official syllabus check |
+| PacEdu suggested indicator | Observe and describe safe, teacher-led examples of water changing between liquid and solid states and record evidence. |
+| Status | PACEDU_SUGGESTED — NOT OFFICIAL |
+| Day 14 worksheet alignment | observable changes in water; four pathway draft files are present in the staging inventory. |
+| Evidence of learning | Pathway-specific learner responses, performance or explanation with accessible response options |
+| Official source title / edition / page / URL | PENDING — current authorized Fiji source required |
+| Reviewer / date | PENDING |
+| Source verification | SOURCE_VERIFIED: NO |
+
+**Review note:** Teacher moderation, official source mapping and school subject-applicability confirmation remain pending.
