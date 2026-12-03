@@ -210,3 +210,13 @@ All four pathways address the same candidate indicator with differentiated scaff
 | Day 20 worksheet alignment | Separate Copper, Bronze, Silver and Gold drafts created; see `docs/worksheets/class3/class3-science-day-020-{copper,bronze,silver,gold}-draft.md`. |
 | Official source title / edition / page / URL | PENDING — current authorized Fiji source required |
 | Reviewer / date | PENDING; USER_REVIEWED: NO; PENDING_TEACHER_REVIEW |
+
+
+## Official Ministry resource-inventory lead — Year 3 (not an achievement-indicator source)
+
+- **Document:** *Policy on Free Educational Resources*, Ministry of Education, Heritage and Arts; approved 1 December 2015; policy owner: Curriculum Advisory Section. Official Ministry PDF: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf
+- **Relevant location:** Appendix A, printed page 9 (PDF page 10 in the viewer), Year Three table. The table lists the Year 3 resource title for this subject: Mathematics Year 3 / Elementary Science Y3 / Healthy Living Year 3 / Social Studies Year 3. It also lists other Year 3 resources and school supply columns.
+- **What this establishes:** the Ministry's 2016 textbook/resource inventory included a named Year 3 resource for this subject.
+- **What this does not establish:** the current syllabus edition, present-day validity, strand, learning outcome, achievement-indicator wording/code, or the subject offering at an individual school. The appendix is explicitly a 2016 textbook list and must be treated as a historical official resource lead, not a current controlled syllabus.
+- **Retrieval status:** OFFICIAL_RESOURCE_INVENTORY_LEAD_ONLY; CURRENT_SYLLABUS_NOT_LOCATED; SOURCE_VERIFIED: NO for learner outcomes; no indicator activated.
+- **Next action:** retrieve the current controlled Year 3 subject syllabus and matching teacher guide from Ministry-controlled Moodle/Textbook Drive; inspect the original file and record exact edition, pages and wording before upgrading status.
