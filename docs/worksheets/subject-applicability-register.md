@@ -138,3 +138,16 @@ Source: [Fiji National Higher Education Commission — School Education](https:/
 ### Scope boundary
 
 This additional source strengthens the case for subject-choice-based secondary production, but does not resolve the missing school identity, approved school offering, or current Ministry syllabus/indicator evidence. The level-by-level register remains pending, and provisional worksheet drafts must remain clearly marked NOT_FOR_RELEASE.
+
+## Historical Ministry textbook-list cross-check — 2026-12-04
+
+A direct check of Appendix A in the Ministry's 2022 *Policy on Free Educational Resources* (which reproduces the **2016 textbook list**) provides concrete historical examples at the primary endpoints:
+
+- **Year 1 (historical 2016 list):** English, Mathematics, Healthy Living, Elementary Science, Vosa Vakaviti, Hindi, Urdu and Rotuman resources are listed. The appendix also contains a Year 1 thematic guideline and oral-English resources.
+- **Year 8 (historical 2016 list):** English, Mathematics, Healthy Living, Basic Science, Social Science, Vosa Vakaviti, Hindi, Rotuman, Urdu, Performing Arts and Visual Arts resources are listed.
+
+Source: Ministry of Education, *Policy on Free Educational Resources* (2022), Appendix A, Year One and Year Eight textbook-list pages: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf
+
+**Evidence classification:** HISTORICAL RESOURCE-LIST EVIDENCE ONLY. The appendix identifies resources and textbook supply, not a complete current subject prescription, current syllabus/edition, required teaching allocation, school subject offering, or approved subject-by-level indicator map. It must not be used to infer that every listed item is a separately prescribed subject today, that omitted subjects do not exist, or that the Year 1 and Year 8 lists apply unchanged to intervening years. It does not resolve secondary subject choices.
+
+**Audit outcome:** This cross-check strengthens the historical evidence column only. All 14 level rows remain pending current authoritative syllabus/prescription verification and school-offering confirmation. No subject is promoted to approved status; no worksheet scope or programme total is certified from this evidence. The Class 3 candidate subjects remain provisional.
