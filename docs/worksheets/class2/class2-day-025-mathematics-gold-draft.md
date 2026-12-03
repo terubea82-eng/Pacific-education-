@@ -1,4 +1,4 @@
-# Class 2 — Day 25 Mathematics (Gold)
+# Class 2 — Day 25 Mathematics 
 
 Learner: __________________ Class: 2 Term/Week/Date: __________________ Tracking ID: PACEDU-C2-MATH-D025-04
 
@@ -16,7 +16,19 @@ A school store begins with 36 exercise books. It receives 28 more, then sells 19
 
 ## Tasks
 
-1. Calculate the stock after each event in order. 2. Write one number sentence showing the whole situation. 3. Explain how inverse operations can check your result. 4. Create a similar two-step story and solve it.
+A school store begins with 36 exercise books. It receives 28 more, sells 19, then receives a further 15.
+
+1. Record the stock after each event in order. Show each calculation.
+2. Write one number sentence representing the whole situation and calculate the final stock.
+3. Check by reversing the changes in a logical order. Explain why your check works.
+4. Create a multi-step stock story with at least one addition and one subtraction. Solve it and show an independent check.
+
+**Working / response spaces**
+
+1. ____________________
+2. ____________________
+3. ____________________
+4. ____________________
 
 ## Answer / working space
 
@@ -31,6 +43,23 @@ ________________________________________________________
 ## Accessibility and safety
 
 Offer large print, high contrast, tactile counters, extra processing time, oral response, pointing, AAC or scribing as appropriate. Use counters large enough to avoid choking hazards and supervise their use. Accept drawings or physical models as mathematical evidence.
+
+
+## Curriculum alignment
+- Class/Level: Class 2
+- Subject: Mathematics (candidate; applicability and school offering pending)
+- Strand/Domain: PENDING current authorized Fiji syllabus
+- Official outcome/achievement indicator: PENDING official source verification
+- Official code: PENDING_OFFICIAL_SOURCE_CHECK
+- Source title and edition: PENDING current authorized Fiji source
+- Page/section and stable source URL/file: PENDING
+- Source status: PENDING_SOURCE_VERIFICATION
+- PacEdu suggested indicator (nonofficial): Use addition and subtraction to represent and solve everyday joining and separating situations, and check a result using a suitable representation or inverse operation.
+- PacEdu tracking ID: PACEDU-C2-MATH-D025-04
+- Indicator-register reference: `docs/curriculum/indicators/class2/mathematics-indicator-register.md` — Day 25 candidate entry
+- Aligned worksheet days: Day 25
+- Internal differentiation: extension with strategy evaluation and learner-created problem; flexible support, not rank or grade
+- Evidence of learning: operation choice, accurate result, representation and check
 
 ## Curriculum / references
 
