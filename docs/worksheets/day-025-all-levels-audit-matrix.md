@@ -227,3 +227,12 @@ The four candidate tasks progress from one-step inverse operations and substitut
 - Spot-checks: Bronze pen/notebook $2/$5; Silver line intersection (2,5); Gold mobile-plan break-even 150 minutes at $26; Gold basket model 20 small and 22 large baskets. These arithmetic checks do not replace teacher review.
 - Current official Form 4 syllabus, exact indicator/outcome, source edition/page/URL and actual school subject offering remain pending. All files remain NOT_FOR_RELEASE; SOURCE_VERIFIED = NO.
 - This tranche updates file traceability only; it does not certify Day 25 or Batch A Days 1–50.
+
+
+## Eleventh reconciliation tranche — Form 5 Mathematics Day 25 (2026-12-04)
+
+- Four separate learner candidate drafts and one teacher-only guide inspected and updated with individual traceability blocks.
+- Indicator register links PACEDU-F5-MATH-D025-01 through -04 to the four separate learner files.
+- Arithmetic spot-checks: Bronze rectangle dimensions 5 m × 8 m; Silver roots −2 and 4/3, and 2 ± √5; Gold quadratic roots (3 ± √65)/4, garden dimensions 8 m × 12 m, discriminant −16 for the stated equation, and positive ball-ground time approximately 3.10 s. These checks do not replace teacher review.
+- Form 5 subject selection and school offering must be confirmed for each learner. Current official Form 5 Mathematics syllabus, exact indicator/outcome, source edition/page/URL remain pending. All files remain NOT_FOR_RELEASE; SOURCE_VERIFIED = NO.
+- This tranche does not certify Day 25 or Batch A Days 1–50.
