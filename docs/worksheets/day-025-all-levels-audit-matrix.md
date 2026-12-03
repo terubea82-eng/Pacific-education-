@@ -245,3 +245,12 @@ The four candidate tasks progress from one-step inverse operations and substitut
 - Arithmetic spot-checks: Bronze nth term 4n+1, 12th term −13, first-10 sum 155, geometric 7th term 192; Silver first term 7/difference 4, first-20 sum 650, geometric 6th term 5 and sum 315, theatre total 585; Gold nth term 4n+1, first-25 sum 1325, geometric first term 4/ratio 3, year-5 model value $5,898.24 and year-0–5 total $66,407.04. Teacher review remains required.
 - Form 6 subject selection and school offering must be confirmed for each learner. Current official Form 6 Mathematics syllabus, exact indicator/outcome, source edition/page/URL remain pending. All files remain NOT_FOR_RELEASE; SOURCE_VERIFIED = NO.
 - This tranche does not certify Day 25 or Batch A Days 1–50.
+
+
+## Thirteenth reconciliation tranche — Form 7 Mathematics Day 25 (2026-12-04)
+
+- Re-fetched four separate Form 7 Mathematics candidate learner drafts, the teacher-only guide and the candidate indicator register. Added individual curriculum traceability blocks to all four learner files and the guide; linked all four unique tracking IDs to their exact file paths in the register.
+- Corrected the Gold guide's stationary-point counterexample: use f(x)=x³ at x=0, where f′(0)=0 but the function has neither a local maximum nor minimum.
+- Candidate tasks cover polynomial differentiation, stationary-point classification, constrained rectangle and box optimisation, cylinder surface-area optimisation, domain checks and analysis of a stationary-point misconception. Arithmetic and calculus answers still require independent teacher review.
+- Form 7 Mathematics is not confirmed as part of the learner's selected and school-approved programme. Current official Form 7 syllabus, exact indicator/outcome, source edition/page/URL and school offering remain pending. All pack files remain NOT_FOR_RELEASE; SOURCE_VERIFIED: NO.
+- This tranche adds traceability only; it does not certify Day 25 or Batch A Days 1–50. The 117-path filename count remains unchanged.
