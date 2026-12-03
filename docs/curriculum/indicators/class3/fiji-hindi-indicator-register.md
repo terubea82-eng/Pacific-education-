@@ -117,3 +117,21 @@ All four pathways address the same candidate indicator with differentiated scaff
 | Source verification | SOURCE_VERIFIED: NO |
 
 **Review note:** Fiji Hindi is in Devanagari and requires fluent Fiji Hindi review.
+
+
+## Day 16 candidate indicator
+
+| Field | Record |
+|---|---|
+| PacEdu tracking ID | PACEDU-C3-FH-SUG-006 |
+| Official indicator code | PENDING_OFFICIAL_SOURCE_CHECK |
+| Strand / domain | PENDING official syllabus check |
+| PacEdu suggested indicator | आसपास की जगह को साफ़ और सुरक्षित रखने के बारे में सरल जानकारी पढ़ना और बताना। |
+| Status | PACEDU_SUGGESTED — NOT OFFICIAL |
+| Day 16 worksheet alignment | अपने आसपास की जगह साफ़ रखना; four pathway draft files are present in the staging inventory. |
+| Evidence of learning | Pathway-specific learner responses, performance or explanation with accessible response options |
+| Official source title / edition / page / URL | PENDING — current authorized Fiji source required |
+| Reviewer / date | PENDING |
+| Source verification | SOURCE_VERIFIED: NO |
+
+**Review note:** Fiji Hindi is in Devanagari and requires fluent Fiji Hindi review.
