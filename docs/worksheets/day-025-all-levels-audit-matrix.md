@@ -172,3 +172,12 @@ Re-fetched four separate learner drafts, the teacher-only guide, the candidate i
 The complete PR changed-file listing contains 2,207 changed paths; exactly **117 paths match the `day-025` filename filter**. The per-level matching counts remain ECE 2, Class 1 5, Class 2 14, Class 3 44, Class 4 6, Classes 5–8 five each, and Forms 3–7 five each, plus the single audit matrix path. Class 4's six paths include four learner drafts, one teacher guide and one addendum. The companion Class 4 indicator register does not contain `day-025` in its filename and is not included in that count. This is a path count only, not a count of approved subjects or completed packs.
 
 **Fourth-tranche result:** ECE and Class 4 traceability/record-quality corrections are now present and spot-checked. They do not close source verification, current subject applicability, school offering, complete all-file review, teacher/specialist approval or release gates. Day 25 remains NOT COMPLETE; Batch A remains NOT CERTIFIED; do not start Day 26.
+
+
+## Fifth reconciliation tranche — Class 5 Mathematics — 2026-12-04
+
+Re-fetched the four separate Class 5 Mathematics Day 25 learner drafts, the teacher-only guide and the candidate indicator register. Added complete curriculum traceability blocks to all four learner drafts and the guide, preserving the existing unique tracking IDs and linking each file to the Class 5 Mathematics Day 25 candidate register row. Official strand, outcome/code, controlled syllabus edition, page and URL remain explicitly pending; official subject applicability and the school's approved offering remain unverified. The guide now includes task-specific answer criteria and clarification that the value difference in Silver Task 3 is 54,000 (60,000 minus 6,000), with acceptable reasoning alternatives.
+
+All four learner files and the separate teacher guide were re-fetched after edits. Each was checked for the internal tracking ID, full alignment/traceability section, pending official source status and NOT_FOR_RELEASE. The indicator register was also re-fetched and remains candidate-only with SOURCE_VERIFIED: NO. Teacher review, quality review and release approval remain pending.
+
+**Fifth-tranche result:** traceability corrections are present and spot-checked for the Class 5 candidate pack. This does not verify that Mathematics is prescribed or offered at the target school, does not establish full subject coverage, and does not close the all-file audit. Day 25 remains NOT COMPLETE; Batch A remains NOT CERTIFIED; do not start Day 26.
