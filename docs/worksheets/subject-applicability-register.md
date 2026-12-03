@@ -124,3 +124,17 @@ Official source: [Ministry Policy in National Curriculum Assessment and Reportin
 - Reviewer identity/signature and review timestamp beyond the conversation date: not recorded.
 
 The three statuses above must remain separate. Do not change any level row to approved or release-ready on the strength of this user-review confirmation alone.
+
+## Further curriculum-structure evidence — 2026-12-04
+
+### Secondary subject choice and programme structure
+
+The Fiji National Higher Education Commission's public *School Education* information page describes the national structure as Year 9–13 secondary education. It states that Years 9–10 cover a broad range of subjects students choose from; Years 11–12 involve teacher-guided subject choices based on ability, interest and aptitude; and Year 13 continues in the learner's chosen fields. The page also describes six FALD for early childhood and seven KLAs for primary and secondary curriculum organisation.
+
+Source: [Fiji National Higher Education Commission — School Education](https://nic.hec.org.fj/school-education).
+
+**PacEdu implementation implication:** Do not create a universal fixed subject bundle for Forms 3–7. For Year/Form 3 and 4, obtain the school's actual approved programme and learner subject selections; for Forms 5–7, use each learner's recorded, approved subject choices and the applicable current prescription. The page is useful for broad structure, but it does not provide current subject-by-level syllabuses, indicator codes, or a particular school's timetable. Therefore it does not promote any row to `SOURCE_VERIFIED` or `SCHOOL_OFFERING_CONFIRMED`.
+
+### Scope boundary
+
+This additional source strengthens the case for subject-choice-based secondary production, but does not resolve the missing school identity, approved school offering, or current Ministry syllabus/indicator evidence. The level-by-level register remains pending, and provisional worksheet drafts must remain clearly marked NOT_FOR_RELEASE.
