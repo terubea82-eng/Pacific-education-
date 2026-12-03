@@ -28,6 +28,30 @@
 
 All four pathways address the same candidate indicator with differentiated scaffolding, task complexity and independence. The teacher guide must assess the same learning focus while accepting suitable accessible response modes.
 
+
+## Day 12 candidate indicator
+
+| Field | Record |
+|---|---|
+| PacEdu tracking ID | PACEDU-C3-ENG-SUG-002 |
+| Official indicator code | PENDING_OFFICIAL_SOURCE_CHECK |
+| Strand / domain | PENDING official syllabus check |
+| PacEdu suggested indicator | Read an age-appropriate procedural text, identify its purpose and sequence, evaluate whether steps are clear and safe, and create instructions for a stated audience. |
+| Status | PACEDU_SUGGESTED — NOT OFFICIAL |
+| Day 12 worksheet alignment | Procedural text about preparing a seed tray; identify purpose/materials, sequence steps, explain safety checks and create clear instructions. |
+| Evidence of learning | See pathway-specific task and teacher-only marking guide in each linked worksheet |
+| Official source title / edition / page / URL | PENDING — must be filled from the current authorized Fiji source |
+| Reviewer / date | PENDING |
+
+## Linked Day 12 pathway worksheets
+
+- `docs/worksheets/class3/class3-english-day-012-copper-draft.md`
+- `docs/worksheets/class3/class3-english-day-012-bronze-draft.md`
+- `docs/worksheets/class3/class3-english-day-012-silver-draft.md`
+- `docs/worksheets/class3/class3-english-day-012-gold-draft.md`
+
+All four pathways address the same candidate indicator with differentiated scaffolding, task complexity and independence. Official source verification, user/teacher review, school applicability and date confirmation remain pending.
+
 ## Day 1–10 and remaining programme coverage
 
 | Worksheet days | Indicator alignment | Status |
