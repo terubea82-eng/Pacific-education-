@@ -1587,3 +1587,13 @@ The 2027 calendar working document calculates approximately 198 learner weekdays
 - Fiji Hindi is in Devanagari and remains pending fluent Fiji Hindi review. Vosa Vakaviti remains held pending fluent review and is not included in the 40-file count.
 - Day 17 date is recorded as 17 February 2027, provisional only; school calendar confirmation is still required.
 - All Day 17 files remain `SOURCE_VERIFIED: NO`, `USER_REVIEWED: NO`, `PENDING_TEACHER_REVIEW` and `NOT_FOR_RELEASE`. No official syllabus claim or Ministry indicator code has been invented.
+
+
+## Class 3 Day 18 — standalone pathway batch — 2026-12-03
+
+- Created **40 standalone Day 18 drafts** across 10 candidate subject areas and four pathways (Copper, Bronze, Silver, Gold). Combined pathway packs, if present, are supplementary and do not count as subject-specific files.
+- Added a Day 18 candidate indicator record to each of the 10 separate Class 3 subject registers. All indicators remain `PACEDU_SUGGESTED — NOT OFFICIAL`; official curriculum codes, strands and source pages remain pending verification.
+- Subjects: English, Mathematics, Elementary Science, Healthy Living, Social Studies, Physical Education, Arts and Crafts, Music, Digital Literacy / Technology and Fiji Hindi.
+- Day 18 date is recorded as 18 February 2027, provisional only; school calendar confirmation is required.
+- Fiji Hindi remains in Devanagari and pending fluent language review. Vosa Vakaviti remains held pending fluent review.
+- Drafts retain suggested timing, accessible response options, teacher-only marking guidance and `NOT_FOR_RELEASE` controls. A full content review of all 40 files is still required; creation success is not a quality or release approval.
