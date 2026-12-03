@@ -282,3 +282,19 @@ These candidate PacEdu learning targets do not establish an official Ministry ou
 | Reviewer / date | PENDING; USER_REVIEWED: NO; PENDING_TEACHER_REVIEW |
 
 These candidate PacEdu learning targets do not establish an official Ministry outcome or approve learner release.
+
+
+## Day 25 candidate indicator — physical-education
+
+| Field | Entry |
+|---|---|
+| Day / topic | Day 25 — static and dynamic balance |
+| PacEdu suggested indicator | Demonstrate or represent safe static and moving balance with control and awareness of personal space. |
+| Status | PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED: NO |
+| Learner drafts | docs/worksheets/class3/class3-physical-education-day-025-{copper,bronze,silver,gold}-draft.md |
+| Teacher-only guide | docs/worksheets/class3/teacher-only/class3-physical-education-day-025-teacher-marking-guide.md |
+| Official source title / edition / page / URL | PENDING — current authorized Fiji source required |
+| Applicability | PENDING official subject prescription and school-offering confirmation |
+| Reviewer / date | PENDING; USER_REVIEWED: NO; TEACHER_REVIEWED: NO |
+
+This candidate target does not establish an official Ministry outcome or approve learner release.
