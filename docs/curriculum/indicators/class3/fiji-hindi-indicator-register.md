@@ -135,3 +135,21 @@ All four pathways address the same candidate indicator with differentiated scaff
 | Source verification | SOURCE_VERIFIED: NO |
 
 **Review note:** Fiji Hindi is in Devanagari and requires fluent Fiji Hindi review.
+
+
+## Day 17 candidate indicator
+
+| Field | Record |
+|---|---|
+| PacEdu tracking ID | PACEDU-C3-FH-SUG-007 |
+| Official indicator code | PENDING_OFFICIAL_SOURCE_CHECK |
+| Strand/domain | PENDING official syllabus check |
+| PacEdu suggested indicator | साफ़ हाथ रखने की अच्छी आदतों के बारे में सरल जानकारी पढ़ना, समझना और बताना। |
+| Status | PACEDU_SUGGESTED — NOT OFFICIAL |
+| Day 17 alignment | Candidate subject worksheet on the topic stated in the four linked pathway drafts. |
+| Evidence of learning | Pathway-specific learner task responses and formative check |
+| Official source title/edition/page/URL | PENDING current authorized Fiji source |
+| Source verification | SOURCE_VERIFIED: NO |
+| Reviewer/date | PENDING |
+
+**Day 17 pathway files:** Copper, Bronze, Silver and Gold standalone drafts at `docs/worksheets/class3/class3-fiji-hindi-day-017-{copper,bronze,silver,gold}-draft.md`. These suggested indicators are internal PacEdu wording, not Ministry codes. Fiji Hindi Devanagari draft requires fluent language review.
