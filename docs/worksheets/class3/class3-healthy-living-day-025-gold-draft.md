@@ -12,7 +12,25 @@
 - Official Fiji source / edition / page / code: NOT YET VERIFIED; no official code is claimed
 - Applicability: PENDING verification against current Ministry prescriptions and the school's actual subject offering
 - Suggested time: PACEDU_SUGGESTED_TIME — 20 minutes total (adjust for access needs and school timetable)
-- Materials: paper, pencil and locally available safe materials only; see safety note
+- Materials: teacher-selected food picture cards or spoken food examples, paper and pencil; no food handling or tasting
+
+## Curriculum alignment and traceability
+- Class/Level: Class 3
+- Subject: Healthy Living (candidate subject; applicability pending)
+- Strand/Domain: PENDING official syllabus verification
+- Official outcome/achievement indicator: PENDING official source verification
+- Official code: PENDING_OFFICIAL_SOURCE_CHECK (no official code claimed)
+- Source title and edition: PENDING current authorized Fiji Ministry source
+- Page/section: PENDING
+- Source URL/file: PENDING
+- Source status: PENDING_SOURCE_VERIFICATION; SOURCE_VERIFIED: NO
+- PacEdu suggested indicator: Recognise that varied foods support health and plan a simple balanced meal using familiar available foods (nonofficial)
+- PacEdu tracking ID: PACEDU-C3-HL-D025-04
+- Aligned worksheet day(s): Day 25
+- Ability pathway: Internal differentiated draft; not a learner rank or permanent label
+- Evidence of learning: Identify food variety, plan a meal, explain choices and adapt respectfully to availability or suitability
+- Indicator register: `docs/curriculum/indicators/class3/healthy-living-indicator-register.md`
+
 
 ## Learning intention
 I am learning to recognise that varied foods support health and plan a simple balanced meal using familiar available foods.
@@ -21,46 +39,28 @@ I am learning to recognise that varied foods support health and plan a simple ba
 Listen to the teacher or reader, or read each task. You may answer by speaking, pointing, drawing, choosing symbols/AAC, eye gaze, or dictating to a scribe. Use the response spaces. You may take a rest break.
 
 ## Tasks
-### 1. Name one familiar food that gives the body energy.
 
-Show your reasoning, justify your answer and check an alternative.
+**Use the teacher's locally relevant food cards or a fictional meal-planning scenario.** Do not assume every food is available or suitable for every learner.
 
-Response:
+### 1. Analyse the food choices
+Sort the supplied examples into staple/starchy foods, fruits/vegetables and protein-rich foods. Identify any example that could reasonably fit more than one group and explain your classification.
 
-____________________________________________________________
+Response: ______________________________________________
 
-____________________________________________________________
+### 2. Design a varied meal
+Design a meal using available examples from more than one food type. Explain how it provides variety. You are not asked to calculate cost or prescribe a diet.
 
-### 2. Name one familiar fruit or vegetable.
+Response: ______________________________________________
 
-Show your reasoning, justify your answer and check an alternative.
+### 3. Evaluate a claim
+A fictional learner says: “Everyone should eat exactly the same meal every day.” Explain why this claim does not allow for food variety, availability, allergies, culture or individual needs. Give a more respectful and accurate statement.
 
-Response:
+Response: ______________________________________________
 
-____________________________________________________________
+### 4. Improve a plan under a constraint
+A food in your plan is unavailable or unsuitable. Propose two possible substitutions from the teacher's cards, compare them and justify one choice that preserves variety while respecting the stated constraint. Do not ask classmates to reveal personal health or household information.
 
-____________________________________________________________
-
-### 3. Plan a meal with a variety of foods. Draw or list the foods.
-
-Show your reasoning, justify your answer and check an alternative.
-
-Response:
-
-____________________________________________________________
-
-____________________________________________________________
-
-### 4. Explain one reason it is helpful to eat a variety of foods rather than only one type.
-
-Show your reasoning, justify your answer and check an alternative.
-
-Response:
-
-____________________________________________________________
-
-____________________________________________________________
-
+Response: ______________________________________________
 
 ## Check your learning
 One thing I can explain or show: __________________________________________
