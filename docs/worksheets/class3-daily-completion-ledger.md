@@ -1802,3 +1802,16 @@ Added `docs/worksheets/day-025-all-levels-audit-matrix.md` after reconciling all
 - **Day 25 remains NOT COMPLETE. Batch A is NOT CERTIFIED. Do not advance to Day 26.** Language worksheets remain DEFERRED_BY_USER.
 - All work remains staging-only and NOT_FOR_RELEASE. No merge, production deployment, APK replacement or learner-data change is authorised.
 
+
+
+## Class 1 Day 25 evidence reconciliation — 2026-12-04
+
+A fresh PR #406 file-list audit found five Class 1 Day 25 paths: four separate Mathematics candidate learner drafts (Copper, Bronze, Silver and Gold) and one separate teacher guide. The companion candidate indicator register is present at `docs/curriculum/indicators/class1/mathematics-indicator-register.md` (its filename does not contain `day-025`). The subject-box manifest lists the entry as `STAGED_NOT_INSERTED`.
+
+- Candidate focus: combining two small groups and representing the total.
+- Indicator remains `PACEDU_SUGGESTED — NOT OFFICIAL`; `SOURCE_VERIFIED: NO`. No official Fiji outcome or code is claimed.
+- Subject applicability and actual school offering remain pending; school calendar date remains pending.
+- Class 1 variants are internal supports only and must not be displayed as learner-facing grades or ranks.
+- All files remain NOT_FOR_RELEASE; teacher review, quality review and release approval remain pending.
+- Updated Day 25 matrix: 63 worksheet/support paths (ECE 2, Class 1 5, Class 2 12, Class 3 44) plus the audit matrix itself, giving 64 paths matching `day-025`. This remains a file-presence count, not a completion count.
+- Day 25 remains incomplete across the full ECE–Form 7 scope. Batch A is not certified; do not advance to Day 26.
