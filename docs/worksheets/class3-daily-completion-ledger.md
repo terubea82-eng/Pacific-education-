@@ -1608,3 +1608,14 @@ The 2027 calendar working document calculates approximately 198 learner weekdays
 - Date 19 February 2027 / Term 1 Week 4 is provisional only, assuming learner Day 1 is 26 January and weekends are excluded; school calendar confirmation remains pending.
 - Draft status: SOURCE_VERIFIED: NO; USER_REVIEWED: NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE. Official source title/edition/page/outcome, subject applicability, fluent language review, independent teacher review and subject-box validation remain outstanding.
 - Re-fetched and structurally audited all 40 standalone files (20 + 20); all 40 passed checks for curriculum traceability block, PACEDU_SUGGESTED — NOT OFFICIAL label, SOURCE_VERIFIED: NO, provisional date/calendar status, PACEDU_SUGGESTED_TIME, teacher-only marking guide, separate subject-register link, PENDING_TEACHER_REVIEW and NOT_FOR_RELEASE. All 10 subject registers were also re-fetched and confirmed to contain the Day 19 candidate record and four pathway links. This is a structural/metadata audit, not official curriculum verification, independent teacher moderation, fluent language review or release approval.
+
+
+## Class 3 Day 20 — partial subject batch (2026-12-03)
+
+- Created and committed **36 separate standalone drafts**: four ability pathways for each of English, Mathematics, Elementary Science, Healthy Living, Social Studies, Physical Education, Arts and Crafts, Music, and Digital Literacy / Technology.
+- Each file contains learner details, provisional 2027 date mapping, a subject-specific suggested indicator, learning content/tasks, teacher-only marking guidance, accessibility options, suggested timing, safety notes, and explicit pending source/review/release statuses.
+- The 36 files are draft content only. Official syllabus/indicator mapping and school subject applicability remain unverified; all remain `SOURCE_VERIFIED: NO`, `USER_REVIEWED: NO`, `PENDING_TEACHER_REVIEW`, and `NOT_FOR_RELEASE`.
+- Fiji Hindi Day 20 was **not created** because fluent Fiji Hindi review is still required; Vosa Vakaviti remains held pending fluent review. Do not count either language subject as completed for Day 20.
+- The existing four combined all-subject Day 20 pathway packs remain in the repository as legacy combined files; they do not replace the new separate subject files.
+- The 2027 date 22 February 2027 is provisional only and requires the school's approved calendar confirmation.
+- Day 20 is therefore **PARTIAL / NOT COMPLETE**. No Day 21 work should be recorded complete until this day is reconciled, including language review decision, source/applicability audit, file QA, and required checks.
