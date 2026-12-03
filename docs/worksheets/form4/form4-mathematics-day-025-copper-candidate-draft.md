@@ -33,3 +33,17 @@ ____________________________________________________________
 ____________________________________________________________
 
 ____________________________________________________________
+
+
+## Curriculum traceability — candidate only
+- Level / subject: Form 4 Mathematics (candidate; actual programme applicability pending)
+- Strand / domain: Algebra — simultaneous linear equations (PacEdu provisional categorisation; official strand mapping pending)
+- Official achievement outcome: PENDING — exact current Ministry wording not verified
+- Official indicator code: NOT_FOUND IN SOURCES CHECKED — not a claim that no code exists
+- Official source title / edition / year / authority / page / section / stable URL: PENDING verification against the current prescribed Form 4 syllabus
+- Source verification status: PENDING; SOURCE_VERIFIED = NO
+- PacEdu suggested indicator (NON-OFFICIAL): Solve and verify a pair of simultaneous linear equations using an appropriate method, then interpret the solution in a mathematical or contextual situation
+- Tracking ID: PACEDU-F4-MATH-D025-01
+- Aligned day: Provisional Day 25; calendar mapping not approved
+- Evidence: worked solution, valid equivalent transformations, substitution check in both equations, and contextual interpretation where requested
+- Review status: PENDING teacher/specialist review; NOT_FOR_RELEASE
