@@ -164,3 +164,35 @@ Date: _______________________________
 | Learner release | NOT_FOR_RELEASE |
 
 **This document is a specialist review template. It does not contain a Rotuman translation and does not claim that any Rotuman material has passed review.**
+
+
+---
+
+## 10. Repository evidence audit — 3 December 2026
+
+This section records a follow-up repository search. It corrects the earlier statement that only the PR changed-file inventory had been checked.
+
+### Evidence located
+
+1. `docs/curriculum/fiji-15-subject-concept-distribution-draft.md` lists Rotuman as a separate proposed language subject box. The document explicitly says it is a working concept draft, not an official syllabus or approved achievement-indicator map.
+2. The same draft says formal Rotuman sequence for Forms 3–7 is conditional on an approved Rotuman course, teacher and materials being confirmed. It gives “oral greeting and familiar words” only as a planning demonstration, not an official Week 1 outcome.
+3. `docs/worksheets/fiji-curriculum-subject-register.md` describes Rotuman as an example of a language offering to check against official syllabuses and each school's programme. It does not establish that Rotuman is prescribed at Class 3 or at every level.
+4. `src/js/paceduFijiNineSubjectMapping.js` currently records Rotuman with empty worksheet and weekly arrays and status `missing`, with a note that Rotuman-specific learning content and teacher-reviewed worksheets have not yet been built.
+5. The repository's activity-book guidance says Rotuman requires language-specific materials, orthography, dialect decisions and fluent educator review.
+
+### What this evidence does and does not establish
+
+- **Established:** PacEdu intends to keep Rotuman separate from English and other language subjects; current mapping code marks Rotuman content missing.
+- **Not established:** an official Class 3 Rotuman syllabus, a Class 3 Rotuman indicator, approved orthography for this programme, a school-level subject offering, or a valid day-by-day learning sequence.
+- **Not authorised:** drafting translated learner worksheets, assigning official indicator codes, or claiming Rotuman is required at every class/form.
+
+### Required next evidence before Class 3 worksheet drafting
+
+- [ ] Ministry-approved syllabus/prescription or other authoritative Fiji curriculum evidence establishing the relevant level and course.
+- [ ] Confirmation from the participating school that Rotuman is actually offered to the target Class 3 learners.
+- [ ] Approved source material, course outline or teacher-provided learning sequence for that class.
+- [ ] Written decision on the accepted Rotuman orthography and any relevant community/dialect convention, confirmed by the specialist.
+- [ ] Named fluent Rotuman educator/specialist to validate learning objectives, examples, learner language and teacher keys.
+- [ ] Exact source citations and a separate Class 3 Rotuman indicator register, with any non-official PacEdu suggestions labelled clearly as such.
+
+Until these prerequisites are available, keep the Class 3 Rotuman subject mapping `MISSING / PENDING_EVIDENCE`, with no learner worksheets generated. The specialist review form remains ready for use, but no language review has occurred.
