@@ -1483,3 +1483,14 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - Re-fetched all 8 exact files. Checks passed for learner metadata, PACEDU_SUGGESTED_TIME, teacher-only suggested marking guidance, SOURCE_VERIFIED: NO, PENDING_TEACHER_REVIEW and releaseEligible=false. Mathematics answer calculations were checked.
 - Day 11 remains partial: only English and Mathematics are included in this initial batch. Other candidate subjects, Fiji Hindi and Vosa Vakaviti are not yet represented for Day 11.
 - Official Fiji syllabus/edition/page/achievement-indicator mapping, Class 3 subject applicability, teacher approval and subject-box/UI validation remain outstanding. Drafts are not approved or released to learners.
+
+
+## Class 3 Day 11 all-candidate-subject bulk batch — 2026-12-03
+
+- Completed the Day 11 draft inventory as 40 standalone files: ten candidate subjects × four ability pathways (Copper, Bronze, Silver, Gold).
+- English and Mathematics ×4 each were added in the earlier batch. This batch adds Elementary Science, Healthy Living, Social Studies, Physical Education, Arts and Crafts, Music, Digital Literacy / Technology and Fiji Hindi ×4 each.
+- Fiji Hindi learner-facing content is in Devanagari and remains subject to fluent Fiji Hindi review for spelling, grammar, idiom, word choice and Class 3 suitability.
+- Vosa Vakaviti is not included in the 40-file count; it remains held pending fluent iTaukei/Vosa Vakaviti review.
+- Re-fetched all 32 newly added files in four verification batches. All passed checks for learner details, tasks, teacher-only suggested marking guidance, PACEDU_SUGGESTED_TIME, SOURCE_VERIFIED: NO, PENDING_TEACHER_REVIEW and releaseEligible=false. Devanagari script was confirmed in the four Fiji Hindi files.
+- This is a candidate-subject draft inventory, not proof that every subject is required in every Class 3 setting. Official Fiji syllabus/edition/page/outcome/achievement-indicator mapping, subject applicability, teacher approval, language review and subject-box/UI validation remain outstanding.
+- All Day 11 drafts remain NOT_FOR_RELEASE; no learner release is authorised by this ledger update.
