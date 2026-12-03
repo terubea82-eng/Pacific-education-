@@ -1815,3 +1815,16 @@ A fresh PR #406 file-list audit found five Class 1 Day 25 paths: four separate M
 - All files remain NOT_FOR_RELEASE; teacher review, quality review and release approval remain pending.
 - Updated Day 25 matrix: 63 worksheet/support paths (ECE 2, Class 1 5, Class 2 12, Class 3 44) plus the audit matrix itself, giving 64 paths matching `day-025`. This remains a file-presence count, not a completion count.
 - Day 25 remains incomplete across the full ECE–Form 7 scope. Batch A is not certified; do not advance to Day 26.
+
+
+## Class 2 Day 25 worksheet separation and companion-guide completion — 2026-12-04
+
+Reconciled the eight existing non-language learner drafts (Mathematics and Science, four variants each). Removed learner-facing pathway labels and embedded teacher-only marking sections, added a unique tracking ID to each learner document, and retained accessible response options and subject-specific safety notes. Added two separate teacher-only lesson/marking guides and two candidate indicator registers.
+
+- Mathematics guide: docs/worksheets/class2/teacher-only/class2-mathematics-day-025-teacher-guide.md.
+- Science guide: docs/worksheets/class2/teacher-only/class2-science-day-025-teacher-guide.md.
+- Candidate indicator registers: docs/curriculum/indicators/class2/mathematics-indicator-register.md and docs/curriculum/indicators/class2/science-indicator-register.md.
+- Learner files remain separate and NOT_FOR_RELEASE. Both indicators are PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED: NO. Current official syllabus, subject applicability and school offering remain pending.
+- Class 2 subject-box entries are STAGED_NOT_INSERTED. Teacher review, quality check and release approval remain pending.
+- Day 25 file audit now records 65 worksheet/support files (ECE 2, Class 1 5, Class 2 14, Class 3 44) plus the audit matrix itself: 66 paths matching day-025. This is not a completion count.
+- Day 25 remains incomplete across ECE–Form 7; Batch A remains uncertified. Do not advance to Day 26 or count paused language worksheets.
