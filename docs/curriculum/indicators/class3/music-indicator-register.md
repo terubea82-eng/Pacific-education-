@@ -263,3 +263,22 @@ These are candidate PacEdu learning targets only. They do not establish an offic
 | Reviewer / date | PENDING; USER_REVIEWED: NO; PENDING_TEACHER_REVIEW |
 
 These candidate PacEdu learning targets do not establish an official Ministry outcome or approve learner release.
+
+
+## Day 24 candidate indicator — music
+
+| Field | Record |
+|---|---|
+| PacEdu tracking ID | PACEDU-C3-MUS-SUG-024 |
+| Official indicator code | PENDING_OFFICIAL_SOURCE_CHECK |
+| Strand / domain | PENDING official syllabus check |
+| Learning focus | Dynamics: loud and soft contrasts |
+| PacEdu suggested indicator | Recognise, perform or represent changes in dynamics while maintaining a pattern and using comfortable sound levels. |
+| Status | PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED: NO |
+| Day 24 worksheet alignment | Four standalone Copper, Bronze, Silver and Gold drafts at docs/worksheets/class3/class3-music-day-024-{copper,bronze,silver,gold}-draft.md |
+| Teacher-only guide | docs/worksheets/class3/teacher-only/class3-music-day-024-teacher-marking-guide.md |
+| Official source title / edition / page / URL | PENDING — current authorized Fiji source required |
+| Applicability | PENDING official subject prescription and school-offering confirmation |
+| Reviewer / date | PENDING; USER_REVIEWED: NO; PENDING_TEACHER_REVIEW |
+
+These candidate PacEdu learning targets do not establish an official Ministry outcome or approve learner release.
