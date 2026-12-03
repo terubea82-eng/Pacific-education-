@@ -1,4 +1,4 @@
-# Class 2 — Day 25 Science (Silver)
+# Class 2 — Day 25 Science 
 
 Learner: __________________ Class: 2 Term/Week/Date: __________________ Tracking ID: PACEDU-C2-SCI-D025-03
 
@@ -16,7 +16,19 @@ Animals have structures that help them move in their habitats. Fish use fins and
 
 ## Tasks
 
-1. Compare how a fish and bird move. 2. Link each movement to a body structure. 3. Explain how the habitat relates to movement. 4. Record two observations from safe pictures or teacher-provided models.
+Use teacher-provided pictures/models of a fish, a bird species that flies and a dog.
+
+1. Make a comparison table: animal, visible movement structure, movement observed.
+2. Explain how the fish's fins/tail help it move through water. Use a visible feature from the picture/model.
+3. Compare a bird's wings and legs: describe a movement each structure supports. Avoid assuming every bird flies.
+4. For one of the animals, write one observation and one inference. Explain how they differ.
+
+**Response spaces**
+
+1. Table: ____________________
+2. Evidence and explanation: ____________________
+3. Comparison: ____________________
+4. Observation: ____________________ Inference: ____________________
 
 ## Answer / working space
 
@@ -31,6 +43,23 @@ ________________________________________________________
 ## Accessibility and safety
 
 Offer large print, high contrast, tactile or picture-based materials, extra processing time, oral response, pointing, AAC or scribing as appropriate. Use teacher-selected pictures or models; do not capture or handle wild animals. Observe animals only from a safe distance with adult supervision.
+
+
+## Curriculum alignment
+- Class/Level: Class 2
+- Subject: Science (candidate; applicability and school offering pending)
+- Strand/Domain: PENDING current authorized Fiji syllabus
+- Official outcome/achievement indicator: PENDING official source verification
+- Official code: PENDING_OFFICIAL_SOURCE_CHECK
+- Source title and edition: PENDING current authorized Fiji source
+- Page/section and stable source URL/file: PENDING
+- Source status: PENDING_SOURCE_VERIFICATION
+- PacEdu suggested indicator (nonofficial): Describe and compare how visible animal body structures support movement in different environments, using observations from safe pictures or teacher-provided models.
+- PacEdu tracking ID: PACEDU-C2-SCI-D025-03
+- Indicator-register reference: `docs/curriculum/indicators/class2/science-indicator-register.md` — Day 25 candidate entry
+- Aligned worksheet days: Day 25
+- Internal differentiation: independent observation versus inference; flexible instructional support, not rank or grade
+- Evidence of learning: accurate observation, structure–movement connection, comparison and age-appropriate explanation
 
 ## Curriculum / references
 
