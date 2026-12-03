@@ -12,7 +12,25 @@
 - Official Fiji source / edition / page / code: NOT YET VERIFIED; no official code is claimed
 - Applicability: PENDING verification against current Ministry prescriptions and the school's actual subject offering
 - Suggested time: PACEDU_SUGGESTED_TIME — 20 minutes total (adjust for access needs and school timetable)
-- Materials: paper, pencil and locally available safe materials only; see safety note
+- Materials: teacher-selected food picture cards or spoken food examples, paper and pencil; no food handling or tasting
+
+## Curriculum alignment and traceability
+- Class/Level: Class 3
+- Subject: Healthy Living (candidate subject; applicability pending)
+- Strand/Domain: PENDING official syllabus verification
+- Official outcome/achievement indicator: PENDING official source verification
+- Official code: PENDING_OFFICIAL_SOURCE_CHECK (no official code claimed)
+- Source title and edition: PENDING current authorized Fiji Ministry source
+- Page/section: PENDING
+- Source URL/file: PENDING
+- Source status: PENDING_SOURCE_VERIFICATION; SOURCE_VERIFIED: NO
+- PacEdu suggested indicator: Recognise that varied foods support health and plan a simple balanced meal using familiar available foods (nonofficial)
+- PacEdu tracking ID: PACEDU-C3-HL-D025-01
+- Aligned worksheet day(s): Day 25
+- Ability pathway: Internal differentiated draft; not a learner rank or permanent label
+- Evidence of learning: Identify food variety, plan a meal, explain choices and adapt respectfully to availability or suitability
+- Indicator register: `docs/curriculum/indicators/class3/healthy-living-indicator-register.md`
+
 
 ## Learning intention
 I am learning to recognise that varied foods support health and plan a simple balanced meal using familiar available foods.
@@ -21,46 +39,28 @@ I am learning to recognise that varied foods support health and plan a simple ba
 Listen to the teacher or reader, or read each task. You may answer by speaking, pointing, drawing, choosing symbols/AAC, eye gaze, or dictating to a scribe. Use the response spaces. You may take a rest break.
 
 ## Tasks
-### 1. Name one familiar food that gives the body energy.
 
-Circle, point, draw or dictate your answer.
+**Use the teacher's picture cards or spoken examples.** The teacher will choose familiar foods that are culturally appropriate and safe to discuss. You do not need to bring or taste food.
 
-Response:
+### 1. Choose a staple food
+Point to or name one food from the cards that can be part of a meal (for example, rice, dalo, cassava or bread, if included in the cards).
 
-____________________________________________________________
+Response: ______________________________________________
 
-____________________________________________________________
+### 2. Choose a fruit or vegetable
+Point to or name one fruit or vegetable from the cards.
 
-### 2. Name one familiar fruit or vegetable.
+Response: ______________________________________________
 
-Circle, point, draw or dictate your answer.
+### 3. Add variety
+Choose one more different food card to go with your first choices. Show or name the three foods together as a meal.
 
-Response:
+Response: ______________________________________________
 
-____________________________________________________________
+### 4. Explain
+Show or say one reason having different kinds of food can be helpful.
 
-____________________________________________________________
-
-### 3. Plan a meal with a variety of foods. Draw or list the foods.
-
-Circle, point, draw or dictate your answer.
-
-Response:
-
-____________________________________________________________
-
-____________________________________________________________
-
-### 4. Explain one reason it is helpful to eat a variety of foods rather than only one type.
-
-Circle, point, draw or dictate your answer.
-
-Response:
-
-____________________________________________________________
-
-____________________________________________________________
-
+Response: ______________________________________________
 
 ## Check your learning
 One thing I can explain or show: __________________________________________
