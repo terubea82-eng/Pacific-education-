@@ -38,6 +38,21 @@ Do not convert this draft into a high-stakes grade or permanent ability label. A
 This guide requires specialist/teacher review and official Fiji source mapping before approval.
 
 
+
+## Curriculum traceability — Day 25
+- Class/Level: Class 3
+- Subject: Social Studies (candidate applicability; not confirmed)
+- Strand/Domain: PENDING official syllabus check
+- Official outcome/achievement indicator: PENDING official source verification
+- Official code: PENDING_OFFICIAL_SOURCE_CHECK
+- Source title/edition/page/section/URL: PENDING current authorized Fiji source
+- Source status: SOURCE_VERIFIED: NO
+- PacEdu suggested indicator (nonofficial): Identify familiar community services, explain their purposes, and choose a context-safe, privacy-respecting way to seek help in a fictional situation.
+- PacEdu tracking IDs: PACEDU-C3-SS-D025-01; PACEDU-C3-SS-D025-02; PACEDU-C3-SS-D025-03; PACEDU-C3-SS-D025-04
+- Aligned day: Day 25
+- Evidence: service-role identification, safe helper choice, reasoned help-seeking and privacy awareness
+- Applicability: PENDING official subject prescription and school-offering confirmation
+
 ## Day 25 task-specific marking and safeguarding guidance
 
 **Copper — PACEDU-C3-SS-D025-01:** Q1 accept an identifiable event official/help-desk worker; reject an unknown adult taking the child away. Q2 health centre—health concerns; school office—school information; fire service—fire emergency. Q3 accept “I cannot find the adult I came with. Can you help me?” Q4 stay visible with the identifiable official and follow venue procedure.
