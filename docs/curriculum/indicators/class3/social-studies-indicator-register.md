@@ -308,3 +308,22 @@ These candidate PacEdu learning targets do not establish an official Ministry ou
 | Reviewer / date | PENDING; USER_REVIEWED: NO; TEACHER_REVIEWED: NO |
 
 This candidate target does not establish an official Ministry outcome or approve learner release.
+
+
+## Day 25 traceability record — safe access to community services
+
+| Field | Entry |
+|---|---|
+| PacEdu tracking IDs | PACEDU-C3-SS-D025-01; PACEDU-C3-SS-D025-02; PACEDU-C3-SS-D025-03; PACEDU-C3-SS-D025-04 |
+| Official indicator code | PENDING_OFFICIAL_SOURCE_CHECK |
+| Strand / domain | PENDING current authorized syllabus |
+| PacEdu suggested indicator | Identify familiar community services, explain their purposes, and choose a context-safe, privacy-respecting way to seek help in a fictional situation. |
+| Status | PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED: NO |
+| Day 25 learner files | `docs/worksheets/class3/class3-social-studies-day-025-{copper,bronze,silver,gold}-draft.md` |
+| Teacher-only guide | `docs/worksheets/class3/teacher-only/class3-social-studies-day-025-teacher-marking-guide.md` |
+| Evidence / criteria | Service-role identification; safe helper choice; explanation of safe public help-seeking; privacy boundary; accessible response accepted |
+| Official source title / edition / page / URL | PENDING current authorized Fiji source |
+| Applicability | PENDING official subject prescription and school-offering confirmation |
+| Reviewer / date | PENDING; USER_REVIEWED: NO; TEACHER_REVIEWED: NO |
+
+**Safeguarding control:** fictional scenarios only; no personal disclosures, real names, addresses or phone numbers requested. Voluntary disclosures are referred under school safeguarding policy; staff do not investigate or promise secrecy.
