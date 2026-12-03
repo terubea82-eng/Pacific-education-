@@ -1,0 +1,47 @@
+# Class 3 Healthy Living — Subject Indicator Register
+
+**Register status:** CANDIDATE / PACEDU_SUGGESTED — NOT AN OFFICIAL MINISTRY INDICATOR REGISTER  
+**Applicability:** PENDING current official subject prescription and school-offering verification.  
+**Official curriculum source:** PENDING exact Class 3 syllabus/prescription, edition, page and approved indicator wording.  
+**Source verification:** SOURCE_VERIFIED: NO. Do not present the suggested wording or tracking ID as an official Ministry code.
+
+## Day 11 candidate indicator
+
+| Field | Record |
+|---|---|
+| PacEdu tracking ID | PACEDU-C3-HL-SUG-001 |
+| Official indicator code | PENDING_OFFICIAL_SOURCE_CHECK |
+| Strand / domain | PENDING official syllabus check |
+| PacEdu suggested indicator | Identify and explain safe hygiene practices before handling or eating food, including handwashing, clean utensils and seeking adult help when food may be unsafe. |
+| Status | PACEDU_SUGGESTED — NOT OFFICIAL |
+| Day 11 worksheet alignment | Day 11: safe hygiene before preparing or eating a pretend shared snack. |
+| Evidence of learning | See pathway-specific task and teacher-only marking guide in each linked worksheet |
+| Official source title / edition / page / URL | PENDING — must be filled from the current authorized Fiji source |
+| Reviewer / date | PENDING |
+
+## Linked Day 11 pathway worksheets
+
+- `docs/worksheets/class3/class3-healthy-living-day-011-copper-draft.md`
+- `docs/worksheets/class3/class3-healthy-living-day-011-bronze-draft.md`
+- `docs/worksheets/class3/class3-healthy-living-day-011-silver-draft.md`
+- `docs/worksheets/class3/class3-healthy-living-day-011-gold-draft.md`
+
+All four pathways address the same candidate indicator with differentiated scaffolding, task complexity and independence. The teacher guide must assess the same learning focus while accepting suitable accessible response modes.
+
+## Day 1–10 and remaining programme coverage
+
+| Worksheet days | Indicator alignment | Status |
+|---|---|---|
+| Days 1–10 | Day-specific indicator-to-task mapping not yet audited in this register | PENDING_ALIGNMENT_AUDIT |
+| Days 12–50 | To be mapped as the first 50-day production batch is authored | NOT_YET_CREATED |
+| Days 51–100 | To be mapped after Batch 1 review | NOT_YET_CREATED |
+| Days 101–115 | To be mapped after Batch 2 review | NOT_YET_CREATED |
+
+## Audit and release controls
+
+- Do not invent an official code, strand, outcome or page number.
+- Verify the official Class 3 syllabus and exact indicator wording before changing SOURCE_VERIFIED to YES.
+- If no official indicator is located after a documented search, retain this PacEdu suggestion and label it PACEDU_SUGGESTED — NOT OFFICIAL.
+- Record teacher/user review separately from official source verification.
+- Keep this register separate from all other class and subject registers.
+- Worksheets remain NOT_FOR_RELEASE until curriculum, teacher, language (where applicable), safety, answer-key and date checks are complete.
