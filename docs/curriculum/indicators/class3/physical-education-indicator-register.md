@@ -298,3 +298,25 @@ These candidate PacEdu learning targets do not establish an official Ministry ou
 | Reviewer / date | PENDING; USER_REVIEWED: NO; TEACHER_REVIEWED: NO |
 
 This candidate target does not establish an official Ministry outcome or approve learner release.
+
+
+## Day 25 candidate indicator — Physical Education (revised task progression)
+
+| Field | Record |
+|---|---|
+| Day / topic | Day 25 — static and dynamic balance |
+| PacEdu tracking IDs | PACEDU-C3-PE-D025-01; -02; -03; -04 (internal identifiers, not Ministry codes) |
+| Official indicator code | PENDING_OFFICIAL_SOURCE_CHECK |
+| Strand / domain | PENDING official syllabus check |
+| Official outcome / achievement indicator | PENDING_SOURCE_VERIFICATION; no official wording inferred |
+| PacEdu suggested indicator | Demonstrate or represent safe static and moving balance with control and awareness of personal space. |
+| Status | PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED: NO |
+| Source title / edition / page / URL | PENDING current authorized Fiji source |
+| Applicability | PENDING official prescription and school-offering confirmation |
+| Learner files | Four separate Day 25 drafts: copper, bronze, silver and gold; `docs/worksheets/class3/class3-physical-education-day-025-{copper,bronze,silver,gold}-draft.md` |
+| Teacher-only guide | `docs/worksheets/class3/teacher-only/class3-physical-education-day-025-teacher-marking-guide.md` |
+| Evidence / criteria | Stable position/support choice; controlled movement and stop; personal-space awareness; hazard identification and accessible adaptation. Safety is teacher-supervised; no risky balance challenge required. |
+| Aligned worksheet days | Day 25 |
+| Reviewer / date | PENDING; teacher/specialist review not completed |
+
+**Audit note:** Tasks progress from supported stable-position selection (Copper), to comparison and sequencing (Bronze), hazard and adaptation analysis (Silver), and independent pathway design/risk review (Gold). This is a PacEdu draft progression only, not a verified Fiji Ministry progression. All files remain NOT_FOR_RELEASE.
