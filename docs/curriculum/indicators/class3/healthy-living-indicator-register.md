@@ -237,3 +237,21 @@ All four pathways address the same candidate indicator with differentiated scaff
 | Reviewer / date | PENDING; USER_REVIEWED: NO; PENDING_TEACHER_REVIEW |
 
 All four pathways remain drafts. This candidate record does not create an official Ministry outcome or approve learner release.
+
+
+## Day 22 candidate indicator — Healthy Living
+
+| Field | Record |
+|---|---|
+| PacEdu tracking ID | PACEDU-C3-HL-SUG-022 |
+| Official indicator code | PENDING_OFFICIAL_SOURCE_CHECK |
+| Strand / domain | PENDING official syllabus check |
+| PacEdu suggested indicator | Describe and practise everyday hygiene actions that reduce the spread of germs, including handwashing and respiratory etiquette. |
+| Status | PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED: NO |
+| Day 22 worksheet alignment | Four standalone Copper, Bronze, Silver and Gold drafts at `docs/worksheets/class3/class3-healthy-living-day-022-{copper,bronze,silver,gold}-draft.md` |
+| Teacher-only guide | `docs/worksheets/class3/teacher-only/class3-healthy-living-day-022-teacher-marking-guide.md` |
+| Official source title / edition / page / URL | PENDING — current authorized Fiji source required |
+| Applicability | PENDING official subject prescription and school-offering confirmation |
+| Reviewer / date | PENDING; USER_REVIEWED: NO; PENDING_TEACHER_REVIEW |
+
+These are candidate PacEdu learning targets only. They do not establish an official Ministry outcome or approve learner release.
