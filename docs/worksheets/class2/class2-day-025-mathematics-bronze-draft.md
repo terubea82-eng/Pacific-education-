@@ -1,4 +1,4 @@
-# Class 2 — Day 25 Mathematics (Bronze)
+# Class 2 — Day 25 Mathematics 
 
 Learner: __________________ Class: 2 Term/Week/Date: __________________ Tracking ID: PACEDU-C2-MATH-D025-02
 
@@ -16,7 +16,17 @@ There are 18 books on a shelf. Learners borrow 6 books. Subtraction finds how ma
 
 ## Tasks
 
-1. Write a subtraction number sentence. 2. Find the number of books left. 3. Check by adding the borrowed books back.
+1. There are 18 books on a shelf. Learners borrow 6. Write a number sentence showing how many remain.
+2. Calculate the number left and show your method.
+3. Check by adding the 6 borrowed books back. Write the checking sentence.
+4. Create a different separating story using a starting amount no greater than 20. Show the story, number sentence and answer.
+
+**Working / response spaces**
+
+1. ____________________
+2. ____________________
+3. ____________________
+4. ____________________
 
 ## Answer / working space
 
@@ -31,6 +41,23 @@ ________________________________________________________
 ## Accessibility and safety
 
 Offer large print, high contrast, tactile counters, extra processing time, oral response, pointing, AAC or scribing as appropriate. Use counters large enough to avoid choking hazards and supervise their use. Accept drawings or physical models as mathematical evidence.
+
+
+## Curriculum alignment
+- Class/Level: Class 2
+- Subject: Mathematics (candidate; applicability and school offering pending)
+- Strand/Domain: PENDING current authorized Fiji syllabus
+- Official outcome/achievement indicator: PENDING official source verification
+- Official code: PENDING_OFFICIAL_SOURCE_CHECK
+- Source title and edition: PENDING current authorized Fiji source
+- Page/section and stable source URL/file: PENDING
+- Source status: PENDING_SOURCE_VERIFICATION
+- PacEdu suggested indicator (nonofficial): Use addition and subtraction to represent and solve everyday joining and separating situations, and check a result using a suitable representation or inverse operation.
+- PacEdu tracking ID: PACEDU-C2-MATH-D025-02
+- Indicator-register reference: `docs/curriculum/indicators/class2/mathematics-indicator-register.md` — Day 25 candidate entry
+- Aligned worksheet days: Day 25
+- Internal differentiation: guided calculation and inverse check; flexible support, not rank or grade
+- Evidence of learning: operation choice, accurate result, representation and check
 
 ## Curriculum / references
 
