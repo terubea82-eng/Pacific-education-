@@ -308,3 +308,25 @@ These candidate PacEdu learning targets do not establish an official Ministry ou
 | Reviewer / date | PENDING; USER_REVIEWED: NO; TEACHER_REVIEWED: NO |
 
 This candidate target does not establish an official Ministry outcome or approve learner release.
+
+
+## Day 25 candidate indicator — detailed traceability
+
+| Field | Entry |
+|---|---|
+| Day / topic | Day 25 — food variety and respectful meal planning |
+| PacEdu tracking IDs | PACEDU-C3-HL-D025-01; -02; -03; -04 |
+| Official indicator code | PENDING_OFFICIAL_SOURCE_CHECK |
+| Strand / domain | PENDING official syllabus verification |
+| Official outcome / achievement indicator | PENDING — no official wording claimed |
+| PacEdu suggested indicator | Recognise that varied foods support health and plan a simple balanced meal using familiar available foods. |
+| Status | PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED: NO |
+| Source title / edition / page / URL | PENDING current authorized Fiji Ministry source |
+| Applicability | PENDING official prescription and actual school-offering confirmation |
+| Learner drafts | Four standalone Day 25 drafts; each contains unique tracking ID and full pending-source traceability block |
+| Teacher-only guide | `docs/worksheets/class3/teacher-only/class3-healthy-living-day-025-teacher-marking-guide.md` |
+| Evidence of learning | Recognise food variety, plan a meal, explain choices and adapt respectfully to a stated constraint |
+| Reviewer / date | PENDING; USER_REVIEWED: NO; TEACHER_REVIEWED: NO |
+| Release status | NOT_FOR_RELEASE |
+
+**Day 25 review note:** The four drafts progress from supported selection to classification, meal planning, evaluation and adaptation. Food examples are teacher-selected and locally appropriate; access, allergies, culture and family circumstances are protected. Current official syllabus mapping, applicability, teacher moderation and release approval remain pending.
