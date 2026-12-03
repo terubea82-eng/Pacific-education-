@@ -14,6 +14,24 @@
 - Suggested time: PACEDU_SUGGESTED_TIME — 20 minutes total; adjust for access needs
 - Materials: paper, pencil and safe locally available materials only
 
+## Curriculum alignment and traceability
+- Class/Level: Class 3
+- Subject: Digital Literacy (candidate subject; applicability pending)
+- Strand/Domain: PENDING official syllabus verification
+- Official outcome/achievement indicator: PENDING official source verification
+- Official code: PENDING_OFFICIAL_SOURCE_CHECK (no official code claimed)
+- Source title and edition: PENDING current authorized Fiji Ministry source
+- Page/section: PENDING
+- Source URL/file: PENDING
+- Source status: PENDING_SOURCE_VERIFICATION; SOURCE_VERIFIED: NO
+- PacEdu suggested indicator: Describe a simple input-process-output sequence and identify how changing an input may change an output (nonofficial)
+- PacEdu tracking ID: PACEDU-C3-DL-D025-01
+- Aligned worksheet day(s): Day 25
+- Ability pathway: Internal differentiated draft; not a learner rank or permanent label
+- Evidence of learning: Identify inputs, describe a process and outputs, and apply or evaluate a stated sorting rule
+- Register: `docs/curriculum/indicators/class3/digital-literacy-indicator-register.md`
+
+
 ## Learning intention
 I am learning to describe a simple input-process-output sequence and identify how changing an input may change an output.
 
@@ -21,45 +39,26 @@ I am learning to describe a simple input-process-output sequence and identify ho
 Listen to the teacher or reader, or read each task. You may answer by speaking, pointing, drawing, choosing symbols/AAC, eye gaze or dictating to a scribe. Use the response spaces and take a rest break if needed.
 
 ## Tasks
-### 1. In a hand-operated pencil sharpener, identify an action or item that acts as an input.
 
-Choose, point to or draw your answer. A reader may support you.
+### 1. Find the input
+A teacher shows a safe, hand-operated pencil sharpener and an unsharpened pencil. Point to, choose or name what goes into the sharpener.
 
-Response:
+Response: ______________________________________________
 
-____________________________________________________________
+### 2. Show the process
+Choose or show what the person does: (a) turns the handle, (b) washes the pencil, or (c) folds the pencil. What happens inside the sharpener?
 
-____________________________________________________________
+Response: ______________________________________________
 
-### 2. Describe the process that happens inside in simple words.
+### 3. Find the output
+Choose or show the result: (a) a sharpened pencil, (b) a clean plate, or (c) a folded paper. What happens to the pencil?
 
-Choose, point to or draw your answer. A reader may support you.
+Response: ______________________________________________
 
-Response:
+### 4. Try a sorting input
+Use these picture cards or spoken item names: paper sheet, cardboard box, plastic bottle. The sorting rule is “put paper-based items together; put other materials in a second group.” Place each item in a group. If the next item is a newspaper, where should it go?
 
-____________________________________________________________
-
-____________________________________________________________
-
-### 3. Identify the output.
-
-Choose, point to or draw your answer. A reader may support you.
-
-Response:
-
-____________________________________________________________
-
-____________________________________________________________
-
-### 4. For a simple sorting activity, explain what might happen if the input item changes.
-
-Choose, point to or draw your answer. A reader may support you.
-
-Response:
-
-____________________________________________________________
-
-____________________________________________________________
+Response / drawing: _____________________________________
 
 ## Check your learning
 One thing I can explain or show: __________________________________________
