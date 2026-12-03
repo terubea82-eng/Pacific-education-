@@ -38,6 +38,21 @@
 - The guide demonstrates that Ministry teacher guides can contain course content, content learning outcomes, achievement indicators, scope/content and time allocation.
 - Limitation: it is not a Year 3 source and cannot be used to infer Year 3 outcomes, indicators or subject scope.
 
+
+### 1.4 Ministry Policy in National Curriculum Assessment and Reporting
+
+- Issuer: Fiji Ministry of Education, National Heritage, Culture & Arts and Youth & Sports
+- Document: *Policy in National Curriculum Assessment and Reporting*
+- Official copy: https://www.education.gov.fj/wp-content/uploads/2022/11/POLICY-IN-NATIONAL-CURRICULUM-ASSESSMENT-AND-REPORTING.pdf
+- Verified provisions (printed pages 2, 8–9 and 13):
+  - Sections 2.2–2.5 require a comprehensive mix of formative and summative assessment over time, developmentally appropriate and equitable assessment, explicit criteria, and moderation.
+  - Section 2.8 says assessment in primary Classes 3–8 is to support learning and development, not selection or ranking.
+  - Sections 6.8 and 7.8 state that assessment methods from Preschool to Class 2 are to support learning and development; formal tests/examinations are generally not to be used by preschool teachers, with testing described as exceptional diagnostic use by other professionals.
+  - Section 7.2 calls for multiple kinds and sources of evidence over time, including observation, written/oral work, models, performances, interviews and portfolios, and consideration of diverse learning needs.
+  - Section 7.3 says fair assessment can use different ways for students to demonstrate the same outcome, without diluting the outcome or standard.
+- Application to PacEdu: Class 3 Day 1 tasks may be designed as low-stakes diagnostic evidence to inform teaching, not learner selection or ranking. Provide accessible response modes and collect evidence across more than one task/context; do not treat one worksheet score as a complete outcome judgment. For Preschool/ECE, do not implement a formal test-style Day 1 paper; use developmentally appropriate observation and play-based evidence instead.
+- Limitation: this is an assessment policy, not a subject syllabus or source of Class 3 achievement-indicator wording. It does not activate any subject indicator or verify school subject offerings.
+
 ## 2. Retrieval route and next exact target
 
 The 2022–2023 Ministry annual report explicitly identifies FEMIS and the Ministry Moodle page as the location for curriculum documents. The next controlled-source retrieval target is therefore the actual current Year 3 / Years 1–4 Ministry syllabus and teacher-guide files from those controlled repositories, starting with Mathematics and then the other priority subjects. If credentials are required, obtain the controlled files from an authorised school/Ministry account or ask the user to provide the files; do not substitute a third-party copy.
