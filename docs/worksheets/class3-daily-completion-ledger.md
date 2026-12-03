@@ -1567,3 +1567,12 @@ The 2027 calendar working document calculates approximately 198 learner weekdays
 - Gold samples inspected: English (reasoned suggestion for improving a shared reading area), Mathematics (equal sharing; four separate pathway files), Elementary Science (materials dissolving in water), Healthy Living (sun-safety habits), Social Studies (community workers/services), Physical Education (safe balance), Arts and Crafts (collage of a public place), Music (loud/soft dynamics), Digital Literacy (password privacy), and Fiji Hindi (healthy eating habits in Devanagari).
 - Fiji Hindi remains pending fluent language review. Vosa Vakaviti remains held and is not included in the 40-file count.
 - This is a filename inventory and Gold-sample spot check, not a full 40-file content audit. Official curriculum source verification, teacher moderation, school applicability and date confirmation remain outstanding. All files remain `NOT_FOR_RELEASE`.
+
+
+## Class 3 Day 16 — subject-register traceability update — 2026-12-03
+
+- The PR changed-file inventory contains **40 standalone Day 16 pathway files** across 10 candidate subject areas (four pathways each), plus four combined all-subject pathway packs.
+- Added a separate Day 16 candidate indicator record to each of the 10 Class 3 subject registers. All are internal PacEdu suggestions, not official Ministry indicators; `SOURCE_VERIFIED: NO`.
+- Gold samples inspected: English (retelling events with time-order words), Mathematics (multiplication/division fact families), Elementary Science (vibration and sound), Healthy Living (keeping drinking water clean), Social Studies (caring for the local environment), Physical Education (controlled rolling), Arts and Crafts (texture in visual design), Music (high/low pitch), Digital Literacy (healthy breaks during screen-based work), and Fiji Hindi (keeping surroundings clean, Devanagari).
+- Fiji Hindi remains pending fluent language review. Vosa Vakaviti remains held and is not included in the 40-file count.
+- This is a filename inventory and Gold-sample spot check, not a full 40-file content audit. Official curriculum source verification, teacher moderation, school applicability and date confirmation remain outstanding. All files remain `NOT_FOR_RELEASE`.
