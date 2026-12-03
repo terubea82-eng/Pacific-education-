@@ -1527,3 +1527,6 @@ The 2027 calendar working document calculates approximately 198 learner weekdays
 
 
 - Day 15: four separate Mathematics equal-sharing drafts and 36 additional standalone drafts across English, Elementary Science, Healthy Living, Social Studies, Physical Education, Arts and Crafts, Music, Digital Literacy / Technology and Fiji Hindi are present (Copper, Bronze, Silver and Gold for each). Vosa Vakaviti remains held pending fluent review. These are draft files, not source-verified or teacher-approved.
+
+
+- Day 16: four separate Mathematics multiplication/division fact-family drafts and 36 additional standalone drafts across English, Elementary Science, Healthy Living, Social Studies, Physical Education, Arts and Crafts, Music, Digital Literacy / Technology and Fiji Hindi are present (Copper, Bronze, Silver and Gold for each). Vosa Vakaviti remains held pending fluent review. Draft/source/teacher-review gates remain open.
