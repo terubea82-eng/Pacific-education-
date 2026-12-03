@@ -12,7 +12,25 @@
 - Official Fiji source / edition / page / code: NOT YET VERIFIED; no official code is claimed
 - Applicability: PENDING verification against current Ministry prescriptions and the school's actual subject offering
 - Suggested time: PACEDU_SUGGESTED_TIME — 20 minutes total (adjust for access needs and school timetable)
-- Materials: paper, pencil and locally available safe materials only; see safety note
+- Materials: teacher-provided locally relevant habitat picture/description or labelled diagram, paper and pencil; no field collection required
+
+## Curriculum alignment and traceability
+- Class/Level: Class 3
+- Subject: Elementary Science (candidate subject; applicability pending)
+- Strand/Domain: PENDING official syllabus verification
+- Official outcome/achievement indicator: PENDING official source verification
+- Official code: PENDING_OFFICIAL_SOURCE_CHECK (no official code claimed)
+- Source title and edition: PENDING current authorized Fiji Ministry source
+- Page/section: PENDING
+- Source URL/file: PENDING
+- Source status: PENDING_SOURCE_VERIFICATION; SOURCE_VERIFIED: NO
+- PacEdu suggested indicator: Describe features of a familiar habitat and relate an observable feature of a living thing to how it meets a need in that habitat (nonofficial)
+- PacEdu tracking ID: PACEDU-C3-SCI-D025-03
+- Aligned worksheet day(s): Day 25
+- Ability pathway: Internal differentiated draft; not a learner rank or permanent label
+- Evidence of learning: Habitat observations, living things, feature-to-need explanation and evidence-based prediction
+- Indicator register: `docs/curriculum/indicators/class3/elementary-science-indicator-register.md`
+
 
 ## Learning intention
 I am learning to describe features of a familiar habitat and relate an observable feature of a living thing to how it meets a need in that habitat.
@@ -21,46 +39,28 @@ I am learning to describe features of a familiar habitat and relate an observabl
 Listen to the teacher or reader, or read each task. You may answer by speaking, pointing, drawing, choosing symbols/AAC, eye gaze, or dictating to a scribe. Use the response spaces. You may take a rest break.
 
 ## Tasks
-### 1. Name one local habitat, such as a garden, shore, grass area or tree.
 
-Explain your answer and give an example.
+**Study the teacher-provided habitat picture or description.** Use observations from the source; do not assume every member of a species behaves in the same way.
 
-Response:
+### 1. Record habitat evidence
+Describe two non-living features of the habitat (for example, water availability, soil, light, shade or rocks) and explain how one could affect living things.
 
-____________________________________________________________
+Response: ______________________________________________
 
-____________________________________________________________
+### 2. Compare two living things
+Identify two living things in the habitat. For each, record one observable feature and one basic need it may help meet.
 
-### 2. Draw or describe two living things that may be found there.
+Response: ______________________________________________
 
-Explain your answer and give an example.
+### 3. Explain a relationship
+Choose one living thing and explain the connection between its feature, a habitat condition and a need. Separate what you can observe from what you infer.
 
-Response:
+Response: ______________________________________________
 
-____________________________________________________________
+### 4. Predict and support
+After a long dry period, predict one possible effect on each of your two living things. Give evidence-based reasons and identify one other factor that could change the outcome.
 
-____________________________________________________________
-
-### 3. Choose one living thing. Describe one visible feature that may help it live in that place.
-
-Explain your answer and give an example.
-
-Response:
-
-____________________________________________________________
-
-____________________________________________________________
-
-### 4. A habitat becomes very dry. Predict one possible change for a plant or animal and explain your thinking.
-
-Explain your answer and give an example.
-
-Response:
-
-____________________________________________________________
-
-____________________________________________________________
-
+Response: ______________________________________________
 
 ## Check your learning
 One thing I can explain or show: __________________________________________
