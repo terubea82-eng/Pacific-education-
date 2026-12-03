@@ -34,3 +34,24 @@ ________________________________________________________________
 
 **Access:** Large print, tactile or digital number cards, place-value chart, oral response, scribing or extra processing time. **Safety:** Use counters/cards safely and keep small objects away from mouths.  
 **Review:** USER_REVIEWED: NO · TEACHER_REVIEWED: PENDING · QUALITY_CHECKED: PENDING · RELEASE_APPROVED: NO. Internal support option only; no learner rank or grade label.
+
+
+## Curriculum alignment and PacEdu traceability
+
+**Class/Level:** Class 5  
+**Subject:** Mathematics — candidate only; official applicability and school offering pending  
+**Strand/Domain:** Number / place value — candidate mapping; official strand and sub-strand PENDING  
+**Official learning outcome / achievement indicator:** PENDING controlled Fiji Ministry syllabus verification; exact wording not yet located.  
+**Official code:** NOT_FOUND_IN_CURRENT_AUDIT — no code is invented or claimed.  
+**Official source title / edition / issuing authority:** Current controlled Fiji Class 5 Mathematics syllabus or prescription not yet located; Fiji Ministry of Education source verification pending.  
+**Page / section:** PENDING.  
+**Source URL / file:** PENDING verified current syllabus file; no unverified link asserted.  
+**Source status:** `PENDING_SOURCE_VERIFICATION`; `SOURCE_VERIFIED: NO`.  
+**PacEdu suggested indicator (NONOFFICIAL):** Read, represent, expand and compare whole numbers using place value; explain zero placeholders and justify comparisons.  
+**PacEdu tracking ID:** `PACEDU-C5-MATH-D025-C01` (internal identifier, not a Ministry code).  
+**Indicator register:** `docs/curriculum/indicators/class5/mathematics-indicator-register.md`, Day 25 candidate row.  
+**Aligned worksheet day:** Day 25 only.  
+**Internal support variant:** Copper; educator-selected support only, not a learner grade, rank, stream or selection category.  
+**Evidence of learning:** Accurate number names and numerals, expanded representations, digit-value explanations, comparison strategy and reasoned correction of place-value errors.  
+**Review status:** USER_REVIEWED: NO · TEACHER_REVIEWED: PENDING · QUALITY_CHECKED: PENDING · RELEASE_APPROVED: NO.  
+**Release control:** `NOT_FOR_RELEASE` until official source and applicability, teacher review, quality review and release approval are complete.
