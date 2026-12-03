@@ -69,3 +69,21 @@ All four pathways address the same candidate indicator with differentiated scaff
 - Record teacher/user review separately from official source verification.
 - Keep this register separate from all other class and subject registers.
 - Worksheets remain NOT_FOR_RELEASE until curriculum, teacher, language (where applicable), safety, answer-key and date checks are complete.
+
+
+## Day 13 candidate indicator
+
+| Field | Record |
+|---|---|
+| PacEdu tracking ID | PACEDU-C3-ENG-SUG-003 |
+| Official indicator code | PENDING_OFFICIAL_SOURCE_CHECK |
+| Strand / domain | PENDING official syllabus check |
+| PacEdu suggested indicator | Compare two short informational accounts, identify similarities and differences, and support a recommendation with textual evidence. |
+| Status | PACEDU_SUGGESTED — NOT OFFICIAL |
+| Day 13 worksheet alignment | compare informational approaches to reducing waste; four pathway draft files are listed in the staging inventory. |
+| Evidence of learning | Pathway task responses, performance or explanation, with accessible response options |
+| Official source title / edition / page / URL | PENDING — current authorized Fiji source required |
+| Reviewer / date | PENDING |
+| Source verification | SOURCE_VERIFIED: NO |
+
+**Review note:** Teacher moderation, source verification and school subject-applicability confirmation remain pending.
