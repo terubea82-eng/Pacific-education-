@@ -13,6 +13,16 @@
 - Applicability: PENDING current Ministry prescription and actual school-offering verification
 - Suggested time: PACEDU_SUGGESTED_TIME — 20 minutes total; adjust for access needs
 - Materials: paper, pencil and safe locally available materials only
+- Strand / domain: PENDING official syllabus check; no strand is claimed
+- Official learning outcome / achievement indicator: PENDING current authorized Fiji source; none claimed
+- Official indicator code: PENDING_OFFICIAL_SOURCE_CHECK (no official code claimed)
+- Source title / edition / page / section / URL: PENDING current authorized Ministry source
+- Source status: PENDING_SOURCE_VERIFICATION; SOURCE_VERIFIED: NO
+- PacEdu suggested indicator: Identify warm/cool colour groupings and select, compare or justify palettes for a visual purpose (PACEDU_SUGGESTED — NOT OFFICIAL)
+- PacEdu tracking ID: PACEDU-C3-ART-D025-04 (internal ID, not a Ministry code)
+- Indicator register: docs/curriculum/indicators/class3/arts-and-crafts-indicator-register.md — Day 25 candidate entry
+- Aligned worksheet day(s): Day 25 only
+- Evidence of learning: colour grouping and palette selection; compare/justify visual effect; design planning and revision as specified in this variant
 
 ## Learning intention
 I am learning to identify warm and cool colour groups and use colour choices intentionally in a simple composition.
@@ -21,46 +31,30 @@ I am learning to identify warm and cool colour groups and use colour choices int
 Listen to the teacher or reader, or read each task. You may answer by speaking, pointing, drawing, choosing symbols/AAC, eye gaze or dictating to a scribe. Use the response spaces and take a rest break if needed.
 
 ## Tasks
-### 1. Name two colours often described as warm.
 
-Show your reasoning, justify a choice and check an alternative.
+### 1. Analyse this design brief.
+Create a clear poster for a school garden day. The poster must feel welcoming, make the event title easy to notice and remain readable for viewers with different visual access needs.
 
-Response:
+Identify the intended audience and two design requirements.
 
-____________________________________________________________
+Response: ______________________________________________
 
-____________________________________________________________
+### 2. Develop two contrasting palette proposals.
+For each proposal, list at least three colours and label the palette mainly warm or mainly cool. Explain the likely visual effect.
 
-### 2. Name two colours often described as cool.
+Proposal A: _____________________________________________
 
-Show your reasoning, justify a choice and check an alternative.
+Proposal B: _____________________________________________
 
-Response:
+### 3. Evaluate the proposals.
+Choose the stronger palette for the brief. Justify your choice using intended mood, contrast and readability. Mention one possible limitation.
 
-____________________________________________________________
+Response: ______________________________________________
 
-____________________________________________________________
+### 4. Create or describe a revised layout.
+Show where the title, main image and supporting details should go. Explain one revision that would improve clarity for the audience.
 
-### 3. Create or describe a picture of a place using a chosen warm or cool colour group.
-
-Show your reasoning, justify a choice and check an alternative.
-
-Response:
-
-____________________________________________________________
-
-____________________________________________________________
-
-### 4. Explain how your colour choices help communicate the feeling or idea of the picture.
-
-Show your reasoning, justify a choice and check an alternative.
-
-Response:
-
-____________________________________________________________
-
-____________________________________________________________
-
+Response: ______________________________________________
 ## Check your learning
 One thing I can explain or show: __________________________________________
 
