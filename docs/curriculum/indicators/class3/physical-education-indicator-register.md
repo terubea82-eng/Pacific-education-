@@ -210,3 +210,20 @@ All four pathways address the same candidate indicator with differentiated scaff
 | Day 20 worksheet alignment | Separate Copper, Bronze, Silver and Gold drafts created; see `docs/worksheets/class3/class3-physical-education-day-020-{copper,bronze,silver,gold}-draft.md`. |
 | Official source title / edition / page / URL | PENDING — current authorized Fiji source required |
 | Reviewer / date | PENDING; USER_REVIEWED: NO; PENDING_TEACHER_REVIEW |
+
+
+## Day 21 candidate indicator — Physical Education
+
+| Field | Record |
+|---|---|
+| PacEdu tracking ID | PACEDU-C3-PE-SUG-011 |
+| Official indicator code | PENDING_OFFICIAL_SOURCE_CHECK |
+| Strand / domain | PENDING official syllabus check |
+| PacEdu suggested indicator | Demonstrate or communicate controlled rolling toward a target while following safe participation and spacing rules. |
+| Status | PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED: NO |
+| Day 21 worksheet alignment | Four standalone Copper, Bronze, Silver and Gold drafts at `docs/worksheets/class3/class3-physical-education-day-021-{copper,bronze,silver,gold}-draft.md` |
+| Official source title / edition / page / URL | PENDING — current authorized Fiji source required |
+| Applicability | PENDING official subject prescription and school-offering confirmation |
+| Reviewer / date | PENDING; USER_REVIEWED: NO; PENDING_TEACHER_REVIEW |
+
+All four pathways remain drafts. This candidate record does not create an official Ministry outcome or approve learner release.
