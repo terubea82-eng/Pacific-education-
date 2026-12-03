@@ -6,16 +6,16 @@ Each subject has its own register. The registers will map official outcomes/achi
 
 | Subject register | Day 11 draft coverage | Status |
 |---|---|---|
-| English | Days 1–11 candidate sequence | Official indicator mapping pending |
-| Mathematics | Days 1–11 candidate sequence | Official indicator mapping pending |
-| Elementary Science | Days 1–11 candidate sequence | Official indicator mapping pending |
-| Healthy Living | Days 1–11 candidate sequence | Official indicator mapping pending |
-| Social Studies | Days 1–11 candidate sequence | Official indicator mapping pending |
-| Physical Education | Days 1–11 candidate sequence | Official indicator mapping pending |
-| Arts and Crafts | Days 1–11 candidate sequence | Official indicator mapping pending |
-| Music | Days 1–11 candidate sequence | Official indicator mapping pending |
-| Digital Literacy / Technology | Days 1–11 candidate sequence | Official indicator mapping pending |
-| Fiji Hindi | Days 1–11 candidate sequence | Official indicator mapping and fluent language review pending |
+| [English](english-indicator-register.md) | Days 1–11 candidate sequence | Official indicator mapping pending |
+| [Mathematics](mathematics-indicator-register.md) | Days 1–11 candidate sequence | Official indicator mapping pending |
+| [Elementary Science](elementary-science-indicator-register.md) | Days 1–11 candidate sequence | Official indicator mapping pending |
+| [Healthy Living](healthy-living-indicator-register.md) | Days 1–11 candidate sequence | Official indicator mapping pending |
+| [Social Studies](social-studies-indicator-register.md) | Days 1–11 candidate sequence | Official indicator mapping pending |
+| [Physical Education](physical-education-indicator-register.md) | Days 1–11 candidate sequence | Official indicator mapping pending |
+| [Arts and Crafts](arts-and-crafts-indicator-register.md) | Days 1–11 candidate sequence | Official indicator mapping pending |
+| [Music](music-indicator-register.md) | Days 1–11 candidate sequence | Official indicator mapping pending |
+| [Digital Literacy / Technology](digital-literacy-indicator-register.md) | Days 1–11 candidate sequence | Official indicator mapping pending |
+| [Fiji Hindi](fiji-hindi-indicator-register.md) | Days 1–11 candidate sequence | Official indicator mapping and fluent language review pending |
 | Vosa Vakaviti | Not counted | Held pending fluent iTaukei/Vosa Vakaviti reviewer |
 
 ## Important scope rule
