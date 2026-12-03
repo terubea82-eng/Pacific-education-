@@ -61,3 +61,44 @@ Use accessible pictures, tactile models, verbal description, extra processing ti
 
 ## Curriculum and release controls
 Exact current Fiji Ministry syllabus, edition/page and official achievement indicator remain unverified. Do not add a Ministry code or claim official alignment until the controlled source is located and checked. Keep USER_REVIEWED, SOURCE_VERIFIED, TEACHER_REVIEWED, QUALITY_CHECKED and RELEASE_APPROVED separate. All statuses remain pending; NOT_FOR_RELEASE; subject-box manifest STAGED_NOT_INSERTED.
+
+
+## Day 25 curriculum traceability
+- Class/Level: Class 2
+- Subject: Science (candidate applicability and school offering pending)
+- Strand/Domain and official outcome/code: PENDING current authorized Fiji syllabus; no official code or wording claimed
+- Source title/edition/page/section/URL: PENDING; SOURCE_VERIFIED: NO
+- PacEdu suggested indicator (nonofficial): Describe and compare how visible animal body structures support movement in different environments, using observations from safe pictures or teacher-provided models.
+- Tracking IDs: PACEDU-C2-SCI-D025-01; PACEDU-C2-SCI-D025-02; PACEDU-C2-SCI-D025-03; PACEDU-C2-SCI-D025-04
+- Indicator-register reference: `docs/curriculum/indicators/class2/science-indicator-register.md`, Day 25 candidate entry
+- Aligned day: Day 25
+
+## Day 25 task-specific evidence and marking criteria
+
+**Worksheet 01 — supported identification and matching (PACEDU-C2-SCI-D025-01)**
+- Accept pointing, naming, matching, tactile model or scribed response.
+- Expected matches: fish—fins; a bird species that flies—wings.
+- The learner identifies one animal and links one visible body part to a plausible movement. Accept other accurate examples from the supplied images/models.
+- Do not require a written sentence or drawing if an accessible response demonstrates the connection.
+
+**Worksheet 02 — guided comparison and explanation (PACEDU-C2-SCI-D025-02)**
+- Accept examples such as swimming/fish, flying/bird, walking or running/dog.
+- Matching should identify a body structure that supports the stated movement; accept more than one structure when accurate.
+- Explanation links a named structure to a movement, not merely a list of animal parts.
+- Comparison identifies one valid similarity or difference between two examples.
+
+**Worksheet 03 — independent observation and inference (PACEDU-C2-SCI-D025-03)**
+- Comparison table should contain an animal, visible structure and movement supported by the selected evidence.
+- Fish fins/tail are associated with movement and steering in water; avoid oversimplifying one fin as the only source of propulsion.
+- Bird wings support flight in flying species; legs support walking, perching or running depending on species.
+- Observation is what the picture/model directly shows; inference is a reasoned explanation based on that observation. Accept equivalent age-appropriate language.
+
+**Worksheet 04 — evaluate a general claim (PACEDU-C2-SCI-D025-04)**
+- Teacher must identify the actual flightless bird species in the image/model and ensure the expected structure–movement link is accurate for that species.
+- “All birds use their wings to fly” is overgeneralised: flightless species exist. A strong response uses evidence from the named examples and avoids claiming all birds move identically.
+- Diagram/presentation should compare all three examples, label structures, connect structure to movement/environment and include a conclusion plus a useful further question.
+- Do not require unsupported species facts beyond the teacher-provided evidence.
+
+**Quality and safeguarding checks:** Use accurate, clearly identified animal images/models; distinguish observed facts from inference; do not capture, touch, feed or disturb wildlife; outdoor observation is optional and requires adult supervision at a safe distance. Never infer that all members of a broad animal group share one movement pattern. Provide accessible image descriptions and tactile/oral alternatives.
+
+**Class 2 assessment safeguard:** Internal variants are flexible instructional supports only, not learner-facing grades, ranks or selection categories. Use formative, strengths-based feedback.
