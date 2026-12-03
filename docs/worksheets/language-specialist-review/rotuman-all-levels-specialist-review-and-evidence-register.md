@@ -184,3 +184,42 @@ This addendum records a further Ministry source located during the all-level rev
 ### Current decision
 
 **Evidence inventory updated; curriculum indicators not yet verified; no Rotuman worksheets counted complete; no release approval granted.**
+
+
+## Additional Ministry evidence: primary resource inventory and Year 13 syllabus record (3 December 2026)
+
+This section records a second pass against Ministry-published source material. It is an evidence inventory only; it is not a curriculum map.
+
+### Primary resource inventory in the Ministry's 2016 textbook list
+
+The Ministry's *Policy on Free Educational Resources*, Appendix A (2016 textbook list), contains Rotuman resource entries in the primary-school section:
+
+- **Year 1:** *Rotuma 1 [T/G]*, a Year 1 workbook, early reading materials and an alphabet chart/resource.
+- **Year 2:** *Rotuma 2 [T/G]*, alphabet materials and additional named Rotuman reading/culture resources.
+- **Year 3:** *Rotuma 3 – a‘fo‘oua*, named reading/culture resources, alphabet materials, a dictionary and proverbs.
+- **Year 8:** *Rotuma 8 – a‘fo‘oua*, *Ag Fak Rotuma*, a Rotuman dictionary, *The Land Has Eyes* (film) and Rotuman proverbs.
+
+**Source:** Fiji Ministry of Education, *Policy on Free Educational Resources*, Appendix A, 2016 textbook list, printed pages 7–9 (PDF pages 7–9). URL: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf
+
+### Senior-level evidence
+
+The Ministry's *Annual Report 2018–2019*, in its section on new Year 13 vernacular syllabi, states that new syllabi and textbooks were developed for Urdu and Rotuman. Its curriculum-resources table also lists a Rotuman Culture Book for Years 1–8.
+
+**Source:** Fiji Ministry of Education, Heritage and Arts, *Annual Report 2018–2019*, printed page 64 / PDF page 65. URL: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2018%E2%80%932019.pdf
+
+### What this does and does not establish
+
+- It establishes that Ministry publications have documented Rotuman learning resources for selected primary years and reported development of a Year 13 vernacular syllabus/textbooks.
+- It does **not** establish current approval, current availability, current school offering, the precise official outcomes/indicators, the complete sequence for Years 4–7, or a continuous Forms 3–7 course.
+- Year 13 evidence must not be used to invent a Forms 3, 4, 5 or 6 syllabus. Confirm the current Year 13 prescription and school offering directly before designing senior-course worksheets.
+- The historic resource list is a discovery index. Obtain and inspect the actual teacher guides, student books and syllabus documents before extracting outcomes or reproducing activities.
+
+### Revised evidence decision
+
+1. Prioritise retrieval/authentication of the actual Rotuman teacher guides and student materials for Years 1, 2, 3 and 8.
+2. Separately request/locate the Year 13 Rotuman syllabus, prescription, textbook and assessment guidance.
+3. For Years 4–7 and Forms 3–6, record **NO VERIFIED SOURCE LOCATED** until an authoritative source is obtained; do not fill gaps by extrapolation.
+4. Transcribe indicators only where they are explicit in the verified source, with exact edition and page references.
+5. Keep all draft worksheets `NOT_FOR_RELEASE` until source, fluent-language, teacher and quality reviews are complete and the full 115-day requirements are met.
+
+**Status:** stronger historic source inventory; no verified indicator register yet; no Rotuman worksheet days counted complete; no release approval.
