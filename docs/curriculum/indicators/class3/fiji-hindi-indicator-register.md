@@ -63,3 +63,21 @@ All four pathways address the same candidate indicator with differentiated scaff
 | Source verification | SOURCE_VERIFIED: NO |
 
 **Language/safety note:** Fiji Hindi content is in Devanagari and requires fluent Fiji Hindi review before use.
+
+
+## Day 13 candidate indicator
+
+| Field | Record |
+|---|---|
+| PacEdu tracking ID | PACEDU-C3-FH-SUG-003 |
+| Official indicator code | PENDING_OFFICIAL_SOURCE_CHECK |
+| Strand / domain | PENDING official syllabus check |
+| PacEdu suggested indicator | पानी बचाने के तरीकों के बारे में सरल जानकारी पढ़ना, समझना और अपना संदेश बनाना। |
+| Status | PACEDU_SUGGESTED — NOT OFFICIAL |
+| Day 13 worksheet alignment | पानी बचाने के तरीके; four pathway draft files are listed in the staging inventory. |
+| Evidence of learning | Pathway task responses, performance or explanation, with accessible response options |
+| Official source title / edition / page / URL | PENDING — current authorized Fiji source required |
+| Reviewer / date | PENDING |
+| Source verification | SOURCE_VERIFIED: NO |
+
+**Review note:** Fiji Hindi is written in Devanagari; fluent Fiji Hindi review remains mandatory.
