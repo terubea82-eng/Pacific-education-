@@ -45,3 +45,28 @@ All four pathways address the same candidate indicator with differentiated scaff
 - Record teacher/user review separately from official source verification.
 - Keep this register separate from all other class and subject registers.
 - Worksheets remain NOT_FOR_RELEASE until curriculum, teacher, language (where applicable), safety, answer-key and date checks are complete.
+
+
+## Day 12 candidate indicator
+
+| Field | Record |
+|---|---|
+| PacEdu tracking ID | PACEDU-C3-MATH-SUG-002 |
+| Official indicator code | PENDING_OFFICIAL_SOURCE_CHECK |
+| Strand / domain | PENDING official syllabus check |
+| PacEdu suggested indicator | Select and explain an appropriate subtraction strategy, including regrouping or compensation where suitable, and check that the result is reasonable. |
+| Status | PACEDU_SUGGESTED — NOT OFFICIAL |
+| Day 12 worksheet alignment | Subtraction strategies; four independent pathway drafts with differentiated scaffolding and teacher-only marking guidance. |
+| Evidence of learning | Accurate calculation, visible or explained strategy and reasonableness check |
+| Official source title / edition / page / URL | PENDING — current authorized Fiji source required |
+| Reviewer / date | PENDING |
+| Source verification | SOURCE_VERIFIED: NO |
+
+## Linked Day 12 pathway worksheets
+
+- `docs/worksheets/class3/class3-mathematics-day-012-copper-subtraction-strategies.md`
+- `docs/worksheets/class3/class3-mathematics-day-012-bronze-subtraction-strategies.md`
+- `docs/worksheets/class3/class3-mathematics-day-012-silver-subtraction-strategies.md`
+- `docs/worksheets/class3/class3-mathematics-day-012-gold-subtraction-strategies.md`
+
+All four remain draft-only pending official source verification, teacher moderation, user review and release checks.
