@@ -99,3 +99,21 @@ All four pathways address the same candidate indicator with differentiated scaff
 | Source verification | SOURCE_VERIFIED: NO |
 
 **Review note:** Fiji Hindi is in Devanagari and requires fluent Fiji Hindi review.
+
+
+## Day 15 candidate indicator
+
+| Field | Record |
+|---|---|
+| PacEdu tracking ID | PACEDU-C3-FH-SUG-005 |
+| Official indicator code | PENDING_OFFICIAL_SOURCE_CHECK |
+| Strand / domain | PENDING official syllabus check |
+| PacEdu suggested indicator | स्वस्थ भोजन और साफ़-सफ़ाई की अच्छी आदतों के बारे में सरल जानकारी पढ़ना और बताना। |
+| Status | PACEDU_SUGGESTED — NOT OFFICIAL |
+| Day 15 worksheet alignment | स्वस्थ भोजन की अच्छी आदतें; four pathway draft files are present in the staging inventory. |
+| Evidence of learning | Pathway-specific learner responses, performance or explanation with accessible response options |
+| Official source title / edition / page / URL | PENDING — current authorized Fiji source required |
+| Reviewer / date | PENDING |
+| Source verification | SOURCE_VERIFIED: NO |
+
+**Review note:** Fiji Hindi is in Devanagari and requires fluent Fiji Hindi review.
