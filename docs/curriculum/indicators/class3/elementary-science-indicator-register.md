@@ -308,3 +308,25 @@ These candidate PacEdu learning targets do not establish an official Ministry ou
 | Reviewer / date | PENDING; USER_REVIEWED: NO; TEACHER_REVIEWED: NO |
 
 This candidate target does not establish an official Ministry outcome or approve learner release.
+
+
+## Day 25 candidate indicator — detailed traceability
+
+| Field | Entry |
+|---|---|
+| Day / topic | Day 25 — habitats, living things and environmental change |
+| PacEdu tracking IDs | PACEDU-C3-SCI-D025-01; -02; -03; -04 |
+| Official indicator code | PENDING_OFFICIAL_SOURCE_CHECK |
+| Strand / domain | PENDING official syllabus verification |
+| Official outcome / achievement indicator | PENDING — no official wording claimed |
+| PacEdu suggested indicator | Describe features of a familiar habitat and relate an observable feature of a living thing to how it meets a need in that habitat. |
+| Status | PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED: NO |
+| Source title / edition / page / URL | PENDING current authorized Fiji Ministry source |
+| Applicability | PENDING official prescription and actual school-offering confirmation |
+| Learner drafts | Four standalone Day 25 drafts; each contains unique tracking ID and full pending-source traceability block |
+| Teacher-only guide | `docs/worksheets/class3/teacher-only/class3-elementary-science-day-025-teacher-marking-guide.md` |
+| Evidence of learning | Habitat evidence, living things, feature-to-need explanation and qualified environmental-change prediction |
+| Reviewer / date | PENDING; USER_REVIEWED: NO; TEACHER_REVIEWED: NO |
+| Release status | NOT_FOR_RELEASE |
+
+**Day 25 review note:** The four tasks now progress from supported identification to description, evidence-based comparison and evaluation of uncertainty. Teacher-provided local habitat evidence is required; no unsafe field collection is expected. Current official syllabus mapping, applicability, teacher moderation and release approval remain pending.
