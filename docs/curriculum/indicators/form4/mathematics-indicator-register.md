@@ -13,3 +13,15 @@
 | 25 | Simultaneous linear equations and applications | Learner forms and solves pairs of linear equations by valid methods, verifies ordered-pair solutions and interprets contextual results | **PACEDU_SUGGESTED — NOT OFFICIAL**; no official code or outcome claimed | No current official Form 4 syllabus/edition/page verified; source verification pending |
 
 Planning aid only. Confirm that Mathematics is an approved subject in the actual Form 4 programme and map to the current Ministry-prescribed syllabus and exact achievement indicators before use. This entry does not establish subject applicability.
+
+
+## Day 25 — separate learner-file traceability
+
+| Tracking ID | Learner file | Candidate evidence | Status |
+|---|---|---|---|
+| PACEDU-F4-MATH-D025-01 | `docs/worksheets/form4/form4-mathematics-day-025-copper-candidate-draft.md` | Solve simple pairs and interpret ordered pairs | PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED NO |
+| PACEDU-F4-MATH-D025-02 | `docs/worksheets/form4/form4-mathematics-day-025-bronze-candidate-draft.md` | Substitution, elimination, simple price model and checking | PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED NO |
+| PACEDU-F4-MATH-D025-03 | `docs/worksheets/form4/form4-mathematics-day-025-silver-candidate-draft.md` | Elimination/substitution, ticket model and line intersection | PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED NO |
+| PACEDU-F4-MATH-D025-04 | `docs/worksheets/form4/form4-mathematics-day-025-gold-candidate-draft.md` | Multi-step modelling, equivalent transformations, error analysis and creation | PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED NO |
+
+**Source record:** Current official Fiji Form 4 Mathematics syllabus, exact outcome/code, edition, page/section and stable source URL remain unverified. “NOT_FOUND IN SOURCES CHECKED” is not a claim that no official indicator exists. Mathematics subject applicability and actual school offering remain pending. All four files and guide remain NOT_FOR_RELEASE. Teacher/specialist review and release approval pending.
