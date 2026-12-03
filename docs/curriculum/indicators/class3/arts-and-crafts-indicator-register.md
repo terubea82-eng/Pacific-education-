@@ -298,3 +298,26 @@ These candidate PacEdu learning targets do not establish an official Ministry ou
 | Reviewer / date | PENDING; USER_REVIEWED: NO; TEACHER_REVIEWED: NO |
 
 This candidate target does not establish an official Ministry outcome or approve learner release.
+
+
+## Day 25 candidate indicator — Arts and Crafts (tracking and task alignment update)
+
+| Field | Entry |
+|---|---|
+| PacEdu suggested indicator | Identify warm/cool colour groupings and select, compare or justify palettes for a visual purpose. |
+| Status | PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED: NO |
+| Official indicator code | PENDING_OFFICIAL_SOURCE_CHECK; no official code claimed |
+| Strand / domain | PENDING official syllabus check |
+| Official source title / edition / page / section / URL | PENDING current authorized Fiji source |
+| Applicability | PENDING current official prescription and school-offering confirmation |
+| Copper tracking ID | PACEDU-C3-ART-D025-01 |
+| Bronze tracking ID | PACEDU-C3-ART-D025-02 |
+| Silver tracking ID | PACEDU-C3-ART-D025-03 |
+| Gold tracking ID | PACEDU-C3-ART-D025-04 |
+| Aligned day(s) | Day 25 only |
+| Evidence | Copper identifies conventional warm/cool examples; Bronze sorts and selects palettes; Silver compares palettes for an intended composition; Gold evaluates palette proposals and plans an accessible layout. |
+| Learner files | docs/worksheets/class3/class3-arts-and-crafts-day-025-copper-draft.md; docs/worksheets/class3/class3-arts-and-crafts-day-025-bronze-draft.md; docs/worksheets/class3/class3-arts-and-crafts-day-025-silver-draft.md; docs/worksheets/class3/class3-arts-and-crafts-day-025-gold-draft.md |
+| Teacher-only guide | docs/worksheets/class3/teacher-only/class3-arts-and-crafts-day-025-teacher-marking-guide.md |
+| Review status | TEACHER_REVIEWED: NO; QUALITY_CHECKED: NO; RELEASE_APPROVED: NO |
+
+**Traceability note:** Tracking IDs are internal PacEdu identifiers, not Ministry codes. Current official outcome, strand, syllabus edition/page and school applicability remain unverified. Keep SOURCE_VERIFIED: NO and files NOT_FOR_RELEASE until all review gates close.
