@@ -1658,3 +1658,8 @@ Added a separate Day 21 PACEDU_SUGGESTED — NOT OFFICIAL candidate-indicator re
 - Official curriculum outcomes/indicators and subject applicability remain unverified. These are eight candidate workstreams, not an approved universal Class 3 subject list.
 - Day 20 remains PARTIAL because language subjects were not completed. Day 21 is a non-language sub-batch only, not a complete all-subject teaching day. Do not mark the daily programme or the 50-day Batch A complete.
 - This work does not establish completion for other levels, other days, the full 50-day batch, or any production subject box. No merge, production deployment, APK replacement or learner-data change is authorised.
+
+
+### Separate Day 21 teacher-only guides
+
+Added eight separate teacher-only marking-guide files under docs/worksheets/class3/teacher-only/, one for each of the eight non-language subjects. Each guide provides pathway-specific expected evidence, accessible marking rules, safety/privacy controls where relevant, and explicit pending source/review/release status. These guides are the teacher-only companion records; the learner-facing view must not expose teacher guidance.
