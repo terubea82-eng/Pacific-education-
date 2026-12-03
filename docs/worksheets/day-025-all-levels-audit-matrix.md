@@ -217,3 +217,13 @@ Re-fetched the four separate learner drafts, teacher-only guide and Form 3 Mathe
 The four candidate tasks progress from one-step inverse operations and substitution, through two-operation equation formation, brackets/variables on both sides and contextual modelling, to multi-step equations, error analysis, construction and interpretation. Teacher-guide answer checks: Copper x=8, y=13, a=7, b=30; Bronze x=6, y=6, contextual number 7 and p=6; Silver x=4, y=9, distance 6 km, rectangle 11 cm by 6 cm; Gold x=6.8, cost crossover 200 texts, corrected distribution gives x=17, and rectangle dimensions are 15 cm by 6 cm. Arithmetic spot-checks passed; this does not replace teacher review.
 
 **Tranche result:** traceability fields added and register links recorded; source verification, Form 3 subject applicability, teacher/specialist review, quality check and release approval remain pending. All six pack files remain NOT_FOR_RELEASE. Day 25 remains NOT COMPLETE; Batch A Days 1–50 remains NOT CERTIFIED. Do not start Day 26 or merge/release this PR.
+
+
+## Tenth reconciliation tranche — Form 4 Mathematics Day 25 (2026-12-04)
+
+- Four separate learner candidate drafts and one teacher-only guide were audited and updated with individual traceability blocks.
+- Indicator register now links PACEDU-F4-MATH-D025-01 through -04 to the four separate learner files.
+- Corrected the Silver ticket-model answer in the teacher guide: 16 adult tickets and 14 student tickets (16×$5 + 14×$2 = $108; 16 + 14 = 30).
+- Spot-checks: Bronze pen/notebook $2/$5; Silver line intersection (2,5); Gold mobile-plan break-even 150 minutes at $26; Gold basket model 20 small and 22 large baskets. These arithmetic checks do not replace teacher review.
+- Current official Form 4 syllabus, exact indicator/outcome, source edition/page/URL and actual school subject offering remain pending. All files remain NOT_FOR_RELEASE; SOURCE_VERIFIED = NO.
+- This tranche updates file traceability only; it does not certify Day 25 or Batch A Days 1–50.
