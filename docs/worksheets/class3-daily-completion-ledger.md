@@ -1663,3 +1663,29 @@ Added a separate Day 21 PACEDU_SUGGESTED — NOT OFFICIAL candidate-indicator re
 ### Separate Day 21 teacher-only guides
 
 Added eight separate teacher-only marking-guide files under docs/worksheets/class3/teacher-only/, one for each of the eight non-language subjects. Each guide provides pathway-specific expected evidence, accessible marking rules, safety/privacy controls where relevant, and explicit pending source/review/release status. These guides are the teacher-only companion records; the learner-facing view must not expose teacher guidance.
+
+
+## Class 3 Day 22 non-language draft batch — 2026-12-03
+
+Created **32 standalone learner worksheet drafts** across eight candidate non-language subjects, each with separate Copper, Bronze, Silver and Gold files:
+
+- Mathematics — multiplication and division in equal groups
+- Elementary Science — shadows and changes in light/object position
+- Social Studies — community roles and services
+- Healthy Living — personal hygiene and preventing spread of illness
+- Physical Education — balance, direction and controlled movement
+- Arts and Crafts — pattern, repetition and visual rhythm
+- Music — high/low pitch patterns
+- Digital Literacy — sequencing instructions and algorithms
+
+Added **eight separate teacher-only marking guides**, and added a Day 22 candidate-indicator entry to each corresponding Class 3 subject indicator register. All new learner files and guides have been re-read and structurally checked for curriculum traceability, candidate-indicator status, task content, timing/accessibility and pending release controls.
+
+### Day 22 audit limits
+
+- All candidate indicators are PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED: NO. No Ministry indicator code or official outcome is claimed.
+- Subject applicability remains pending verification against current official prescriptions and school offerings.
+- The 24 February 2027 date is provisional, based on the assumed learner Day 1 of 26 January 2027 and weekends excluded; school-calendar confirmation is required.
+- All drafts remain USER_REVIEWED: NO, TEACHER_REVIEWED: NO, QUALITY_CHECKED: NO, RELEASE_APPROVED: NO and NOT_FOR_RELEASE.
+- Language worksheet production remains on hold by user instruction. Day 22 therefore represents the eight non-language candidate subjects only, not a complete all-subject day.
+- This does not certify Day 20 or Day 21 complete, does not complete the 50-day Batch A, and does not establish completion for other classes or levels.
+- No merge, production deployment, APK replacement or learner-data change is authorised.
