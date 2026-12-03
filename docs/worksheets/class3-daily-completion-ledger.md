@@ -1776,3 +1776,15 @@ The production rule now requires each numbered teaching day to be prepared acros
 Full rule: `docs/worksheets/ALL-CLASSES-DAILY-WORKSHEET-PRODUCTION-MANDATE.md`.
 
 **Important reconciliation:** Class 3 Day 25 work recorded above is only one level's partial contribution. It does not satisfy the all-classes daily mandate, does not complete Day 25, and does not permit advancing the daily production index. All other applicable levels/subjects remain outstanding. This does not certify any 50-day batch or authorise merge/release/production deployment.
+
+
+## ECE Day 25 play-based observation draft — 2026-12-03
+
+Added one ECE play-based observation record and a separate teacher-only educator observation guide under `docs/worksheets/ece/`. The activity uses a small community-garden play invitation and observation prompts organised under the six FALD framework headings. ECE is not assigned Copper/Bronze/Silver/Gold pathways or formal written tests.
+
+- Learner-facing educator record: `docs/worksheets/ece/ece-day-025-play-based-observation-record-draft.md`.
+- Teacher-only guide: `docs/worksheets/ece/teacher-only/ece-day-025-educator-observation-guide.md`.
+- Source basis: Ministry *Na Noda Mataniciva* (2009), contents p. vii; exact current adoption and outcome mapping remain pending specialist verification. No official indicator code is claimed.
+- Provisional date: Monday 1 March 2027; approved Fiji school calendar and local closure check pending.
+- Both files remain NOT_FOR_RELEASE; ECE specialist review, teacher review, quality check and release approval are outstanding.
+- This is an ECE contribution only. It does not complete ECE Day 25 across all required programme components, does not complete Day 25 across all levels, and does not clear the Class 3 Day 20 language-review hold.
