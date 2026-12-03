@@ -1473,3 +1473,13 @@ All remain `USER_REVIEWED=NO`, `SOURCE_VERIFIED=NO`, `PENDING_TEACHER_REVIEW`, `
 - Day 10 cumulative standalone drafts: 40 across ten candidate subjects (English, Mathematics, Elementary Science, Healthy Living, Social Studies, Physical Education, Arts and Crafts, Music, Digital Literacy / Technology and Fiji Hindi). This is a draft inventory, not confirmation that all ten subjects apply to every Class 3 school or learner.
 - Fiji Hindi still requires fluent Fiji Hindi review for spelling, grammar, idiom, register and Class 3 suitability. Vosa Vakaviti remains held and is not counted until fluent iTaukei/Vosa Vakaviti review is available.
 - Official Fiji syllabus/edition/page/achievement-indicator mapping, Class 3 subject applicability, teacher approval, and subject-box/UI validation remain outstanding. These drafts are not approved or released to learners.
+
+
+## Class 3 Day 11 initial bulk draft batch — 2026-12-03
+
+- Added 8 standalone drafts: English × Copper/Bronze/Silver/Gold and Mathematics × Copper/Bronze/Silver/Gold.
+- English focus: an informational passage about caring for a school garden. Pathways progress from retrieving literal facts to sequencing, evidence-based explanation, evaluation and creating learner-facing instructions.
+- Mathematics focus: two-step addition/subtraction word problems. Pathways progress from small-number stories to multi-step problems with larger numbers, operation explanations and answer checking.
+- Re-fetched all 8 exact files. Checks passed for learner metadata, PACEDU_SUGGESTED_TIME, teacher-only suggested marking guidance, SOURCE_VERIFIED: NO, PENDING_TEACHER_REVIEW and releaseEligible=false. Mathematics answer calculations were checked.
+- Day 11 remains partial: only English and Mathematics are included in this initial batch. Other candidate subjects, Fiji Hindi and Vosa Vakaviti are not yet represented for Day 11.
+- Official Fiji syllabus/edition/page/achievement-indicator mapping, Class 3 subject applicability, teacher approval and subject-box/UI validation remain outstanding. Drafts are not approved or released to learners.
