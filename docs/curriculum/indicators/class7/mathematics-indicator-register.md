@@ -8,8 +8,8 @@
 **QUALITY_CHECKED:** PENDING  
 **RELEASE_APPROVED:** NO
 
-| Day | Candidate focus | Candidate learning evidence | Indicator status | Source |
-|---|---|---|---|---|
-| 25 | Connecting fractions, decimals and percentages | Learner converts common fractions to decimal/percentage forms, compares equivalent representations and solves contextual percentage problems with justified methods | **PACEDU_SUGGESTED — NOT OFFICIAL**; no official code or outcome claimed | No current official Class 7 syllabus/edition/page verified; source verification pending |
+| Day | PacEdu tracking IDs | Candidate focus | Candidate learning evidence | Indicator status | Source | Linked worksheet files |
+|---|---|---|---|---|---|---|
+| 25 | PACEDU-C7-MATH-D025-01; PACEDU-C7-MATH-D025-02; PACEDU-C7-MATH-D025-03; PACEDU-C7-MATH-D025-04 | Connecting fractions, decimals and percentages | Learner converts common fractions to decimal/percentage forms, compares equivalent representations and solves contextual percentage problems with justified methods | **PACEDU_SUGGESTED — NOT OFFICIAL**; official code/outcome PENDING_SOURCE_VERIFICATION | No current official Class 7 syllabus/edition/page verified; source verification pending | Copper: `docs/worksheets/class7/class7-mathematics-day-025-copper-candidate-draft.md`; Bronze: `docs/worksheets/class7/class7-mathematics-day-025-bronze-candidate-draft.md`; Silver: `docs/worksheets/class7/class7-mathematics-day-025-silver-candidate-draft.md`; Gold: `docs/worksheets/class7/class7-mathematics-day-025-gold-candidate-draft.md`; Teacher guide: `docs/worksheets/class7/teacher-only/class7-mathematics-day-025-teacher-guide.md` |
 
 Planning aid only. Confirm that Mathematics is approved for the target Class 7 programme and map to the current Ministry-prescribed syllabus and exact achievement indicators before use. This register does not establish subject applicability.
