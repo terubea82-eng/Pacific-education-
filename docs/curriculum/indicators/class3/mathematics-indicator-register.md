@@ -227,3 +227,20 @@ All four pathways address the same candidate indicator with differentiated scaff
 - **What this does not establish:** the current syllabus edition, present-day validity, strand, learning outcome, achievement-indicator wording/code, or the subject offering at an individual school. The appendix is explicitly a 2016 textbook list and must be treated as a historical official resource lead, not a current controlled syllabus.
 - **Retrieval status:** OFFICIAL_RESOURCE_INVENTORY_LEAD_ONLY; CURRENT_SYLLABUS_NOT_LOCATED; SOURCE_VERIFIED: NO for learner outcomes; no indicator activated.
 - **Next action:** retrieve the current controlled Year 3 subject syllabus and matching teacher guide from Ministry-controlled Moodle/Textbook Drive; inspect the original file and record exact edition, pages and wording before upgrading status.
+
+
+## Day 21 candidate indicator — Mathematics
+
+| Field | Record |
+|---|---|
+| PacEdu tracking ID | PACEDU-C3-MATH-SUG-011 |
+| Official indicator code | PENDING_OFFICIAL_SOURCE_CHECK |
+| Strand / domain | PENDING official syllabus check |
+| PacEdu suggested indicator | Solve everyday money totals and change problems using Fiji dollar and cent amounts, and check calculations. |
+| Status | PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED: NO |
+| Day 21 worksheet alignment | Four standalone Copper, Bronze, Silver and Gold drafts at `docs/worksheets/class3/class3-mathematics-day-021-{copper,bronze,silver,gold}-draft.md` |
+| Official source title / edition / page / URL | PENDING — current authorized Fiji source required |
+| Applicability | PENDING official subject prescription and school-offering confirmation |
+| Reviewer / date | PENDING; USER_REVIEWED: NO; PENDING_TEACHER_REVIEW |
+
+All four pathways remain drafts. This candidate record does not create an official Ministry outcome or approve learner release.
