@@ -12,7 +12,25 @@
 - Official Fiji source / edition / page / code: NOT YET VERIFIED; no official code is claimed
 - Applicability: PENDING verification against current Ministry prescriptions and the school's actual subject offering
 - Suggested time: PACEDU_SUGGESTED_TIME — 20 minutes total (adjust for access needs and school timetable)
-- Materials: paper, pencil and locally available safe materials only; see safety note
+- Materials: teacher-provided locally relevant habitat picture/description or labelled diagram, paper and pencil; no field collection required
+
+## Curriculum alignment and traceability
+- Class/Level: Class 3
+- Subject: Elementary Science (candidate subject; applicability pending)
+- Strand/Domain: PENDING official syllabus verification
+- Official outcome/achievement indicator: PENDING official source verification
+- Official code: PENDING_OFFICIAL_SOURCE_CHECK (no official code claimed)
+- Source title and edition: PENDING current authorized Fiji Ministry source
+- Page/section: PENDING
+- Source URL/file: PENDING
+- Source status: PENDING_SOURCE_VERIFICATION; SOURCE_VERIFIED: NO
+- PacEdu suggested indicator: Describe features of a familiar habitat and relate an observable feature of a living thing to how it meets a need in that habitat (nonofficial)
+- PacEdu tracking ID: PACEDU-C3-SCI-D025-01
+- Aligned worksheet day(s): Day 25
+- Ability pathway: Internal differentiated draft; not a learner rank or permanent label
+- Evidence of learning: Habitat observations, living things, feature-to-need explanation and evidence-based prediction
+- Indicator register: `docs/curriculum/indicators/class3/elementary-science-indicator-register.md`
+
 
 ## Learning intention
 I am learning to describe features of a familiar habitat and relate an observable feature of a living thing to how it meets a need in that habitat.
@@ -21,46 +39,28 @@ I am learning to describe features of a familiar habitat and relate an observabl
 Listen to the teacher or reader, or read each task. You may answer by speaking, pointing, drawing, choosing symbols/AAC, eye gaze, or dictating to a scribe. Use the response spaces. You may take a rest break.
 
 ## Tasks
-### 1. Name one local habitat, such as a garden, shore, grass area or tree.
 
-Circle, point, draw or dictate your answer.
+**Use one teacher-provided picture or description of a familiar local habitat** (for example, a school garden, a tree area or a shore). You do not need to visit or touch the habitat.
 
-Response:
+### 1. Identify the habitat
+Choose the picture that shows the habitat your teacher has selected, or name it.
 
-____________________________________________________________
+Response: ______________________________________________
 
-____________________________________________________________
+### 2. Find living things
+From the picture/cards, choose or point to one plant and one animal that may live in this habitat. If only one type is shown, identify the living thing provided.
 
-### 2. Draw or describe two living things that may be found there.
+Response: ______________________________________________
 
-Circle, point, draw or dictate your answer.
+### 3. Notice a feature
+Choose one visible feature shown (for example, a plant's roots or a bird's beak). Point to or name it.
 
-Response:
+Response: ______________________________________________
 
-____________________________________________________________
+### 4. Think about a need
+The habitat becomes very dry. Choose one need that may become harder to meet: water, food or shelter. Show one possible change for a plant or animal.
 
-____________________________________________________________
-
-### 3. Choose one living thing. Describe one visible feature that may help it live in that place.
-
-Circle, point, draw or dictate your answer.
-
-Response:
-
-____________________________________________________________
-
-____________________________________________________________
-
-### 4. A habitat becomes very dry. Predict one possible change for a plant or animal and explain your thinking.
-
-Circle, point, draw or dictate your answer.
-
-Response:
-
-____________________________________________________________
-
-____________________________________________________________
-
+Response: ______________________________________________
 
 ## Check your learning
 One thing I can explain or show: __________________________________________
