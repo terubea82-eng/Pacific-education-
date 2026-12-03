@@ -10,14 +10,15 @@
 
 - Issuer: Fiji Ministry of Education
 - Document: *Ministry of Education Annual Report 2022–2023*, Parliamentary Paper No. 109/24
-- Relevant section: Part II, Chapter 5, “The Revised Curriculum”, printed pages 108–110 (PDF page labels around 110–112)
+- Relevant section: Part II, Chapter 5, “The Revised Curriculum”, printed pages 107–110 (PDF page labels around 109–112)
 - Official copy: https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-Education-Annual-Report-2022%E2%80%932023.pdf
 - Verified statements:
   - The Ministry describes a revised Years 1–4 literacy and numeracy curriculum with concept elaborations, logical sequencing, formative assessment and guidance for out-of-phase learners.
+  - The report's section heading expressly identifies the revised Y1–Y4 Literacy and Numeracy curriculum as **English and Mathematics**.
   - Curriculum syllabi are uploaded through FEMIS and the Ministry Moodle page.
   - The report records 648 final syllabi and Literacy/Numeracy guides for Years 1–4 supplied to all primary schools, alongside 250 draft copies for the 90-school trial.
   - The report states implementation of this Years 1–4 literacy/numeracy curriculum began in all primary schools in 2023.
-- Limitation: this annual report verifies the existence, distribution and implementation route for the revised Years 1–4 literacy/numeracy documents. It does **not** reproduce the complete Year 3 subject syllabi or exact indicator wording for Elementary Science, Healthy Living or Social Studies. The report's references to current syllabi and teacher guides are not substitutes for those documents.
+- Limitation: this annual report verifies the existence, subject scope (English and Mathematics), distribution and implementation route for the revised Years 1–4 literacy/numeracy documents. It does **not** reproduce the complete Year 3 syllabus or exact indicator wording. It is not evidence that the revised literacy/numeracy package replaces every other subject syllabus. It does not provide current controlled syllabi or exact indicators for Elementary Science, Healthy Living or Social Studies. The report's references to current syllabi and teacher guides are not substitutes for those documents.
 
 ### 1.2 Ministry Policy on Free Educational Resources
 
@@ -55,7 +56,7 @@ A third-party “Fiji Primary Curriculum Mapping Years 1 to 8” file was encoun
 - Keep each subject register's `SOURCE_VERIFIED: NO` until the actual current authorised syllabus and exact indicator text/page are checked.
 - Do not convert a 2016 resource title, an annual-report description, or a framework into a Ministry indicator.
 - Keep `PACEDU_SUGGESTED — NOT OFFICIAL`, `USER_REVIEWED: NO`, `PENDING_TEACHER_REVIEW` and `NOT_FOR_RELEASE` on unverified worksheet drafts.
-- The 2022–2023 annual report is a valid official source for the revised Years 1–4 literacy/numeracy programme and its controlled retrieval route, but it does not settle the broader Class 3 subject applicability register.
+- The 2022–2023 annual report is a valid official source for the revised Years 1–4 English/Mathematics literacy/numeracy programme and its controlled retrieval route, but it does not settle the broader Class 3 subject applicability register.
 - No new Class 3 worksheet day is authorised by this source audit. Day 20 remains partial; do not advance to Day 21 until its outstanding language-review and completion-ledger gates are resolved.
 - No 2027 Fiji school calendar or legal teaching-date schedule was verified in this audit. Keep dates provisional and marked `PENDING_SCHOOL_CONFIRMATION`.
 
