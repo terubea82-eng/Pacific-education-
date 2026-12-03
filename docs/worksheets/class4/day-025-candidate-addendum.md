@@ -14,7 +14,7 @@
 - The indicator is `PACEDU_SUGGESTED — NOT OFFICIAL`; `SOURCE_VERIFIED: NO`.
 - Current Fiji Class 4 syllabus/edition and the actual school's approved Mathematics offering have not been verified. This work does not establish that Mathematics is applicable at this level or school.
 - Learner files have unique tracking IDs, full task instructions, response space, suggested timing, access and safety notes. The teacher guide is separate.
-- All six files were reread from the staging branch. All remain NOT_FOR_RELEASE; teacher review, quality review and release approval are pending.
+- All six files were reread from the staging branch. The four learner files and separate guide now carry explicit curriculum traceability blocks; the Silver task and answer key were corrected to ask for the expanded form of 4,809 (4,000 + 800 + 9), with zero holding the tens place. The register remains a candidate-only traceability record. All files remain NOT_FOR_RELEASE; source verification, subject applicability, teacher review, quality review and release approval are pending.
 - Internal variants must not be presented as learner grades, ranks, streaming or selection categories.
 - No language worksheet was created or counted.
 
