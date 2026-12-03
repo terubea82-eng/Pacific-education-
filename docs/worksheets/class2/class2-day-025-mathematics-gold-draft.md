@@ -1,6 +1,6 @@
 # Class 2 — Day 25 Mathematics (Gold)
 
-Learner: __________________ Class: 2 Term/Week/Date: __________________ Pathway: gold
+Learner: __________________ Class: 2 Term/Week/Date: __________________ Tracking ID: PACEDU-C2-MATH-D025-04
 
 Status: PENDING_TEACHER_REVIEW · USER_REVIEWED=NO · SOURCE_VERIFIED=NO · NOT_FOR_RELEASE
 
@@ -28,15 +28,9 @@ ________________________________________________________
 
 ________________________________________________________
 
-## Teacher-only marking guide
+## Accessibility and safety
 
-Check correct operation selection, accurate calculation, number sentence and checking method. Accept counters, number lines, drawings or oral reasoning.
-
-Suggested formative feedback only; not an official Ministry scoring scheme. Record a strength and one next step.
-
-## Access and safety
-
-Offer large print, high contrast, braille/tactile materials, extra processing time, oral response or scribing as appropriate. For any food-related extension, check allergies and hygiene; adult handles knives and food preparation. Science uses pictures or teacher-provided models; do not handle wildlife.
+Offer large print, high contrast, tactile counters, extra processing time, oral response, pointing, AAC or scribing as appropriate. Use counters large enough to avoid choking hazards and supervise their use. Accept drawings or physical models as mathematical evidence.
 
 ## Curriculum / references
 
