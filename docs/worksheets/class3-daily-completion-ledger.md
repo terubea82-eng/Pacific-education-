@@ -1767,3 +1767,12 @@ Created **eight separate teacher-only marking guides** and added Day 25 candidat
 - Language worksheet production remains paused by user instruction. Day 25 represents only these eight candidate non-language subjects, not a complete all-subject day.
 - This entry does not certify Day 20 or Day 21 complete, does not complete the 50-day Batch A, and does not establish completion for other classes or levels.
 - No merge, production deployment, APK replacement or learner-data change is authorised.
+
+
+## All-classes daily production mandate — 2026-12-03
+
+The production rule now requires each numbered teaching day to be prepared across **ECE, Classes 1–8 and Forms 3–7**, for every subject/course verified as applicable at each level. A day is not complete until all applicable levels and subjects have separate learner materials, teacher-only guides, indicator-register traceability and a verified file-count audit. ECE uses play-based observation rather than formal ranked pathways. Forms 5–7 use actual selected subjects. Language worksheet production remains paused by user direction.
+
+Full rule: `docs/worksheets/ALL-CLASSES-DAILY-WORKSHEET-PRODUCTION-MANDATE.md`.
+
+**Important reconciliation:** Class 3 Day 25 work recorded above is only one level's partial contribution. It does not satisfy the all-classes daily mandate, does not complete Day 25, and does not permit advancing the daily production index. All other applicable levels/subjects remain outstanding. This does not certify any 50-day batch or authorise merge/release/production deployment.
