@@ -1,8 +1,8 @@
 # Class 3 Healthy Living — Day 1 Baseline Activity
 
-**PacEdu tracking ID:** PACEDU-C3-${s.abbr}-D001-0${i+1}  
+**PacEdu tracking ID:** PACEDU-C3-HL-D001-03  
 **Date:** PENDING_SCHOOL_CALENDAR  
-**Common learning objective (PACEDU_SUGGESTED — NOT OFFICIAL):** ${s.objective}  
+**Common learning objective (PACEDU_SUGGESTED — NOT OFFICIAL):** Recognise everyday hygiene, varied food choices, personal safety and safe help-seeking.  
 **Subject applicability:** Candidate only; current Fiji prescription and actual school offering pending.  
 
 **PACEDU_SUGGESTED_TIME:** 10–15 minutes (suggested; adjust for learner access needs)
