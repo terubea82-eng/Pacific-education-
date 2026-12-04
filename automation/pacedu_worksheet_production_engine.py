@@ -72,6 +72,11 @@ def validate(data, filename):
         need_list(d, "teacherSteps", f"{filename}.day{n}")
         if d.get("term") not in (1, 2, 3) or not isinstance(d.get("week"), int):
             raise ValueError(f"{filename}: day {n} has invalid term/week")
+        expected_purpose = "baseline-observation" if level == "ECE" and n == 1 else "baseline-assessment" if n == 1 else "daily-learning"
+        if d.get("dayPurpose") != expected_purpose:
+            raise ValueError(f"{filename}: day {n} dayPurpose must be {expected_purpose}")
+        if (d["term"] in (1, 2) and d["week"] > 9) or (d["term"] == 3 and d["week"] > 5):
+            raise ValueError(f"{filename}: day {n} is outside the 9/9/5 term-week structure")
         if d.get("date") and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(d["date"])):
             raise ValueError(f"{filename}: day {n} date must be YYYY-MM-DD or omitted")
         if level == "ECE":
@@ -211,9 +216,15 @@ def main():
       "releaseStatus": "NOT_FOR_RELEASE"}
     inputs = sorted(Path(args.input_dir).glob("*.json"))
     report["mappingsFound"] = len(inputs)
+    seen_mappings = set()
     for path in inputs:
         try:
-            result = compile_mapping(json.loads(path.read_text(encoding="utf-8")), args.batch, out, path.name)
+            candidate = json.loads(path.read_text(encoding="utf-8"))
+            mapping_key = (candidate.get("level"), candidate.get("subject"))
+            if mapping_key in seen_mappings:
+                raise ValueError("Duplicate level-subject mapping file detected; consolidate to one authoritative input.")
+            seen_mappings.add(mapping_key)
+            result = compile_mapping(candidate, args.batch, out, path.name)
             report["mappingResults"].append(result)
             for key in report["totals"]:
                 report["totals"][key] += result[key]
