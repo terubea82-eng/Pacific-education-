@@ -1,8 +1,8 @@
 # Class 3 Elementary Science — Day 1 Baseline Activity
 
-**PacEdu tracking ID:** PACEDU-C3-${s.abbr}-D001-0${i+1}  
+**PacEdu tracking ID:** PACEDU-C3-SCI-D001-01  
 **Date:** PENDING_SCHOOL_CALENDAR  
-**Common learning objective (PACEDU_SUGGESTED — NOT OFFICIAL):** ${s.objective}  
+**Common learning objective (PACEDU_SUGGESTED — NOT OFFICIAL):** Observe and classify living and non-living things, identify basic needs of plants, and use safe observations to explain simple scientific ideas.  
 **Subject applicability:** Candidate only; current Fiji prescription and actual school offering pending.  
 
 **PACEDU_SUGGESTED_TIME:** 10–15 minutes (suggested; adjust for learner access needs)
@@ -10,7 +10,7 @@
 - Learner name: ______________________________
 - Class: 3
 - Subject: Elementary Science
-- Term: ______  Week: ______  Date: ______________
+- Term: ______  Week: 1  Teaching day: 1  Date: ______________
 - Status: PACEDU_SUGGESTED_DRAFT — NOT FOR RELEASE
 
 ## Purpose
@@ -55,6 +55,9 @@ One thing I would like to learn: ____________________________________
 - Curriculum alignment: **PACEDU_SUGGESTED** focus only; exact current Fiji Ministry syllabus/outcome/indicator and page reference not yet verified.
 - SOURCE_VERIFIED: NO
 - USER_REVIEWED: NO
+- TEACHER_REVIEWED: NO
+- QUALITY_CHECKED: NO
+- RELEASE_APPROVED: NO
 - PENDING_TEACHER_REVIEW
 - NOT_FOR_RELEASE
 - Subject applicability for Class 3 remains subject to the official-source and school-offering audit.
