@@ -1828,3 +1828,33 @@ Reconciled the eight existing non-language learner drafts (Mathematics and Scien
 - Class 2 subject-box entries are STAGED_NOT_INSERTED. Teacher review, quality check and release approval remain pending.
 - Day 25 file audit now records 65 worksheet/support files (ECE 2, Class 1 5, Class 2 14, Class 3 44) plus the audit matrix itself: 66 paths matching day-025. This is not a completion count.
 - Day 25 remains incomplete across ECE–Form 7; Batch A remains uncertified. Do not advance to Day 26 or count paused language worksheets.
+
+
+## Immediate all-level production run — 2026-12-04
+
+Executed after the user's explicit “Run automatically now” instruction. Work was committed only to the existing PR #406 staging branch. The run did not merge, deploy, replace an APK, or change Firebase/learner/teacher data.
+
+### Class 2 Mathematics — Batch A Day 1 candidate pack
+Created and re-fetched four separate learner files in `docs/worksheets/class2/mathematics/day-001/`, each with a unique ID PACEDU-C2-MATH-D001-01 through -04; a separate teacher-only answer/marking guide; a separate daily lesson/activity package; and a staged subject-box insertion manifest. Added a Day 1 entry to the existing Class 2 Mathematics candidate indicator register.
+
+- Content QA: common learning objective across all four variants; arithmetic answers independently spot-checked against the teacher guide; no learner-facing Copper/Bronze/Silver/Gold labels; teacher answers kept in the teacher-only guide; response spaces and accessible response options included.
+- Date: PENDING_SCHOOL_CALENDAR.
+- Official syllabus/indicator/code/edition/page/URL: PENDING; indicator is PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED: NO.
+- Current Class 2 Mathematics applicability and actual school offering: PENDING. This remains a candidate pack, not evidence that the subject catalogue is approved.
+- Package counts: 4 learner files + 1 teacher-only guide + 1 lesson package + 1 manifest; existing indicator register updated. STAGED_NOT_INSERTED; all files NOT_FOR_RELEASE.
+
+### ECE — Batch A Day 1 play-based candidate pack
+Created four separate files under `docs/worksheets/ece/day-001/`: a play-based observation record, educator-only guide, daily activity package and staging manifest. The invitation uses large, safe construction materials and observation through the six FALD headings; no formal test or ranked pathway is used.
+
+- Source lead: Ministry *Na Noda Mataniciva* (2009), contents p. vii, for the six FALD headings; current adoption and specific outcome mapping remain pending specialist verification.
+- Date: PENDING_SCHOOL_CALENDAR.
+- ECE specialist review, teacher review, quality check and release approval: PENDING. SOURCE_VERIFIED: NO for the specific learning outcome mapping. All files NOT_FOR_RELEASE and STAGED_NOT_INSERTED.
+
+### Resume pointer and remaining queue
+**Exact next item:** Class 1 × Mathematics (candidate pending applicability) × Batch A Day 1 — inspect existing files first; if absent/incomplete, create the separate learner set, teacher-only guide, lesson package, indicator register entry and staging manifest. Do not count this as an approved subject until controlled curriculum and actual school-offering evidence are recorded.
+
+**Queue after the next item:** (1) Class 3 Day 1 non-language packs — audit existing subject-specific files, excluding all paused language materials; (2) Class 4 Day 1 first eligible non-language candidate subject; (3) Class 5 Day 1; (4) Class 6 Day 1; (5) Class 7 Day 1; (6) Class 8 Day 1; (7) Forms 3–7 Day 1, each selected subject/applicability checked; (8) Class 2 Science Day 1 existing candidate pack audit and teacher guide/register; (9) ECE remaining Day 1 evidence and applicable daily sequence. Continue balanced coverage across levels and update the pointer after each actual increment.
+
+**Separate blockers:** Class 3 Day 20 remains partial; language worksheet production/review remains paused and does not block this queue. Day 25 remains partial and is not certified. Do not infer completion of any all-classes day from these two Day 1 candidate packs. Batch A Days 1–50 remains NOT CERTIFIED. Batch B/C remain gated.
+
+**Run accounting:** newly created assets in this increment = 11 (7 Class 2 package files + 4 ECE files); one existing Class 2 Mathematics indicator register updated. Stored/staged candidate files are not inserted; inserted files = 0; audited-complete files = 0; release-approved files = 0. This count is for the current increment only and is not a programme completion count.
