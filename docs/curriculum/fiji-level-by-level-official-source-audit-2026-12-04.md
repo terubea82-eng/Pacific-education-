@@ -870,3 +870,44 @@ The targeted public search did not locate current Ministry-hosted Year 9 and Yea
 **Next targeted retrieval:** controlled Basic Technology and Basic Graphics Technology syllabi/prescriptions for Years 9 and 10, year-level scope-and-sequence, teacher guides, and assessment specifications. Record exact version/date, printed code, verbatim indicator/CLO, and page.
 
 **Progress control:** exact indicators extracted in this pass: **0** for Basic Technology and **0** for Basic Graphics Technology. Full-year, all-subject, source-verified mappings across the 14 levels remain **0 complete**; production eligibility remains **0**.
+
+
+## Section 32 — Industrial Arts: Applied Technology and Technical Drawing (Years 11–13)
+
+### 32.1 Ministry subject applicability and assessment
+
+The Ministry's 2022–2023 Annual Report, printed page 115, “Subjects Offered”, distinguishes the two Year 11–13 Industrial Arts subjects:
+
+| Subject | Year 11 | Years 12–13 | Ministry description |
+|---|---|---|---|
+| Applied Technology | CBA | CAT and examinations | Incorporated metalwork and engineering technology |
+| Technical Drawing | CBA | CAT and examinations | Listed separately; Introduction to Technology phased out |
+
+Source: Ministry of Education, *Annual Report 2022–2023*, printed p.115: https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-Education-Annual-Report-2022%E2%80%932023.pdf (search evidence: turn512860search0).
+
+The Ministry's Table 67 (printed p.118) lists Applied Technology and Technical Drawing examination papers for Years 11–13, with two papers prepared for the 2023 Year 12/13 examination cycle for each subject. This is examination administration evidence, not the syllabus or its outcomes. Source: same report, printed p.118 (search evidence: turn512860search2).
+
+### 32.2 Historical development and examination evidence
+
+- The Ministry's 2016–2017 Annual Report records Year 13 “Introduction to Technology” as a new syllabus for Applied Technology/Technical Drawing, and records textbook development/review activity for Industrial Arts. It also says TEST prescriptions were reviewed and syllabi developed in alignment with the Fiji National Curriculum Framework. This is historical development evidence; the report's wording does not provide the later separate Applied Technology and Technical Drawing outcome sets. Source: printed p.59, Chapter 9 / TEST Curriculum Reviews and Textbooks Developed: https://www.education.gov.fj/wp-content/uploads/2022/06/MEHA-Annual-Report-2016-2017.pdf (search evidence: turn808538search1).
+- The Ministry's 2019–2020 Annual Report lists both Applied Technology and Technical Drawing for Years 11–13 in the TEST examination-paper table, including Year 12/13 examination papers. Source: printed p.58, Table 19: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2019%E2%80%932020.pdf (search evidence: turn512860search5).
+- The Ministry's 2020–2021 Annual Report again lists both subjects for Years 11–13 in the TEST examination-paper table, with two external papers for Years 12 and 13 in each subject. Source: printed p.57, Table 21: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2020%E2%80%932021.pdf (search evidence: turn512860search3).
+
+### 32.3 Exact indicator extraction result
+
+**No exact Applied Technology or Technical Drawing achievement indicator, CLO, learning outcome code, or full outcome statement was extracted in this pass.** The Ministry reports establish the year bands, assessment modes, broad subject description, historical curriculum-development activity, and examination administration. They do not reproduce the controlled Years 11, 12 and 13 syllabi or indicator pages.
+
+The targeted public search did not locate current Ministry-hosted syllabi/prescriptions, year-level scope-and-sequence, teacher guides, or assessment specifications for either subject. The 2016–2017 “Introduction to Technology” record must not be used as if it were the current Technical Drawing syllabus; the 2022–2023 report explicitly says Introduction to Technology was phased out.
+
+### 32.4 PacEdu mapping disposition
+
+- Preserve **Applied Technology** and **Technical Drawing** as separate Ministry subject titles for Years 11–13.
+- Record Year 11 as CBA and Years 12–13 as CAT and examinations, dated to the 2022–2023 Ministry report.
+- Keep the report's metalwork/engineering description for Applied Technology as broad subject context only; it is not an achievement indicator.
+- Record that Introduction to Technology was phased out according to the 2022–2023 report; do not generate it as a separate subject.
+- Do not infer indicators from historical subject names, examination paper tables, or broad content descriptions.
+- Confirm the actual school's approved subject offering separately before generating school-specific worksheets.
+
+**Next targeted retrieval:** current controlled Applied Technology and Technical Drawing syllabi/prescriptions for Years 11, 12 and 13; year-level scope-and-sequence; teacher guides; and CAT/examination assessment specifications. Record issue/revision date, exact printed code, verbatim indicator/CLO, and page for each level.
+
+**Progress control:** exact Applied Technology indicators extracted in this pass: **0**; exact Technical Drawing indicators extracted: **0**. Full-year, all-subject, source-verified mappings across the 14 levels remain **0 complete**; production eligibility remains **0**.
