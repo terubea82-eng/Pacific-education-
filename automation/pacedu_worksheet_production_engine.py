@@ -115,7 +115,7 @@ def alignment(data):
 
 def write(path, lines):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("\\n".join(lines).rstrip() + "\\n", encoding="utf-8")
+    path.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
 
 def learner_file(data, d, pathway):
     v = d["pathways"][pathway]
@@ -193,7 +193,7 @@ def compile_mapping(data, batch, outdir, filename):
       "generatedFiles": generated, "indicatorRegister": str(register), "subjectBoxInsertion": "NOT_ATTEMPTED",
       "requiredBeforeInsertion": ["independent source/applicability audit", "school offering confirmation",
         "teacher/specialist review", "answer/content verification", "accessibility/safety checks",
-        "subject-box route test", "explicit release approval"]}, indent=2) + "\\n", encoding="utf-8")
+        "subject-box route test", "explicit release approval"]}, indent=2) + "\n", encoding="utf-8")
     return {"level": level, "subject": subject, "days": len(days),
       "learnerFiles": len(days) * (1 if level == "ECE" else 4), "teacherGuides": len(days),
       "generatedFiles": len(generated), "register": str(register), "manifest": str(manifest)}
@@ -223,7 +223,7 @@ def main():
         report["blockedMappings"].append({"mapping": args.input_dir, "reason": "No authored verified mapping JSON files found."})
     report["status"] = ("BATCH_COMPILED_STAGED_NOT_RELEASED" if report["mappingResults"] and not report["blockedMappings"]
       else "PARTIAL_BATCH_COMPILED_STAGED_NOT_RELEASED" if report["mappingResults"] else "BLOCKED_NO_COMPLETE_PACKS")
-    (out / f"batch-{args.batch}-run-report.json").write_text(json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+    (out / f"batch-{args.batch}-run-report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     lines = [f"# PacEdu complete worksheet engine — Batch {args.batch}", "",
       f"**Result:** {report['status']}", f"**Days:** {BATCHES[args.batch][0]}–{BATCHES[args.batch][1]}",
       f"**Mappings:** {report['mappingsFound']}", f"**Learner files:** {report['totals']['learnerFiles']}",
@@ -234,7 +234,7 @@ def main():
     lines += ["", "## Blockers"] + [f"- {x['mapping']}: {x['reason']}" for x in report["blockedMappings"]] + [
       "", "## Safety controls", "- No day or batch is marked complete by compilation alone.",
       "- No subject-box insertion, learner-data write, deployment, merge, APK operation or protected voice/navigation change occurs."]
-    (out / f"batch-{args.batch}-run-report.md").write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+    (out / f"batch-{args.batch}-run-report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(json.dumps({"status": report["status"], "mappings": len(report["mappingResults"]),
       "learnerFiles": report["totals"]["learnerFiles"], "teacherGuides": report["totals"]["teacherGuides"],
       "blocked": len(report["blockedMappings"])}))
