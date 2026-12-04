@@ -330,3 +330,12 @@ This candidate target does not establish an official Ministry outcome or approve
 | Release status | NOT_FOR_RELEASE |
 
 **Day 25 review note:** The four drafts progress from supported selection to classification, meal planning, evaluation and adaptation. Food examples are teacher-selected and locally appropriate; access, allergies, culture and family circumstances are protected. Current official syllabus mapping, applicability, teacher moderation and release approval remain pending.
+
+
+## Day 1 baseline candidate traceability
+- PacEdu tracking IDs: PACEDU-C3-HL-D001-01; PACEDU-C3-HL-D001-02; PACEDU-C3-HL-D001-03; PACEDU-C3-HL-D001-04.
+- Common objective: Recognise everyday hygiene, balanced and varied food choices, personal safety and safe help-seeking. (PACEDU_SUGGESTED — NOT OFFICIAL).
+- Official indicator code/outcome/strand/source edition/page/section/URL: PENDING_VERIFICATION; SOURCE_VERIFIED: NO.
+- Four separate Day 1 learner drafts are stored under `docs/worksheets/class3/`; separate teacher-only guide and lesson package created.
+- Applicability and actual school offering: PENDING. USER_REVIEWED: NO; TEACHER_REVIEWED: PENDING; QUALITY_CHECKED: PENDING; RELEASE_APPROVED: NO.
+- Subject-box manifest: STAGED_NOT_INSERTED. All files NOT_FOR_RELEASE.
