@@ -37,3 +37,15 @@
 | Applicability | PENDING official subject prescription and school-offering confirmation |
 | Reviewer / date | PENDING; TEACHER_REVIEWED: PENDING; RELEASE_APPROVED: NO |
 
+
+
+## Day 1 candidate entry — baseline joining and representing totals
+- PacEdu tracking IDs: PACEDU-C1-MATH-D001-01; PACEDU-C1-MATH-D001-02; PACEDU-C1-MATH-D001-03; PACEDU-C1-MATH-D001-04.
+- Suggested objective: Join two small groups and show the total using objects, drawings, words, gestures or a number sentence. PACEDU_SUGGESTED — NOT OFFICIAL.
+- Official outcome/code/strand/current syllabus title/edition/authority/page/section/URL: PENDING_VERIFICATION; SOURCE_VERIFIED: NO.
+- Learner files: four separate files under `docs/worksheets/class1/mathematics/day-001/`.
+- Teacher guide: `docs/worksheets/class1/mathematics/day-001/teacher-only/class1-mathematics-day-001-teacher-guide.md`.
+- Lesson package: `docs/worksheets/class1/mathematics/day-001/class1-mathematics-day-001-lesson-package.md`.
+- Evidence: count groups, join without loss/double count, represent total and check by recounting.
+- Subject applicability and actual school offering: PENDING. USER_REVIEWED: NO; TEACHER_REVIEWED: PENDING; QUALITY_CHECKED: PENDING; RELEASE_APPROVED: NO.
+- Manifest: `docs/worksheets/class1/mathematics/day-001/subject-box-insertion-manifest.md`; STAGED_NOT_INSERTED. All files NOT_FOR_RELEASE.
