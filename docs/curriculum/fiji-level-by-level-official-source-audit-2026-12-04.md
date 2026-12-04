@@ -457,3 +457,39 @@ The Ministry's *Policy in National Curriculum, Assessment and Reporting* says as
 - No subject-specific current achievement indicators extracted from the 2024–2033 framework.
 - Proposed initiatives (LANA years 3/5/7, Years 9–11 formative-assessment framework, ECE–Year 13 Digital Education) remain proposals until implementation evidence is located.
 - Current full-year subject mappings remain **0 complete**; production eligibility remains **0**.
+
+
+## 22. Year 13 new-syllabus rollout and Year 9 transition evidence (4 December 2026)
+
+### 22.1 Year 13 subjects — teacher training in the new syllabi
+
+The Ministry's 2018–2019 Annual Report, Table 50 (printed page 64), records 1,525 teachers trained in “the new syllabi” for Year 13, with subject-level counts:
+- Mathematics 148;
+- English 160;
+- Chemistry 163;
+- Biology 163;
+- Physics 131;
+- Accounting 153;
+- Economics 154;
+- History 143;
+- Geography 159;
+- Vosa VakaViti 118; and
+- Hindi 33.
+
+Source: Ministry of Education, *Annual Report 2018–2019*, Table 50, printed page 64: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2018%E2%80%932019.pdf
+
+**Evidence boundary:** This is strong evidence that the Ministry had new Year 13 syllabi and delivered subject-based teacher training in 2018–2019. It does not provide the syllabus documents or indicator wording, and does not establish that the 2018–2019 versions remain current in 2026. Preserve “Vosa VakaViti” and “Hindi” exactly as the report labels them; do not assume Hindi means Fiji Hindi without a syllabus definition.
+
+### 22.2 Year 9 English and Mathematics — primary-to-secondary transition
+
+The same report says specific Year 9 English and Mathematics teacher strategies were delivered in February 2019 to bridge gaps and ensure a smooth transition of English and Mathematics curriculum and assessment from primary to secondary. Table 51 records 346 teachers trained across education districts (printed page 64).
+
+**Evidence boundary:** This confirms a transition-support initiative, not the current Year 9 syllabus or a current alignment map. It does not validate use of the 2015 Year 6/8 Term 3 teacher guide as the Year 9 course.
+
+### 22.3 Audit result
+
+- Year 13 new-syllabus implementation/training evidence added for 11 subjects.
+- Year 9 English/Mathematics transition training evidence added.
+- No exact current achievement indicators extracted from these annual-report tables.
+- Current subject syllabus files, current effective cohort, and exact outcome/assessment specifications remain to be obtained.
+- Current full-year mappings remain **0 complete**; production eligibility remains **0**.
