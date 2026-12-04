@@ -320,3 +320,12 @@ This candidate target does not establish an official Ministry outcome or approve
 | Release status | NOT_FOR_RELEASE |
 
 **Day 25 review note:** The four drafts now use progressively more demanding tasks rather than repeating generic prompts. The sorting items and classification rule are explicit. Official syllabus alignment, subject applicability, teacher moderation and release approval remain pending.
+
+
+## Day 1 baseline candidate traceability
+- PacEdu tracking IDs: PACEDU-C3-DL-D001-01; PACEDU-C3-DL-D001-02; PACEDU-C3-DL-D001-03; PACEDU-C3-DL-D001-04.
+- Common objective: Recognise learning technology, practise safe shared-device habits, sequence instructions and communicate a simple design solution. PACEDU_SUGGESTED — NOT OFFICIAL.
+- Official indicator code/outcome/strand/source edition/page/section/URL: PENDING_VERIFICATION; SOURCE_VERIFIED: NO.
+- Four separate Day 1 learner drafts have been cleaned of embedded teacher-only guidance and public pathway labels. Separate teacher-only guide and lesson package are stored at `docs/worksheets/class3/teacher-only/class3-digital-literacy-technology-day-001-teacher-guide.md` and `docs/worksheets/class3/class3-digital-literacy-technology-day-001-lesson-package.md`.
+- Applicability and actual school offering: PENDING. USER_REVIEWED: NO; TEACHER_REVIEWED: PENDING; QUALITY_CHECKED: PENDING; RELEASE_APPROVED: NO.
+- Subject-box manifest: STAGED_NOT_INSERTED. All files NOT_FOR_RELEASE.
