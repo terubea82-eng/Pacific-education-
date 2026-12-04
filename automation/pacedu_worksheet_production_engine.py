@@ -101,8 +101,13 @@ def validate(data, filename):
                     need_text(variants[p], key, f"{filename}.day{n}.{p}")
                 need_list(variants[p], "tasks", f"{filename}.day{n}.{p}")
             ans = d.get("answerGuide")
-            for key in ("expectedResponses", "criteria", "commonMisconceptions"):
-                need_text(ans, key, f"{filename}.day{n}.answerGuide")
+            need_text(ans, "commonMisconceptions", f"{filename}.day{n}.answerGuide")
+            by_pathway = ans.get("byPathway") if isinstance(ans, dict) else None
+            if not isinstance(by_pathway, dict) or set(by_pathway) != set(PATHWAYS):
+                raise ValueError(f"{filename}: day {n} needs a separate answer key for each pathway")
+            for p in PATHWAYS:
+                need_text(by_pathway[p], "expectedResponses", f"{filename}.day{n}.answerGuide.{p}")
+                need_text(by_pathway[p], "criteria", f"{filename}.day{n}.answerGuide.{p}")
         fp = hashlib.sha256((d["topic"] + "|" + d["objective"] + "|" + d["learnerInstructions"]).lower().encode()).hexdigest()
         if fp in fingerprints:
             raise ValueError(f"{filename}: repeated daily content detected at day {n}")
@@ -163,12 +168,17 @@ def teacher_guide(data, d):
       "", "## Safety", d["safety"], "", "## Continuity/follow-up", d["followUp"], "",
       "## Suggested timing", f"PACEDU_SUGGESTED_TIME: {d.get('suggestedTime') or 'Teacher to set; no official duration supplied.'}", ""]
     if data["level"] == "ECE":
-        lines += ["## Observation prompts", *[f"- {x}" for x in d["observationPrompts"]],
+        lines += ["## Play invitation", d["playInvitation"], "",
+          "## Observation prompts", *[f"- {x}" for x in d["observationPrompts"]],
           "", "## Work sample", d["workSampleEvidence"], "No formal testing or ranked pathways."]
     else:
         a = d["answerGuide"]
-        lines += ["## Answer key and marking guide", "**Expected responses:** " + a["expectedResponses"],
-          "**Criteria:** " + a["criteria"], "**Common misconceptions:** " + a["commonMisconceptions"],
+        lines += ["## Answer key and marking guide"]
+        for p in PATHWAYS:
+            lines += [f"### {p.title()} task-support version",
+              "**Expected responses:** " + a["byPathway"][p]["expectedResponses"],
+              "**Criteria:** " + a["byPathway"][p]["criteria"], ""]
+        lines += ["**Common misconceptions:** " + a["commonMisconceptions"],
           "", "Four variants are private flexible task supports only; never grades, rankings or selection."]
     return lines + ["", "## Curriculum traceability"] + alignment(data) + [
       "**Teacher review:** PENDING_TEACHER_REVIEW. **Release:** NOT_FOR_RELEASE."]
