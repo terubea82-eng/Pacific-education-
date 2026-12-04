@@ -48,10 +48,14 @@ def validate(data, filename):
         need_text(src, key, filename + ".curriculum")
     if not src["officialSourceUrl"].startswith("https://"):
         raise ValueError(f"{filename}: official source URL must be HTTPS")
-    if not isinstance(ind, dict) or ind.get("verificationStatus") != "verified":
-        raise ValueError(f"{filename}: exact SOURCE_VERIFIED indicator input required")
-    for key in ("trackingId", "strand", "outcomeText", "sourcePage"):
+    if not isinstance(ind, dict) or ind.get("verificationStatus") not in ("verified", "suggested"):
+        raise ValueError(f"{filename}: indicator verificationStatus must be verified or suggested")
+    for key in ("trackingId", "strand", "sourcePage"):
         need_text(ind, key, filename + ".indicator")
+    if ind["verificationStatus"] == "verified":
+        need_text(ind, "outcomeText", filename + ".indicator")
+    else:
+        need_text(ind, "suggestedText", filename + ".indicator")
     if ind.get("officialCode") is not None and not isinstance(ind.get("officialCode"), str):
         raise ValueError(f"{filename}: officialCode must be text or null")
     days = data.get("days")
@@ -120,10 +124,13 @@ def alignment(data):
     c, i, a = data["curriculum"], data["indicator"], data["applicability"]
     return ["## CURRICULUM ALIGNMENT", f"- Country: Fiji ({data['countryCode']})",
       f"- Level: {data['level']}", f"- Subject: {data['subject']}", f"- Strand/domain: {i['strand']}",
-      f"- Official outcome: {i['outcomeText']}", f"- Official code: {i.get('officialCode') or 'NOT_PUBLISHED / NOT_FOUND'}",
+      f"- Official outcome: {i.get('outcomeText') if i['verificationStatus'] == 'verified' else 'NOT_LOCATED — pending official indicator verification'}",
+      f"- Official code: {i.get('officialCode') or 'NOT_PUBLISHED / NOT_FOUND'}",
+      f"- PacEdu suggested indicator: {('PACEDU_SUGGESTED — NOT OFFICIAL: ' + i['suggestedText']) if i['verificationStatus'] == 'suggested' else 'Not used'}",
       f"- Source: {c['officialSourceTitle']} ({c['officialSourceEdition']})",
       f"- Issuing authority: {c['issuingAuthority']}", f"- Page/section: {i['sourcePage']}",
-      f"- Source URL: {c['officialSourceUrl']}", "- Source status: SOURCE_VERIFIED (input assertion; independent audit still required)",
+      f"- Source URL: {c['officialSourceUrl']}",
+      f"- Source status: {'SOURCE_VERIFIED (input assertion; independent audit still required)' if i['verificationStatus'] == 'verified' else 'PENDING_OFFICIAL_INDICATOR_VERIFICATION'}",
       f"- Indicator tracking ID: {i['trackingId']}", f"- Applicability evidence: {a['evidenceTitle']} — {a['evidenceUrl']}",
       f"- School offering evidence: {a['schoolOfferingEvidence']}", ""]
 
@@ -202,7 +209,7 @@ def compile_mapping(data, batch, outdir, filename):
         rows.append(f"| {d['day']} | {data['indicator']['trackingId']} | {d['evidenceOfLearning'].replace('|', '/')} | PENDING_TEACHER_REVIEW | NOT_FOR_RELEASE |")
     register = root / f"indicator-register-batch-{batch}.md"
     write(register, ["# Indicator register — " + level + " — " + subject, "",
-      "**Status:** SOURCE_VERIFIED input assertion; independent audit and teacher review pending.", ""] +
+      "**Status:** " + ("SOURCE_VERIFIED input assertion; independent audit and teacher review pending." if data["indicator"]["verificationStatus"] == "verified" else "PENDING_OFFICIAL_INDICATOR_VERIFICATION; PacEdu suggestion is not official."), ""] +
       alignment(data) + ["| Day | Tracking ID | Evidence | Teacher review | Release |",
       "|---:|---|---|---|---|"] + rows)
     manifest = root / f"batch-{batch}-subject-box-manifest.json"
