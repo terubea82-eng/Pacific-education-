@@ -1,4 +1,9 @@
-# Class 3 Mathematics — Day 1 baseline (Gold)
+# Class 3 Mathematics — Day 1 Baseline Activity
+
+**PacEdu tracking ID:** PACEDU-C3-MATH-D001-04  
+**Date:** PENDING_SCHOOL_CALENDAR  
+**Common learning objective (PACEDU_SUGGESTED — NOT OFFICIAL):** Demonstrate number representation, place value, addition/subtraction, patterns and measurement through suitable strategies and explanations.  
+**Subject applicability:** Candidate only; current Fiji prescription and actual school offering pending.  
 
 **Document status:** PACEDU_SUGGESTED_DRAFT — NOT FOR RELEASE
 **Learner name:** ____________________  **Class:** 3  **Subject:** Mathematics
@@ -34,25 +39,3 @@
 One thing I found easy: ______________________________________
 One thing I want help with: __________________________________
 
-## Teacher-only diagnostic marking guide
-**Suggested total:** 12 marks. Award credit for correct reasoning or an equivalent accessible response. Record the skill demonstrated, not only the total. Identify the next teaching step; do not use this draft alone to place a learner permanently in an ability group.
-
-- Award marks for accurate representation, correct calculations, suitable units, and clear reasoning/checking. Accept counters, drawings or number lines where appropriate.
-- Note separately: place value; addition/subtraction; multiplicative thinking; measurement; mathematical explanation.
-
-## Administration and timing
-**PACEDU_SUGGESTED_TIME:** 15–20 minutes; adjust to learner needs and school policy. Provide breaks or split the check if required. This is a PacEdu suggestion, not an official Fiji Ministry timing.
-
-## Accessibility and safety
-Use large print, screen-reader-friendly text, tactile counters/number lines and uncluttered spacing as needed. Read instructions aloud if decoding is not being assessed. Ensure all learners can access equivalent response methods.
-
-## Curriculum and review controls
-- **Fiji curriculum source / edition / page:** PENDING SOURCE VERIFICATION.
-- **Official outcome / achievement indicator / code:** NOT CLAIMED; verify against the current authorized Class 3 syllabus.
-- **PACEDU_SUGGESTED:** YES — baseline focus only; not an official indicator.
-- **SOURCE_VERIFIED:** NO
-- **USER_REVIEWED:** NO
-- **PENDING_TEACHER_REVIEW:** YES
-- **Teacher-only marking guide:** PRESENT
-- **NOT_FOR_RELEASE:** YES
-- **Subject applicability / school offering:** PENDING OFFICIAL AUDIT.
