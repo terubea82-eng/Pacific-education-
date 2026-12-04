@@ -1,4 +1,9 @@
-# Class 3 Day 1 Baseline Skill Check — Digital Literacy / Technology
+# Class 3 Digital Literacy / Technology — Day 1 Baseline Activity
+
+**PacEdu tracking ID:** PACEDU-C3-DL-D001-01  
+**Date:** PENDING_SCHOOL_CALENDAR  
+**Common learning objective (PACEDU_SUGGESTED — NOT OFFICIAL):** Recognise learning technology, practise safe shared-device habits, sequence instructions and communicate a simple design solution.  
+**Subject applicability:** Candidate only; current Fiji prescription and actual school offering pending.  
 
 **PACEDU_SUGGESTED_TIME:** 10–15 minutes (suggested; adapt to access needs)
 
@@ -6,7 +11,6 @@
 - Class: 3
 - Subject: Digital Literacy / Technology
 - Term: ______ Week: ______ Date: ______________
-- Ability pathway: Copper
 - Status: PACEDU_SUGGESTED_DRAFT — NOT FOR RELEASE
 
 ## Purpose
@@ -46,10 +50,6 @@ One thing I can already do: ______________________________________
 
 One thing I want to learn: _______________________________________
 
-## Teacher-only marking guide — keep separate from learner copy
-For each task record: **0 = not yet observed; 1 = emerging / prompted; 2 = demonstrated independently**. Accept suitable oral, practical, visual or AAC evidence. Record access support, safety observations and misconceptions. Do not penalise a learner for using an approved accessible response mode.
-
-Diagnostic evidence: Task 1: note accuracy, independence and explanation/performance; Task 2: note accuracy, independence and explanation/performance; Task 3: note accuracy, independence and explanation/performance.
 
 ## Source and review controls
 - Curriculum focus: PACEDU_SUGGESTED only; exact current Fiji Ministry syllabus, outcome/indicator, edition and page not yet verified.
