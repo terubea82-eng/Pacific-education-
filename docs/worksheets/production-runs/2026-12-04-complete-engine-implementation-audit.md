@@ -57,3 +57,13 @@ Current curriculum and school-offering registers still show the 14 level rows as
 5. Stop at the Batch A review checkpoint. Do not start Batch B until Batch A is complete, audited and user-reviewed.
 
 **Disposition: HOLD.** PR #406 remains draft/unmerged. No production deployment, APK replacement, Firebase/learner-data mutation or subject-box insertion occurred.
+
+
+### Run 47244856415 — suggested-indicator support and final compiler validation
+- Python syntax compilation passed.
+- Three regression tests passed.
+- Batch A remained BLOCKED_NO_COMPLETE_PACKS because the input directory still contains zero authored/verified mapping files.
+- Learner files created: 0. Teacher guides created: 0.
+- Artifact: https://github.com/terubea82-eng/Pacific-education-/actions/runs/47244856415/artifacts/15792399113
+
+The compiler was also extended to accept either exact official verified indicators or clearly labelled PacEdu suggested indicators. Suggested indicators render as PACEDU_SUGGESTED — NOT OFFICIAL and PENDING_OFFICIAL_INDICATOR_VERIFICATION; they are not promoted to official status. The 14-level coverage and 9/9/5 day-sequence gates remain active.
