@@ -672,3 +672,61 @@ The Ministry's 2018–2019 report confirms that a Year 9 teacher guide was distr
 **Next targeted source retrieval:** the Ministry/TEST or authenticated school-distributed Year 9 Agricultural Science Teacher's Guide, the reviewed Year 11 syllabus and scoping-and-sequence, and current Years 12–13 syllabus/assessment guidelines.
 
 **Progress control:** this pass improves the dated source chain and level applicability only. Exact Agricultural Science indicators extracted in this pass: **0**. Full-year, all-subject, source-verified mappings across the 14 levels remain **0 complete**; production eligibility remains **0**.
+
+
+## Section 28 — Home Economics source-chain audit (Years 9–13)
+
+This pass audits the Ministry's Home Economics subject record and identifies the controlled documents still needed for exact outcome extraction.
+
+### 28.1 Current subject structure and assessment by year (dated Ministry evidence)
+
+The Ministry's 2022–2023 Annual Report, printed page 115, “Subjects Offered”, lists Home Economics as follows:
+
+| Year | Ministry-recorded assessment | Ministry description |
+|---|---|---|
+| Year 9 | CBA | Integrated/amalgamated subject |
+| Year 10 | CBA | Same subject |
+| Year 11 | CBA | Same subject |
+| Years 12–13 | CAT & examinations | Same subject |
+
+The report explains that the integrated Home Economics subject combines three areas: **Clothing and Textiles; Food and Nutrition; and Home Management**. Preserve this as the Ministry's reported subject structure for the 2022–2023 period. It is not proof of the actual school's current subject offering and does not provide the syllabus indicators.
+
+Source: Ministry of Education, *Annual Report 2022–2023*, printed p.115, “Subjects Offered”: https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-Education-Annual-Report-2022%E2%80%932023.pdf (search evidence: turn946627search0).
+
+### 28.2 Historical development and document status
+
+| Year/period | Ministry evidence | Evidence boundary |
+|---|---|---|
+| Year 9 | 2018–2019 Annual Report says the Year 9 Home Economics syllabus was reviewed in 2018. | Review record only; not the syllabus or its indicators. |
+| Year 11 | 2018–2019 report lists a Year 11 Home Economics textbook reviewed/developed in 2019. | Textbook evidence, not the current syllabus. |
+| Year 11 | 2020–2021 Annual Report records Year 11 textbook review in 2020 and implementation in 2021; an instructional/IA guide was designed and circulated to schools. | Establishes a guide distribution event; the guide itself and its outcomes have not been retrieved. |
+| Year 12 | 2020–2021 report says Year 12 syllabus questionnaires were analysed and a report submitted. | Review activity only; does not identify the final approved syllabus. |
+| Years 9–13 | COVID-19 curriculum alignment materials for Years 9–13 were compiled and sent to schools in the 2020–2021 reporting period. | Emergency alignment resources are not automatically the full approved syllabus or permanent achievement indicators. |
+| Years 9–13 | 2021–2022 report says TEST textbooks were amended across all year levels 9–13; Home Economics Year 11 textbook review/implementation and Year 11 instructional guide circulation are specifically noted. | Textbook and guide status; no indicator wording in the report. |
+| Year 12 | 2022–2023 report records analysis of Year 12 Home Economics syllabus questionnaires as part of syllabus review. | Review evidence; current approved version and outcomes remain unverified. |
+
+Sources:
+- Ministry, *Annual Report 2018–2019*, printed p.69, Table 60: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2018%E2%80%932019.pdf (search evidence: turn644428search0).
+- Ministry, *Annual Report 2020–2021*, printed p.56, Table 20: https://www.parliament.gov.fj/wp-content/uploads/2023/09/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2020%E2%80%932021.pdf (search evidence: turn946627search4).
+- Ministry, *Annual Report 2021–2022*, printed p.60, Table 23: https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-EducationHeritage-and-Arts-Annual-Report-2021%E2%80%932022.pdf (search evidence: turn946627search2).
+- Ministry, *Annual Report 2022–2023*, printed p.118, Curriculum Review: https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-Education-Annual-Report-2022%E2%80%932023.pdf (search evidence: turn946627search3).
+
+### 28.3 Exact indicator extraction result
+
+**No exact Home Economics achievement indicators, CLOs, learning outcome codes, or full outcome statements were extracted in this pass.** The annual reports establish subject structure, assessment mode, and curriculum-development activity; they do not contain the controlled year-level syllabus outcomes.
+
+A Ministry-hosted copy of the current Years 9–13 Home Economics syllabus, the Year 11 instructional guide, and the final Year 12/13 syllabus and assessment documents were not located in this targeted public search. The Ministry's annual-report references to a guide being circulated to schools point to school/district distribution or controlled Ministry channels as the next retrieval route.
+
+### 28.4 PacEdu mapping disposition
+
+- Preserve the exact subject title **Home Economics**.
+- Preserve the three Ministry-described integrated areas: Clothing and Textiles; Food and Nutrition; Home Management.
+- Record Years 9–11 as CBA and Years 12–13 as CAT & examinations, dated to the 2022–2023 report.
+- Do not create three separate school subjects unless the school's approved offering explicitly lists them separately.
+- Do not infer indicators from textbook titles, examination modes, annual-report descriptions, or practical activity examples.
+- Keep the school-specific subject offering gate open; Ministry-wide TEST listings do not establish which subjects this school has approved or timetabled.
+- Await controlled syllabus/guide versions with issue dates, exact outcomes, codes, and page numbers before worksheet generation.
+
+**Next targeted retrieval:** current Home Economics syllabus for Years 9–13; Year 11 instructional guide circulated by the Ministry; Year 12/13 syllabus and assessment specifications; and any official revised subject scope-and-sequence.
+
+**Progress control:** exact Home Economics indicators extracted in this pass: **0**. Full-year, all-subject, source-verified mappings across the 14 levels remain **0 complete**; production eligibility remains **0**.
