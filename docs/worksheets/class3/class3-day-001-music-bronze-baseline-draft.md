@@ -1,8 +1,8 @@
 # Class 3 Music — Day 1 Baseline Activity
 
-**PacEdu tracking ID:** PACEDU-C3-${s.abbr}-D001-0${i+1}  
+**PacEdu tracking ID:** PACEDU-C3-MUS-D001-02  
 **Date:** PENDING_SCHOOL_CALENDAR  
-**Common learning objective (PACEDU_SUGGESTED — NOT OFFICIAL):** ${s.objective}  
+**Common learning objective (PACEDU_SUGGESTED — NOT OFFICIAL):** Recognise, repeat and create simple sound or rhythm patterns, and communicate ways to participate safely and respectfully in group music.  
 **Subject applicability:** Candidate only; current Fiji prescription and actual school offering pending.  
 
 **PACEDU_SUGGESTED_TIME:** 10–15 minutes (suggested; adapt to access needs)
@@ -10,7 +10,7 @@
 - Learner name: ______________________________
 - Class: 3
 - Subject: Music
-- Term: ______ Week: ______ Date: ______________
+- Term: ______  Week: 1  Teaching day: 1  Date: ______________
 - Status: PACEDU_SUGGESTED_DRAFT — NOT FOR RELEASE
 
 ## Purpose
@@ -53,8 +53,10 @@ One thing I want to learn: _______________________________________
 
 ## Source and review controls
 - Curriculum focus: PACEDU_SUGGESTED only; exact current Fiji Ministry syllabus, outcome/indicator, edition and page not yet verified.
-- SOURCE_VERIFIED: NO
+- Official indicator/code/source: PENDING_VERIFICATION; SOURCE_VERIFIED: NO
 - USER_REVIEWED: NO
-- PENDING_TEACHER_REVIEW
+- TEACHER_REVIEWED: NO
+- QUALITY_CHECKED: NO
+- RELEASE_APPROVED: NO
 - NOT_FOR_RELEASE
 - Class 3 subject applicability and school offering remain to be confirmed by the official-source audit.
