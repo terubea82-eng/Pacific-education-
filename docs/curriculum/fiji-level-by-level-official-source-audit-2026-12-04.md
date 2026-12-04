@@ -830,3 +830,43 @@ The current controlled Years 11–13 Computer Studies syllabus/prescription, Yea
 **Next targeted retrieval:** current Computer Studies syllabus/prescription for Years 11–13; Year 11 practical book; Years 11–12 textbooks; and any official Year 12/13 teaching/assessment guides. Record each document's issue/revision date, exact printed indicator/CLO, code and page.
 
 **Progress control:** exact Computer Studies indicators extracted in this pass: **0**. Full-year, all-subject, source-verified mappings across the 14 levels remain **0 complete**; production eligibility remains **0**.
+
+
+## Section 31 — Industrial Arts: Basic Technology and Basic Graphics Technology (Years 9–10)
+
+### 31.1 Ministry subject applicability and assessment
+
+The Ministry's 2022–2023 Annual Report, printed page 115, lists both subjects under Industrial Arts:
+- **Basic Technology** — Years 9 and 10; CBA; incorporates woodwork, metalwork and technical drawing.
+- **Basic Graphics Technology** — Years 9 and 10; CBA; incorporates technical drawing and graphics.
+
+The same report's Table 65 reports Industrial Arts student participation in Years 9–13 as a combined department total. It does not split student counts by Basic Technology versus Basic Graphics Technology, so those totals must not be used to estimate subject-specific enrolment.
+
+Source: Ministry of Education, *Annual Report 2022–2023*, printed p.115, “Subjects Offered” and Table 65: https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-Education-Annual-Report-2022%E2%80%932023.pdf (search evidence: turn333023search12).
+
+### 31.2 Historical development and examination evidence
+
+- The Ministry's January–July 2016 Annual Report records Year 9 review activity for Basic Technology and Basic Graphics Technology, including textbook review work. This is historical development evidence, not the current syllabus. Source: printed p.45, Chapter 9 / TEST curriculum table: https://www.parliament.gov.fj/wp-content/uploads/2018/03/Ministry-of-Education-Heritage-and-Arts-AR-January-July-2016.pdf (search evidence: turn333023search15).
+- The Ministry's 2019–2020 Annual Report lists Basic Technology and Basic Graphics Technology as Year 9–10 examination papers in its TEST examination table. Source: printed p.58, Table 19: https://www.parliament.gov.fj/wp-content/uploads/2023/09/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2019%E2%80%932020.pdf (search evidence: turn333023search17).
+- The Ministry's 2020–2021 Annual Report again lists both subjects for Years 9 and 10 in the TEST examination-paper table, with no Year 12/13 external paper. Source: printed p.57, Table 21: https://www.parliament.gov.fj/wp-content/uploads/2023/09/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2020%E2%80%932021.pdf (search evidence: turn333023search16).
+- The Ministry's 2021–2022 Annual Report likewise lists both subjects for Years 9 and 10 in Table 24. Source: printed p.62: https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-EducationHeritage-and-Arts-Annual-Report-2021%E2%80%932022.pdf (search evidence: turn333023search13).
+- The Ministry's 2022–2023 report's Table 67 lists both as Year 9–10 papers with “NA” in the Years 12–13 external examination total. Source: printed p.118 (search evidence: turn333023search14).
+
+### 31.3 Exact indicator extraction result
+
+**No exact Basic Technology or Basic Graphics Technology achievement indicator, CLO, learning outcome code, or full outcome statement was extracted in this pass.** The annual reports establish the Ministry's subject titles, broad integrated content areas, Year 9–10 applicability and assessment/examination administration. They do not reproduce the controlled syllabi or year-level outcome pages.
+
+The targeted public search did not locate current Ministry-hosted Year 9 and Year 10 syllabi, prescriptions, scope-and-sequence documents, or teacher guides for either subject. The 2016 textbook review entry and subsequent examination tables cannot substitute for those documents.
+
+### 31.4 PacEdu mapping disposition
+
+- Preserve **Basic Technology** and **Basic Graphics Technology** as two separate Ministry subject titles.
+- Retain both at Years 9–10 only as Ministry-reported TEST applicability in the cited reporting periods.
+- Preserve the Ministry's content descriptions as broad subject context, not as learning outcomes or indicators.
+- Do not infer specific competencies (e.g. tool use, drawing conventions, workshop safety, design tasks) unless they are explicitly stated in the controlled syllabus/guide.
+- Do not use the combined Industrial Arts enrolment totals as subject-specific student counts.
+- Confirm whether the school actually offers one or both subjects in Years 9–10 before school-specific production.
+
+**Next targeted retrieval:** controlled Basic Technology and Basic Graphics Technology syllabi/prescriptions for Years 9 and 10, year-level scope-and-sequence, teacher guides, and assessment specifications. Record exact version/date, printed code, verbatim indicator/CLO, and page.
+
+**Progress control:** exact indicators extracted in this pass: **0** for Basic Technology and **0** for Basic Graphics Technology. Full-year, all-subject, source-verified mappings across the 14 levels remain **0 complete**; production eligibility remains **0**.
