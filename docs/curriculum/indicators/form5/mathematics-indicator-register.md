@@ -25,3 +25,12 @@ Planning aid only. Confirm this subject is in the individual learner's actual se
 | PACEDU-F5-MATH-D025-04 | `docs/worksheets/form5/form5-mathematics-day-025-gold-candidate-draft.md` | Exact roots, modelling, discriminant, error analysis and creation | PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED NO |
 
 **Source record:** Current official Fiji Form 5 Mathematics syllabus, exact outcome/code, edition, page/section and stable source URL remain unverified. “NOT_FOUND IN SOURCES CHECKED” is not a claim that no official indicator exists. Form 5 subjects are individually selected; actual learner selection and school offering must be confirmed. All four files and guide remain NOT_FOR_RELEASE. Teacher/specialist review and release approval pending.
+
+
+## Day 1 baseline candidate entry
+- Tracking IDs: PACEDU-F5-MATH-D001-01; PACEDU-F5-MATH-D001-02; PACEDU-F5-MATH-D001-03; PACEDU-F5-MATH-D001-04.
+- Objective: Demonstrate algebraic reasoning using expressions, equations, functions and problem-solving, and verify solutions with suitable methods. PACEDU_SUGGESTED — NOT OFFICIAL.
+- Official indicator/outcome/code/source edition/page/URL: PENDING_VERIFICATION; SOURCE_VERIFIED: NO.
+- Four separate learner files: `docs/worksheets/form5/mathematics/day-001/`; separate teacher guide and lesson package created.
+- Individual Form 5 subject selection and actual school offering: NOT CONFIRMED. USER_REVIEWED: NO; TEACHER_REVIEWED: PENDING; QUALITY_CHECKED: PENDING; RELEASE_APPROVED: NO.
+- Manifest: `docs/worksheets/form5/mathematics/day-001/subject-box-insertion-manifest.md`; STAGED_NOT_INSERTED. NOT_FOR_RELEASE.
