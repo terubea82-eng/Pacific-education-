@@ -327,3 +327,11 @@ This candidate target does not establish an official Ministry outcome or approve
 | Reviewer / date | PENDING; USER_REVIEWED: NO; TEACHER_REVIEWED: NO |
 
 **Safeguarding control:** fictional scenarios only; no personal disclosures, real names, addresses or phone numbers requested. Voluntary disclosures are referred under school safeguarding policy; staff do not investigate or promise secrecy.
+
+
+## Day 1 baseline candidate traceability
+- PacEdu tracking IDs: PACEDU-C3-SS-D001-01; PACEDU-C3-SS-D001-02; PACEDU-C3-SS-D001-03; PACEDU-C3-SS-D001-04.
+- Objective: Identify community places, helpful roles and shared responsibilities, and suggest respectful actions that support safe, inclusive communities. PACEDU_SUGGESTED — NOT OFFICIAL.
+- Official indicator/source edition/page/URL: PENDING_VERIFICATION; SOURCE_VERIFIED: NO. Subject applicability and actual school offering: PENDING.
+- Four separate learner files are stored; teacher-only guide and lesson package are separate; manifest STAGED_NOT_INSERTED.
+- USER_REVIEWED: NO; TEACHER_REVIEWED: PENDING; QUALITY_CHECKED: PENDING; RELEASE_APPROVED: NO. NOT_FOR_RELEASE.
