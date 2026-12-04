@@ -531,3 +531,41 @@ Source: Ministry of Education, *Policy on Free Educational Resources*, appendix,
 - No new subject-specific current achievement indicators extracted in this pass.
 - Current full-year subject mappings remain **0 complete**; production eligibility remains **0**.
 - Next retrieval target: obtain current controlled syllabus/prescription documents from Curriculum Advisory Services or an official Ministry curriculum repository, then capture each subject's exact level, version/effective date, outcomes/indicators, and assessment requirements. Reconcile all 14 levels against the school's approved timetable before authorising production.
+
+
+## 24. Ministry curriculum publication channels and Year 1–8 literacy/numeracy document gap (4 December 2026)
+
+### 24.1 Official Ministry policy confirms what counts as an educational resource
+
+The Ministry's Policy on Free Educational Resources defines the resource set to include electronic textbooks, supplementary notes, manuals, teacher guides, pupil workbooks, syllabi, examination papers, solutions and reports. It says these resources supplement teaching and learning and identifies the Curriculum Advisory Section as policy owner (printed page 4).
+
+Source: Ministry of Education, *Policy on Free Educational Resources*, printed page 4: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf
+
+**Audit implication:** A textbook list or policy appendix is not a substitute for the syllabus itself. For every subject mapping, retain the syllabus/prescription and its accompanying year-level scope-and-sequence or teacher guide where available. Record textbooks separately as teaching-resource evidence.
+
+### 24.2 Year 1–8 English and Mathematics revision — actual documents not retrieved
+
+The Ministry's 2020–2021 Annual Report explicitly states that changes were made to the Year 1–8 syllabus for English and Mathematics and displays a document suite comprising the Curriculum Framework, Scope and Sequence Overviews, Year Level Scope and Sequence, Teacher Guides, and Fiji National Curriculum Framework. The report's search-indexed text also describes improvements to the Reading and Viewing strand.
+
+Source: Ministry of Education, *Annual Report 2020–2021*, printed page 50: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2020%E2%80%932021.pdf
+
+**Evidence boundary:** This is direct Ministry evidence of a revised document suite and of the types of documents expected. The report is not itself the revised syllabus or its full scope-and-sequence. No exact year-level indicator wording or codes are copied from this report. The revised documents remain a priority retrieval gap.
+
+### 24.3 Framework revision status — do not assume replacement
+
+The 2023 Denarau Declaration / Fiji National Education Policy Framework 2024–2033 describes review of the 2007 and 2013 National Curriculum Frameworks as a proposed strategy. It is not itself the revised NCF or a subject syllabus.
+
+Source: Ministry of Education, *Fiji National Education Policy Framework 2024–2033 / Denarau Declaration*, printed page 12: https://www.education.gov.fj/wp-content/uploads/2024/02/2023-Denarau-Declration.pdf
+
+The Ministry's 2025 Pre-Primary Education Policy continues to cite the Fiji National Curriculum Framework (2013) as a relevant authority. This confirms that the 2013 NCF remains referenced in that policy; it does not prove that no later review work exists.
+
+Source: Ministry of Education, *Pre-Primary Education Policy*, printed page 8: https://www.education.gov.fj/wp-content/uploads/2025/04/PPE_Policy_WEB.pdf
+
+### 24.4 Audit result and next step
+
+- Ministry resource categories and policy owner recorded.
+- Year 1–8 English and Mathematics revised document-suite evidence recorded.
+- Current 2024–2033 policy framework treated as a policy document, not a curriculum framework or subject syllabus.
+- No new exact subject indicators extracted in this pass.
+- Current full-year mappings remain **0 complete**; production eligibility remains **0**.
+- Next retrieval target: obtain the Ministry's actual Year 1–8 English and Mathematics scope-and-sequence and teacher guides, then locate controlled syllabi/prescriptions for the remaining primary and secondary subjects. Do not generate indicators from the annual report or policy framework.
