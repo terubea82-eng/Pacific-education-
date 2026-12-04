@@ -30,3 +30,12 @@
 - USER_REVIEWED: NO; TEACHER_REVIEWED: PENDING; QUALITY_CHECKED: PENDING; RELEASE_APPROVED: NO
 
 Planning aid only. Confirm this subject is in the individual learner's actual selected and school-approved Form 7 programme. Map to the current Ministry-prescribed syllabus and exact achievement indicators before use. This entry does not establish subject applicability.
+
+
+## Day 1 baseline candidate entry
+- Tracking IDs: PACEDU-F7-MATH-D001-01; PACEDU-F7-MATH-D001-02; PACEDU-F7-MATH-D001-03; PACEDU-F7-MATH-D001-04.
+- Objective: Demonstrate function and calculus reasoning by interpreting functions, differentiating suitable expressions, finding stationary points and explaining results. PACEDU_SUGGESTED — NOT OFFICIAL.
+- Official indicator/outcome/code/source edition/page/URL: PENDING_VERIFICATION; SOURCE_VERIFIED: NO.
+- Four separate learner files: `docs/worksheets/form7/mathematics/day-001/`; separate teacher guide and lesson package created.
+- Individual Form 7 subject selection and actual school offering: NOT CONFIRMED. USER_REVIEWED: NO; TEACHER_REVIEWED: PENDING; QUALITY_CHECKED: PENDING; RELEASE_APPROVED: NO.
+- Manifest: `docs/worksheets/form7/mathematics/day-001/subject-box-insertion-manifest.md`; STAGED_NOT_INSERTED. NOT_FOR_RELEASE.
