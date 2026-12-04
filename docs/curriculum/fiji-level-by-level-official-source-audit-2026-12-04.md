@@ -331,3 +331,32 @@ A targeted Ministry-domain search for current primary Elementary Science, Health
 - Current full-year mappings for these subject groups: **pending source retrieval**.
 - Keep each subject/year mapping blocked until its current syllabus or Ministry-authorized prescription is obtained and inspected.
 - Do not use the historical textbook tables as a proxy for current syllabus content or as a basis for generated indicator codes.
+
+
+## 18. Secondary TEST subject evidence — Agricultural Science and examination cohorts (4 December 2026)
+
+### 18.1 Agricultural Science — stronger historical level evidence
+
+The Ministry's 2018–2019 Annual Report provides more precise historical implementation evidence than the earlier broad subject list:
+- Year 9: Agricultural Science syllabus and textbook reviewed in 2018; report says the reviewed syllabus/textbook were implemented in schools, and a Year 9 teacher guide was developed and implemented.
+- Years 12 and 13: assessment guidelines were developed and implemented; the report says the 2019 assessment guidelines were compiled and sent to schools.
+- Year 11: scoping and sequence reviewed in 2019; syllabus and textbook reviewed for 2020 implementation, with quality assurance described in the report.
+
+Source: Ministry of Education, *Annual Report 2018–2019*, printed pages 75–76, Table 68 and accompanying text: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2018%E2%80%932019.pdf
+
+**Evidence boundary:** This is historical evidence of Ministry curriculum activity and implementation at the named year levels. It does not establish that the same syllabus remains current in 2026, nor provide the actual full syllabus/achievement indicators. Do not assign Agricultural Science to Classes 1–8. For secondary planning, retain Year 9, 11, 12 and 13 as documented historical year-level touchpoints only; verify current subject offering and current prescription separately.
+
+### 18.2 External examination evidence is not a syllabus
+
+The same report says Year 12 and Year 13 assessment guidelines were compiled and distributed to schools in 2019. The 2020–2021 Annual Report lists Year 12 and Year 13 examination subjects during the pandemic academic year, including English, Mathematics, Accounting, Economics and Biology in the visible table. These reports can help locate examination specifications and historical subject offerings but do not supply current achievement indicators.
+
+Sources:
+- 2018–2019 Annual Report, printed page 76.
+- 2020–2021 Annual Report, printed page 51: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2020%E2%80%932021.pdf
+
+### 18.3 Audit outcome
+
+- No current full-year Agricultural Science indicator has been extracted in this pass.
+- Keep Agricultural Science year-level mappings blocked pending the current syllabus/prescription, assessment specification, and school's approved offering.
+- Preserve the Ministry's exact historical Year 9/11/12/13 references; do not infer an uninterrupted or identical syllabus across those levels.
+- Current full-year mappings remain **0 complete** and production eligibility remains **0**.
