@@ -201,3 +201,38 @@ The enacted text of the Education Act 2026 (Act No. 5 of 2026), section 1(2), sa
 A Fiji Government/Parliament Gazette listing reviewed for this audit did not expose a commencement notice for Act No. 5 in the publicly listed notices. Separately, the Education Minister was reported on 21 November 2026 as saying the Act would come into force on **1 January 2027**. That is a relevant ministerial public statement, but this audit has not located the actual Gazette commencement notice required by section 1(2). [FBC News, 21 November 2026](https://www.fbcnews.com.fj/news/parents-will/); [Parliament Gazette index](https://www.parliament.gov.fj/gazette/).
 
 **PacEdu legal-status control:** record the announced commencement date as **1 January 2027 — ministerially stated; Gazette notice not independently located in this audit**. Do not mark the Act as already operative on 4 December 2026. Recheck the Gazette after publication and record the notice number/date before treating the National Curriculum and Assessment Authority provisions or section 23 thematic areas as operative requirements. The Act's thematic areas are not, by themselves, a complete subject-by-level syllabus catalogue.
+
+
+## Evidence refresh — 4 December 2026
+
+This refresh records the official documents opened during the current mapping-input audit. It does **not** change any of the 14 level rows to approved.
+
+### Source findings
+
+1. **ECE / pre-primary:** The 2025 Ministry National Pre-Primary Education Policy describes one pre-primary year for five-year-old children before Year 1; it identifies *Na Noda Mataniciva* as the national guidelines for ages 3–6, the NCF as the framework from early childhood to Year 13, and primary as Year 1–8 (Policy clauses 2.0 and 4.1.6–4.1.8; pp. 2 and 5). This establishes stage context, not a subject-by-subject ECE centre offering. Official source: https://www.education.gov.fj/wp-content/uploads/2025/04/PPE_Policy_WEB.pdf.
+2. **ECE / Classes 1–2 / Class 3 onward:** *Na Noda Mataniciva* (Ministry, 2009), Foreword p. iii, states that the guidelines describe outcomes rather than prescribe detailed content; FALD also inform Classes 1–2 and link to KLAs used from Class 3 onwards. This supports an ECE play/observation design and framework alignment, but is not a current subject timetable or a substitute for level-specific syllabuses. Official source: https://www.education.gov.fj/wp-content/uploads/2022/06/Na-Noda-Mataniciva.pdf.
+3. **Historical primary subject leads only:** The Ministry Policy on Free Educational Resources (2022 publication), Appendix A, reproduces a 2016 Year 1 textbook list including English, Mathematics, Healthy Living, Elementary Science, Social Studies and language resources; its Year 3 list also shows textbook/resource headings. Appendix B reproduces a 2016 secondary textbook list. These are historical resource lists, not current approved subject prescriptions, detailed achievement indicators or this school's offering. Official source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf.
+4. **Current syllabus retrieval route:** The Ministry Annual Report 2022–2023 reports final revised Years 1–4 syllabuses/Literacy and Numeracy guides supplied to primary schools and states curriculum documents such as syllabuses are uploaded on FEMIS and Moodle. This is a retrieval lead; the actual current controlled files must be obtained, edition-checked and reconciled with the project's approved curriculum-version rule before indicators are activated. Official report: https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-Education-Annual-Report-2022%E2%80%932023.pdf.
+5. **Secondary choices:** The Fiji Higher Education Commission school education overview describes Years 9–10 broad subject choice, Years 11–12 guided choice based on ability/interest/aptitude, and Year 13 continued study in chosen fields. This reinforces that Forms 3–7 cannot be populated from one universal subject list. It does not confirm the school's actual approved offerings. https://nic.hec.org.fj/school-education.
+
+### Mapping-input decision
+
+- **Production JSON mappings added: 0.** No mapping may be admitted to the production input directory until both the exact controlled subject/level curriculum source and the actual school's approved subject offering are available, and all 115 daily records are fully authored.
+- **Official framework evidence located:** ECE/pre-primary stage context and FALD-to-KLA transition are supported by the two Ministry documents above.
+- **Subject-specific current syllabus/indicator evidence:** Not yet sufficient to certify the candidate level/subject mappings in the existing indicator index. Historical textbook lists and framework KLA examples are not promoted to current subject prescriptions.
+- **School offering:** SCHOOL_OFFERING_CONFIRMED = PENDING for all 14 PacEdu level labels. No school name, approved curriculum/timetable, FEMIS subject allocation export, or signed Head of School/Principal-approved subject list was present in the records searched for this audit.
+- **No false completion:** Candidate registers and previous worksheet drafts remain candidate/staged only. No subject is marked NOT_APPLICABLE merely because its evidence is missing.
+
+### Required school evidence
+
+Provide one current approved subject-offering schedule for the actual pilot school, with:
+- school name and school identifier (sensitive learner details are not needed);
+- applicable levels/classes/forms;
+- each subject offered at each level;
+- Forms 5–7 actual subject streams/options and any prerequisites;
+- approval date and approving Head of School/Principal or governing authority;
+- source document or FEMIS export reference.
+
+Once that record is available, reconcile it against the current Ministry syllabus files retrieved from the controlled Ministry/FEMIS/Moodle source. Only the intersection of (a) current authorized curriculum and (b) the school's approved offering can become a production mapping.
+
+**Disposition:** INPUT POPULATION HOLD — source framework evidence partly indexed; subject-specific controlled syllabi and actual school offering remain incomplete. No fabricated or placeholder production JSON has been inserted.
