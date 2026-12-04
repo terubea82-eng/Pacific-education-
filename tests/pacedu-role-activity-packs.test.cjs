@@ -199,3 +199,12 @@ test("saved learner work carries dated assignment context into the teacher revie
   assert.match(queue, /Prepared \/ submitted:/);
   assert.doesNotMatch(renderer, /studentId:\s*enteredId/);
 });
+
+test("learner Mathematics subject selection routes the matching class, term, week, day and ability worksheet into the lesson card", () => {
+  const renderer = fs.readFileSync("src/js/pacificEducationRoleActivityPacks.js", "utf8");
+  assert.match(renderer, /level:lessonLevel, subject:lessonSubject, term:lessonTerm/);
+  assert.match(renderer, /week:lessonWeek, day:lessonDay/);
+  assert.match(renderer, /ability:lessonAbility, classReference:context\.classReference/);
+  assert.match(renderer, /lesson\.questions\.forEach/);
+  assert.match(renderer, /global\.PacEduDailyWorksheetContent\.subjects\.indexOf\(lessonSubject\) < 0/);
+});

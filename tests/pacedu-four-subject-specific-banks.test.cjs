@@ -41,13 +41,14 @@ test("four subjects have independent worksheet content and four-option questions
   }
 });
 
-test("each new subject box resolves only to its own worksheet bank", () => {
+test("draft banks do not activate unsupported subject-box daily routes", () => {
   const window = load();
   for (const subject of newSubjects) {
     const resolved = window.PacEduFijiSubjectMapping.resolve(subject, "Class 4");
     assert.equal(resolved.status, "partial");
-    assert.equal(resolved.contentStatus, "CONTENT_PARTIAL");
-    assert.deepEqual(Array.from(resolved.worksheetSourceSubjects), [subject]);
+    assert.equal(resolved.contentStatus, "CONTENT_NOT_AVAILABLE");
+    assert.deepEqual(Array.from(resolved.worksheetSourceSubjects), []);
+    assert.equal(window.PacEduFijiSubjectMapping.resolveDailyWorksheetRoute(subject, "Class 4", window.PacEduDailyWorksheetContent.subjects).status, "UNAVAILABLE");
     const download = window.PacEduDownloadableClassPacks.resolveSubject(subject, "Class 4");
     assert.equal(download.available, true);
     assert.equal(download.sourceSubject, subject);

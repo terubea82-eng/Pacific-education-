@@ -1,0 +1,64 @@
+# Class 2 — Day 56 — English — Bronze
+
+**Status:** DRAFT — NOT FOR LEARNER RELEASE
+
+## Learner details
+- Learner name: ______________________________
+- Class: 2
+- Subject: English
+- Term: __________  Week: __________  Date: __________
+- Ability group: Bronze
+
+## Learning focus
+**Topic:** Possessive apostrophes: showing who owns an item
+
+**Learning intention:** Use an apostrophe and s to show that one person owns something.
+
+**PACEDU_SUGGESTED_TIME:** 15 minutes (suggested only; teacher may adjust)
+
+## Read and learn
+A possessive word tells who owns something. For one owner, add ’s to the owner’s name or noun: Ana’s bag; the teacher’s book. The apostrophe goes before the s.
+
+## Instructions
+- Read or listen to each instruction before answering.
+- Work independently. Show your thinking where asked.
+- You may write, draw, point and explain, or use teacher-approved voice writing.
+- Ask for an accessible format if needed.
+
+## Activities
+1. Rewrite with an apostrophe: the cats bowl.
+
+Answer / working:
+__________________________________________________
+__________________________________________________
+
+2. Complete: This is ___ (Lani) lunchbox.
+
+Answer / working:
+__________________________________________________
+__________________________________________________
+
+3. Write two phrases showing one person owns an object.
+
+Answer / working:
+__________________________________________________
+__________________________________________________
+
+## Teacher-only marking guide
+Do not show this section to learners. Suggested responses (allow equivalent correct answers):
+1. boy’s hat
+2. Mia’s pencil
+3. the cat’s bowl
+4. Lani’s lunchbox
+5. the girl’s bag; the teacher’s desk
+6. The dog’s collar is red.
+
+**Differentiation note:** Read instructions aloud if needed and allow drawings or worked examples.
+
+## Source and review controls
+- Fiji curriculum indicator/code: Not assigned — verify against the current Fiji Ministry syllabus and achievement indicators before release.
+- Source reference/edition/page: PENDING SOURCE CHECK
+- SOURCE_VERIFIED: NO
+- USER_REVIEWED: NO
+- PENDING_TEACHER_REVIEW
+- NOT_FOR_RELEASE

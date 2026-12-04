@@ -542,11 +542,20 @@
       var rawLessonLevel = String(context.level || "");
       var yearMatch = rawLessonLevel.match(/^Year\\s+([1-8])$/i);
       if (yearMatch) rawLessonLevel = "Class " + yearMatch[1];
-      var lessonLevel = global.PacEduDailyWorksheetContent.levels.indexOf(rawLessonLevel) >= 0 ? rawLessonLevel : "Class 1";
+      var lessonLevel = global.PacEduDailyWorksheetContent.levels.indexOf(rawLessonLevel) >= 0 ? rawLessonLevel : "";
       var requestedLessonSubject = String(context.subject || "English");
-      var lessonSubjectAliases = {"Maths":"Mathematics","Social Science":"Social Studies","Health":"Healthy Living","Arts":"Arts and Crafts"};
-      var lessonSubject = lessonSubjectAliases[requestedLessonSubject] || requestedLessonSubject;
-      if (global.PacEduDailyWorksheetContent.subjects.indexOf(lessonSubject) < 0) lessonSubject = "";
+      var lessonMapping = global.PacEduFijiSubjectMapping || global.PacEduFijiNineSubjectMapping;
+      var lessonRoute = lessonMapping && typeof lessonMapping.resolveDailyWorksheetRoute === "function"
+        ? lessonMapping.resolveDailyWorksheetRoute(requestedLessonSubject, lessonLevel, global.PacEduDailyWorksheetContent.subjects)
+        : null;
+      var lessonStrandKey = "paceduDailyWorksheetStrand:" + lessonLevel + ":" + requestedLessonSubject;
+      var selectedLessonStrand = String(global.localStorage.getItem(lessonStrandKey) || "");
+      var lessonSubject = lessonRoute && lessonRoute.status === "READY" ? lessonRoute.source :
+        (lessonRoute && lessonRoute.status === "SOURCE_SELECTION_REQUIRED" &&
+          lessonRoute.sources.indexOf(selectedLessonStrand) >= 0 ? selectedLessonStrand : "");
+      if (!lessonRoute && global.PacEduDailyWorksheetContent.subjects.indexOf(requestedLessonSubject) >= 0) {
+        lessonSubject = requestedLessonSubject;
+      }
       if (lessonSubject) {
       var lessonTermRaw = String(context.term || global.localStorage.getItem("pacificEducationTerm") || "T1").toUpperCase();
       var lessonTerm = /^(T1|T2|T3|ASSESSMENT|INTERVENTION|REVISION|EXAMS)$/.test(lessonTermRaw) ? lessonTermRaw :
@@ -694,8 +703,39 @@
       } else {
         var unsupportedLesson = document.createElement("p");
         unsupportedLesson.setAttribute("role","note");
-        unsupportedLesson.textContent="A dedicated see-read-hear lesson template is not available yet for "+requestedLessonSubject+". PacEdu will not substitute an English lesson. The approved activity above remains available; the teacher must supply and verify this subject's example and syllabus indicator.";
-        card.appendChild(unsupportedLesson);
+        if (lessonRoute && lessonRoute.status === "SOURCE_SELECTION_REQUIRED") {
+          unsupportedLesson.textContent="The "+requestedLessonSubject+" box has separate daily strands. Choose one before opening its worksheet; PacEdu will not choose one automatically.";
+          card.appendChild(unsupportedLesson);
+          var strandLabel=document.createElement("label");
+          strandLabel.textContent="Choose "+requestedLessonSubject+" strand";
+          strandLabel.style.cssText="display:block;margin:10px 0;font-weight:700;";
+          var strandSelect=document.createElement("select");
+          strandSelect.setAttribute("aria-label","Choose "+requestedLessonSubject+" daily worksheet strand");
+          strandSelect.style.cssText="display:block;width:100%;min-height:44px;padding:8px;font:inherit;margin-top:6px;";
+          var strandPlaceholder=document.createElement("option");
+          strandPlaceholder.value="";strandPlaceholder.textContent="Select a strand";strandSelect.appendChild(strandPlaceholder);
+          lessonRoute.sources.forEach(function(sourceName){
+            var option=document.createElement("option");option.value=sourceName;option.textContent=sourceName;
+            if(sourceName===selectedLessonStrand)option.selected=true;
+            strandSelect.appendChild(option);
+          });
+          strandLabel.appendChild(strandSelect);card.appendChild(strandLabel);
+          var openStrand=document.createElement("button");openStrand.type="button";
+          openStrand.textContent="Open selected daily worksheet";
+          openStrand.style.cssText="padding:11px 15px;margin:6px 0;font:inherit;font-weight:700;";
+          card.appendChild(openStrand);
+          var strandStatus=document.createElement("p");strandStatus.setAttribute("role","status");strandStatus.setAttribute("aria-live","polite");card.appendChild(strandStatus);
+          openStrand.addEventListener("click",function(){
+            if(lessonRoute.sources.indexOf(strandSelect.value)<0){
+              strandStatus.textContent="Please select one of the listed strands first.";strandSelect.focus();return;
+            }
+            global.localStorage.setItem(lessonStrandKey,strandSelect.value);
+            render(role,stepId,host,day);
+          });
+        } else {
+          unsupportedLesson.textContent="A dedicated daily worksheet bank is not connected for "+requestedLessonSubject+" at "+lessonLevel+". PacEdu will not substitute another subject's worksheet. The activity above remains a general practice prompt, not a daily worksheet or verified curriculum lesson.";
+          card.appendChild(unsupportedLesson);
+        }
       }
     }
     var label = document.createElement("label"); label.textContent = "Your response / work note (avoid private or sensitive information)";

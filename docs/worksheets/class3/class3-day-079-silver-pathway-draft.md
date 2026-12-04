@@ -1,0 +1,151 @@
+# Class 3 — Day 79: Stories, timelines and evidence
+
+**Ability pathway:** Silver  
+**Learner:** ____________________ **Class:** 3 **Term:** ____ **Week:** ____ **Date:** ____  
+**Subject:** Integrated daily pack **Learner ID/barcode:** ____________________
+
+**USER_REVIEWED=YES**  
+**SOURCE_VERIFIED=NO** — no official Fiji Ministry indicator/code is claimed. Teacher must map each section to the current approved Class 3 source and record exact title, edition, strand/outcome/indicator, page and URL where available. Any interim alignment must be labelled PacEdu-suggested, not official.  
+**PENDING_TEACHER_REVIEW**  
+**NOT_FOR_RELEASE**
+
+## Bloom's taxonomy progression
+
+The full progression is **Remember → Understand → Apply → Analyse → Evaluate → Create**. Tasks are scaffolded to emphasise the pathway's stated levels while retaining meaningful reasoning and accessible evidence.
+
+## Learner instructions and access
+
+Work independently with headings and labelled diagrams. Use evidence from the prompt to explain reasoning. A helper may read the prompt but must not supply answers. Teacher-authorised voice writing is allowed. Take breaks as needed. Use only safe, teacher-approved materials. Do not handle powered tools, sharp objects, unknown plants or substances.
+
+**PACEDU_SUGGESTED_TIME:** approximately 8 minutes per section; 56 minutes total. These are planning estimates, not official Fiji timings. Teacher may split sessions and adjust for accessibility.
+
+## Science
+
+**Learning focus:** Use a short teacher-provided account of a local change and identify which statements are observations and which need further evidence.
+
+**Task (Understand, Apply, Analyse and Evaluate):** Record evidence in an observation/explanation table and justify a conclusion.
+
+**Response space:**
+
+________________________________________________________________
+
+________________________________________________________________
+
+________________________________________________________________
+
+**Self-check:** One thing I can explain or show: ______________________________
+
+## Social Studies
+
+**Learning focus:** Arrange four supplied events in chronological order. Explain how oral histories, photographs and records can provide different evidence.
+
+**Task (Understand, Apply, Analyse and Evaluate):** Compare two approaches; explain who benefits and how to improve inclusion.
+
+**Response space:**
+
+________________________________________________________________
+
+________________________________________________________________
+
+________________________________________________________________
+
+**Self-check:** One thing I can explain or show: ______________________________
+
+## Healthy Living
+
+**Learning focus:** Practise respectful listening and consent when someone shares a personal or family story. A learner may pass or choose a fictional example.
+
+**Task (Understand, Apply, Analyse and Evaluate):** Identify one risk, a prevention measure and a suitable response.
+
+**Response space:**
+
+________________________________________________________________
+
+________________________________________________________________
+
+________________________________________________________________
+
+**Self-check:** One thing I can explain or show: ______________________________
+
+## PE
+
+**Learning focus:** Create a movement sequence with a beginning, middle and end that represents a fictional story.
+
+**Task (Understand, Apply, Analyse and Evaluate):** Plan warm-up, main activity and cool-down; explain how all can participate.
+
+**Response space:**
+
+________________________________________________________________
+
+________________________________________________________________
+
+________________________________________________________________
+
+**Self-check:** One thing I can explain or show: ______________________________
+
+## Arts and Crafts
+
+**Learning focus:** Make a three-panel visual story with a clear sequence and accessible symbols.
+
+**Task (Understand, Apply, Analyse and Evaluate):** Annotate audience, layout, symbol choice and readability.
+
+**Response space:**
+
+________________________________________________________________
+
+________________________________________________________________
+
+________________________________________________________________
+
+**Self-check:** One thing I can explain or show: ______________________________
+
+## Music
+
+**Learning focus:** Compose a three-part sound story using repeated motifs and a clear ending.
+
+**Task (Understand, Apply, Analyse and Evaluate):** Compose contrasting A/B patterns and annotate pulse, dynamics or tempo.
+
+**Response space:**
+
+________________________________________________________________
+
+________________________________________________________________
+
+________________________________________________________________
+
+**Self-check:** One thing I can explain or show: ______________________________
+
+## Digital Literacy
+
+**Learning focus:** Plan a simple digital story and check permission before using another person's photo, voice or personal information.
+
+**Task (Understand, Apply, Analyse and Evaluate):** Check author, date and evidence in two information items; justify which is more reliable.
+
+**Response space:**
+
+________________________________________________________________
+
+________________________________________________________________
+
+________________________________________________________________
+
+**Self-check:** One thing I can explain or show: ______________________________
+
+
+## Teacher guide — not learner answer text
+
+**Preparation:** Review prompts, provide teacher-supplied examples where mentioned, check large print/contrast/audio/oral response access, prepare safe materials and supervise practical tasks. Never require learners to taste plants/soil, handle unknown materials, use powered tools or share private family information.
+
+**Pathway intent:** Understand, Apply, Analyse and Evaluate. Compare options, identify a pattern or risk, and justify a practical choice with two reasons. Maintain the learning objective while adjusting scaffolding. Accept equivalent accessible evidence (oral explanation, labelled drawing, demonstration or writing). Do not penalise spelling unless it is the assessed skill.
+
+**Marking guide (0–3 per subject):** 0 = no assessable evidence yet; 1 = identifies a relevant example with substantial support; 2 = accurate response with some explanation/application; 3 = accurate independent reasoning or purposeful creation appropriate to pathway. Record evidence and next step; do not compare learners across pathways.
+
+**Expected evidence:** Science—accurate observation, safe testing and evidence-based explanation. Social Studies—chronology/stakeholder awareness, fairness and inclusion. Healthy Living—safe choices, consent and appropriate adult help. PE—controlled movement, spacing, warm-up/cool-down and adaptations. Arts and Crafts—purposeful communication and readable design. Music—repeatable pattern, pulse and intentional expression. Digital Literacy—privacy, permission, source/date checking and respectful communication. For open-ended work, assess reasoning and safety rather than one fixed answer.
+
+**Teacher record:** Science ___/3; Social Studies ___/3; Healthy Living ___/3; PE ___/3; Arts and Crafts ___/3; Music ___/3; Digital Literacy ___/3. Evidence/next step: ______________________________________________
+
+**Harvard referencing:** Where research or factual claims are used, model age-appropriate Harvard author–date referencing in learner examples and this guide. Format model only: (Organisation, Year); Organisation (Year) *Title*. Publisher/site. URL (Accessed: date). This is not a factual citation. Never invent author, year, page, title or URL. Record exact details from the source actually consulted; mark missing details unavailable. Distinguish oral/personal communication from published evidence.
+
+**Curriculum mapping record:** Official source title: __________ Edition/year: __________ Strand/outcome/indicator/code (exact wording): __________ Page: ____ URL/access date: __________. If unavailable, label **PACEDU-SUGGESTED INDICATOR — NOT OFFICIAL; SOURCE MAPPING PENDING**.
+
+**Controls:** USER_REVIEWED=NO; SOURCE_VERIFIED=NO; PENDING_TEACHER_REVIEW; NOT_FOR_RELEASE. Structural checks do not prove source authenticity, classroom suitability or final approval.

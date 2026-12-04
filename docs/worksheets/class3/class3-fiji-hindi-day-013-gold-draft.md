@@ -1,0 +1,51 @@
+# Class 3 Fiji Hindi — Day 13 — Gold pathway
+
+**PACEDU_SUGGESTED_DRAFT · PENDING_TEACHER_REVIEW · NOT_FOR_RELEASE**
+
+- Learner: __________  Class: 3  Subject: Fiji Hindi  Academic year: 2027
+- Term: ____  Week: ____  Teaching day: 13  Date: __________  Ability: gold
+- Internal ID: PACEDU-C3-FIJI-HINDI-D013-GOLD
+
+## Curriculum and date control
+- Fiji curriculum priority; exact Class 3 official syllabus/indicator not verified.
+- Indicator: PACEDU_SUGGESTED — NOT OFFICIAL; no Ministry code claimed.
+- Candidate register: docs/curriculum/indicators/class3/fiji-hindi-indicator-register.md
+- SOURCE_VERIFIED: NO; PENDING_SOURCE_VERIFICATION. USER_REVIEWED: NO. TEACHER_REVIEWED: NO.
+- 2027 term/week/date: PENDING_SCHOOL_CALENDAR_CONFIRMATION. Proposed Day 13 date is provisional only.
+
+## Objective
+पानी बचाने के बारे में सरल जानकारी पढ़ना और अपने शब्दों में बताना।
+
+## Read, listen to or view — पानी बचाने के आसान तरीके
+पानी हमारे रोज़ के कामों के लिए ज़रूरी है। नल खुला छोड़ने से पानी बेकार जाता है। हमें ज़रूरत के अनुसार पानी इस्तेमाल करना चाहिए और टपकते नल के बारे में बड़े लोगों को बताना चाहिए।
+
+## Pathway support
+Independent; explain evidence and create an additional example.
+
+## Learner tasks
+१. पाठ में पानी का एक उपयोग बताओ।
+२. नल खुला छोड़ने से क्या होता है?
+३. पानी बचाने का एक तरीका लिखो या बताओ।
+४. पानी बचाने के लिए छोटा संदेश बनाओ।
+
+## Response space
+1. ______________________________________________
+2. ______________________________________________
+3. ______________________________________________
+4. ______________________________________________
+
+Accessible response: write, draw, point, choose symbols, use AAC/eye gaze, answer orally or dictate to a scribe. Read aloud or enlarge print as needed.
+
+## Formative check
+Record evidence that the learner met the objective and the level of support: ____________________
+
+## Teacher-only answer / marking guide
+पानी रोज़ के कामों में उपयोग होता है। पानी बेकार जाता है। नल बंद करना और टपकते नल की सूचना बड़े व्यक्ति को देना। Fiji Hindi language reviewer must verify wording before release.
+
+## Teacher notes and safety
+Devanagari script retained; fluent Fiji Hindi review required before release.
+- Suggested total time: 20 minutes (`PACEDU_SUGGESTED_TIME`); adjust as needed.
+- Teacher notes: ______________________________________________
+
+## Release gate
+This is one independent pathway draft. Source verification, language review where applicable, teacher review and release approval remain pending.

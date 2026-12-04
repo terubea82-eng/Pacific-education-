@@ -233,6 +233,7 @@
       ]}
     ]
   });
+  var dailyBankSubjects = Object.keys(packs);
   var levels = ["ECE"];
   for (var c=1;c<=8;c+=1) levels.push("Class "+c);
   for (var f=3;f<=7;f+=1) levels.push("Form "+f);
@@ -242,7 +243,741 @@
     if(/^Form/.test(level)) return n<=4?"junior":"senior";
     return n<=2?"foundation":n<=5?"middle":"upper";
   }
+  function makeClass3MathDay2(ability) {
+    var band=["support","developing","expected","extension"].indexOf(ability)>=0?ability:"developing";
+    var items=[
+      ["What is the value of the 7 in 472?","70",["7","700","72"],0,"The 7 is in the tens place, so its value is 70."],
+      ["Which number shows 3 hundreds, 0 tens and 5 ones?","305",["350","35","503"],0,"Three hundreds and five ones make 305."],
+      ["Write 506 in expanded form.","500 + 0 + 6",["50 + 6","500 + 60","5 + 6"],0,"The digits represent 5 hundreds, 0 tens and 6 ones."],
+      ["Which number is greater?","608",["680","Both are equal","Neither can be compared"],0,"608 is greater than 580 because 6 hundreds is more than 5 hundreds."]
+    ];
+    var questions=items.map(function(q,i){return {number:i+1,type:"Multiple choice",prompt:q[0],options:[q[1]].concat(q[2]),answer:q[1],correctOption:q[3],why:q[4]};});
+    var tasks={
+      support:["COPPER: use place-value cards or bundles. Teacher models the hundreds, tens and ones for Question 1; complete the remaining questions with objects or pictures.","Say, point, sign, select or write each answer. A helper may read the question aloud."],
+      developing:["BRONZE: complete the four questions independently first. Use a place-value chart if needed.","Write one number in hundreds, tens and ones and check it."],
+      expected:["SILVER: complete all questions independently and show place-value working.","Explain why a zero in the tens place matters in 305 or 506."],
+      extension:["GOLD: complete all questions and justify each answer using place value.","Create a three-digit number riddle with a zero in one place; give the answer and explain why it is unique."]
+    };
+    return {
+      title:"Day 2 — Mathematics — Class 3 — "+band,
+      level:"Class 3",subject:"Mathematics",ability:band,day:2,topic:"Place value: hundreds, tens and ones",
+      readingText:"Place value tells the value of each digit. In 472, 4 means 400, 7 means 70 and 2 means 2. A zero holds a place: 305 has 3 hundreds, 0 tens and 5 ones.",
+      instructions:"Original PacEdu place-value practice. Verify that this content matches the current class teaching sequence before use.",
+      tasks:tasks[band].concat(["Use the teacher marking guide after completion; check place-value reasoning, not only the selected option."]),questions:questions,answerKey:questions.map(function(q){return {number:q.number,answer:q.answer,explanation:q.why};}),
+      responseLines:band==="support"?3:band==="developing"?4:6,
+      teacherCheck:"Mark the actual response. Note independent / with support / not yet demonstrated / not observed. Keep answer key in teacher view.",
+      differentiationNote:"Ability pathways are flexible supports, not fixed learner labels. Reassess using fresh evidence.",
+      status:"PENDING_TEACHER_REVIEW",
+      sourceNote:"PACEDU_SUGGESTED_DRAFT. source mapping pending: current Fiji Ministry syllabus, edition/page and exact achievement indicator not yet verified; teacher must confirm taught range and map the official source before learner release."
+    };
+  }
+  function makeClass3MathDay3(ability) {
+    var band=["support","developing","expected","extension"].indexOf(ability)>=0?ability:"developing";
+    var items=[
+      ["Which number is greater: 326 or 362?","362",["326","They are equal","Cannot tell"],0,"Compare hundreds first; when hundreds match, compare tens."],
+      ["Put these in order from smallest to largest: 408, 480, 804.","408, 480, 804",["408, 804, 480","480, 408, 804","804, 480, 408"],0,"408 is less than 480, and both are less than 804."],
+      ["Choose the correct sign: 590 ___ 509.",">",["<","=","+"],0,"590 has 9 tens; 509 has 0 tens."],
+      ["Which number is between 671 and 679?","675",["681","670","689"],0,"675 is greater than 671 and less than 679."]
+    ];
+    var questions=items.map(function(q,i){return {number:i+1,type:"Multiple choice",prompt:q[0],options:[q[1]].concat(q[2]),answer:q[1],correctOption:q[3],why:q[4]};});
+    var tasks={
+      support:["COPPER: use number cards. Teacher models comparing the hundreds first, then tens, then ones. Point to or say the greater number.","Arrange 3 number cards from smallest to largest with support."],
+      developing:["BRONZE: answer all four comparison questions. Use a place-value chart if helpful.","Write one sentence explaining how you compared two numbers."],
+      expected:["SILVER: complete all questions independently. Show the place-value decision for each comparison.","Create two three-digit numbers with the same hundreds digit and compare them."],
+      extension:["GOLD: complete all questions and justify the ordering using place value.","Create a set of four three-digit numbers including one zero; order them and explain a reliable comparison method."]
+    };
+    return {
+      title:"Day 3 — Mathematics — Class 3 — "+band,
+      level:"Class 3",subject:"Mathematics",ability:band,day:3,topic:"Compare and order three-digit numbers",
+      readingText:"To compare three-digit numbers, compare the hundreds digits first. If they are equal, compare the tens digits. If those are equal too, compare the ones digits. The symbol > means greater than, < means less than, and = means equal.",
+      instructions:"Original PacEdu number-comparison practice. Verify that this content matches the current class teaching sequence before use.",
+      tasks:tasks[band].concat(["Use the teacher marking guide after completion; check reasoning as well as the selected answer."]),
+      questions:questions,answerKey:questions.map(function(q){return {number:q.number,answer:q.answer,explanation:q.why};}),
+      responseLines:band==="support"?3:band==="developing"?4:6,
+      teacherCheck:"Mark the actual response. Note independent / with support / not yet demonstrated / not observed. Keep answer key in teacher view.",
+      differentiationNote:"Ability pathways are flexible supports, not fixed learner labels. Reassess using fresh evidence.",
+      status:"PENDING_TEACHER_REVIEW",
+      sourceNote:"PACEDU_SUGGESTED_DRAFT. Source mapping pending: current Fiji Ministry syllabus, edition/page and exact achievement indicator not yet verified; teacher must confirm taught range and map the official source before learner release."
+    };
+  }
+  function makeClass3MathDay4(ability) {
+    var band=["support","developing","expected","extension"].indexOf(ability)>=0?ability:"developing";
+    var items=[
+      ["112 + 235 = ?","347",["337","357","347"],0,"112 + 200 + 30 + 5 = 347."],
+      ["321 + 146 = ?","467",["457","477","467"],0,"321 + 100 + 40 + 6 = 467."],
+      ["204 + 135 = ?","339",["329","349","339"],0,"204 + 100 + 30 + 5 = 339."],
+      ["Which total is correct for 431 + 128?","559",["549","569","559"],0,"431 + 100 + 20 + 8 = 559."]
+    ];
+    var questions=items.map(function(q,i){return {number:i+1,type:"Multiple choice",prompt:q[0],options:[q[1]].concat(q[2]),answer:q[1],correctOption:q[3],why:q[4]};});
+    var tasks={
+      support:["COPPER: use hundreds, tens and ones blocks or drawings. Teacher models Question 1; combine each place separately.","Point, say, sign, dictate or write the total. Show the hundreds, tens and ones."],
+      developing:["BRONZE: solve all four additions using a place-value chart if helpful.","Explain how you added the tens and ones without regrouping."],
+      expected:["SILVER: solve independently and show place-value working for each sum.","Create a 3-digit addition story with no regrouping and solve it."],
+      extension:["GOLD: solve and justify each total using place value.","Create a real-life addition problem with a total above 700 and below 900; solve and verify by reversing the addends."]
+    };
+    return {
+      title:"Day 4 — Mathematics — Class 3 — "+band,
+      level:"Class 3",subject:"Mathematics",ability:band,day:4,topic:"Add three-digit numbers without regrouping",
+      readingText:"Add hundreds to hundreds, tens to tens, and ones to ones. For example, 243 + 125 = 200 + 100 + 40 + 20 + 3 + 5 = 368. No column needs regrouping.",
+      instructions:"Original PacEdu practice draft. Confirm this skill is in the approved Class 3 sequence before use. Learners may use place-value blocks, drawings, speech, sign, pointing, AAC or writing.",
+      tasks:tasks[band].concat(["Teacher marking guide: 1 mark per core question (4 marks). Check place-value reasoning; accept accessible response modes."]),
+      questions:questions,answerKey:questions.map(function(q){return {number:q.number,answer:q.answer,explanation:q.why};}),
+      responseLines:band==="support"?3:band==="developing"?4:6,
+      teacherCheck:"Mark the actual response. Record independent / with support / not yet demonstrated / not observed. Keep the answer key in teacher view.",
+      differentiationNote:"Copper/Bronze/Silver/Gold pathways are flexible supports and challenge levels, not permanent learner labels.",
+      status:"PENDING_TEACHER_REVIEW",
+      sourceNote:"PACEDU_SUGGESTED_DRAFT. source mapping pending: current Fiji Ministry syllabus, edition/page and exact achievement indicator not yet verified; confirm taught range and map the official source before learner release."
+    };
+  }
+  function makeClass3MathDay5(ability) {
+    var band=["support","developing","expected","extension"].indexOf(ability)>=0?ability:"developing";
+    var items=[
+      ["146 + 125 = ?","271",["261","281","271"],0,"146 + 100 + 20 + 5 = 271."],
+      ["238 + 146 = ?","384",["374","394","384"],0,"8 + 6 = 14 ones; regroup 10 ones as 1 ten. Total 384."],
+      ["257 + 168 = ?","425",["415","435","425"],0,"7 + 6 = 13 ones and 5 + 6 + 1 = 12 tens; total 425."],
+      ["468 + 275 = ?","743",["733","753","743"],0,"8 + 5 = 13 ones; 6 + 7 + 1 = 14 tens; total 743."]
+    ];
+    var questions=items.map(function(q,i){return {number:i+1,type:"Multiple choice",prompt:q[0],options:[q[1]].concat(q[2]),answer:q[1],correctOption:q[3],why:q[4]};});
+    var tasks={
+      support:["COPPER: use base-ten blocks or drawings. Teacher models Question 1; exchange 10 ones for 1 ten when needed.","Show, point to, say, sign, dictate or write the regrouping step."],
+      developing:["BRONZE: solve each addition with a place-value chart if helpful.","Explain one exchange from ones to tens or tens to hundreds."],
+      expected:["SILVER: complete independently and show all regrouping steps.","Create a 3-digit addition story requiring regrouping and solve it."],
+      extension:["GOLD: solve and justify the exchanges; check by reversing addends.","Create a story requiring regrouping in two columns, solve and verify."]
+    };
+    return {
+      title:"Day 5 — Mathematics — Class 3 — "+band,
+      level:"Class 3",subject:"Mathematics",ability:band,day:5,topic:"Add three-digit numbers with regrouping",
+      readingText:"When a place-value column totals 10 or more, regroup. Ten ones make one ten; ten tens make one hundred. The total value stays the same.",
+      instructions:"Original PacEdu practice draft. Confirm this skill is in the approved Class 3 sequence before use. Accept accessible response methods and concrete materials.",
+      tasks:tasks[band].concat(["Teacher marking guide: 1 mark per core question (4 marks). Check correct regrouping and total."]),
+      questions:questions,answerKey:questions.map(function(q){return {number:q.number,answer:q.answer,explanation:q.why};}),
+      responseLines:band==="support"?3:band==="developing"?4:6,
+      teacherCheck:"Mark the actual response. Record independent / with support / not yet demonstrated / not observed. Keep answer key in teacher view.",
+      differentiationNote:"Ability pathways are flexible supports, not permanent learner labels.",
+      status:"PENDING_TEACHER_REVIEW",
+      sourceNote:"PACEDU_SUGGESTED_DRAFT. source mapping pending: current Fiji Ministry syllabus, edition/page and exact achievement indicator not yet verified; confirm taught range and map the official source before learner release."
+    };
+  }
+  function makeClass3MathDay6(ability) {
+    var band=["support","developing","expected","extension"].indexOf(ability)>=0?ability:"developing";
+    var items=[
+      ["486 − 123 = ?","363",["353","373","363"],0,"4 hundreds − 1 hundred = 3 hundreds; 8 tens − 2 tens = 6 tens; 6 ones − 3 ones = 3 ones."],
+      ["759 − 246 = ?","513",["503","523","513"],0,"7 − 2 hundreds = 5; 5 − 4 tens = 1; 9 − 6 ones = 3; total 513."],
+      ["638 − 215 = ?","423",["413","433","423"],0,"6 − 2 hundreds = 4; 3 − 1 tens = 2; 8 − 5 ones = 3."],
+      ["975 − 432 = ?","543",["533","553","543"],0,"9 − 4 hundreds = 5; 7 − 3 tens = 4; 5 − 2 ones = 3."]
+    ];
+    var questions=items.map(function(q,i){return {number:i+1,type:"Multiple choice",prompt:q[0],options:[q[1]].concat(q[2]),answer:q[1],correctOption:q[3],why:q[4]};});
+    var tasks={
+      support:["COPPER: use base-ten blocks or draw hundreds, tens and ones. Teacher models Question 1; subtract matching columns.","Show, point to, say, sign, dictate or write the place-value steps."],
+      developing:["BRONZE: use a place-value chart if helpful; solve each subtraction.","Explain one column and check one answer with addition."],
+      expected:["SILVER: solve independently and show hundreds, tens and ones.","Create a three-digit subtraction story with no regrouping and solve it."],
+      extension:["GOLD: solve independently and justify why regrouping is not needed.","Create a subtraction story, solve it, and verify by addition."]
+    };
+    return {
+      title:"Day 6 — Mathematics — Class 3 — "+band,
+      level:"Class 3",subject:"Mathematics",ability:band,day:6,topic:"Subtract three-digit numbers without regrouping",
+      readingText:"Subtract digits in matching place-value columns. When each top digit is at least as large as the digit below it, subtraction can be completed without regrouping.",
+      instructions:"Original PacEdu practice draft. Confirm this skill is in the approved Class 3 sequence before use. Accept accessible response methods and concrete materials.",
+      tasks:tasks[band].concat(["Teacher marking guide: 1 mark per core question (4 marks). Check correct place-value subtraction."]),
+      questions:questions,answerKey:questions.map(function(q){return {number:q.number,answer:q.answer,explanation:q.why};}),
+      responseLines:band==="support"?3:band==="developing"?4:6,
+      teacherCheck:"Mark the actual response. Record independent / with support / not yet demonstrated / not observed. Keep answer key in teacher view.",
+      differentiationNote:"Ability pathways are flexible supports, not permanent learner labels.",
+      status:"PENDING_TEACHER_REVIEW",
+      sourceNote:"PACEDU_SUGGESTED_DRAFT. source mapping pending: current Fiji Ministry syllabus, edition/page and exact achievement indicator not yet verified; confirm taught range and map the official source before learner release."
+    };
+  }
+  function makeClass3MathDay7(ability) {
+    var band=["support","developing","expected","extension"].indexOf(ability)>=0?ability:"developing";
+    var items=[
+      ["3 groups of 4 make how many?","12",["10","11","13"],0,"4 + 4 + 4 = 12."],
+      ["5 groups of 3 make how many?","15",["12","14","18"],0,"3 + 3 + 3 + 3 + 3 = 15."],
+      ["4 × 6 = ?","24",["20","22","26"],0,"4 groups of 6 equal 24."],
+      ["7 groups of 2 make how many?","14",["12","16","18"],0,"2 + 2 + 2 + 2 + 2 + 2 + 2 = 14."]
+    ];
+    var questions=items.map(function(q,i){return {number:i+1,type:"Multiple choice",prompt:q[0],options:[q[1]].concat(q[2]),answer:q[1],correctOption:q[3],why:q[4]};});
+    var tasks={
+      support:["COPPER: use counters, bottle tops, drawings or an array. Teacher models one example; count equal groups.","Show, point to, say, sign, dictate or write the total for each group."],
+      developing:["BRONZE: draw equal groups or use repeated addition if helpful.","Write one multiplication sentence and explain what the factors represent."],
+      expected:["SILVER: solve independently using multiplication, arrays or repeated addition.","Create a real-life equal-group story and solve it."],
+      extension:["GOLD: represent multiplication with equal groups, an array and repeated addition.","Create two different equal-group stories with a product of 12 and justify both."]
+    };
+    return {
+      title:"Day 7 — Mathematics — Class 3 — "+band,
+      level:"Class 3",subject:"Mathematics",ability:band,day:7,topic:"Multiplication as equal groups and arrays",
+      readingText:"Multiplication can describe equal groups. Three groups of four means 4 + 4 + 4 = 12, so 3 × 4 = 12. An array arranges objects in equal rows and columns.",
+      instructions:"Original PacEdu practice draft. Confirm this skill and progression in the current approved Class 3 sequence before use. Accept accessible response methods and concrete materials.",
+      tasks:tasks[band].concat(["Teacher marking guide: 1 mark per core question (4 marks). Check equal groups and correct products."]),
+      questions:questions,answerKey:questions.map(function(q){return {number:q.number,answer:q.answer,explanation:q.why};}),
+      responseLines:band==="support"?4:band==="developing"?5:band==="expected"?6:8,
+      teacherCheck:"Mark the actual response. Record independent / with support / not yet demonstrated / not observed. Keep answer key in teacher view.",
+      differentiationNote:"Ability pathways are flexible supports, not permanent learner labels.",
+      status:"PENDING_TEACHER_REVIEW",
+      sourceNote:"PACEDU_SUGGESTED_DRAFT. source mapping pending: current Fiji Ministry syllabus, edition/page and exact achievement indicator not yet verified; confirm taught range and map the official source before learner release."
+    };
+  }
+  function makeClass3MathDay8(ability) {
+    var band=["support","developing","expected","extension"].indexOf(ability)>=0?ability:"developing";
+    var items=[
+      ["3 rows of 4 counters make how many?","12",["10","11","13"],0,"There are 4 + 4 + 4 = 12 counters."],
+      ["4 rows of 3 counters make how many?","12",["9","10","15"],0,"There are 3 + 3 + 3 + 3 = 12 counters."],
+      ["Which sentence matches 5 rows of 2?","5 × 2 = 10",["5 + 2 = 7","5 × 3 = 15","2 × 2 = 4"],0,"Five equal rows of two make ten."],
+      ["An array has 3 rows and 6 in each row. How many?","18",["9","15","21"],0,"3 × 6 = 18."]
+    ];
+    var questions=items.map(function(q,i){return {number:i+1,type:"Multiple choice",prompt:q[0],options:[q[1]].concat(q[2]),answer:q[1],correctOption:q[3],why:q[4]};});
+    var tasks={
+      support:["COPPER: build or feel two arrays using counters. Count each row, then count all; teacher models one array.","Show, point to, say, sign, dictate or write the total."],
+      developing:["BRONZE: draw arrays and label rows and columns. Use repeated addition to check.","Complete 3 × 4 and 4 × 3 and describe what stays the same."],
+      expected:["SILVER: represent multiplication with rows × items per row. Compare a turned array and explain the total.","Draw arrays for 3 × 5 and 5 × 3 and write repeated addition."],
+      extension:["GOLD: use arrays to reason about factor order. Justify with a diagram or accessible model.","Show 4 × 6 and 6 × 4; explain equal products and different row/column descriptions."]
+    };
+    return {
+      title:"Day 8 — Mathematics — Class 3 — "+band,
+      level:"Class 3",subject:"Mathematics",ability:band,day:8,topic:"Use arrays to represent and compare multiplication",
+      readingText:"An array is an arrangement in equal rows and columns. Three rows of four counters show 3 × 4 = 12. Turning the array gives four rows of three, or 4 × 3 = 12. The total stays the same.",
+      instructions:"Original PacEdu practice draft. Confirm this skill and progression in the current approved Class 3 sequence before use. Accept accessible response methods and concrete materials.",
+      tasks:tasks[band].concat(["Teacher marking guide: 1 mark per core question (4 marks). Check array interpretation and correct products."]),
+      questions:questions,answerKey:questions.map(function(q){return {number:q.number,answer:q.answer,explanation:q.why};}),
+      responseLines:band==="support"?4:band==="developing"?5:band==="expected"?6:8,
+      teacherCheck:"Mark the actual response. Record independent / with support / not yet demonstrated / not observed. Keep answer key in teacher view.",
+      differentiationNote:"Ability pathways are flexible supports, not permanent learner labels.",
+      status:"PENDING_TEACHER_REVIEW",
+      sourceNote:"PACEDU_SUGGESTED_DRAFT. source mapping pending: current Fiji Ministry syllabus, edition/page and exact achievement indicator not yet verified; confirm taught range and map the official source before learner release."
+    };
+  }
+  function makeClass3MathDay9(ability) {
+    var band=["support","developing","expected","extension"].indexOf(ability)>=0?ability:"developing";
+    var items=[
+      ["Four bags hold 3 apples each. How many apples?","12",["7","9","16"],0,"4 × 3 = 12 apples."],
+      ["Six rows have 5 plants in each row. How many plants?","30",["11","25","35"],0,"6 × 5 = 30 plants."],
+      ["Three teams have 8 players each. How many players?","24",["11","21","32"],0,"3 × 8 = 24 players."],
+      ["Five packets hold 4 crayons each. How many crayons?","20",["9","15","25"],0,"5 × 4 = 20 crayons."]
+    ];
+    var questions=items.map(function(q,i){return {number:i+1,type:"Multiple choice",prompt:q[0],options:[q[1]].concat(q[2]),answer:q[1],correctOption:q[3],why:q[4]};});
+    var tasks={
+      support:["COPPER: use objects, counters or pictures for each group. Teacher reads each problem aloud and models finding groups and items per group.","Make equal groups and show, point to, say, sign, dictate or write the total."],
+      developing:["BRONZE: identify the number of groups and items in each group. Draw or use repeated addition.","Write a multiplication sentence for one word problem and solve it."],
+      expected:["SILVER: choose multiplication, an array or repeated addition. Label both factors and explain them.","Create an equal-group story, write the equation and solve it."],
+      extension:["GOLD: solve and justify why multiplication fits; check with an array or repeated addition.","Create two different equal-group problems with the same product and compare."]
+    };
+    return {
+      title:"Day 9 — Mathematics — Class 3 — "+band,
+      level:"Class 3",subject:"Mathematics",ability:band,day:9,topic:"Solve equal-group multiplication word problems",
+      readingText:"When a problem has equal groups, multiplication can help. Find how many groups and how many items in each group. Multiply to find the total. Check with an array or repeated addition.",
+      instructions:"Original PacEdu practice draft. Confirm this skill and sequence in the current approved Class 3 sequence before use. Accept accessible response methods and concrete materials.",
+      tasks:tasks[band].concat(["Teacher marking guide: 1 mark per core question (4 marks). Check correct total and interpretation of equal groups."]),
+      questions:questions,answerKey:questions.map(function(q){return {number:q.number,answer:q.answer,explanation:q.why};}),
+      responseLines:band==="support"?4:band==="developing"?5:band==="expected"?6:8,
+      teacherCheck:"Mark the actual response. Record independent / with support / not yet demonstrated / not observed. Keep answer key in teacher view.",
+      differentiationNote:"Ability pathways are flexible supports, not permanent learner labels.",
+      status:"PENDING_TEACHER_REVIEW",
+      sourceNote:"PACEDU_SUGGESTED_DRAFT. source mapping pending: current Fiji Ministry syllabus, edition/page and exact achievement indicator not yet verified; confirm taught range and map the official source before learner release."
+    };
+  }
+  function makeClass3MathDay10(ability) {
+    var band=["support","developing","expected","extension"].indexOf(ability)>=0?ability:"developing";
+    var items=[
+      ["8 + 3 = ?","11",["10","12","13"],0,"Count on three from 8: 9, 10, 11."],
+      ["24 + 5 = ?","29",["28","30","35"],0,"24 + 5 = 29."],
+      ["23 + 14 = ?","37",["27","36","38"],0,"20 + 10 = 30 and 3 + 4 = 7; total 37."],
+      ["36 + 42 = ?","78",["68","77","88"],0,"30 + 40 = 70 and 6 + 2 = 8; total 78."]
+    ];
+    var questions=items.map(function(q,i){return {number:i+1,type:"Multiple choice",prompt:q[0],options:[q[1]].concat(q[2]),answer:q[1],correctOption:q[3],why:q[4]};});
+    var tasks={
+      support:["COPPER: use counters or drawn objects. Teacher reads and models counting on from the larger number.","Use a number line or ten-frame; show, point to, say, sign, dictate or write the answer."],
+      developing:["BRONZE: circle the starting number and underline how many more. Use a number line or split the added number into tens and ones.","Solve 24 + 5 and 32 + 6, showing the jumps or place value."],
+      expected:["SILVER: add two-digit numbers without regrouping. Show tens and ones or write a vertical calculation.","Solve 23 + 14 and 42 + 25; check with a different method."],
+      extension:["GOLD: solve, represent and explain. Check with a second strategy and estimate reasonableness.","Solve 36 + 42 in two ways and create two different problems with a total of 78."]
+    };
+    return {
+      title:"Day 10 — Mathematics — Class 3 — "+band,
+      level:"Class 3",subject:"Mathematics",ability:band,day:10,topic:"Addition strategies using counting on and tens and ones",
+      readingText:"You can add by counting on, using a number line, or splitting numbers into tens and ones. For example, 23 + 14 = (20 + 10) + (3 + 4) = 30 + 7 = 37.",
+      instructions:"Original PacEdu practice draft. Confirm the number range and regrouping boundary in the current approved Class 3 sequence before use. Accept accessible response methods.",
+      tasks:tasks[band].concat(["Teacher marking guide: 1 mark per core question (4 marks). Check calculation and representation or explanation."]),
+      questions:questions,answerKey:questions.map(function(q){return {number:q.number,answer:q.answer,explanation:q.why};}),
+      responseLines:band==="support"?4:band==="developing"?5:band==="expected"?6:8,
+      teacherCheck:"Mark the actual response. Record independent / with support / not yet demonstrated / not observed. Keep answer key in teacher view.",
+      differentiationNote:"Ability pathways are flexible supports, not permanent learner labels.",
+      status:"PENDING_TEACHER_REVIEW",
+      sourceNote:"PACEDU_SUGGESTED_DRAFT. source mapping pending: current Fiji Ministry syllabus, edition/page and exact achievement indicator not yet verified; confirm number range, regrouping expectations and map the official source before learner release."
+    };
+  }
+  function makeMathematicsBulkDraft(level, day, ability) {
+    var grade = levels.indexOf(level);
+    if (grade < 0) grade = 1;
+    var bands = ["support","developing","expected","extension"];
+    var bandIndex = bands.indexOf(ability);
+    if (bandIndex < 0) bandIndex = 1;
+    var week = Math.max(0, Math.floor((Number(day) - 2) / 5));
+    var lessonDay = Math.max(0, (Number(day) - 2) % 5);
+    var early = grade <= 2;
+    var primary = grade >= 3 && grade <= 8;
+    var earlyWeeks = [
+      ["Counting and matching", "count"],["Number names and order","count"],["Joining groups","addition"],
+      ["Taking away","subtraction"],["Repeating patterns","pattern"],["2D and 3D shapes","geometry"],
+      ["Length and comparison","measurement"],["Daily routines and time","time"],["Coins and simple money","money"],
+      ["Equal groups","multiplication"],["Sharing fairly","division"],["Fractions of sets","fraction"],
+      ["Mass and capacity","measurement"],["Position and direction","pattern"],["Sorting and simple data","data"],
+      ["Number facts","addition"],["Addition strategies","addition"],["Subtraction strategies","subtraction"],
+      ["Shape and pattern investigation","geometry"],["Measure and compare","measurement"],
+      ["Everyday problem solving","money"],["Review and explain","mixed"],["Mathematics mini-project","mixed"]
+    ];
+    var primaryWeeks = [
+      ["Place value and number sense","count"],["Addition strategies","addition"],["Subtraction strategies","subtraction"],
+      ["Multiplication facts and groups","multiplication"],["Division and sharing","division"],["Patterns and rules","pattern"],
+      ["Fractions and equivalence","fraction"],["Decimals and money","money"],["Length and unit conversion","measurement"],
+      ["Mass and capacity","measurement"],["Time and elapsed time","time"],["Perimeter and area","geometry"],
+      ["Shapes and angles","geometry"],["Position and coordinates","pattern"],["Data tables and graphs","data"],
+      ["Averages and data interpretation","data"],["Factors and multiples","multiplication"],["Ratio and proportion","ratio"],
+      ["Multi-step problem solving","mixed"],["Geometry in real life","geometry"],["Operations and estimation","mixed"],
+      ["Review and explain","mixed"],["Mathematics investigation","mixed"]
+    ];
+    var secondaryWeeks = [
+      ["Number systems and estimation","count"],["Indices and standard form","multiplication"],["Ratio, rate and percentage","ratio"],
+      ["Algebraic expressions","algebra"],["Linear equations","algebra"],["Sequences and patterns","pattern"],
+      ["Functions and graphs","algebra"],["Measurement and units","measurement"],["Angle facts and geometry","geometry"],
+      ["Area, surface area and volume","geometry"],["Transformations and coordinates","geometry"],["Trigonometry foundations","geometry"],
+      ["Statistics and data analysis","data"],["Probability","probability"],["Financial mathematics","percent"],
+      ["Sets and logical reasoning","pattern"],["Inequalities","algebra"],["Simultaneous equations","algebra"],
+      ["Quadratic relationships","algebra"],["Coordinate geometry","geometry"],["Vectors and matrices","algebra"],
+      ["Review and mathematical reasoning","mixed"],["Mathematical investigation","mixed"]
+    ];
+    var weeks = early ? earlyWeeks : primary ? primaryWeeks : secondaryWeeks;
+    var entry = weeks[week % weeks.length];
+    var topic = entry[0], kind = entry[1];
+    if (lessonDay === 1) topic += " — represent and model";
+    else if (lessonDay === 2) topic += " — guided practice";
+    else if (lessonDay === 3) topic += " — independent practice";
+    else if (lessonDay === 4) topic += " — apply and explain";
+    var difficulty = Math.max(1, grade + bandIndex - 1);
+    var seed = Math.max(1, Number(day) || 2) * 13 + grade * 17 + bandIndex * 19;
+    var items = [];
+    function addItem(prompt, answer, explanation, numeric) {
+      var a = String(answer);
+      var opts = [a];
+      var base = numeric === undefined ? Number(answer) : numeric;
+      if (isFinite(base)) {
+        [1,2,3].forEach(function(delta){var v=String(base+delta);if(opts.indexOf(v)<0)opts.push(v);});
+        var delta=1;
+        while(opts.length<4){var v=String(base-delta);if(opts.indexOf(v)<0)opts.push(v);delta+=1;}
+      } else {
+        ["Not enough information","The opposite operation","A different value"].forEach(function(v){if(opts.indexOf(v)<0&&opts.length<4)opts.push(v);});
+      }
+      items.push({prompt:prompt,answer:a,options:opts.slice(0,4),correctOption:0,why:explanation});
+    }
+    for (var q=0;q<4;q++) {
+      var x=2+((seed+q*7)%Math.max(6,5+difficulty*4));
+      var y=2+((seed+q*11+3)%Math.max(5,4+difficulty*3));
+      if (kind==="count") {
+        var n=10+((seed+q*5)%Math.max(10,grade*grade*4+10));
+        addItem("What is "+(q===0?"one more than ":q===1?"one less than ":"the value of ")+n+"?",q===0?n+1:q===1?n-1:n,"Use the number sequence and place value.",q===0?n+1:q===1?n-1:n);
+      } else if (kind==="addition" || kind==="mixed") {
+        var sum=x+y;
+        addItem("Calculate "+x+" + "+y+".",sum,x+" + "+y+" = "+sum+".",sum);
+      } else if (kind==="subtraction") {
+        var larger=x+y, diff=larger-x;
+        addItem("Calculate "+larger+" − "+x+".",diff,larger+" − "+x+" = "+diff+".",diff);
+      } else if (kind==="multiplication") {
+        var product=x*y;
+        addItem("Calculate "+x+" × "+y+".",product,x+" groups of "+y+" make "+product+".",product);
+      } else if (kind==="division") {
+        var quotient=x, divisor=y, dividend=quotient*divisor;
+        addItem("Calculate "+dividend+" ÷ "+divisor+".",quotient,divisor+" × "+quotient+" = "+dividend+".",quotient);
+      } else if (kind==="pattern") {
+        var step=1+(seed%5), start=x;
+        addItem("The pattern is "+start+", "+(start+step)+", "+(start+2*step)+", __. What comes next?",start+3*step,"Add "+step+" each time.",start+3*step);
+      } else if (kind==="geometry") {
+        if (early) {
+          var sides=q%2===0?3:4, shape=q%2===0?"triangle":"square";
+          addItem("How many sides does a "+shape+" have?",sides,"A "+shape+" has "+sides+" sides.",sides);
+        } else {
+          var length=x+2, width=y, area=length*width;
+          if(q%2===0) addItem("A rectangle is "+length+" units long and "+width+" units wide. What is its area?",area,"Area = length × width = "+area+".",area);
+          else addItem("A rectangle has sides "+length+" and "+width+" units. What is its perimeter?",2*(length+width),"Perimeter = 2 × ("+length+" + "+width+") = "+(2*(length+width))+".",2*(length+width));
+        }
+      } else if (kind==="measurement") {
+        if (early) {
+          var combined=x+y;
+          addItem("A ribbon is "+x+" units long and another is "+y+" units long. What is their total length?",combined,"Add the two lengths.",combined);
+        } else if (primary && grade<=5) {
+          var cm=(x+1)*10, mm=cm*10;
+          addItem("Convert "+cm+" centimetres to millimetres.",mm,"1 centimetre equals 10 millimetres.",mm);
+        } else {
+          var cm=(x+1)*10;
+          addItem("Convert "+cm+" centimetres to metres.",cm/100,"100 centimetres make 1 metre.",cm/100);
+        }
+      } else if (kind==="money") {
+        var cost=x, quantity=y, total=cost*quantity;
+        addItem("One item costs $"+cost+". What is the cost of "+quantity+" items?",total,quantity+" × $"+cost+" = $"+total+".",total);
+      } else if (kind==="fraction") {
+        var even=2*(x+y);
+        addItem("What is one half of "+even+"?",even/2,"One half means divide by 2.",even/2);
+      } else if (kind==="data") {
+        if (early) {
+          var totalCount=x+y;
+          addItem("A class sorts "+x+" red counters and "+y+" blue counters. How many counters are there altogether?",totalCount,"Add the two groups.",totalCount);
+        } else if (primary && grade<=5) {
+          var d1=x,d2=x+2,d3=x+4,d4=x+6,totalData=d1+d2+d3+d4;
+          addItem("Add the four data values "+d1+", "+d2+", "+d3+" and "+d4+".",totalData,"Add each recorded value.",totalData);
+        } else {
+          var d1=x,d2=x+2,d3=x+4,d4=x+6,mean=d1+d2+d3+d4;
+          addItem("Find the mean of "+d1+", "+d2+", "+d3+" and "+d4+".",mean/4,"Add the values and divide by 4.",mean/4);
+        }
+      } else if (kind==="algebra") {
+        var solution=x, constant=y, total=solution+constant;
+        addItem("Solve for n: n + "+constant+" = "+total+".",solution,"Subtract "+constant+" from both sides.",solution);
+      } else if (kind==="ratio") {
+        var r=x*2, ratio=x+":"+r;
+        addItem("Simplify the ratio "+r+":"+ (r*2)+".", "1:2","Divide both parts by the same common factor.");
+      } else if (kind==="percent") {
+        var base=4*x, percent=base/4;
+        addItem("Find 25% of "+base+".",percent,"25% is one quarter.",percent);
+      } else if (kind==="probability") {
+        addItem("A bag has "+x+" red counters and "+y+" blue counters. What is the probability of choosing red?",x+"/"+(x+y),"Favourable outcomes divided by total outcomes.");
+      } else if (kind==="time") {
+        var mins=(x%5+1)*5;
+        addItem("How many minutes are in "+(mins/5)+" groups of 5 minutes?",mins,"Multiply the number of groups by 5.",mins);
+      } else {
+        var val=x+y; addItem("Calculate "+x+" + "+y+".",val,"Add the two numbers.",val);
+      }
+    }
+    var questions=items.map(function(item,index){return {number:index+1,type:"Multiple choice",prompt:item.prompt,options:item.options,answer:item.answer,correctOption:item.correctOption,why:item.why};});
+    var abilityTasks={
+      support:["COPPER: use counters, a number line, shapes or a worked example. Teacher may model Question 1.","Point, say, sign, use AAC, dictate or write; show the steps with objects or drawings."],
+      developing:["BRONZE: try each question independently; use one hint or model if needed.","Show your working and check one answer with a second method."],
+      expected:["SILVER: complete independently and explain the strategy used.","Show working for all calculations and check the reasonableness of answers."],
+      extension:["GOLD: solve independently, compare strategies and create a related challenge.","Explain why a possible incorrect answer is wrong and justify your method."]
+    };
+    return {
+      title:"Day "+day+" — Mathematics — "+level+" — "+(bands[bandIndex]||"developing"),
+      level:level,subject:"Mathematics",ability:bands[bandIndex],day:Number(day),topic:topic,
+      readingText:"PacEdu Mathematics daily draft. Focus: "+topic+". Use the worked example, practice the questions and explain or show your strategy.",
+      instructions:"This is a PACEDU_SUGGESTED_DRAFT generated from the shared Mathematics template. Check the class scope, number range and current school sequence before learner use.",
+      tasks:abilityTasks[bands[bandIndex]].concat(["Teacher check: review the learner's working and use the separate answer key."]),
+      questions:questions,answerKey:questions.map(function(q){return {number:q.number,answer:q.answer,explanation:q.why};}),
+      responseLines:bandIndex===0?4:bandIndex===1?5:bandIndex===2?6:8,
+      teacherCheck:"Mark the response and working; record independent / with support / not yet demonstrated / not observed.",
+      differentiationNote:"Four pathways keep the same daily focus with scaffolds or extension; ability is flexible and evidence-based.",
+      status:"PENDING_TEACHER_REVIEW",
+      sourceNote:"PACEDU_SUGGESTED_DRAFT. official Fiji Mathematics syllabus, edition/page and exact achievement indicator are not yet mapped for this generated slot; verify before learner release."
+    };
+  }
+
+  // Curated Class 3 Day 2 subject drafts. These are distinct from the legacy
+  // rotating sample packs and remain blocked from release pending source/review.
+  function makeClass3SubjectDay2(subject, ability) {
+    var band = ["support","developing","expected","extension"].indexOf(ability) >= 0 ? ability : "developing";
+    var bank = {
+      "Science": {
+        topic:"Living things: needs of a plant",
+        passage:"A young bean plant grows in soil. Its roots take in water. Its leaves receive light. The stem supports the plant. A class observes two similar plants and records what each one receives.",
+        items:[
+          ["Which part takes in water from the soil?","Roots",["Leaves","Flower","Fruit"],"Roots absorb water from the soil."],
+          ["What do leaves receive from the environment?","Light",["Stones","Plastic","Sand only"],"Leaves receive light."],
+          ["What is one job of the stem?","To support the plant",["To make soil","To collect stones","To become a root"],"The stem supports the plant."],
+          ["What should learners do to compare two plants fairly?","Keep other conditions the same when testing one change",["Change every condition at once","Stop recording observations","Use different plant types and different pots"],"A fair comparison changes one factor and keeps others consistent."]
+        ],
+        tasks:["COPPER: use a real plant or picture. Point to roots, stem and leaves; match each part to its job.","BRONZE: label a plant diagram and answer the four questions.","SILVER: explain how roots, stem and leaves help a plant survive.","GOLD: plan a fair test of one plant need. State what changes, what stays the same and what you will measure."]
+      },
+      "Social Studies": {
+        topic:"Community roles and shared services",
+        passage:"A community includes people who live and work in the same area. A nurse helps people stay healthy. A farmer grows food. A bus driver transports passengers. Community members can help keep shared places clean and safe.",
+        items:[
+          ["Who helps people stay healthy?","A nurse",["A bus driver","A farmer","A builder only"],"The passage says a nurse helps people stay healthy."],
+          ["What does a farmer grow?","Food",["Bus tickets","Road signs","School bells"],"The passage says a farmer grows food."],
+          ["Which is a shared place in a community?","A public park",["One person's locked cupboard","A private bedroom","A personal school bag"],"A public park is used by community members."],
+          ["How can learners care for a shared place?","Put rubbish in the correct bin and respect the space",["Damage equipment","Leave litter behind","Stop others from using it"],"Responsible care keeps shared places clean and safe."]
+        ],
+        tasks:["COPPER: match community helpers to picture cards and name one way each helps.","BRONZE: answer the questions and identify one shared place near your home or school.","SILVER: explain how two different community roles depend on one another.","GOLD: propose a simple community improvement. Identify who should be involved and explain why."]
+      },
+      "Healthy Living": {
+        topic:"Handwashing and preventing the spread of germs",
+        passage:"Germs can move from hands to food, faces and shared objects. Wash hands with clean running water and soap, rub all parts of the hands, rinse and dry them safely. Wash before eating and after using the toilet.",
+        items:[
+          ["What should be used with clean water to wash hands?","Soap",["Paint","Soil","Cooking oil"],"The passage says to use soap and clean water."],
+          ["When should hands be washed?","Before eating",["Only once a week","Only after sleeping","Never after using the toilet"],"The passage names before eating and after using the toilet."],
+          ["Which handwashing step comes after rubbing?","Rinse",["Touch food immediately","Wipe on a dirty surface","Play in the soil"],"The passage gives the sequence: rub, rinse and dry."],
+          ["Why is handwashing important?","It helps reduce the spread of germs",["It makes germs grow faster","It replaces safe food storage","It means clean water is unnecessary"],"Handwashing helps prevent germs spreading."]
+        ],
+        tasks:["COPPER: practise the handwashing actions using a picture sequence; name or point to soap and water.","BRONZE: put the handwashing steps in order and answer the questions.","SILVER: explain two times when handwashing is important and why.","GOLD: design a clear handwashing reminder for younger learners. Include the steps and two key times."]
+      },
+      "Physical Education": {
+        topic:"Movement skills: balance and safe space",
+        passage:"A balanced movement uses controlled body position. Learners can practise standing on one foot, walking along a marked line and stopping safely on a signal. They need enough space and should check that the floor is clear.",
+        items:[
+          ["What does balance involve?","Controlled body position",["Running without looking","Pushing another learner","Closing the eyes while moving quickly"],"Balance requires control of body position."],
+          ["Which activity practises balance?","Standing on one foot",["Throwing litter","Climbing an unsafe fence","Running into others"],"Standing on one foot challenges balance."],
+          ["What should learners check before moving?","That the floor and space are clear",["That bags block the path","That the floor is slippery","That others are in the way"],"A clear space helps prevent collisions and falls."],
+          ["What is a safe response to the stop signal?","Stop under control and keep personal space",["Keep running into the group","Push past others","Fall deliberately"],"Stopping under control protects everyone."]
+        ],
+        tasks:["COPPER: try a supported balance beside a safe wall or chair; stop when the signal is given.","BRONZE: practise two balance movements and describe one safety rule.","SILVER: compare two balance activities and explain which needs more control.","GOLD: create a short balance sequence with a safe start, movement and stop. Explain how to adapt it for different abilities."]
+      },
+      "Arts and Crafts": {
+        topic:"Line, shape and pattern in a local environment",
+        passage:"Artists can observe lines and shapes in the environment. A leaf may have curved edges and branching veins. A woven mat may show repeated shapes. Artists can make a pattern by repeating a line, shape or colour.",
+        items:[
+          ["Which feature can be seen in a leaf?","Curved edges and veins",["Only square corners","A metal handle","Printed numbers"],"Leaves commonly show curved edges and branching veins."],
+          ["What makes a repeated pattern?","Repeating a line, shape or colour",["Using unrelated marks only","Removing every shape","Making no repeated feature"],"A pattern repeats one or more visual features."],
+          ["Which is an example of a shape?","Circle",["Loud sound","Warm smell","Fast movement"],"A circle is a two-dimensional shape."],
+          ["How can learners make an original pattern respectfully?","Observe local designs and create their own arrangement",["Copy a sacred design without permission","Claim another artist's work","Damage a cultural object"],"Create original work and respect cultural ownership."]
+        ],
+        tasks:["COPPER: trace or feel simple lines and shapes; repeat one shape to make a pattern.","BRONZE: draw a repeating pattern inspired by a leaf, shell or woven object.","SILVER: label the repeated feature and explain how it creates rhythm.","GOLD: design an original pattern and explain the choices of line, shape and colour. Avoid copying restricted cultural designs."]
+      },
+      "Music": {
+        topic:"Beat, rhythm and listening",
+        passage:"A steady beat is a regular pulse in music. A rhythm is a pattern of long and short sounds or silences. Learners can tap a steady beat, listen for a repeated rhythm and take turns leading a safe body-percussion pattern.",
+        items:[
+          ["What is a steady beat?","A regular pulse",["A random loud noise","A written paragraph","A silent picture"],"A beat is a regular pulse."],
+          ["What can a rhythm include?","Long and short sounds or silences",["Only colours","Only numbers","Only pictures"],"Rhythm arranges sounds and silences over time."],
+          ["Which action can show a beat?","Tapping evenly",["Tapping at random without listening","Shouting over others","Ignoring the music"],"Even tapping can represent a steady pulse."],
+          ["How should a group take turns leading?","Listen, wait and follow the agreed signal",["All lead at once","Make unsafe loud sounds near ears","Refuse to let others participate"],"Turn-taking and listening support group music-making."]
+        ],
+        tasks:["COPPER: feel or hear a steady pulse and tap, sign or indicate each beat with support.","BRONZE: tap four even beats, then copy a short sound-and-silence pattern.","SILVER: create and perform a two-part rhythm; identify the steady beat beneath it.","GOLD: lead a short group rhythm using a clear start and stop signal. Explain how you kept the beat steady."]
+      },
+      "Digital Literacy": {
+        topic:"Digital safety: private information and trusted adults",
+        passage:"A device can store and share information. A password should be kept private. Learners should not share their home address, phone number or password with strangers online. If a message feels unsafe or confusing, stop and tell a trusted adult.",
+        items:[
+          ["What should be kept private?","A password",["A public class topic","A school subject name","A weather observation"],"Passwords protect access and should not be shared."],
+          ["Which detail is personal information?","A home address",["A general question about plants","The name of a subject","A public safety poster"],"A home address can identify where someone lives."],
+          ["What should a learner do about an unsafe message?","Stop and tell a trusted adult",["Reply with private details","Share the message with strangers","Arrange to meet the sender"],"A trusted adult can help respond safely."],
+          ["Why should a password be strong and private?","To help protect an account",["To make an account public","To let strangers sign in","To replace adult support"],"A private password helps prevent unauthorised access."]
+        ],
+        tasks:["COPPER: sort picture cards into private and safe-to-share information with adult support.","BRONZE: identify two private details and practise what to do if a message feels unsafe.","SILVER: explain why passwords and home addresses must be protected.","GOLD: create a simple three-step response plan for an unsafe online message. Include a trusted adult."]
+      }
+    };
+    var chosen = bank[subject];
+    if (!chosen) return null;
+    var questions = chosen.items.map(function(item, index) {
+      return {number:index+1,type:"Multiple choice",prompt:item[0],options:[item[1]].concat(item[2]),answer:item[1],correctOption:0,why:item[3]};
+    });
+    return {
+      title:"Day 2 — "+subject+" — Class 3 — "+band,
+      level:"Class 3",subject:subject,ability:band,day:2,topic:chosen.topic,
+      readingText:chosen.passage,
+      instructions:"Read or listen to the passage. Complete the four questions and the pathway task. You may respond by speaking, signing, pointing, using AAC, drawing or writing where suitable.",
+      tasks:[chosen.tasks[["support","developing","expected","extension"].indexOf(band)],"Complete the four questions. Show evidence, working or a practical demonstration where suitable.","Teacher: use the answer guide after the learner responds; record independent, supported, not yet demonstrated or not observed."],
+      questions:questions,
+      answerKey:questions.map(function(q){return {number:q.number,answer:q.answer,explanation:q.why};}),
+      responseLines:band==="support"?2:band==="developing"?4:band==="expected"?6:8,
+      teacherCheck:"Check the actual response and subject-specific evidence. Accept accessible response modes; keep the answer guide in teacher view.",
+      differentiationNote:"Copper, Bronze, Silver and Gold are flexible support/challenge pathways, not fixed learner labels.",
+      status:"PENDING_TEACHER_REVIEW",
+      contentCompleteness:"AUTHORED_SAMPLE",
+      uniqueDailyContentVerified:true,
+      releaseEligible:false,
+      sourceNote:"PACEDU_SUGGESTED_DRAFT. Original Class 3 Day 2 subject-specific sample; current Fiji Ministry syllabus, edition/page, subject applicability and exact achievement indicator are not yet verified. Map the official source and complete teacher review before learner release."
+    };
+  }
+
+
+  function makeClass3SubjectDay3(subject, ability) {
+    var band = ["support","developing","expected","extension"].indexOf(ability) >= 0 ? ability : "developing";
+    var bank = {
+      "Science": {
+        topic:"Materials: observe and compare properties",
+        passage:"A class examines a wooden spoon, a metal spoon and a plastic spoon. Learners observe whether each object is hard or soft, smooth or rough, and whether it bends easily. They record observations before deciding which material suits a task.",
+        items:[
+          ["Which property describes how easily an object changes shape when pushed?","Flexibility",["Colour","Length","Smell"],"Flexibility describes how easily a material bends or changes shape."],
+          ["Which tool is useful for recording observations?","A labelled table",["A guess made later","An unrelated story","An empty container"],"A labelled table helps organise observations."],
+          ["Why should learners observe before choosing a material?","To use evidence about its properties",["To choose only by its name","To avoid comparing objects","To make every object identical"],"Material choice should be based on relevant observed properties."],
+          ["A spoon must safely hold hot soup. What should be considered?","Whether the material is suitable for heat and safe to hold",["Only whether it is brightly coloured","Whether it is the heaviest object","Whether it makes a loud sound"],"Heat suitability and safe handling matter when selecting a spoon."]
+        ],
+        tasks:["COPPER: touch or view safe material samples and match hard/soft or smooth/rough labels.","BRONZE: record two properties for each of two safe objects.","SILVER: compare three materials and recommend one for a stated use with evidence.","GOLD: design a fair comparison of two materials for one purpose. Identify the property, method and safety precautions."]
+      },
+      "Social Studies": {
+        topic:"Maps, symbols and directions",
+        passage:"A simple map shows places from above. A title tells what the map represents. Symbols stand for features such as a school, road or river. A key explains the symbols. Direction words such as north, south, east and west help people describe locations.",
+        items:[
+          ["What does a map key explain?","The meaning of map symbols",["The map's price","The weather tomorrow","The names of map makers only"],"A key explains what each symbol represents."],
+          ["What view does a simple map usually show?","A view from above",["A view from underground","A close-up of one person's face","A view inside a closed box"],"Maps commonly represent places as seen from above."],
+          ["Which direction is opposite east?","West",["North","South","Up"],"West is opposite east."],
+          ["Why should a map include a title?","So readers know what area or topic it shows",["To hide the map's purpose","To replace every symbol","To show the paper's weight"],"A title identifies the map's subject or area."]
+        ],
+        tasks:["COPPER: match three familiar place pictures to symbols on a simple map.","BRONZE: use a map key to identify a school, road and river symbol.","SILVER: describe a route between two places using direction words.","GOLD: draw a simple map of a familiar safe area, add a title and key, and explain one route."]
+      },
+      "Healthy Living": {
+        topic:"Food groups and a balanced meal",
+        passage:"Different foods provide different nutrients. A varied meal can include vegetables and fruit, staple foods such as root crops or rice, and protein foods such as beans, eggs or fish. Safe drinking water is important. Food choices should respect health needs, availability and culture.",
+        items:[
+          ["Which food is an example of a protein source?","Beans",["Sugar only","Cooking salt","Water"],"Beans provide protein."],
+          ["Why include different kinds of food?","Different foods provide different nutrients",["Every food has exactly the same nutrients","Variety removes the need for water","Only one food group is needed"],"A varied diet helps provide a range of nutrients."],
+          ["Which drink is important for hydration?","Safe drinking water",["Paint","Sea water without treatment","Cooking oil"],"Safe drinking water supports hydration."],
+          ["What is a sensible way to plan a meal?","Include a variety of available foods and consider health needs",["Choose only one food every day","Ignore allergies and health needs","Avoid all vegetables and fruit"],"Balanced planning considers variety, availability and individual needs."]
+        ],
+        tasks:["COPPER: sort food pictures into fruit/vegetables, staple foods and protein foods.","BRONZE: make a simple meal picture using at least three food groups.","SILVER: explain how the foods in a meal provide variety.","GOLD: plan a balanced meal using locally available foods; justify choices and note any health or cultural needs."]
+      },
+      "Physical Education": {
+        topic:"Locomotor movement and changing direction safely",
+        passage:"Locomotor movements carry the body from one place to another. Walking, jogging, hopping and skipping are examples. Learners practise in a clear space, look ahead, control their speed and keep a safe distance from others.",
+        items:[
+          ["Which is a locomotor movement?","Hopping",["Standing still","Sitting quietly","Holding a pencil"],"Hopping moves the body from place to place."],
+          ["What should learners check before moving?","That the activity area is clear",["That the path is blocked","That the floor is wet","That people are standing in the route"],"A clear area reduces the risk of collision or falls."],
+          ["What helps a learner change direction safely?","Slow down and look where they are going",["Close their eyes","Push another learner","Turn suddenly into a crowded space"],"Controlled speed and looking ahead support safe movement."],
+          ["Why keep a safe distance?","To reduce collisions and allow movement",["To stop everyone participating","To make the space unsafe","To prevent listening to instructions"],"Personal space helps prevent collisions."]
+        ],
+        tasks:["COPPER: practise walking between markers with support and stop at a signal.","BRONZE: show two locomotor movements while keeping safe space.","SILVER: combine three movements and change direction on a signal under control.","GOLD: create a short movement pathway with safe changes of direction; explain adaptations for different mobility needs."]
+      },
+      "Arts and Crafts": {
+        topic:"Texture: observe, describe and create",
+        passage:"Texture describes how a surface feels or appears to feel. A leaf may feel smooth or slightly rough. Sandpaper feels rough. A drawing can suggest texture through repeated lines, dots or shading. Artists should use safe materials and ask before handling objects that belong to others.",
+        items:[
+          ["What does texture describe?","How a surface feels or appears to feel",["How heavy a sound is","How far a place is","How quickly a person runs"],"Texture relates to the surface quality."],
+          ["Which mark-making method can suggest a rough surface?","Repeated short lines or dots",["A blank page only","One unrelated number","A spoken greeting"],"Repeated marks can create the appearance of roughness."],
+          ["What should learners do before handling someone else's object?","Ask permission",["Take it without asking","Hide it","Damage it to test the surface"],"Respectful making includes permission and care."],
+          ["How can a learner compare two textures safely?","Observe or touch safe samples and describe the difference",["Taste the samples","Touch unknown chemicals","Use sharp tools without guidance"],"Safe observation and description support comparison."]
+        ],
+        tasks:["COPPER: explore teacher-approved safe texture cards; match smooth and rough.","BRONZE: make a rubbing or drawing that shows two different textures.","SILVER: label and compare textures using clear descriptive words.","GOLD: create an artwork showing at least three textures and explain the techniques used."]
+      },
+      "Music": {
+        topic:"Pitch: high and low sounds",
+        passage:"Pitch describes how high or low a sound is. A short musical pattern may move from a low sound to a high sound and back again. Learners can listen, hum comfortably, use an instrument or show pitch direction with hand movements. No one should force their voice or play sounds at unsafe volume.",
+        items:[
+          ["What does pitch describe?","How high or low a sound is",["How long a story is","How bright a colour is","How heavy an object is"],"Pitch describes highness or lowness of sound."],
+          ["Which pair shows a pitch contrast?","A low note and a high note",["Two different colours","A long road and a short road","A heavy bag and a light bag"],"Low and high notes contrast in pitch."],
+          ["How can a learner show pitch direction without singing?","Move a hand up for higher and down for lower",["Close the book","Turn away from the group","Run around the room"],"Hand movement can represent rising and falling pitch."],
+          ["What is a safe sound-making rule?","Use comfortable volume and do not force the voice",["Shout close to someone's ear","Play as loudly as possible","Continue if someone signals discomfort"],"Comfortable volume protects hearing and voices."]
+        ],
+        tasks:["COPPER: listen to or feel safe high/low sound examples and point or move a hand up/down.","BRONZE: copy a two-sound high/low pattern using voice, instrument or gesture.","SILVER: create a four-sound pattern that rises and falls; show its pitch shape.","GOLD: compose and lead a short pitch pattern, then explain how another learner can represent it accessibly."]
+      },
+      "Digital Literacy": {
+        topic:"Digital devices: input, processing and output",
+        passage:"A digital device receives input, processes information and provides output. A keyboard or touchscreen can be used to enter information. The device processes the input using instructions. The screen or speaker can provide output. Different people may use different input and output methods.",
+        items:[
+          ["Which is an example of input?","Typing on a keyboard",["Reading a screen","Hearing a speaker","Looking at a printed page"],"Typing enters information into a device."],
+          ["What does processing mean in this simple model?","The device works with input using instructions",["The screen is cleaned","The device is switched off forever","A person walks away"],"Processing is the device working with information."],
+          ["Which is an output?","Sound from a speaker",["A key being pressed","A finger touching the screen","A button being clicked"],"A speaker provides output."],
+          ["Why might a touchscreen or voice input help different users?","It provides another way to enter information",["It removes the need for safe use","It guarantees every task is correct","It shares private details automatically"],"Alternative input methods can improve access for different users."]
+        ],
+        tasks:["COPPER: identify a safe input method and an output method on a familiar device or picture.","BRONZE: sort examples into input, processing or output.","SILVER: describe how information moves through a simple device task.","GOLD: diagram an accessible input-process-output sequence for a learning activity and explain one alternative access method."]
+      }
+    };
+    var chosen = bank[subject];
+    if (!chosen) return null;
+    var questions = chosen.items.map(function(item, index) {
+      return {number:index+1,type:"Multiple choice",prompt:item[0],options:[item[1]].concat(item[2]),answer:item[1],correctOption:0,why:item[3]};
+    });
+    return {
+      title:"Day 3 — "+subject+" — Class 3 — "+band,
+      level:"Class 3",subject:subject,ability:band,day:3,topic:chosen.topic,
+      readingText:chosen.passage,
+      instructions:"Read or listen to the passage. Complete the four questions and the pathway task. You may respond by speaking, signing, pointing, using AAC, drawing or writing where suitable.",
+      tasks:[chosen.tasks[["support","developing","expected","extension"].indexOf(band)],"Complete the four questions. Show evidence, working or a practical demonstration where suitable.","Teacher: use the answer guide after the learner responds; record independent, supported, not yet demonstrated or not observed."],
+      questions:questions,
+      answerKey:questions.map(function(q){return {number:q.number,answer:q.answer,explanation:q.why};}),
+      responseLines:band==="support"?2:band==="developing"?4:band==="expected"?6:8,
+      teacherCheck:"Check the actual response and subject-specific evidence. Accept accessible response modes; keep the answer guide in teacher view.",
+      differentiationNote:"Copper, Bronze, Silver and Gold are flexible support/challenge pathways, not fixed learner labels.",
+      status:"PENDING_TEACHER_REVIEW",
+      contentCompleteness:"AUTHORED_SAMPLE",
+      uniqueDailyContentVerified:true,
+      releaseEligible:false,
+      sourceNote:"PACEDU_SUGGESTED_DRAFT. Original Class 3 Day 3 subject-specific sample; current Fiji Ministry syllabus, edition/page, subject applicability and exact achievement indicator are not yet verified. Map the official source and complete teacher review before learner release."
+    };
+  }
+
+
+  function makeClass3SubjectDay4(subject, ability) {
+    var bands=["support","developing","expected","extension"];
+    var band=bands.indexOf(ability)>=0?ability:"developing";
+    var bank={
+      "Science":{topic:"Forces: pushes and pulls",passage:"A force is a push or a pull. A learner pushes a toy cart and pulls a bucket by its handle. Friction between surfaces can slow moving objects. Learners test objects in a clear, safe area.",items:[
+        ["What is a force?","A push or a pull",["A colour","A type of food","A sound only"],"A force is a push or a pull."],
+        ["Which action is a pull?","Drawing a bucket towards you",["Pushing a door away","Pressing a book down","Kicking a ball away"],"A pull brings an object towards you."],
+        ["What can friction do?","Slow a moving object",["Make it disappear","Turn it into water","Always make it lighter"],"Friction can oppose motion."],
+        ["How can a class compare two toy carts fairly?","Use the same surface and change one factor",["Change every condition together","Guess without observing","Use an unsafe slope"],"A fair test changes one factor and keeps others the same."]],
+        tasks:["COPPER: show a push and pull with a safe toy and adult support.","BRONZE: sort push and pull actions; describe what happened.","SILVER: compare how two safe surfaces affect a sliding object.","GOLD: plan a fair test of how surface type affects travel distance."]},
+      "Social Studies":{topic:"Needs, wants and choices",passage:"People need food, safe water, shelter and care. Wants are things people would like but can live without. Families and communities make choices because resources can be limited. Careful choices consider needs first and avoid waste.",items:[
+        ["Which is a basic need?","Safe drinking water",["A new toy each week","A decorative badge","A second television"],"Safe water is necessary for health."],
+        ["Which is most likely a want?","A new game when basic needs are met",["Food for a meal","Safe shelter","Clean water"],"A want is desired but not essential."],
+        ["Why do families make choices about resources?","Resources can be limited",["Every resource is unlimited","Choices have no consequences","Needs and wants are identical"],"Limited resources require decisions."],
+        ["What is a responsible way to use shared resources?","Use what is needed and avoid waste",["Damage shared equipment","Take more than a fair share","Leave taps running"],"Careful use helps resources remain available."]],
+        tasks:["COPPER: sort picture cards into needs and wants.","BRONZE: name three needs and two wants.","SILVER: explain why a need may come before a want.","GOLD: justify a fair, low-waste choice about a shared community resource."]},
+      "Healthy Living":{topic:"Hydration and safe drinking water",passage:"The body needs water to work well. Clean drinking water replaces water lost through sweating and other body processes. In hot weather and during active play, people may need to drink more often. Store water in a clean, covered container.",items:[
+        ["Why does the body need water?","To help the body work properly",["To replace every meal","To remove the need for food","To stop all tiredness"],"Water supports normal body functions."],
+        ["When may a person need to drink more often?","During active play in hot weather",["Never after exercise","Only once each week","Only in a cool room"],"Heat and activity can increase water loss."],
+        ["How should drinking water be stored?","In a clean, covered container",["An uncovered dirty bucket","Beside chemicals","In a fuel container"],"Clean covered storage helps prevent contamination."],
+        ["What if the water source is uncertain?","Ask a trusted adult and use an approved safe source",["Drink it without checking","Assume every source is safe","Mix in an unknown substance"],"A trusted adult can help identify safe water."]],
+        tasks:["COPPER: identify a clean covered water container.","BRONZE: state two times when drinking water is important.","SILVER: explain how heat and activity affect water needs.","GOLD: create a safe-water reminder covering storage and what to do when unsure."]},
+      "Physical Education":{topic:"Throwing and catching safely",passage:"Throwing sends an object away from the body. Catching receives an object safely. Begin with a soft, light ball and a short distance. Partners watch the object, use a ready position and communicate. Throw only when the receiving space is clear.",items:[
+        ["What does catching mean?","Receiving an object safely",["Kicking an object away","Running without looking","Hiding equipment"],"Catching means receiving an object under control."],
+        ["Which equipment suits beginner practice?","A soft, light ball",["A heavy stone","A sharp object","A hard tool"],"Soft, light equipment is safer for beginners."],
+        ["What should partners do before a throw?","Check the space and communicate",["Turn away without warning","Throw into a crowd","Close their eyes"],"Checking and communicating helps prevent injury."],
+        ["How can a learner make catching easier?","Use a gentle, accurate throw",["Throw as hard as possible","Aim at the face","Change direction without warning"],"A controlled throw gives a partner a fair chance."]],
+        tasks:["COPPER: roll or gently pass a soft ball from a short distance.","BRONZE: practise an underarm throw and two-handed catch.","SILVER: vary distance while keeping throws accurate and safe.","GOLD: design a cooperative throwing activity with safety rules and adaptations."]},
+      "Arts and Crafts":{topic:"Colour mixing and contrast",passage:"Artists use colour to communicate ideas. Blue and yellow paint can mix to make green. Artists test small amounts, record what they notice and use contrast to make parts of an artwork stand out. Materials should be shared and cleaned safely.",items:[
+        ["What colour can blue and yellow paint make?","Green",["Purple","Orange","Black"],"Blue and yellow commonly mix to make green."],
+        ["Why test a small amount first?","To observe the result and avoid waste",["To use all paint immediately","To stop comparing colours","To wet the paper"],"A small test helps artists observe carefully."],
+        ["What does contrast help an artist do?","Make parts of an artwork stand out",["Hide every shape","Remove all differences","Make it impossible to see"],"Contrast creates noticeable differences."],
+        ["How can learners use materials responsibly?","Share supplies and clean tools safely",["Leave paint open to dry","Waste materials","Mix unknown substances"],"Careful use keeps materials useful and safe."]],
+        tasks:["COPPER: match colour cards and observe a safe teacher-led mix.","BRONZE: mix two small amounts of paint and name the result.","SILVER: create a picture using deliberate colour contrast.","GOLD: create an artwork with a limited palette and explain how colour supports its message."]},
+      "Music":{topic:"Dynamics: loud and soft sounds",passage:"Dynamics describe how loud or soft music is. A performer can change dynamics to make music expressive. A group can practise a short pattern softly and then at a comfortable louder level. Sound should never hurt or frighten listeners.",items:[
+        ["What do dynamics describe?","How loud or soft music is",["How high a note is only","How long a road is","How bright a picture is"],"Dynamics describe volume."],
+        ["Which word means a soft sound?","Quiet",["Loud","Fast","High"],"Quiet describes a low volume."],
+        ["Why might a performer change dynamics?","To make music expressive",["To make every sound identical","To stop listening","To make the room unsafe"],"Dynamic changes add expression."],
+        ["What is a safe sound level?","A comfortable level that does not hurt listeners",["The loudest possible level","A painful level","A level that ignores others"],"Safe music-making respects hearing and comfort."]],
+        tasks:["COPPER: show soft and louder sounds using a hand signal.","BRONZE: perform a short pattern softly, then comfortably louder.","SILVER: use two dynamic levels and describe their effect.","GOLD: lead a group performance with planned changes and safe volume."]},
+      "Digital Literacy":{topic:"Files and folders",passage:"A file stores information such as a picture, document or recording. A folder organises related files. Clear file names make work easier to find. Save work in the correct place and ask before opening or deleting an unfamiliar file.",items:[
+        ["What is a folder used for?","Organising related files",["Making a device heavier","Increasing brightness","Replacing a password"],"Folders help organise files."],
+        ["Which file name is clearest?","Class3_Science_PlantObservations",["newnewfinalfinal","????","untitled"],"A clear name describes the contents."],
+        ["What before deleting an unfamiliar file?","Ask a trusted adult or teacher",["Delete it immediately","Share it publicly","Rename every file"],"Checking first prevents accidental loss."],
+        ["Why save work in the correct folder?","So it can be found again",["So it becomes public","So it cannot be edited","So charging is unnecessary"],"Organisation makes work easier to retrieve."]],
+        tasks:["COPPER: identify a file and folder from pictures.","BRONZE: sort clear and unclear example file names.","SILVER: suggest a folder and file name for a class project.","GOLD: design a folder structure and explain safe actions before moving or deleting files."]}
+    };
+    var chosen=bank[subject]; if(!chosen)return null;
+    var questions=chosen.items.map(function(item,index){return {number:index+1,type:"Multiple choice",prompt:item[0],options:[item[1]].concat(item[2]),answer:item[1],correctOption:0,why:item[3]};});
+    return {title:"Day 4 — "+subject+" — Class 3 — "+band,level:"Class 3",subject:subject,ability:band,day:4,topic:chosen.topic,readingText:chosen.passage,
+      instructions:"Read or listen. Complete the questions and pathway task. Respond by speaking, signing, pointing, AAC, drawing or writing where suitable.",
+      tasks:[chosen.tasks[bands.indexOf(band)],"Complete all four questions and show evidence or practical work where suitable.","Teacher: record independent, supported, not yet demonstrated or not observed."],
+      questions:questions,answerKey:questions.map(function(q){return {number:q.number,answer:q.answer,explanation:q.why};}),
+      responseLines:band==="support"?2:band==="developing"?4:band==="expected"?6:8,
+      teacherCheck:"Check actual subject-specific evidence; accept accessible response modes.",
+      differentiationNote:"Copper, Bronze, Silver and Gold are flexible pathways, not fixed learner labels.",
+      status:"PENDING_TEACHER_REVIEW",contentCompleteness:"AUTHORED_SAMPLE",uniqueDailyContentVerified:true,releaseEligible:false,
+      sourceNote:"PACEDU_SUGGESTED_DRAFT. Original Class 3 Day 4 sample. Current Fiji Ministry syllabus, edition/page, subject applicability and exact achievement indicator are not yet verified. Teacher review and source mapping are required before release."};
+  }
+
   function make(level, subject, day, ability) {
+    if (dailyBankSubjects.indexOf(subject) < 0 || !Object.prototype.hasOwnProperty.call(packs, subject)) {
+      return {
+        status: "NOT_FOUND",
+        level: levels.indexOf(level) >= 0 ? level : null,
+        subject: subject || null,
+        ability: ability || null,
+        day: Number(day) || null,
+        title: "Worksheet unavailable — subject bank not implemented",
+        topic: null,
+        readingText: "",
+        instructions: "No worksheet is available for this subject in the current content bank. Do not substitute another subject. Add and verify the correct subject-specific worksheet bank before assigning it.",
+        tasks: [], questions: [], answerKey: [],
+        contentCompleteness: "NOT_IMPLEMENTED",
+        uniqueDailyContentVerified: false,
+        releaseEligible: false
+      };
+    }
+    if (level === "Class 3" && Number(day) === 2 && subject !== "Mathematics") {
+      var class3SubjectDraft = makeClass3SubjectDay2(subject, ability);
+      if (class3SubjectDraft) return class3SubjectDraft;
+    }
+    if (level === "Class 3" && Number(day) === 3 && subject !== "Mathematics") {
+      var class3SubjectDay3 = makeClass3SubjectDay3(subject, ability);
+      if (class3SubjectDay3) return class3SubjectDay3;
+    }
+    if (level === "Class 3" && Number(day) === 4 && subject !== "Mathematics") {
+      var class3SubjectDay4 = makeClass3SubjectDay4(subject, ability);
+      if (class3SubjectDay4) return class3SubjectDay4;
+    }
+    if(level==="Class 3" && subject==="Mathematics" && Number(day)===6) return makeClass3MathDay6(ability);
+    if(level==="Class 3" && subject==="Mathematics" && Number(day)===7) return makeClass3MathDay7(ability);
+    if(level==="Class 3" && subject==="Mathematics" && Number(day)===8) return makeClass3MathDay8(ability);
+    if(level==="Class 3" && subject==="Mathematics" && Number(day)===9) return makeClass3MathDay9(ability);
+    if(level==="Class 3" && subject==="Mathematics" && Number(day)===10) return makeClass3MathDay10(ability);
+    if(level==="Class 3" && subject==="Mathematics" && Number(day)===5) return makeClass3MathDay5(ability);
+    if(level==="Class 3" && subject==="Mathematics" && Number(day)===4) return makeClass3MathDay4(ability);
+    if(level==="Class 3" && subject==="Mathematics" && Number(day)===3) return makeClass3MathDay3(ability);
+    if(level==="Class 3" && subject==="Mathematics" && Number(day)===2) return makeClass3MathDay2(ability);
+    if(subject==="Mathematics" && Number(day)>=11) return makeMathematicsBulkDraft(level,day,ability);
     level=levels.indexOf(level)>=0?level:"Class 1";
     var pack=(packs[subject]||packs.English);
     var index=Math.max(0,(Math.floor((Number(day)||2)-2))%pack.length);
@@ -290,7 +1025,10 @@
       teacherCheck:"Mark from the actual response. Record independent / with support / not yet demonstrated / not observed, then give one specific next step. For ECE, accept suitable oral, signed, picture, object or practical evidence.",
       differentiationNote:"Ability bands change support and challenge, not a learner's worth or permanent identity. Recheck using fresh evidence and teacher judgement.",
       status:"DRAFT_REQUIRES_OFFICIAL_OUTCOME_MAPPING",
-      sourceNote:"PacEdu original content. Curriculum source mapping pending: link this worksheet to the current Fiji Ministry syllabus strand, outcome/achievement indicator, class, term and teaching week before calling it officially curriculum-aligned."
+      contentCompleteness: Number(day) <= pack.length + 1 ? "AUTHORED_SAMPLE" : "REUSED_SAMPLE_NOT_UNIQUE_DAILY_CONTENT",
+      uniqueDailyContentVerified: Number(day) <= pack.length + 1,
+      releaseEligible: false,
+      sourceNote:"PacEdu original content. Curriculum source mapping pending: link this worksheet to the current Fiji Ministry syllabus strand, outcome/achievement indicator, class, term and teaching week before calling it officially curriculum-aligned. Content completeness is separately labelled; reused sample content is not a unique daily worksheet."
     };
   }
   function englishLevelExpectation(level) {
@@ -564,8 +1302,15 @@
     // Day 1 is reserved by the existing registration flow for baseline identification.
     // This API is for subsequent scheduled teaching worksheets, so the selected daily
     // worksheet remains separate and never overwrites that diagnostic.
-    var scheduledDay = 2 + ((week - 1) * 5) + (day - 1);
+    // Map the three teaching terms onto one continuous 115-day school year.
+    // Day 1 is the baseline assessment; the remaining slots are Days 2–115.
+    var termOffset = block === "T2" ? 45 : block === "T3" ? 90 : 0;
+    var scheduledDay = 1 + termOffset + ((week - 1) * 5) + (day - 1);
+    if (scheduledDay === 1) {
+      return { status: "NOT_FOUND", message: "Day 1 is the subject-specific baseline assessment. Use the existing Day 1 assessment flow; daily practice begins on Day 2." };
+    }
     var worksheet = make(level, subject, scheduledDay, ability);
+    if (subject === "Mathematics") worksheet.status = "PENDING_TEACHER_REVIEW";
     if (subject === "English") {
       var scheduledEnglish = makeScheduledEnglishContent(
         level, ability,
@@ -640,6 +1385,7 @@
       reviewDate: null,
       verificationStatus: "NOT_YET_MAPPED"
     };
+    if (subject === "Mathematics") worksheet.status = "PENDING_TEACHER_REVIEW";
     worksheet.curriculumNote = candidateSource
       ? "Candidate source reference is supplied for teacher comparison only. The copy is hosted off the Ministry domain; confirm the current authorized resource, exact syllabus outcome/indicator, page and weekly placement. Do not mark curriculum-verified until reviewed."
       : "The weekly theme is a planning framework, not proof of official syllabus alignment. A teacher must verify the current Fiji Ministry syllabus, exact strand and achievement indicator before assigning this as curriculum-verified.";
@@ -674,8 +1420,14 @@
   }
   global.PacEduDailyWorksheetContent=Object.freeze({
     levels:levels.slice(),
-    subjects:Object.keys(packs),
-    getWorksheet:make,
+    subjects:dailyBankSubjects.slice(),
+    getWorksheet:function(level,subject,day,ability){
+      var worksheet=make(level,subject,day,ability);
+      if(worksheet && worksheet.status!=="NOT_FOUND" && !(worksheet.sourceNote||"").includes("source mapping pending")) {
+        worksheet.sourceNote=(worksheet.sourceNote?worksheet.sourceNote+" ":"")+"source mapping pending: current Fiji Ministry syllabus, edition/page and exact achievement indicator must be verified before official alignment or release.";
+      }
+      return worksheet;
+    },
     getCurriculumWorksheet:getCurriculumWorksheet,
     hasAnswerKey:function(level,subject,day,ability){var w=make(level,subject,day,ability);return w.questions.length===4&&w.answerKey.length===4&&w.answerKey.every(function(a){return !!a.answer&&!!a.explanation;});}
   });
