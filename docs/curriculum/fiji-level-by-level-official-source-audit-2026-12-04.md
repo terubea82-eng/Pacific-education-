@@ -128,3 +128,54 @@ The document's cover identifies the Ministry, CDU, Fiji, 2015, first edition, an
 - Do not copy extended Ministry source text into learner worksheets. Write original PacEdu activities that assess the verified outcome and retain source/page traceability.
 
 **Result:** Class 6 and Class 8 now have a concrete official Ministry guide candidate for indicator-level mapping in the documented domains. The current syllabus, term applicability and school-offering gates remain open.
+
+
+## 9. Further exact indicator extraction — FJ-Y6Y8-T3-2015 (source pages 3–14)
+
+The PDF was opened and its page text checked directly. The following entries are now transcribed with the distinction between an explicitly printed indicator code and an uncoded outcome/indicator statement. Source URL: https://www.education.gov.fj/wp-content/uploads/2022/07/Y6_Y8_Guideline_2-Teachers_Guide.pdf
+
+| Level | Subject/domain | Exact source reference | Extracted official wording (brief) | PDF page | Evidence status |
+|---|---|---|---|---:|---|
+| Class 6 / Year 6 | Physical Education — Fitness | PE 6.1.1.1a | Study and demonstrate the relationship between fitness and training methods. | 4 | `GUIDE_INDICATOR_CODE_AND_WORDING_LOCATED` |
+| Class 6 / Year 6 | Physical Education — Fitness | PE 6.1.2.2a | Demonstrate types of aerobic and anaerobic training. | 4 | `GUIDE_INDICATOR_CODE_AND_WORDING_LOCATED` |
+| Class 6 / Year 6 | Physical Education — Fitness | PE 6.1.2.2b | Describe and show training effects on fitness. | 4 | `GUIDE_INDICATOR_CODE_AND_WORDING_LOCATED` |
+| Class 6 / Year 6 | Physical Education — Fitness | PE 6.1.2.2c | Analyse and explain fitness through various types of training. | 4 | `GUIDE_INDICATOR_CODE_AND_WORDING_LOCATED` |
+| Class 6 / Year 6 | Physical Education — Fitness | PE 6.1.2.2d | Explore and perform basic first aid in sports injuries. | 4 | `GUIDE_INDICATOR_CODE_AND_WORDING_LOCATED` |
+| Class 8 / Year 8 | Physical Education — Skills and participation | PE 8.1.1.1a | Study and demonstrate the skills in different sports. | 5 | `GUIDE_INDICATOR_CODE_AND_WORDING_LOCATED` |
+| Class 8 / Year 8 | Physical Education — Skills and participation | PE 8.1.2.2a | Investigate the types of skills similar and different in sports. | 5 | `GUIDE_INDICATOR_CODE_AND_WORDING_LOCATED` |
+| Class 8 / Year 8 | Physical Education — Skills and participation | PE 8.1.2.2b | Describe and take part in skills learning and execution. | 5 | `GUIDE_INDICATOR_CODE_AND_WORDING_LOCATED` |
+| Class 8 / Year 8 | Physical Education — Skills and participation | PE 8.1.1.1b | Explore and design skills needed in the chosen activity. | 6 | `GUIDE_INDICATOR_CODE_AND_WORDING_LOCATED` |
+| Class 8 / Year 8 | Physical Education — Skills and participation | PE 8.1.2.2c | Analyse and demonstrate all the skills relevant in the chosen sports. | 6 | `GUIDE_INDICATOR_CODE_AND_WORDING_LOCATED` |
+| Class 8 / Year 8 | Physical Education — Skills and participation | PE 8.1.2.2d | Explore and perform basic skills in sports chosen actively. | 6 | `GUIDE_INDICATOR_CODE_AND_WORDING_LOCATED` |
+| Class 6 / Year 6 | English — Text types, media, everyday communication and literary texts | EN 6.1.1 | Evaluate a range of written texts and make meaning out of them. | 7 | `GUIDE_OUTCOME_CODE_AND_WORDING_LOCATED`; associated indicators are printed as bullets rather than separate codes in this table. |
+| Class 8 / Year 8 | English — Literary texts | No separate indicator code visibly printed in this guide table | Share, reflect on, clarify and evaluate opinions and arguments about aspects of literary texts; recognise, explain and analyse how literary texts draw on readers' knowledge of other texts and enable new understanding and appreciation of aesthetic qualities. | 8–9 | `GUIDE_OUTCOME_WORDING_LOCATED`; do not invent an ID. |
+| Class 6 / Year 6 | Financial Education — Income and wealth | No separate code visibly printed | Gather information and identify different sources of income and wealth in a place, setting or environment; identify types of income/wealth and explain how income and wealth contribute to personal, family and community wellbeing. | 10–11 | `GUIDE_OUTCOME_WORDING_LOCATED`; financial education appears as a domain in this guide, not proof of a separate standalone subject offering. |
+| Class 8 / Year 8 | Financial Education — Income and wealth / financial planning | No separate code visibly printed | Compile and compare different sources of income and wealth in society; identify earned/unearned income, interpret income documents and explain the importance of overseas remittances to household income; identify expenses, budgets and savings programmes. | 11–12 | `GUIDE_OUTCOME_WORDING_LOCATED`; do not invent an ID or assume a standalone subject. |
+| Class 6 / Year 6 | Road Safety | RS6.1.1; RS6.1.1.1 | Identify and develop strategies for difficult crossing situations; investigate types of difficult crossing situations in their locality. | 14 | `GUIDE_INDICATOR_CODE_AND_WORDING_LOCATED`. |
+| Class 6 / Year 6 | Culture / iTaukei Culture | SS4.1.2.1 | Gather information and demonstrate how they can acknowledge their culture. | 13 | `GUIDE_INDICATOR_CODE_AND_WORDING_LOCATED`; source's printed code is SS4.1.2.1 even though the section is within the Y6/Y8 guide. Do not silently rewrite the code as SS6. |
+
+### Interpretation and controls
+
+- The guide is expressly for Year 6 and Year 8 Term 3 lessons after external examinations (source introduction, PDF page 1). These entries are **historical guide evidence**, not proof of current full-year syllabus status.
+- The guide contains domains labelled English, Physical Education, Financial Education, Constitutional/Citizenship, Culture and Road Safety. Do not turn each domain into an independent school subject without the school's approved offering and current Ministry subject structure.
+- The guide's English Year 8 section has outcome statements but no separate indicator IDs in the visible table. Preserve them as uncoded source text.
+- The Culture section prints `SS4.1.2.1`; preserve exactly and flag the apparent level-code mismatch for Ministry/subject-reviewer clarification. Do not correct it by inference.
+- These records may support a draft activity design for review only. They are not yet production-eligible because the current syllabus/version, current Term 3 applicability and approved school offering remain unverified.
+
+## 10. Current curriculum-review evidence and what it does not prove
+
+A 10 February 2024 FBC News report quoted the Ministry Permanent Secretary as saying the review of English and Mathematics curriculum for Classes 1–8 had been completed that year and literacy/numeracy was being piloted in Years 9–10. It also reported that a broader review would cover more than 23 subjects. Link: https://www.fbcnews.com.fj/news/curriculum-review-in-progress/
+
+This is a **secondary-source report of Ministry statements**, not the revised syllabus itself. It strengthens the reason not to assume the 2015/2016 documents are current, but it does not identify the effective versions, exact achievement indicators, school rollout cohort or 2026 status. Therefore:
+- mark English/Mathematics Classes 1–8 as `REVISED_CURRICULUM_REPORTED_2024_CURRENT_DOCUMENT_NOT_LOCATED`;
+- mark Years 9–10 literacy/numeracy as `PILOT_REPORTED_2024_CURRENT_DOCUMENT_NOT_LOCATED`;
+- do not create or infer the missing 2024 revised indicators from the news report;
+- obtain the actual revised syllabus and implementation circular from the Ministry/Curriculum Advisory Services or authorized FEMIS/school copy before approving any mapped worksheet.
+
+The Ministry's 2015 Free Educational Resources Policy states that the resources supplement teaching and learning and its appendix is a **2016 textbook list**. It is not a syllabus. Its appendix must remain historical resource evidence only (PDF pp. 6–7 onward): https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf
+
+## 11. Updated verified extraction coverage
+
+The audit now has source-backed historical indicator/outcome text for **Class 6 and Class 8 only**, from one Ministry-authored Term 3 teacher guide, in the limited domains listed above. It has not yet produced a complete subject-by-subject map for any full level, and it has no verified current full-year syllabus map for ECE, Classes 1–5, Class 7, or Forms 3–7.
+
+Do not count historical textbook lists, broad policies, frameworks, annual-report descriptions, or third-party syllabus copies as exact current indicators. The 14-level mapping remains **INCOMPLETE — PRODUCTION HOLD**.
