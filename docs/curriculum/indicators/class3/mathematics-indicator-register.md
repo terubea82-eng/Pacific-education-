@@ -338,3 +338,12 @@ This candidate target does not establish an official Ministry outcome or approve
 | Review status | TEACHER_REVIEWED: NO; QUALITY_CHECKED: NO; RELEASE_APPROVED: NO |
 
 **Traceability note:** The four tracking IDs are internal PacEdu identifiers only. They are not Ministry indicator codes. Current official outcome, strand, syllabus edition/page and school applicability remain unverified. Keep SOURCE_VERIFIED: NO and all files NOT_FOR_RELEASE until the source and review gates are closed.
+
+
+## Day 1 baseline candidate traceability
+- PacEdu tracking IDs: PACEDU-C3-MATH-D001-01; PACEDU-C3-MATH-D001-02; PACEDU-C3-MATH-D001-03; PACEDU-C3-MATH-D001-04.
+- Common objective: Demonstrate number representation, place value, addition/subtraction, patterns and measurement through suitable strategies and explanations. PACEDU_SUGGESTED — NOT OFFICIAL.
+- Official indicator code/outcome/strand/source edition/page/section/URL: PENDING_VERIFICATION; SOURCE_VERIFIED: NO.
+- Four separate Day 1 learner drafts are stored under `docs/worksheets/class3/`; separate teacher-only guide and lesson package created.
+- Applicability and actual school offering: PENDING. USER_REVIEWED: NO; TEACHER_REVIEWED: PENDING; QUALITY_CHECKED: PENDING; RELEASE_APPROVED: NO.
+- Subject-box manifest: STAGED_NOT_INSERTED. All files NOT_FOR_RELEASE.
