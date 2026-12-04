@@ -101,3 +101,30 @@ If the source does not publish an indicator ID, record that fact; do not fabrica
 - [FJ-AR1617 — Ministry Annual Report 2016–2017](https://www.education.gov.fj/wp-content/uploads/2022/06/MEHA-Annual-Report-2016-2017.pdf)
 - [FJ-ASSESS — Policy in National Curriculum, Assessment and Reporting](https://www.education.gov.fj/wp-content/uploads/2022/11/POLICY-IN-NATIONAL-CURRICULUM-ASSESSMENT-AND-REPORTING.pdf)
 - [Fiji Government Cabinet decisions, 7 October 2025 — NCF review endorsed](https://www.fiji.gov.fj/14th-cabinet-meeting-decisions-7-october-2025/)
+
+
+## 8. Indicator-level source found — Ministry Year 6 & Year 8 Term 3 Teacher Guide
+
+**Source ID:** FJ-Y6Y8-T3-2015  
+**Exact source:** Ministry of Education, Curriculum Development Unit, *Teachers Guide for Y6 & Y8 Teachers — Term 3*, Fiji, first edition 2015. Ministry-hosted PDF: https://www.education.gov.fj/wp-content/uploads/2022/07/Y6_Y8_Guideline_2-Teachers_Guide.pdf
+
+The document's cover identifies the Ministry, CDU, Fiji, 2015, first edition, and states it is issued free to schools (PDF pages i–ii; extracted lines 0–29). The introduction says it was compiled to assist Year 6 and Year 8 teachers with lessons after the external examination (PDF page 1; extracted lines 100–105). The guide is therefore a **specific Term 3/post-examination teacher guide**, not a full-year syllabus.
+
+### Exact outcome/indicator examples transcribed for traceability
+
+| Level | Subject/domain in guide | Official reference as printed | Official wording or scope | Guide location | Mapping status |
+|---|---|---|---|---|---|
+| Year 6 / Class 6 | Physical Education — Fitness | PE 6.1.1.1a; PE 6.1.2.2a–d | Study and demonstrate the relationship between fitness and training methods; demonstrate aerobic and anaerobic training; describe training effects on fitness; analyse and explain fitness through training; explore and perform basic first aid in sports injuries. | PDF pp. 4–5 | `OFFICIAL_GUIDE_INDICATOR_LOCATED`; verify against current syllabus and actual approved school PE offering. |
+| Year 8 / Class 8 | Physical Education — Skills and participation | PE 8.1.1.1a–b; PE 8.1.2.2a–d | Study/demonstrate skills in different sports; investigate similar and different skills; describe and take part in skills learning/execution; analyse and demonstrate relevant skills; explore/design and perform skills in chosen activities. | PDF pp. 5–6 | `OFFICIAL_GUIDE_INDICATOR_LOCATED`; verify against current syllabus and actual approved school PE offering. |
+| Year 6 / Class 6 | English — Text types, media, everyday communication and literary texts | EN 6.1.1 | Evaluate a range of written texts and make meaning out of them. The guide's pointers include identifying text types and main ideas, skimming/scanning, summarising, fluent reading, vocabulary and comprehension. | PDF p. 7 | `OFFICIAL_GUIDE_OUTCOME_LOCATED`; exact additional indicator IDs must be copied only where printed; verify current syllabus. |
+| Year 8 / Class 8 | English — Reading/literary texts | The guide presents outcome statements in the Year 8 English Reading Skills section; do not infer an ID not visibly printed in the source. | Includes reflecting on, clarifying and evaluating opinions/arguments about literary texts; analysing stories, characters, settings, genres and appeal. | PDF pp. 8–9 | `OFFICIAL_GUIDE_OUTCOME_LOCATED`; exact ID/current applicability needs verification. |
+
+### How to use this source safely
+
+- The guide provides genuine Ministry-authored outcome/indicator evidence for Years 6 and 8. It does **not** fill the missing Years 1–5, 7, 9–13 or ECE syllabus maps.
+- The guide is explicitly Term 3 and post-examination. Do not copy its lesson numbering or time allocations into a 115-day annual production calendar.
+- The guide also includes cross-curricular material such as disaster awareness, citizenship and financial education. Do not silently convert every topic into a standalone compulsory subject; record the source's actual domain/subject context.
+- Before a Year 6 or Year 8 activity is marked current/approved, compare the exact printed outcome and indicator with the current authorized subject syllabus, current school scheme of work and approved school subject offering.
+- Do not copy extended Ministry source text into learner worksheets. Write original PacEdu activities that assess the verified outcome and retain source/page traceability.
+
+**Result:** Class 6 and Class 8 now have a concrete official Ministry guide candidate for indicator-level mapping in the documented domains. The current syllabus, term applicability and school-offering gates remain open.
