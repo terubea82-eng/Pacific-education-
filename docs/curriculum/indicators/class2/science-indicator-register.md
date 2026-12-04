@@ -33,3 +33,12 @@
 | Reviewer / date | PENDING; TEACHER_REVIEWED: PENDING; RELEASE_APPROVED: NO |
 
 **Assessment safeguard:** four variants are internal supports only. Do not label or rank Class 2 learners by internal variant. Feedback remains formative and strengths-based.
+
+
+## Day 1 baseline candidate entry
+- Tracking IDs: PACEDU-C2-SCI-D001-01; PACEDU-C2-SCI-D001-02; PACEDU-C2-SCI-D001-03; PACEDU-C2-SCI-D001-04.
+- Common objective: Observe living things and describe how basic needs and environmental conditions support plant growth, using safe observations and evidence. PACEDU_SUGGESTED — NOT OFFICIAL.
+- Official indicator/outcome/code/source edition/page/URL: PENDING_VERIFICATION; SOURCE_VERIFIED: NO.
+- Four separate learner files are aligned to the same objective; separate teacher-only guide and lesson package created.
+- Current Class 2 Science subject name/prescription and actual school offering: PENDING. USER_REVIEWED: NO; TEACHER_REVIEWED: PENDING; QUALITY_CHECKED: PENDING; RELEASE_APPROVED: NO.
+- Manifest: `docs/worksheets/class2/class2-science-day-001-subject-box-manifest.md`; STAGED_NOT_INSERTED. NOT_FOR_RELEASE.
