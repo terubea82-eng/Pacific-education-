@@ -4,7 +4,7 @@ import argparse, hashlib, json, re, sys
 from pathlib import Path
 
 LEVELS = ["ECE"] + [f"Class {n}" for n in range(1, 9)] + [f"Form {n}" for n in range(3, 8)]
-PATHWAYS = ("copper", "bronze", "silver", "gold")
+PATHWAYS = ("gold", "copper", "bronze", "silver")
 LANGUAGE_TERMS = ("english", "vosa vakaviti", "fiji hindi", "hindi", "urdu", "rotuman")
 FALD = ("Language, Literacy and Communication", "Mathematical and Scientific Concepts",
         "Social and Emotional Development", "Physical Development", "Aesthetic Development",
@@ -72,6 +72,10 @@ def validate(data, filename):
         need_list(d, "teacherSteps", f"{filename}.day{n}")
         if d.get("term") not in (1, 2, 3) or not isinstance(d.get("week"), int):
             raise ValueError(f"{filename}: day {n} has invalid term/week")
+        expected_term = 1 if n <= 45 else 2 if n <= 90 else 3
+        expected_week = ((n - 1) % 45) // 5 + 1 if n <= 90 else ((n - 91) // 5) + 1
+        if d["term"] != expected_term or d["week"] != expected_week:
+            raise ValueError(f"{filename}: day {n} must map to Term {expected_term}, Week {expected_week}")
         expected_purpose = "baseline-observation" if level == "ECE" and n == 1 else "baseline-assessment" if n == 1 else "daily-learning"
         if d.get("dayPurpose") != expected_purpose:
             raise ValueError(f"{filename}: day {n} dayPurpose must be {expected_purpose}")
@@ -126,7 +130,7 @@ def learner_file(data, d, pathway):
     v = d["pathways"][pathway]
     return [f"# {data['subject']} — {data['level']} — Day {d['day']}", "",
       "**Learner name:** ____________________  **Date:** " + (d.get("date") or "PENDING_SCHOOL_CALENDAR"),
-      f"**Term:** {d['term']}  **Week:** {d['week']}  **Day:** {d['day']}",
+      f"**Term:** {d['term']}  **Week:** {d['week']}  **Day:** {d['day']}  **Purpose:** {d['dayPurpose']}",
       f"**Tracking ID:** {data['level'].replace(' ', '')}-{slug(data['subject'])}-D{d['day']:03d}-{pathway.upper()}",
       "**Internal task-support alternative only; not a grade, rank, selection or fixed learner label.**", ""] + alignment(data) + [
       "## Learning objective", d["objective"], "", "## Instructions", v["instructions"], "",
@@ -139,7 +143,7 @@ def learner_file(data, d, pathway):
 def ece_file(data, d):
     return [f"# ECE Play and Observation Record — Day {d['day']}", "",
       "**Child name/code:** ____________________  **Date:** " + (d.get("date") or "PENDING_SCHOOL_CALENDAR"),
-      f"**Learning focus:** {d['topic']}", "**Play-based observation only; no formal test or ranked pathway.**", ""] + alignment(data) + [
+      f"**Learning focus:** {d['topic']}  **Purpose:** {d['dayPurpose']}", "**Play-based observation only; no formal test or ranked pathway.**", ""] + alignment(data) + [
       "## Play invitation", d["playInvitation"], "", "## Materials", *[f"- {x}" for x in d["materials"]],
       "", "## Preparation", d["preparation"], "", "## Educator sequence",
       *[f"{i}. {x}" for i, x in enumerate(d["teacherSteps"], 1)], "", "## FALD areas",
@@ -201,7 +205,7 @@ def compile_mapping(data, batch, outdir, filename):
         "subject-box route test", "explicit release approval"]}, indent=2) + "\n", encoding="utf-8")
     return {"level": level, "subject": subject, "days": len(days),
       "learnerFiles": len(days) * (1 if level == "ECE" else 4), "teacherGuides": len(days),
-      "generatedFiles": len(generated), "register": str(register), "manifest": str(manifest)}
+      "generatedFiles": len(generated) + 2, "register": str(register), "manifest": str(manifest)}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -211,7 +215,7 @@ def main():
     args = parser.parse_args()
     out = Path(args.output_dir); out.mkdir(parents=True, exist_ok=True)
     report = {"batch": args.batch, "dayRange": list(BATCHES[args.batch]), "status": "BLOCKED",
-      "mappingsFound": 0, "mappingResults": [], "blockedMappings": [],
+      "mappingsFound": 0, "mappingResults": [], "blockedMappings": [], "coveredLevels": [], "missingLevels": LEVELS.copy(),
       "totals": {"learnerFiles": 0, "teacherGuides": 0, "generatedFiles": 0},
       "releaseStatus": "NOT_FOR_RELEASE"}
     inputs = sorted(Path(args.input_dir).glob("*.json"))
@@ -232,6 +236,8 @@ def main():
             report["blockedMappings"].append({"mapping": path.name, "reason": str(exc)})
     if not inputs:
         report["blockedMappings"].append({"mapping": args.input_dir, "reason": "No authored verified mapping JSON files found."})
+    report["coveredLevels"] = sorted({item["level"] for item in report["mappingResults"]})
+    report["missingLevels"] = [level for level in LEVELS if level not in report["coveredLevels"]]
     report["status"] = ("BATCH_COMPILED_STAGED_NOT_RELEASED" if report["mappingResults"] and not report["blockedMappings"]
       else "PARTIAL_BATCH_COMPILED_STAGED_NOT_RELEASED" if report["mappingResults"] else "BLOCKED_NO_COMPLETE_PACKS")
     (out / f"batch-{args.batch}-run-report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
@@ -239,6 +245,8 @@ def main():
       f"**Result:** {report['status']}", f"**Days:** {BATCHES[args.batch][0]}–{BATCHES[args.batch][1]}",
       f"**Mappings:** {report['mappingsFound']}", f"**Learner files:** {report['totals']['learnerFiles']}",
       f"**Teacher guides:** {report['totals']['teacherGuides']}", f"**Generated files:** {report['totals']['generatedFiles']}",
+      f"**Levels represented:** {len(report['coveredLevels'])}/14",
+      f"**Levels still missing:** {', '.join(report['missingLevels']) or 'none'}",
       "**Release:** NOT_FOR_RELEASE", "", "## Compiled mappings"]
     lines += [f"- {x['level']} / {x['subject']}: {x['learnerFiles']} learner files, {x['teacherGuides']} guides"
       for x in report["mappingResults"]] or ["- None"]
