@@ -320,3 +320,11 @@ This candidate target does not establish an official Ministry outcome or approve
 | Reviewer / date | PENDING; teacher/specialist review not completed |
 
 **Audit note:** The four tasks now progress from supported source matching and two-part patterning (Copper), through rule-based sorting and three-part patterning (Bronze), to ambiguity analysis/four-part motif (Silver), and independent rule evaluation/six-part composition (Gold). This is a PacEdu draft progression only, not a verified Fiji Ministry progression. All files remain NOT_FOR_RELEASE.
+
+
+## Day 1 baseline candidate traceability
+- PacEdu tracking IDs: PACEDU-C3-MUS-D001-01; PACEDU-C3-MUS-D001-02; PACEDU-C3-MUS-D001-03; PACEDU-C3-MUS-D001-04.
+- Objective: Recognise, repeat and create simple sound or rhythm patterns, and communicate ways to participate safely in group music. PACEDU_SUGGESTED — NOT OFFICIAL.
+- Official indicator/source edition/page/URL: PENDING_VERIFICATION; SOURCE_VERIFIED: NO. Subject applicability and actual school offering: PENDING.
+- Four separate learner files are stored; teacher-only guide and lesson package are separate; manifest STAGED_NOT_INSERTED.
+- USER_REVIEWED: NO; TEACHER_REVIEWED: PENDING; QUALITY_CHECKED: PENDING; RELEASE_APPROVED: NO. NOT_FOR_RELEASE.
