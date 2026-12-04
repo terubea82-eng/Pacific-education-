@@ -55,6 +55,8 @@ One thing I would like to learn: ____________________________________
 - Curriculum alignment: **PACEDU_SUGGESTED** focus only; exact current Fiji Ministry syllabus/outcome/indicator and page reference not yet verified.
 - SOURCE_VERIFIED: NO
 - USER_REVIEWED: NO
-- PENDING_TEACHER_REVIEW
+- TEACHER_REVIEWED: NO
+- QUALITY_CHECKED: NO
+- RELEASE_APPROVED: NO
 - NOT_FOR_RELEASE
 - Subject applicability for Class 3 remains subject to the official-source and school-offering audit.
