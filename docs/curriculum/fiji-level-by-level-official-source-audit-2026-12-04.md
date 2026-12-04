@@ -633,3 +633,42 @@ The visible index lists the Ministry of Education report under the 2022 section,
 **Next work:** continue source retrieval by individual subject and level, prioritising official Ministry-hosted syllabi/prescriptions and authenticated school copies. Keep every source's issue/revision date, exact printed indicator/CLO, code, page, and level. Where a controlled document is not publicly accessible, record the gap rather than deriving indicator text from an annual report.
 
 **Progress control unchanged:** 14 levels remain in scope; full-year all-subject verified mappings **0 complete**; production eligibility **0**.
+
+
+## Section 27 — Agricultural Science source-chain audit (Years 9–13)
+
+This pass focused on Agricultural Science because it is a named secondary subject in the Ministry's TEST curriculum and because the actual syllabus/teacher-guide files are still needed before any worksheet mapping.
+
+### 27.1 Ministry evidence by year
+
+| Year | Ministry evidence located | What it establishes | What it does not establish |
+|---|---|---|---|
+| Year 9 | 2018–2019 Annual Report says the Year 9 Agricultural Science syllabus and textbook were reviewed and implemented in schools in 2018; a Year 9 Agricultural Science Teacher's Guide was developed and implemented in schools. | A Year 9 syllabus/textbook/guide existed and was implemented in that reporting period. | It does not expose the guide's indicator text or prove the current 2026 version. |
+| Year 10 | 2016–2017 Annual Report records the Year 10 syllabus as reviewed and a revised Year 10 textbook in trial for 2018. | Historical Year 10 curriculum development. | Not a current syllabus or indicator source. |
+| Year 11 | 2018–2019 Annual Report says the Year 11 syllabus and textbook were reviewed for 2020 implementation and Year 11 scoping and sequence was reviewed in 2019. | Historical revision work and a scope-and-sequence review. | Does not provide the resulting approved sequence or exact outcomes. |
+| Years 12–13 | 2018–2019 Annual Report says assessment guidelines for Years 12 and 13 were developed and implemented. | Assessment guidance existed for these years. | Assessment guidelines are not the full syllabus or achievement-indicator set. |
+| Years 9–13 | Ministry 2020–2021 Annual Report's TEST student table reports Agricultural Science enrolments in Years 9, 10, 11, 12 and 13. The Ministry's 2022–2023 “Subjects Offered” table also lists Agricultural Science across Years 9–13. | The subject was present in the Ministry's secondary TEST programme across those year levels in those reporting periods. | Neither table proves every school's approved subject offering or provides outcomes. |
+
+Sources:
+- Ministry, *Annual Report 2018–2019*, printed p.75, Table 68 and accompanying paragraph: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2018%E2%80%932019.pdf (search evidence: turn971592search0).
+- Ministry, *Annual Report 2016–2017*, printed p.59, TEST curriculum review table: https://www.education.gov.fj/wp-content/uploads/2022/06/MEHA-Annual-Report-2016-2017.pdf (search evidence: turn971592search1).
+- Ministry, *Annual Report 2020–2021*, printed p.60, Table 24: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2020%E2%80%932021.pdf (search evidence: turn971592search3).
+- Ministry, *Annual Report 2022–2023*, printed p.114, “Subjects Offered” (recorded in Section 25).
+
+### 27.2 Exact indicator extraction result
+
+**No exact Agricultural Science achievement indicator, CLO, learning outcome code, or full outcome wording was extracted in this pass.** The Ministry annual reports are programme-status evidence only. They are not acceptable substitutes for the controlled syllabus, prescription, scope-and-sequence, or teacher guide.
+
+The Ministry's 2018–2019 report confirms that a Year 9 teacher guide was distributed/implemented, but a public Ministry-hosted copy was not located in the targeted search. The report also refers to Year 11 scope-and-sequence review and Years 12–13 assessment guidelines, but the actual files were not retrieved. The exact current 2026 versions remain unconfirmed.
+
+### 27.3 PacEdu mapping disposition
+
+- Keep Agricultural Science out of Classes 1–8.
+- Retain Years 9–13 as **Ministry-reported secondary subject applicability**, dated to the cited reports; do not silently treat this as the school's 2026 approved offering.
+- Do not generate any Agricultural Science worksheet from the annual-report summaries.
+- Await controlled Year 9 and Year 11 syllabus/guide files and Years 12–13 syllabus plus assessment documents. Extract each printed code and indicator verbatim with page and version metadata.
+- If the school does not offer Agricultural Science at a particular year, exclude it from school production even if the Ministry programme table lists it.
+
+**Next targeted source retrieval:** the Ministry/TEST or authenticated school-distributed Year 9 Agricultural Science Teacher's Guide, the reviewed Year 11 syllabus and scoping-and-sequence, and current Years 12–13 syllabus/assessment guidelines.
+
+**Progress control:** this pass improves the dated source chain and level applicability only. Exact Agricultural Science indicators extracted in this pass: **0**. Full-year, all-subject, source-verified mappings across the 14 levels remain **0 complete**; production eligibility remains **0**.
