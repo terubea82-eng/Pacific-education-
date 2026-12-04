@@ -1,0 +1,79 @@
+name: PacEdu One-Run Worksheet Batch (Fail-Closed)
+
+on:
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: "Single batch to process in this run"
+        required: true
+        type: choice
+        options:
+          - A
+          - B
+          - C
+        default: A
+  push:
+    branches:
+      - "pacedu/**"
+    paths:
+      - ".github/workflows/pacedu-one-run-worksheet-production.yml"
+      - "automation/pacedu_one_run_batch_scaffolder.py"
+      - "automation/curriculum_pack_generator.py"
+      - "automation/curriculum-outcomes/*.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pacedu-one-run-worksheet-production-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  one-run:
+    name: One invocation — validate and scaffold one batch
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout selected staging ref
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate runner syntax
+        run: python -m py_compile automation/pacedu_one_run_batch_scaffolder.py automation/curriculum_pack_generator.py
+
+      - name: Execute one batch invocation
+        env:
+          SELECTED_BATCH: ${{ inputs.batch || 'A' }}
+        run: |
+          set -euo pipefail
+          python automation/pacedu_one_run_batch_scaffolder.py \
+            --batch "$SELECTED_BATCH" \
+            --input-dir automation/curriculum-outcomes \
+            --output-dir pacedu-one-run-output
+
+      - name: Publish run report to job summary
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          report="pacedu-one-run-output/batch-${{ inputs.batch || 'A' }}-run-report.md"
+          if [[ -f "$report" ]]; then
+            cat "$report" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No run report was produced; inspect the preceding step logs." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload one-run report and generated scaffolds
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pacedu-one-run-batch-${{ inputs.batch || 'A' }}-${{ github.run_number }}
+          path: pacedu-one-run-output/
+          if-no-files-found: warn
+          retention-days: 30
