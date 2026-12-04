@@ -179,3 +179,58 @@ The Ministry's 2015 Free Educational Resources Policy states that the resources 
 The audit now has source-backed historical indicator/outcome text for **Class 6 and Class 8 only**, from one Ministry-authored Term 3 teacher guide, in the limited domains listed above. It has not yet produced a complete subject-by-subject map for any full level, and it has no verified current full-year syllabus map for ECE, Classes 1–5, Class 7, or Forms 3–7.
 
 Do not count historical textbook lists, broad policies, frameworks, annual-report descriptions, or third-party syllabus copies as exact current indicators. The 14-level mapping remains **INCOMPLETE — PRODUCTION HOLD**.
+
+
+## 12. Additional Ministry annual-report evidence — TEST and secondary subject development
+
+The Ministry's 2018–2019 Annual Report, Table 60 (PDF page 70; printed report page 69), explicitly records the following historical syllabus-review and textbook-development work:
+- Home Economics: Year 9 syllabus reviewed in 2018; Year 11 textbook reviewed/developed in 2019.
+- Basic Technology: Year 9 syllabus reviewed in 2018; Year 11 textbook reviewed/developed in 2019.
+- Basic Graphics Technology: included in the Year 9 industrial-arts review work; report groups it with the Year 11 textbook development activity.
+- Agricultural Science: Year 9 syllabus reviewed in 2018; Year 11 textbook reviewed/developed in 2019.
+- Computer Studies: Year 11 syllabus review work; Years 11 and 12 textbook development.
+- Primary Enterprise Education: Years 5 and 6 syllabus review; Years 7 and 8 teaching resource.
+The same report says TEST resources were still in progress and Year 11 curriculum vetting was ongoing. These are historical development milestones, not confirmation of final/current syllabus versions. Source: Ministry Annual Report 2018–2019, https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2018%E2%80%932019.pdf
+
+The Ministry's 2016–2017 Annual Report also records historical TEST syllabus development/review, including:
+- Agricultural Science: Year 13 syllabus developed and Year 10 syllabus reviewed.
+- Home Economics: Year 13 syllabus developed and Year 10 reviewed.
+- Office Technology: Year 13 syllabus developed and Year 10 reviewed.
+- Introduction to Technology: Year 13 new syllabus work.
+- Basic Technology: Year 10 review.
+- Basic Graphics Technology: Year 10 review.
+- Primary Computer Studies: Years 7–8 prescription being rewritten at the time.
+Source: Ministry Annual Report 2016–2017, https://www.education.gov.fj/wp-content/uploads/2022/06/MEHA-Annual-Report-2016-2017.pdf
+
+### Consequence for level mapping
+
+This report evidence helps narrow the historical subject/level discovery list, but **does not authorize worksheets for these subjects**. For each of these level/subject pairs, the audit still needs the actual current syllabus/prescription, exact outcomes/indicators, effective date/current status, school option approval and reviewer sign-off. In particular:
+- Agricultural Science has documented historical Ministry syllabus work at Years 9, 10, 11 and 13 across different reporting periods; it is not supported as a Class 1–8 subject by these sources.
+- The evidence shows subject availability/development varied by year level; it does not support a universal 15-subject template for every level.
+- A subject listed in a development report may have been under review, in trial, or not yet finalized. Do not equate development with approval or implementation.
+
+## 13. Source access gap log — next official records to obtain
+
+The current web audit has not located accessible, current Ministry-hosted full syllabus/prescription PDFs for every subject and level. The following are explicitly open retrieval items, not assumed sources:
+
+| Priority | Levels | Subject groups | Required source document |
+|---|---|---|---|
+| 1 | Years 1–8 / Classes 1–8 | English and Mathematics | The revised syllabus/achievement-indicator documents reported as reviewed in 2024, plus rollout/effective-date circulars and current school cohort confirmation. |
+| 2 | Years 1–8 / Classes 1–8 | Healthy Living, Elementary/Basic Science, Social Studies, iTaukei/Vosa Vakaviti, Hindi, Urdu, Rotuman, Performing Arts/Music, Visual Arts, PE and any other applicable primary areas | Current subject syllabi/prescriptions and teacher guides with exact outcomes/indicators; verify subject names and year applicability. |
+| 3 | Years 9–10 / Forms 3–4 | English, Mathematics/literacy/numeracy, Science, Social Science and approved option subjects | Current Years 9–10 pilot/revised syllabus and implementation cohort circular; exact syllabus by subject. |
+| 4 | Years 11–13 / Forms 5–7 | English, Mathematics, Biology, Chemistry, Physics, Accounting, Economics, Geography, History, Hindi, Urdu, Rotuman, Agricultural Science, Home Economics, Technology, Computer Studies, Office Technology, and other school options | Current syllabus/prescription and external examination assessment specification for each subject/year; exact option and effective cohort. |
+| 5 | ECE | Six Foundation Areas of Learning and Development | Current ECE guideline/learning outcomes and any replacement/supplement to the 2009 Na Noda Mataniciva guideline. |
+
+**No inferred completion:** a source-access gap is not a blank to be filled with generic concepts. Keep the mapping pending until the actual document is obtained and inspected.
+
+## 14. Progress snapshot at this commit
+
+- 14 level rows inventoried: ECE, Classes 1–8, Forms 3–7.
+- Historical Ministry resource evidence: located for primary and secondary levels via 2016 appendices.
+- Ministry policy/framework context: located.
+- Exact indicator/outcome text extracted: Year 6 and Year 8 only, from the 2015 Term 3 teacher guide, in PE, English, financial education, citizenship/culture and road safety sections.
+- Current full-year subject syllabus mappings: **0 complete**.
+- School-approved subject offering: **not yet available/verified in repository**.
+- Production-eligible mappings: **0**.
+
+The correct next step is to obtain and inspect the actual revised/current syllabus documents, beginning with the 2024-reviewed Years 1–8 English and Mathematics syllabi, then subject-by-subject primary and secondary sources. Do not start the 115-day production run until all applicable mappings, school offerings and review evidence are complete.
