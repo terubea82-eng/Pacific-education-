@@ -388,3 +388,36 @@ Source: Ministry of Education, *Annual Report 2019–2020*, Table 18, printed pa
 - This pass improves historical implementation status for TEST subjects but adds **no current full-year achievement indicators**.
 - For each secondary TEST subject/year, the current syllabus/prescription, assessment specification, effective cohort and approved school offering remain required.
 - Current full-year mappings remain **0 complete**; production eligibility remains **0**.
+
+
+## 20. TEST Years 9–13 examination and syllabus-review cross-check (4 December 2026)
+
+### 20.1 Ministry 2020–2021 review status
+
+The Ministry's 2020–2021 Annual Report (printed page 55) states that Senior Education Officers coordinated analysis and preparation of review reports for Year 12 Agricultural Education (AE), Applied Technology (AT), Technical Drawing (TD), Home Economics (HE) and Office Technology (OT) syllabi, and Year 13 Computer Education (CE) syllabi. It says TEST subject syllabi and resources were reviewed and aligned to the Fiji National Curriculum Framework, and TEST officers were involved in reviewing/amending textbooks across Years 9–13.
+
+Source: Ministry of Education, *Annual Report 2020–2021*, printed page 55: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2020%E2%80%932021.pdf
+
+**Interpretation:** This is a Ministry statement that a review/analysis process took place. It does not publish the resulting full syllabi, exact outcomes, indicator IDs, final approval date, or implementation cohort. Do not mark the review as a completed/current syllabus mapping.
+
+### 20.2 TEST external examination subject/year matrix (historical)
+
+The same report's Table 21 (printed page 57) identifies examination-paper subject labels and year levels:
+- Basic Technology — Years 9–10;
+- Basic Graphics Technology — Years 9–10;
+- Technical Drawing — Years 11–13;
+- Applied Technology — Years 11–13;
+- Home Economics — Years 9–13;
+- Agricultural Science — Years 9–13;
+- Office Technology — Years 9–13;
+- Computer Studies — Years 11–13.
+
+This is evidence of the Ministry's 2020–2021 examination administration and subject/year nomenclature. It is not proof of each school's option offering, a current 2026 prescription, or the full set of teaching indicators. Keep “Computer Education” (review department/section label), “Computer Studies” (examination subject label), and any later naming changes separately until a formal crosswalk is obtained.
+
+### 20.3 Audit controls and result
+
+- Use the report to refine the historical year/subject register only.
+- Do not infer that every subject is offered in every school or that all years 9–13 follow one identical syllabus.
+- Obtain the current syllabus/prescription and assessment specification for each subject and cohort before mapping outcomes.
+- New exact current achievement indicators extracted: **0**.
+- Current full-year mappings remain **0 complete**; production eligibility remains **0**.
