@@ -1,4 +1,9 @@
-# Class 3 Day 1 Baseline Skill Check — Physical Education
+# Class 3 Physical Education — Day 1 Baseline Activity
+
+**PacEdu tracking ID:** PACEDU-C3-PE-D001-03  
+**Date:** PENDING_SCHOOL_CALENDAR  
+**Common learning objective (PACEDU_SUGGESTED — NOT OFFICIAL):** Recognise safe movement choices, personal space, controlled movement and inclusive ways to participate in physical activity.  
+**Subject applicability:** Candidate only; current Fiji prescription and actual school offering pending.  
 
 **PACEDU_SUGGESTED_TIME:** 10–15 minutes (suggested; adapt to access needs)
 
@@ -6,7 +11,6 @@
 - Class: 3
 - Subject: Physical Education
 - Term: ______ Week: ______ Date: ______________
-- Ability pathway: Silver
 - Status: PACEDU_SUGGESTED_DRAFT — NOT FOR RELEASE
 
 ## Purpose
@@ -46,10 +50,6 @@ One thing I can already do: ______________________________________
 
 One thing I want to learn: _______________________________________
 
-## Teacher-only marking guide — keep separate from learner copy
-For each task record: **0 = not yet observed; 1 = emerging / prompted; 2 = demonstrated independently**. Accept suitable oral, practical, visual or AAC evidence. Record access support, safety observations and misconceptions. Do not penalise a learner for using an approved accessible response mode.
-
-Diagnostic evidence: Task 1: note accuracy, independence and explanation/performance; Task 2: note accuracy, independence and explanation/performance; Task 3: note accuracy, independence and explanation/performance.
 
 ## Source and review controls
 - Curriculum focus: PACEDU_SUGGESTED only; exact current Fiji Ministry syllabus, outcome/indicator, edition and page not yet verified.
