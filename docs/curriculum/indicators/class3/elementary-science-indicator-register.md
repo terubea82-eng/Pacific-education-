@@ -330,3 +330,11 @@ This candidate target does not establish an official Ministry outcome or approve
 | Release status | NOT_FOR_RELEASE |
 
 **Day 25 review note:** The four tasks now progress from supported identification to description, evidence-based comparison and evaluation of uncertainty. Teacher-provided local habitat evidence is required; no unsafe field collection is expected. Current official syllabus mapping, applicability, teacher moderation and release approval remain pending.
+
+
+## Day 1 baseline candidate traceability
+- PacEdu tracking IDs: PACEDU-C3-SCI-D001-01; PACEDU-C3-SCI-D001-02; PACEDU-C3-SCI-D001-03; PACEDU-C3-SCI-D001-04.
+- Objective: Observe and classify living and non-living things, identify basic needs of plants, and use safe observations to explain simple scientific ideas. PACEDU_SUGGESTED — NOT OFFICIAL.
+- Official indicator/source edition/page/URL: PENDING_VERIFICATION; SOURCE_VERIFIED: NO. Subject applicability and actual school offering: PENDING.
+- Four separate learner files are stored; teacher-only guide and lesson package are separate; manifest STAGED_NOT_INSERTED.
+- USER_REVIEWED: NO; TEACHER_REVIEWED: PENDING; QUALITY_CHECKED: PENDING; RELEASE_APPROVED: NO. NOT_FOR_RELEASE.
