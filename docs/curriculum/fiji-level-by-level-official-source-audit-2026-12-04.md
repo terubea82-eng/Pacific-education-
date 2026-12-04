@@ -360,3 +360,31 @@ Sources:
 - Keep Agricultural Science year-level mappings blocked pending the current syllabus/prescription, assessment specification, and school's approved offering.
 - Preserve the Ministry's exact historical Year 9/11/12/13 references; do not infer an uninterrupted or identical syllabus across those levels.
 - Current full-year mappings remain **0 complete** and production eligibility remains **0**.
+
+
+## 19. Secondary TEST curriculum status — 2019–2020 Ministry report evidence (4 December 2026)
+
+### 19.1 What the Ministry reported as implemented or still under review
+
+The Ministry-hosted 2019–2020 Annual Report, Table 18 “TEST Curriculum Review and Textbooks” (printed page 56), provides a more recent status snapshot than the 2016–2017 report:
+- **Home Economics:** Year 11 reviewed resources and syllabus reported implemented in schools; Year 11 teacher guide designed and circulated; Year 12 questionnaires analysed and report submitted.
+- **Industrial Arts:** Year 11 Applied Technology (AT) and Technical Drawing (TD) reviewed resources and syllabi reported implemented in schools; Year 12 AT/TD questionnaires analysed.
+- **Computer Education (CE):** Year 12 reviewed resources implemented in 2019; Year 13 questionnaires analysed and relevant resources compiled; Year 12 and 13 teacher guides reviewed.
+- **Agricultural Education:** Year 11 reviewed in 2019 and implemented in 2020; Year 11 reviewed syllabus implemented; Year 12 questionnaires analysed; Year 12 and 13 teacher guides developed and implemented; Agricultural Science Levels 1 and 2 were developed.
+- **Office Technology:** Year 11 reviewed resources and syllabus implemented; Year 12 activity book developed; Year 12 syllabus questionnaires analysed; Year 12 and 13 teacher guides developed/circulated.
+
+Source: Ministry of Education, *Annual Report 2019–2020*, Table 18, printed page 56: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2019%E2%80%932020.pdf (Ministry search extract retrieved 4 December 2026).
+
+### 19.2 Important subject-name and cohort controls
+
+- The report uses “Agricultural Education” as the department label and “Agricultural Science” for qualification/course references. Keep both labels in the source register; do not silently rename the school subject.
+- “Industrial Arts” is the department label; Applied Technology and Technical Drawing are the named Year 11 subject streams. Do not merge them into a single invented subject.
+- “Computer Education” and “Computer Studies” appear in different historical Ministry records. Preserve each exact source label and require an official crosswalk before treating them as one continuous course.
+- This report is a 2019–2020 implementation/status record. It does not prove that the same syllabi remain operative in 2026 or provide full exact achievement indicators.
+- Qualification Levels 1 and 2 are not interchangeable with school year/form labels. Record them as separate qualification references until an official mapping is obtained.
+
+### 19.3 Audit result
+
+- This pass improves historical implementation status for TEST subjects but adds **no current full-year achievement indicators**.
+- For each secondary TEST subject/year, the current syllabus/prescription, assessment specification, effective cohort and approved school offering remain required.
+- Current full-year mappings remain **0 complete**; production eligibility remains **0**.
