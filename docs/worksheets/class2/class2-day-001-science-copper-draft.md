@@ -1,19 +1,30 @@
-# Class 2 Science — Day 1 Baseline — Copper
-**Status:** PACEDU_SUGGESTED_DRAFT · PENDING_TEACHER_REVIEW · SOURCE_VERIFICATION_PENDING · NOT_FOR_RELEASE
-**Applicability:** Prototype; confirm current Fiji Class 2 subject name/prescription and school offering.
-**PACEDU_SUGGESTED_TIME:** 10 minutes (not official).
-Learner: ______ Class: ____ Date: ____ Term/Week: ____ Pathway: Copper
-**Purpose:** Observe simple noticing, sorting and safe everyday science understanding.
-**Instructions:** You may point, draw, speak, sign or write. Teacher may read items.
+# Class 2 Science — Day 1 Baseline Activity
+**PacEdu tracking ID:** PACEDU-C2-SCI-D001-01  
+**Status:** CANDIDATE DRAFT · NOT_FOR_RELEASE  
+**Date:** PENDING_SCHOOL_CALENDAR · **Day:** Batch A / Day 1  
+**Learner:** ____________________  **Class:** 2  **Term/Week:** ____________________  
+**Subject:** Science (candidate; current official subject name/prescription and school offering pending)  
+**Strand/domain:** PENDING_CURRENT_OFFICIAL_SYLLABUS  
+**Common learning objective (PACEDU_SUGGESTED — NOT OFFICIAL):** Observe living things and describe how basic needs and environmental conditions support plant growth, using safe observations and evidence.
+**PACEDU_SUGGESTED_TIME:** 10–15 minutes; not official.
+**Instructions:** You may point, draw, speak, sign, use AAC or write. Teacher may read the questions. Use pictures or a model if real plants are unavailable. Do not taste or handle unknown materials.
+## Tasks
 1. Circle the living thing: stone / plant / chair.
-2. Name or point to one animal.
-3. What do plants need? Name one thing.
-4. Match: fish — water; bird — a place to nest/rest.
-5. Which object is usually made from wood: table / glass cup?
-6. Draw one object and tell what it is made from.
-7. Tell one safe rule when looking at an animal.
-**Response space:** __________________________________________
-**Teacher-only key (8 marks):** plant (1); suitable animal (1); water/light/air/soil as suitable (1); correct matches (2); table (1); drawing/material sensible (1); safe respectful rule (1).
-**Observation:** concept, communication method, support: __________________.
-**Access/safety:** real objects/pictures/tactile samples; avoid unsafe or allergenic materials; no handling unknown animals.
-**Source:** exact official syllabus/indicator/page pending; PacEdu draft only.
+2. Name or point to one part of a plant.
+3. Name one thing a plant needs to grow.
+4. Draw a plant and show one part that helps it live.
+5. Show one safe way to care for a plant.
+## Response space
+1. ______________________________________
+
+2. ______________________________________
+
+3. ______________________________________
+
+4. Drawing: ______________________________
+
+5. ______________________________________
+**Accessibility:** Pictures, tactile/model plant, large print/high contrast, oral/dictated/signed/AAC response, extra time and breaks.
+**Safety:** Observe plants without tasting or damaging them. Avoid unknown plants, allergens and unsafe tools. No learner should be required to handle soil or plants.
+**Source and indicator:** Current authorized Fiji Class 2 Science subject name/syllabus, exact outcome/code/edition/page/section/URL: PENDING_VERIFICATION. **PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED: NO.** Applicability and actual school offering: PENDING.
+**Review:** USER_REVIEWED: NO · TEACHER_REVIEWED: PENDING · QUALITY_CHECKED: PENDING · RELEASE_APPROVED: NO. NOT_FOR_RELEASE; manifest STAGED_NOT_INSERTED.
