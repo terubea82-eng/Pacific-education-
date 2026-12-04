@@ -911,3 +911,58 @@ The targeted public search did not locate current Ministry-hosted syllabi/prescr
 **Next targeted retrieval:** current controlled Applied Technology and Technical Drawing syllabi/prescriptions for Years 11, 12 and 13; year-level scope-and-sequence; teacher guides; and CAT/examination assessment specifications. Record issue/revision date, exact printed code, verbatim indicator/CLO, and page for each level.
 
 **Progress control:** exact Applied Technology indicators extracted in this pass: **0**; exact Technical Drawing indicators extracted: **0**. Full-year, all-subject, source-verified mappings across the 14 levels remain **0 complete**; production eligibility remains **0**.
+
+
+## Section 33 — Secondary mainstream subjects: English, Mathematics, Biology, Chemistry and Physics
+
+This pass records Ministry evidence for the mainstream secondary subjects and separates syllabus-development history, assessment/examination records, supplementary teaching resources, and actual indicator documents.
+
+### 33.1 English and Mathematics — Years 9–13
+
+**English**
+- The Ministry's 2016–2017 Annual Report lists a new Year 13 English syllabus and the associated *English Communications Year 13* resource.
+- The 2018–2019 Annual Report records 160 Year 13 English teachers trained in the new syllabus. It also records transition workshops for Year 9 English teachers.
+- The 2020–2021 Annual Report lists English among the Year 12 and Year 13 external examination subjects.
+- The Ministry's 2016 Free Educational Resources Policy appendix lists historical Year 9 and Year 10 English textbooks and Year 12/13 prescribed reading resources. Those appendices are explicitly 2016 textbook lists, not current syllabi.
+
+**Mathematics**
+- The 2016–2017 Annual Report lists a new Year 13 Mathematics syllabus and a Year 13 Mathematics resource.
+- The 2018–2019 Annual Report records 148 Year 13 Mathematics teachers trained in the new syllabus and Year 9 Mathematics transition workshops.
+- The 2020–2021 Annual Report says the Years 11–13 Mathematics curriculum accommodated Applied Mathematics and Life Skills Mathematics; Life Skills Mathematics was piloted in Year 11 in 21 schools. Table 19 reports 1,125 of 2,237 Year 11 students in the pilot schools taking Life Mathematics (49.7%) and 1,112 taking Applied Mathematics (50.3%). This is a dated pilot snapshot, not evidence that the same course labels or curriculum are unchanged in 2026.
+- The Ministry's 2022–2023 Annual Report describes Years 11–13 as offering Life Mathematics and Pure Mathematics; Year 12 Life Mathematics was rolled out after piloting. This shows a later pathway structure than the 2020–2021 report. Do not combine Life Skills/Applied Mathematics and Life/Pure Mathematics as if they were identical or assume the earlier labels remain current.
+- The actual Year 11–13 course choice, current syllabus version, and year-level learning outcomes still need controlled confirmation.
+
+Sources:
+- Ministry, *Annual Report 2016–2017*, printed p.50, new syllabi list: https://www.education.gov.fj/wp-content/uploads/2022/06/MEHA-Annual-Report-2016-2017.pdf (turn802402search16 / turn464363search2).
+- Ministry, *Annual Report 2018–2019*, printed p.63, Table 50 and transition workshop: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2018%E2%80%932019.pdf (turn464363search0).
+- Ministry, *Annual Report 2020–2021*, printed pp.51–53, examination list and Mathematics pilot: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2020%E2%80%932021.pdf (turn802402search12, turn102364search0, turn102364search1).
+- Ministry, *Annual Report 2022–2023*, printed p.99, Life/Pure Mathematics status: https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-Education-Annual-Report-2022%E2%80%932023.pdf (turn802402search14).
+- Ministry, *Policy on Free Educational Resources*, 2016 secondary textbook lists, printed pp.14, 16, 19 and 21: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf (turn621053search0, turn621053search2, turn621053search3, turn464363search3).
+
+### 33.2 Biology, Chemistry and Physics — Years 11–13
+
+The Ministry's 2016–2017 Annual Report lists new Year 13 syllabi for Biology, Chemistry and Physics and corresponding Year 13 textbook/resource development. The 2018–2019 Annual Report records subject-specific Year 13 teacher training: Biology 163, Chemistry 163 and Physics 131 teachers. It also records Biology, Chemistry and Physics laboratory manuals and teacher guides for Years 11–12 among resources developed for 2020.
+
+The Ministry's 2020–2021 Annual Report includes Biology in its Year 12 and Year 13 external examination list; the report's Year 12/13 examination and curriculum records are evidence of subject delivery and assessment. The 2016 Free Educational Resources Policy lists historical Year 12 and Year 13 Biology, Chemistry and Physics textbooks/laboratory resources. These textbook lists and lab manuals do not constitute current syllabus indicators.
+
+Sources:
+- Ministry, *Annual Report 2016–2017*, printed p.50: https://www.education.gov.fj/wp-content/uploads/2022/06/MEHA-Annual-Report-2016-2017.pdf (turn802402search16 / turn464363search2).
+- Ministry, *Annual Report 2018–2019*, printed pp.63–64, Tables 50 and 52: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2018%E2%80%932019.pdf (turn464363search0, turn464363search1).
+- Ministry, *Annual Report 2020–2021*, printed p.51, external examination list: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2020%E2%80%932021.pdf (turn802402search12).
+- Ministry, *Policy on Free Educational Resources*, 2016 textbook appendix, printed pp.19 and 21: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf (turn621053search2, turn464363search3).
+
+### 33.3 Exact indicator extraction result
+
+**No new exact secondary English, Mathematics, Biology, Chemistry or Physics achievement indicators/CLOs were extracted in this pass.** The sources retrieved establish syllabus-development events, teacher training, assessment pathways, examination administration, and textbook/laboratory-resource records. They do not reproduce the controlled year-level indicator pages.
+
+For English, Mathematics, Biology, Chemistry and Physics, the current controlled syllabi/prescriptions for Years 9–13, with exact course variants and year-level outcome pages, remain to be obtained. For Biology/Chemistry/Physics, the Years 11–12 laboratory manuals and teacher guides referenced in the Ministry report are useful supplementary resources but cannot replace the syllabus. For Mathematics, the exact current Years 11–13 Life/Pure course specifications must be distinguished.
+
+### 33.4 PacEdu mapping disposition
+
+- Preserve Ministry subject names and year-level/course distinctions.
+- Do not infer the current Year 11–13 Mathematics course from a 2020–2021 pilot or merge older course labels with the 2022–2023 Life/Pure pathway.
+- Do not treat 2016 textbook lists, 2018–2019 teacher-training totals, laboratory manuals, or examination participation as achievement indicators.
+- Obtain controlled syllabi and scope-and-sequence documents, recording course, year, revision date, printed code, verbatim indicator/CLO, and page.
+- Confirm the school's approved offering and the Mathematics pathway selected for each year before school-specific worksheet generation.
+
+**Progress control:** exact new indicators extracted in this pass: **0** for English, **0** for Mathematics, **0** for Biology, **0** for Chemistry, and **0** for Physics. Full-year, all-subject, source-verified mappings across the 14 levels remain **0 complete**; production eligibility remains **0**.
