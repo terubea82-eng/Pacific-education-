@@ -1,0 +1,103 @@
+# PacEdu Fiji Curriculum Source Audit — Level-by-Level Register
+
+**Audit date:** 2026-12-04  
+**Working branch:** `pacedu/curriculum-source-audit-20261204`  
+**Status:** Initial official-source inventory committed for review. **NOT a current syllabus/achievement-indicator map and NOT production-ready.**  
+**Scope:** ECE, Classes 1–8, Forms 3–7 (cross-reference Fiji Ministry Year 1–13 terminology).
+
+## 1. Non-negotiable interpretation rules
+
+1. A Ministry-hosted textbook list proves that a resource was listed for a level in that publication. It does **not**, by itself, prove that the resource or subject is still current in 2026, compulsory at every school, or that a particular indicator is covered.
+2. A Ministry annual report proves the work/resource status it explicitly reports for that reporting period. It is not a substitute for the applicable current syllabus.
+3. Frameworks, policies, textbook lists, teacher guides, assessment reports and syllabi are different source types. Do not treat them as interchangeable.
+4. Never invent official indicator IDs, outcome wording, term placement or a school offering. Preserve exact wording and page/section only after obtaining the applicable authorized syllabus/guide.
+5. The school’s actual approved subject offering and approved timetable remain a separate required input. No school-specific offering list was found in the repository materials inspected for this audit.
+6. Fiji's 2025 Pre-Primary Education Policy states that the 2013 National Curriculum Framework is the framework context, while the Ministry's 7 October 2025 Cabinet decisions endorsed a review of the 2013 framework. Until the Ministry publishes/identifies the resulting current framework and effective date, record the NCF version status as **review outcome not verified**.
+7. Subject status labels used here:
+   - `OFFICIAL_RESOURCE_LISTED_HISTORICALLY`: official Ministry publication lists a resource for that level/year.
+   - `OFFICIAL_POLICY_OR_FRAMEWORK_CONTEXT`: official policy/framework supports scope or design, not a subject indicator.
+   - `OFFICIAL_REPORTED_CURRICULUM_WORK`: Ministry annual report describes curriculum development/review/implementation for that level.
+   - `CURRENT_SYLLABUS_NOT_VERIFIED`: current applicable syllabus and exact indicators still required.
+   - `SCHOOL_OFFERING_NOT_VERIFIED`: school-specific approval/timetable not yet supplied or verified.
+   - `SUPPLEMENTARY_ONLY_OR_UNVERIFIED`: do not generate as a national official subject without further evidence.
+
+## 2. Source register
+
+| ID | Official source | What this audit uses it for | Limitation |
+|---|---|---|---|
+| FJ-PPE-2025 | Ministry of Education, *Pre-Primary Education Policy* (April 2025), https://www.education.gov.fj/wp-content/uploads/2025/04/PPE_Policy_WEB.pdf | Defines kindergarten/PPE, identifies *Na Noda Mataniciva* as national guidance for ages 3–6, says NCF sets curriculum structure from early childhood to Year 13, and primary covers Years 1–8. | Policy context, not subject-by-subject outcomes or a replacement for the detailed syllabus. |
+| FJ-NNM-2009 | Ministry-hosted *Na Noda Mataniciva: Kindergarten Curriculum Guidelines for the Fiji Islands* (2009), https://www.education.gov.fj/wp-content/uploads/2022/06/Na-Noda-Mataniciva.pdf | ECE developmental outcomes and Foundation Areas of Learning and Development (FALD); continuity into Classes 1–2. | Verify whether a newer/revised ECE curriculum has superseded or supplemented it; not a subject syllabus for Classes 3–Form 7. |
+| FJ-FER-2016 | Ministry of Education, *Policy on Free Educational Resources*, approved 1 Dec 2015, Appendix A: 2016 primary textbook list and Appendix B: 2016 secondary prescribed textbook list, https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf | Ministry-issued historical level/resource associations Years 1–8 and Years 9–11+; resource names and listed year levels. | Appendix is explicitly a 2016 list. It does not certify 2026 current status, compulsory school offering, exact outcomes, or all subject coverage. |
+| FJ-AR1819 | Ministry of Education, *Annual Report 2018–2019*, https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2018%E2%80%932019.pdf | Reports curriculum resource review/development for TEST subjects, including Home Economics, Basic Technology, Basic Graphics Technology, Agricultural Science, Computer Studies, Office Technology and Primary Enterprise Education; reports selected Years 9–13 assessment/resource work. | Historical progress report; some resources explicitly described as in progress or vetting. Not proof of present syllabus status. |
+| FJ-AR1617 | Ministry of Education, *Annual Report 2016–2017*, https://www.education.gov.fj/wp-content/uploads/2022/06/MEHA-Annual-Report-2016-2017.pdf | Reports new syllabus development in Year 13 Accounting, Biology, Chemistry, Economics, English, Geography, Hindi, History, Mathematics, Physics; Year 11 Physical Education; Year 12 Urdu. | Historical development record; must not be used as proof of the current syllabus/version. |
+| FJ-ASSESS | Ministry, *Policy in National Curriculum, Assessment and Reporting*, https://www.education.gov.fj/wp-content/uploads/2022/11/POLICY-IN-NATIONAL-CURRICULUM-ASSESSMENT-AND-REPORTING.pdf | Assessment policy context; mentions LANA diagnostic tests at Classes 4, 6 and 8. | Does not provide the detailed subject outcomes or current assessment blueprint. |
+
+## 3. Level-by-level audit register
+
+The year/class crosswalk below follows the Ministry's published structure: primary Years 1–8; secondary Years 9–13. PacEdu labels are retained as requested (ECE, Classes 1–8, Forms 3–7); Forms 3–7 are provisionally cross-referenced to Years 9–13 respectively and must be reconciled with the actual school timetable.
+
+| PacEdu level | Ministry cross-reference | Official resource evidence located | Mapping result and production gate |
+|---|---|---|---|
+| ECE | Kindergarten/PPE, ages 3–6 | FJ-PPE-2025 and FJ-NNM-2009. *Na Noda Mataniciva* identifies FALD including physical development, health and wellbeing; learning to know; language, literacy and communication; living and learning together; aesthetics, creativity and the arts; spiritual and moral development. | `OFFICIAL_POLICY_OR_FRAMEWORK_CONTEXT`. Map FALD outcomes only after verifying current applicability and exact outcome/page. Do not create primary-style subject boxes as if they were the national ECE curriculum. `CURRENT_SYLLABUS_NOT_VERIFIED`; `SCHOOL_OFFERING_NOT_VERIFIED`. |
+| Class 1 | Year 1 | FJ-FER-2016 lists English, Mathematics, Healthy Living, Elementary Science, Social Studies, Vosa Vakaviti, Hindi, Urdu, Rotuman, Performing Arts/Music and Visual Arts resources. | `OFFICIAL_RESOURCE_LISTED_HISTORICALLY`; historical resource list only. Verify current syllabus, whether language/arts offerings apply to this school, and exact outcomes. `CURRENT_SYLLABUS_NOT_VERIFIED`; `SCHOOL_OFFERING_NOT_VERIFIED`. |
+| Class 2 | Year 2 | FJ-FER-2016 lists English, Mathematics, Healthy Living, Elementary Science, Vosa Vakaviti, Hindi, Urdu, Rotuman, Performing Arts/Music and Visual Arts resources. The list's Social Studies entry is blank/dash in the extracted table; do not infer a Year 2 textbook from that row. | `OFFICIAL_RESOURCE_LISTED_HISTORICALLY` for named resources; Social Studies textbook evidence is absent from this appendix row. Current subject/outcome and school offering need verification. |
+| Class 3 | Year 3 | FJ-FER-2016 lists English, Mathematics, Healthy Living, Elementary Science, Social Studies, Vosa Vakaviti, Hindi, Urdu, Rotuman, Performing Arts and Visual Arts resources. | `OFFICIAL_RESOURCE_LISTED_HISTORICALLY`. Exact current outcomes/indicators and subject offering remain unverified. |
+| Class 4 | Year 4 | FJ-FER-2016 lists English, Mathematics, Healthy Living, Elementary Science, Social Studies, Vosa Vakaviti, Hindi, Urdu, Rotuman, Performing Arts and Visual Arts resources. FJ-ASSESS identifies Class 4 LANA diagnostic testing. | Historical resource association plus assessment-policy context. LANA is not a subject syllabus. Exact current outcomes and school offering remain unverified. |
+| Class 5 | Year 5 | FJ-FER-2016 lists English, Mathematics, Healthy Living, Elementary Science, Social Studies, Vosa Vakaviti, Hindi, Urdu, Rotuman, Performing Arts and Visual Arts resources. | `OFFICIAL_RESOURCE_LISTED_HISTORICALLY`; current outcomes and school offering remain unverified. |
+| Class 6 | Year 6 | FJ-FER-2016 lists English, Mathematics, Healthy Living, Elementary Science, Social Studies, Vosa Vakaviti, Hindi, Urdu, Rotuman, Performing Arts and Visual Arts resources. FJ-ASSESS identifies Class 6 LANA diagnostic testing. | Historical resource association plus assessment-policy context. Exact current outcomes and school offering remain unverified. |
+| Class 7 | Year 7 | FJ-FER-2016 lists English, Mathematics, Healthy Living, Basic Science, Social Science, Vosa Vakaviti, Hindi, Rotuman, Urdu, Performing Arts and Visual Arts resources. | Note the Ministry list's label change from Elementary Science/Social Studies to Basic Science/Social Science in Years 7–8. Preserve source names; do not normalize them into a single subject without current syllabus evidence. |
+| Class 8 | Year 8 | FJ-FER-2016 lists English, Mathematics, Healthy Living, Basic Science, Social Science, Vosa Vakaviti, Hindi, Rotuman, Urdu, Performing Arts and Visual Arts resources. FJ-ASSESS identifies Class 8 LANA diagnostic testing. | Historical resource association plus assessment-policy context. Exact current outcomes and school offering remain unverified. |
+| Form 3 | Year 9 | FJ-FER-2016 lists English, Mathematics, Basic Science, Social Science, Commercial Studies, Vosa Vakaviti, Hindi, Music, Physical Education, Art and Craft, Urdu and Rotuman. FJ-AR1819 reports Year 9 syllabus/resource work for Home Economics, Basic Technology, Basic Graphics Technology and Agricultural Science; it reports Year 9 Agricultural Science syllabus/textbook review and teacher guide implementation. | `OFFICIAL_RESOURCE_LISTED_HISTORICALLY` and `OFFICIAL_REPORTED_CURRICULUM_WORK`. Agricultural Science has Year 9 evidence; do not place it in Class 1–8 on this evidence. Confirm current syllabus and whether the school offers each subject. |
+| Form 4 | Year 10 | FJ-FER-2016 lists English, Mathematics, Basic Science, Social Science, Commercial Studies, Vosa Vakaviti, Hindi, Rotuman, Urdu, Music and Physical Education resources. | Historical resource association only. Confirm current syllabus, subject naming, options and school offering. |
+| Form 5 | Year 11 | FJ-FER-2016 lists English, Mathematics, Biology, Chemistry, Physics, Accounting, and Physical Education resources. FJ-AR1819 reports Year 11 curriculum/resource review/development for Home Economics, Basic Technology, Basic Graphics Technology, Agricultural Science, Computer Studies and Office Technology. | Historical resource and reported curriculum-work evidence. Do not assume every school offers all listed options. Current syllabus/indicators and school approval remain unverified. |
+| Form 6 | Year 12 | FJ-AR1617 reports Year 12 Urdu syllabus development; FJ-AR1819 refers to Year 12–13 assessment guidelines and selected Year 12/13 curriculum/assessment work. FJ-FER-2016 includes secondary textbook listings for Year 12 where present in Appendix B. | Partial historical evidence only. Exact current subject-by-subject Year 12 register must be extracted from the relevant current Ministry syllabus/subject prescriptions; do not infer from Form 5 or Form 7. |
+| Form 7 | Year 13 | FJ-AR1617 reports Year 13 syllabus development for Accounting, Biology, Chemistry, Economics, English, Geography, Hindi, History, Mathematics and Physics. FJ-AR1819 reports Year 13 assessment guideline work and new Year 13 vernacular syllabi/resources for Urdu and Rotuman. | `OFFICIAL_REPORTED_CURRICULUM_WORK`, not current syllabus verification. Obtain current Year 13 syllabi, assessment prescriptions and exact indicators separately for every offered subject. |
+
+## 4. Subject decisions carried into the audit
+
+- **Agricultural Science:** official historical Year 9 evidence exists in the Ministry's 2018–2019 annual report. Keep it out of Classes 1–8 unless a separate current Ministry source explicitly supports earlier levels.
+- **Basic Technology / Basic Graphics Technology / Home Economics / Computer Studies / Office Technology:** Ministry annual-report evidence describes secondary curriculum review/resource work at specified levels. Treat as level-specific secondary options, not universal subjects.
+- **Primary Enterprise Education:** annual report lists Years 5–6 syllabus review and Years 7–8 teaching resources. This is a historical resource signal, not proof of current compulsory status.
+- **Standard Hindi:** keep distinct from Fiji Hindi and Urdu. The 2016 textbook list includes Hindi materials at primary and secondary levels; exact current syllabus and school language pathway still require verification.
+- **Vosa Vakaviti, Rotuman and Urdu:** Ministry resource lists show level-specific resources. Verify current language syllabus, school offering and exact learning outcomes before generating.
+- **Tamil:** prior research located 2024 school-based teaching programmes, not evidence of a national all-school syllabus; keep supplementary/school-specific pending current official syllabus evidence.
+- **Punjabi and Sanskrit:** no verified national subject syllabus/resource pathway is established by the sources in this register; do not create official indicators.
+- **Music/Performing Arts, Visual Arts, Art and Craft, Physical Education:** resource listings support historical resource associations at specified levels; exact current subject name, syllabus and school offering must be checked.
+- Do not infer the existence or applicability of any subject merely because it appears in the PacEdu app's existing subject boxes.
+
+## 5. Required source mapping record for every production activity
+
+No activity can become production-eligible until all required fields below are populated from an applicable authorized source and reviewed:
+
+| Field | Required value |
+|---|---|
+| Mapping ID | Stable unique ID |
+| Level and Ministry year/form | Exact class/year/form cross-reference |
+| Subject | Exact current Ministry subject name |
+| School offering evidence | Approved subject list/timetable reference and approval date |
+| Source ID | One of the registered source IDs or a new source record |
+| Source authority/title/version | Exact title, issuing body, edition/version and publication/effective date |
+| Source status | Current / superseded / under review / not verified |
+| Exact outcome/indicator | Verbatim official wording and exact ID, if published |
+| Page/section | Exact page, unit, strand or section |
+| PacEdu interpretation | Clearly separated from official wording |
+| Activity and assessment IDs | Original PacEdu content identifiers |
+| Evidence | What the learner does that demonstrates the outcome |
+| Reviewer | Authorized subject reviewer and review date |
+| Release state | Pending / reviewed / approved / production-eligible |
+
+If the source does not publish an indicator ID, record that fact; do not fabricate one. A PacEdu-suggested outcome must be labelled `PACEDU_SUGGESTED_NOT_OFFICIAL` and cannot satisfy an official-indicator gate.
+
+## 6. Production hold
+
+**Do not run the 115-day production worksheet generation yet.** The current evidence supports a verified historical resource catalogue and a framework/policy context, but not the complete current subject-by-level achievement-indicator map or the school's approved offering. Continue source collection and mapping only. Keep all generated materials in draft/review state; no production release, learner assignment, merge to production, or claim of Ministry alignment is authorized by this audit.
+
+## 7. Official source links
+
+- [FJ-PPE-2025 — Pre-Primary Education Policy](https://www.education.gov.fj/wp-content/uploads/2025/04/PPE_Policy_WEB.pdf)
+- [FJ-NNM-2009 — Na Noda Mataniciva](https://www.education.gov.fj/wp-content/uploads/2022/06/Na-Noda-Mataniciva.pdf)
+- [FJ-FER-2016 — Policy on Free Educational Resources and textbook appendices](https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf)
+- [FJ-AR1819 — Ministry Annual Report 2018–2019](https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2018%E2%80%932019.pdf)
+- [FJ-AR1617 — Ministry Annual Report 2016–2017](https://www.education.gov.fj/wp-content/uploads/2022/06/MEHA-Annual-Report-2016-2017.pdf)
+- [FJ-ASSESS — Policy in National Curriculum, Assessment and Reporting](https://www.education.gov.fj/wp-content/uploads/2022/11/POLICY-IN-NATIONAL-CURRICULUM-ASSESSMENT-AND-REPORTING.pdf)
+- [Fiji Government Cabinet decisions, 7 October 2025 — NCF review endorsed](https://www.fiji.gov.fj/14th-cabinet-meeting-decisions-7-october-2025/)
