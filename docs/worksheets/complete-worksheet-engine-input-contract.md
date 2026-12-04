@@ -20,7 +20,7 @@ Put one UTF-8 JSON file per confirmed level/subject mapping in automation/curric
 - exact official indicator tracking ID, strand, outcome text, page/section and verification status;
 - exactly 115 unique, complete daily records.
 
-Every daily record requires term, week, topic, objective, materials, preparation, ordered teacher steps, learner instructions, evidence of learning, assessment method, accessibility, safety and follow-up. Dates are optional; missing dates are rendered PENDING_SCHOOL_CALENDAR. Timing is PACEDU_SUGGESTED_TIME unless a verified official timing source is independently supplied.
+Every daily record requires a dayPurpose, term, week, topic, objective, materials, preparation, ordered teacher steps, learner instructions, evidence of learning, assessment method, accessibility, safety and follow-up. Day 1 must use dayPurpose baseline-assessment for school-age subjects or baseline-observation for ECE; Days 2–115 must use daily-learning. The term/week mapping is fixed to 9 + 9 + 5 weeks, five teaching days per week. Dates are optional; missing dates are rendered PENDING_SCHOOL_CALENDAR. Timing is PACEDU_SUGGESTED_TIME unless a verified official timing source is independently supplied.
 
 Classes 1–8 and Forms 3–7 require four separate copper/bronze/silver/gold records per day. Each includes learner title, complete instructions, a task list and response space. A separate teacher-only answer guide must include expected responses, criteria and common misconceptions. These variants are private, flexible task supports, never grades, ranks, selection, streaming or permanent learner labels.
 
@@ -71,7 +71,7 @@ python -m py_compile automation/pacedu_worksheet_production_engine.py
 python automation/pacedu_worksheet_production_engine.py --batch A --input-dir automation/curriculum-outcomes --output-dir pacedu-worksheet-output
 \`\`\`
 
-The GitHub workflow uploads the generated files and audit report as an Actions artifact. It does not commit generated outputs, insert subject-box content, deploy, merge, alter Firebase/learner data, replace the APK or change protected voice/navigation.
+The GitHub workflow uploads the generated files and audit report as an Actions artifact. Batch reporting lists which of the 14 level labels are represented and which remain missing; a partial set never counts as an all-level batch. It does not commit generated outputs, insert subject-box content, deploy, merge, alter Firebase/learner data, replace the APK or change protected voice/navigation.
 
 ## Fail-closed rules
 
