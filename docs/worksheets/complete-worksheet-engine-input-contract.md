@@ -17,7 +17,7 @@ Put one UTF-8 JSON file per confirmed level/subject mapping in automation/curric
 - one of ECE, Class 1–8 or Form 3–7;
 - verified current curriculum applicability evidence and separately confirmed actual school offering;
 - official source title, edition, authority, HTTPS URL and verification date;
-- exact official indicator tracking ID, strand, outcome text, page/section and verification status;
+- indicator tracking ID, strand, source page/section and either (a) exact official outcome with verificationStatus verified, or (b) suggestedText with verificationStatus suggested. Suggested indicators must render as PACEDU_SUGGESTED — NOT OFFICIAL and PENDING_OFFICIAL_INDICATOR_VERIFICATION; they never become official by repeated use;
 - exactly 115 unique, complete daily records.
 
 Every daily record requires a dayPurpose, term, week, topic, objective, materials, preparation, ordered teacher steps, learner instructions, evidence of learning, assessment method, accessibility, safety and follow-up. Day 1 must use dayPurpose baseline-assessment for school-age subjects or baseline-observation for ECE; Days 2–115 must use daily-learning. The term/week mapping is fixed to 9 + 9 + 5 weeks, five teaching days per week. Dates are optional; missing dates are rendered PENDING_SCHOOL_CALENDAR. Timing is PACEDU_SUGGESTED_TIME unless a verified official timing source is independently supplied.
