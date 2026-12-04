@@ -1,41 +1,57 @@
 # Class 3 Mathematics — Day 1 Baseline Activity
 
-**PacEdu tracking ID:** PACEDU-C3-${s.abbr}-D001-0${i+1}  
+**PacEdu tracking ID:** PACEDU-C3-MATH-D001-02  
 **Date:** PENDING_SCHOOL_CALENDAR  
-**Common learning objective (PACEDU_SUGGESTED — NOT OFFICIAL):** ${s.objective}  
-**Subject applicability:** Candidate only; current Fiji prescription and actual school offering pending.  
+**Common learning objective (PACEDU_SUGGESTED — NOT OFFICIAL):** Demonstrate number representation, place value, addition and subtraction, patterns, measurement and mathematical reasoning through appropriate strategies and explanations.  
+**Subject applicability:** Candidate only; current Fiji prescription and actual school offering pending.
 
-**Document status:** PACEDU_SUGGESTED_DRAFT — NOT FOR RELEASE
-**Learner name:** ____________________  **Class:** 3  **Subject:** Mathematics
-**Term:** ____  **Week:** 1  **Teaching day:** 1  **Date:** ____  **Ability pathway:** Bronze
-**Focus:** number sense, place value, operations, patterns, measurement and mathematical reasoning.
+**PACEDU_SUGGESTED_TIME:** 10–15 minutes (suggested; adjust for learner access needs)
+
+- Learner name: ____________________
+- Class: 3
+- Subject: Mathematics
+- Term: ______  Week: 1  Teaching day: 1  Date: ______________
+- Status: PACEDU_SUGGESTED_DRAFT — NOT FOR RELEASE
 
 ## Learner instructions
-- This is a starting-point check, not a competition. Try each task independently where possible.
-- You may answer by writing, typing, pointing, using counters/real objects, or dictating to an adult when that does not change the skill being assessed.
-- Ask for an instruction to be repeated. Do not use a calculator for Mathematics unless the teacher records that as an access adjustment.
+This is a starting-point check, not a competition or grade. Try each task. You may write, draw, use counters or a number line, point, or explain your method orally or through an approved communication method. Ask for instructions to be repeated if needed.
 
 ## Baseline tasks
+### 1. Write 46 as tens and ones. Show your thinking.
 
-1. Write 46 in hundreds/tens/ones language as appropriate: tens and ones.
+Response / working:
 
-   Response / working:
-   __________________________________________________________
-   __________________________________________________________
+__________________________________________________________
 
-2. Solve 28 + 7 and 35 − 6. Show working or use counters.
+__________________________________________________________
 
-   Response / working:
-   __________________________________________________________
-   __________________________________________________________
+### 2. Solve 28 + 7 and 35 − 6. Show working or use counters.
 
-3. A basket has 18 mangoes and 5 are added. How many are there?
+Response / working:
 
-   Response / working:
-   __________________________________________________________
-   __________________________________________________________
+__________________________________________________________
+
+__________________________________________________________
+
+### 3. A basket has 18 mangoes and 5 are added. How many are there? Show how you know.
+
+Response / working:
+
+__________________________________________________________
+
+__________________________________________________________
 
 ## Learner reflection
 One thing I found easy: ______________________________________
+
 One thing I want help with: __________________________________
 
+## Source and review controls
+- Curriculum alignment: PACEDU_SUGGESTED focus only; exact current Fiji Ministry syllabus/outcome/indicator and page reference not yet verified.
+- Official indicator/code/source: PENDING_VERIFICATION; SOURCE_VERIFIED: NO
+- USER_REVIEWED: NO
+- TEACHER_REVIEWED: NO
+- QUALITY_CHECKED: NO
+- RELEASE_APPROVED: NO
+- NOT_FOR_RELEASE
+- Internal differentiation only; no public learner rank or fixed placement.
