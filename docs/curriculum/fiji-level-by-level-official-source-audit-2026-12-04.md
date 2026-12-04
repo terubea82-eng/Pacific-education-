@@ -234,3 +234,34 @@ The current web audit has not located accessible, current Ministry-hosted full s
 - Production-eligible mappings: **0**.
 
 The correct next step is to obtain and inspect the actual revised/current syllabus documents, beginning with the 2024-reviewed Years 1–8 English and Mathematics syllabi, then subject-by-subject primary and secondary sources. Do not start the 115-day production run until all applicable mappings, school offerings and review evidence are complete.
+
+
+## 15. Further source audit — ECE framework and primary literacy/numeracy revision evidence (4 December 2026)
+
+### 15.1 ECE / Kindergarten source inspected directly
+
+**Official Ministry-hosted source:** *Na Noda Mataniciva: Kindergarten Curriculum Guidelines for the Fiji Islands* (2009), Ministry of Education, National Heritage, Culture and Arts. Ministry-hosted PDF: https://www.education.gov.fj/wp-content/uploads/2022/06/Na-Noda-Mataniciva.pdf
+
+Direct inspection confirms:
+- The publication is a 2009 Ministry copyright guideline (PDF front matter, printed page i; extracted lines 9–16 and 31–44).
+- The foreword explicitly says the guideline sets out learning/development outcomes, not prescribed content; teachers contextualise outcomes locally (printed page iii; extracted lines 73–90).
+- The six Foundation Areas of Learning and Development (FALD) are: Physical Development, Health and Well-being; Learning to Know; Language, Literacy and Communication; Living and Learning Together; Aesthetics, Creativity and the Arts; Spiritual and Moral Development (contents, printed pages vii–viii; extracted lines 240–265).
+- The guideline states that FALD also informs Classes 1 and 2, with transition to Key Learning Areas from Class 3 onwards (printed page iii; extracted lines 82–90; printed page 4; lines 489–498).
+- Its stated intended programme age is 3–6 years (printed page 4; lines 483–491). Do not equate this Kindergarten document with all ECE provision from birth to 8, or relabel it as a Class 1–2 subject syllabus.
+- It defines ECCDE broadly as birth to 8 and includes playgroups, day care, Kindergarten and Classes 1–2 (printed page 5; lines 513–522).
+
+**Audit decision:** This is a genuine Ministry-authored outcomes framework for Kindergarten, but its 2009 date means current status/replacement must still be confirmed against the 2025 Pre-Primary Education Policy and any later curriculum circular. The FALD structure can be recorded as source-grounded; no claim is made that the 2009 text is the latest operative version. The six FALD must not be converted into invented conventional subject names or artificial indicator codes.
+
+### 15.2 Years 1–8 English and Mathematics — revised syllabus existence confirmed, source documents still missing
+
+The Ministry's 2020–2021 Annual Report (published on the Ministry domain) reports a “Review of the Literacy and Numeracy Curriculum at the Y1-Y8 Levels” and says the Facility, in collaboration with the SCS for English and Maths at primary levels, made changes to the Y1–Y8 syllabus. It lists the curriculum framework, scope-and-sequence overviews, year-level scope and sequence, and teacher guides as associated curriculum artefacts. Source: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2020%E2%80%932021.pdf (report printed page 50; Ministry search extract).
+
+**Audit decision:** Mark the existence of a primary English/Maths revision package as Ministry-reported. Do not copy indicators from the older 2016 textbook list or assume the 2015 Y6/Y8 post-exam guide is that revised package. The actual year-level documents, full indicator wording, publication/version dates, and implementation/effective cohort remain unlocated. The 2024 FBC report about further English/Maths review is secondary reporting and does not replace the Ministry-issued syllabus.
+
+### 15.3 Current extraction and release status
+
+- New source inspected: 2009 Kindergarten guideline; framework architecture and applicability boundaries recorded, but current operative status remains unconfirmed.
+- New Ministry revision evidence: Y1–Y8 literacy/numeracy/English/Maths syllabus changes reported in the 2020–2021 Annual Report; actual revised syllabus files not located.
+- Exact current full-year indicator extraction remains **0 complete** for the 14-level production mapping.
+- Year 6/8 Term 3 teacher-guide indicators already transcribed in Section 9 remain limited-purpose post-examination guidance, not a full-year syllabus map.
+- Production-eligible mappings remain **0**. No worksheet production run, merge, or deployment is authorized by this audit update.
