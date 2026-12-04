@@ -33,3 +33,17 @@
 | Reviewer / date | PENDING; TEACHER_REVIEWED: PENDING; RELEASE_APPROVED: NO |
 
 **Assessment safeguard:** four variants are internal supports only. Class 2 learner-facing materials must not label or rank learners by Copper/Bronze/Silver/Gold. Use formative, strengths-based feedback.
+
+
+## Day 1 candidate entry — baseline number and operations
+- PacEdu tracking IDs: PACEDU-C2-MATH-D001-01; PACEDU-C2-MATH-D001-02; PACEDU-C2-MATH-D001-03; PACEDU-C2-MATH-D001-04.
+- Learner files: `docs/worksheets/class2/mathematics/day-001/class2-mathematics-day-001-learner-01.md` through `...-learner-04.md` (four separate files).
+- Teacher-only guide: `docs/worksheets/class2/mathematics/day-001/teacher-only/class2-mathematics-day-001-teacher-guide.md`.
+- Lesson package: `docs/worksheets/class2/mathematics/day-001/class2-mathematics-day-001-lesson-package.md`.
+- Suggested objective: Represent and solve joining and separating situations using numbers within 100, place-value thinking, objects or drawings, number sentences, and a suitable check.
+- Indicator: PACEDU_SUGGESTED — NOT OFFICIAL. Official outcome/code/strand/current syllabus edition/page/section/URL: PENDING_VERIFICATION; SOURCE_VERIFIED: NO.
+- Subject applicability and actual school offering: PENDING; candidate only, not an approved subject catalogue entry.
+- Evidence: place-value representation; operation choice; calculation; checking; explanation; use of accessible response modes.
+- Review: USER_REVIEWED: NO; TEACHER_REVIEWED: PENDING; QUALITY_CHECKED: PENDING; RELEASE_APPROVED: NO.
+- Manifest: `docs/worksheets/class2/mathematics/day-001/subject-box-insertion-manifest.md`; STAGED_NOT_INSERTED.
+- Package status: NOT_FOR_RELEASE. Does not certify Day 1 across all levels or subjects.
