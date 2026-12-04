@@ -620,3 +620,16 @@ The report notes Basic Technology incorporates woodwork/metalwork/technical draw
 **Progress control:** all 14 levels remain in the audit scope. Current full-year, all-subject, source-verified mappings remain **0 complete**; production eligibility remains **0**. This section adds a dated primary curriculum-status record and a secondary TEST subject/year matrix only; it does not mark any level production-ready.
 
 **Next retrieval priority:** obtain the actual controlled Years 1–4 final syllabus and LN guides, then the current Years 5–8 Phase 2 final/trial status and controlled documents; separately obtain current controlled syllabi/prescriptions and indicator pages for Forms 3–7. Use FEMIS/Moodle or an authenticated Ministry/school copy where the public annual report points to controlled access.
+
+
+## Section 26 — Public parliamentary index cross-check for newer Ministry reports
+
+The Parliament of Fiji's current “Annual Reports & Other Reports” index was checked as a route to a later Ministry curriculum report: https://www.parliament.gov.fj/annual-reports-other-reports/
+
+The visible index lists the Ministry of Education report under the 2022 section, while the 2023 section shown in the index lists other agencies and does not show a later Ministry of Education annual report. This is only an index observation; it is **not** proof that no newer Ministry report or curriculum update exists elsewhere. The 2022–2023 Ministry report therefore remains the newest Ministry curriculum-status report located through this public parliamentary index in this audit pass.
+
+**Retrieval result:** no new controlled syllabus, scope-and-sequence, teacher-guide, or achievement-indicator document was found from this index. The access path identified by the Ministry report itself remains FEMIS/Moodle and school/district distribution.
+
+**Next work:** continue source retrieval by individual subject and level, prioritising official Ministry-hosted syllabi/prescriptions and authenticated school copies. Keep every source's issue/revision date, exact printed indicator/CLO, code, page, and level. Where a controlled document is not publicly accessible, record the gap rather than deriving indicator text from an annual report.
+
+**Progress control unchanged:** 14 levels remain in scope; full-year all-subject verified mappings **0 complete**; production eligibility **0**.
