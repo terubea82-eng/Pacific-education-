@@ -1858,3 +1858,37 @@ Created four separate files under `docs/worksheets/ece/day-001/`: a play-based o
 **Separate blockers:** Class 3 Day 20 remains partial; language worksheet production/review remains paused and does not block this queue. Day 25 remains partial and is not certified. Do not infer completion of any all-classes day from these two Day 1 candidate packs. Batch A Days 1–50 remains NOT CERTIFIED. Batch B/C remain gated.
 
 **Run accounting:** newly created assets in this increment = 11 (7 Class 2 package files + 4 ECE files); one existing Class 2 Mathematics indicator register updated. Stored/staged candidate files are not inserted; inserted files = 0; audited-complete files = 0; release-approved files = 0. This count is for the current increment only and is not a programme completion count.
+
+
+## Immediate multi-level production run — 2026-12-04 (user requested automatic continuation without fixed clock time)
+
+The user explicitly authorized immediate continuation toward Batch A Days 1–50, for review before any merge. This increment was carried out on the existing PR #406 staging branch only. The automation schedule was changed successfully to a flexible daily recurrence with no fixed clock time; it remains enabled. The automation resumes on scheduled runs and does not execute continuously between runs.
+
+### New Day 1 candidate packs created in this increment
+
+**ECE (1 level):** one play-based observation record, one educator-only guide, one daily play-activity package and one staging manifest. Six FALD areas are observation lenses; no formal test or ranked bands.
+
+**Class 1 (1 candidate subject):** Mathematics — four separate learner worksheets, teacher-only guide, daily lesson package and subject-box manifest; candidate indicator register updated.
+
+**Class 2 (2 candidate subjects):** Mathematics — four separate learner worksheets, teacher-only guide, lesson package and manifest; candidate register updated. Science — four separate learner worksheets rewritten to share one common plant-growth/observation objective, teacher-only guide, lesson package and manifest; candidate register updated. Language worksheets remain excluded under the user hold.
+
+**Class 3 (8 candidate non-language subjects):** Arts and Crafts, Digital Literacy/Technology, Healthy Living, Mathematics, Music, Physical Education, Elementary Science and Social Studies. For each subject, four separate learner files were reconciled to remove embedded teacher-only marking sections and learner-facing pathway labels, unique tracking IDs and a common objective were added, and a separate teacher-only guide, lesson package and subject-box manifest were created. Eight candidate indicator registers were updated. English, Fiji Hindi and Vosa Vakaviti remain paused and excluded.
+
+**Classes 4–8:** Mathematics candidate pack for each level — four separate learner worksheets, teacher-only guide, lesson package, manifest and candidate register entry.
+
+**Forms 3–7:** Mathematics candidate pack for each form — four separate learner worksheets, teacher-only guide, lesson package, manifest and candidate register entry. Forms 5–7 are candidate examples only; individual learner subject selection and approved school offering remain unconfirmed. These are supplementary practice drafts, not official examination assessments.
+
+### Increment accounting
+- Newly created Day 1 learner/support/lesson/manifest files: **151** (ECE 4; Class 1 Mathematics 7; Class 2 Mathematics 7; Class 2 Science 7; Class 3 eight subjects × 7 = 56; Classes 4–8 Mathematics 5 × 7 = 35; Forms 3–7 Mathematics 5 × 7 = 35).
+- Existing level-subject indicator registers updated: **21** (Class 1 Mathematics; Class 2 Mathematics and Science; eight Class 3 non-language registers; Classes 4–8 Mathematics; Forms 3–7 Mathematics).
+- These are stored candidate/staged artefacts. **Inserted/live subject-box files: 0. Release-approved files: 0. Audited-complete level-subject-day packs: 0.** No all-level Day 1 completion is certified.
+
+### Provenance, review and programme gates
+Current authorized Fiji syllabus/indicator wording, editions, pages and exact codes remain pending for these candidate packs. The subject applicability register remains PENDING OFFICIAL SOURCE AND SCHOOL-OFFERING AUDIT; candidate subject rows are not an approved subject catalogue. Forms 5–7 subject selections are not confirmed. All created files remain NOT_FOR_RELEASE; manifests are STAGED_NOT_INSERTED. USER_REVIEWED, SOURCE_VERIFIED, TEACHER_REVIEWED, QUALITY_CHECKED and RELEASE_APPROVED remain separate and pending where applicable. No school-calendar date was inferred.
+
+PR #406 was rechecked after the commits: it remains OPEN, DRAFT and UNMERGED on `pacedu/class3-daily-worksheet-completion-ledger-20261202`; current head at this audit was `9b37a1f1b9bcdac4a20f2fc5f3be43f6cd5c2aad`. No merge, production deployment, APK replacement, Firebase/learner/teacher data change or protected voice/navigation code change was made.
+
+### Exact resume pointer
+**Next production item: Class 1 × Mathematics × Batch A Day 2.** Reconcile any existing Day 2 artefacts first; then create four separate learner files, teacher-only guide, lesson package, candidate indicator-register traceability and subject-box manifest. Keep the date PENDING_SCHOOL_CALENDAR until approved calendar evidence exists. Continue balanced Day 2 coverage through Class 2 Mathematics and Science, Class 3's eight candidate non-language subjects, Classes 4–8 Mathematics, Forms 3–7 Mathematics, and ECE play-based observation. Do not count language worksheets. Do not count any subject as officially applicable until current controlled-source and actual school-offering evidence is recorded.
+
+**Separate blockers remain:** Class 3 Day 20 partial; Day 25 partial; subject applicability and official indicators unresolved. These blockers do not stop the independent Day 2 candidate work above. Batch A Days 1–50 remains NOT CERTIFIED. Do not start Batch B or Batch C. At Day 50, stop for the independent review package and MERGE / DO NOT MERGE / HOLD recommendation; never merge automatically.
