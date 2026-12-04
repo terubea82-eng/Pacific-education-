@@ -493,3 +493,41 @@ The same report says specific Year 9 English and Mathematics teacher strategies 
 - No exact current achievement indicators extracted from these annual-report tables.
 - Current subject syllabus files, current effective cohort, and exact outcome/assessment specifications remain to be obtained.
 - Current full-year mappings remain **0 complete**; production eligibility remains **0**.
+
+
+## 23. Ministry Curriculum Advisory Services mandate and assessment-level evidence (4 December 2026)
+
+### 23.1 Curriculum publication responsibility
+
+The Ministry's 2020–2021 Annual Report describes Curriculum Advisory Services as responsible for reviewing and developing Early Childhood, Primary and Secondary curricula and syllabi; developing teaching and learning resources; developing external and final assessments; developing LANA; and procuring, printing and dispatching textbooks, syllabi and supplementary educational resources to schools.
+
+Source: Ministry of Education, *Annual Report 2020–2021*, Curriculum Advisory Services, printed page 47: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2020%E2%80%932021.pdf
+
+**Evidence boundary:** This identifies the Ministry's responsible unit and its publication/distribution role. It does not itself contain subject syllabi or indicator statements. A report that says syllabi are dispatched does not prove that the report's own subject/year references are current.
+
+### 23.2 National assessment levels — planning metadata only
+
+The same 2020–2021 report lists external assessments for Years 6, 8, 10, 12 and 13, and final assessments for Years 7, 9 and 11. The 2018–2019 report independently lists the same broad assessment-level pattern.
+
+Sources:
+- Ministry of Education, *Annual Report 2020–2021*, printed page 47: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2020%E2%80%932021.pdf
+- Ministry of Education, *Annual Report 2018–2019*, printed page 60: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2018%E2%80%932019.pdf
+
+**PacEdu use:** This may be stored as assessment-cycle metadata to help plan review and moderation checkpoints. It must not be used to infer which subjects a school offers, to invent subject indicators, or to assume an assessment format or weighting.
+
+### 23.3 Year 13 textbook list — resource evidence, not syllabus evidence
+
+The Ministry's 2015 Free Educational Resources Policy appendix includes a Form 7/Year 13 resource list with entries for Mathematics, English, Biology, Chemistry, Physics, Accounting, Economics and Geography, among other resources. The list includes locally supplied, bookshop and other supplier titles, and therefore is not a definitive Ministry syllabus register.
+
+Source: Ministry of Education, *Policy on Free Educational Resources*, appendix, printed page 21: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf
+
+**Evidence boundary:** This confirms historical resource references only. It does not prove current Year 13 subject availability, current school offering, syllabus status, or achievement-indicator wording. Keep the resource list separate from approved syllabus mappings.
+
+### 23.4 Audit result and next retrieval target
+
+- Ministry unit responsible for syllabus review/development and dispatch recorded.
+- Assessment-level schedule recorded as planning metadata only.
+- Year 13 resource appendix recorded as historical textbook/resource evidence only.
+- No new subject-specific current achievement indicators extracted in this pass.
+- Current full-year subject mappings remain **0 complete**; production eligibility remains **0**.
+- Next retrieval target: obtain current controlled syllabus/prescription documents from Curriculum Advisory Services or an official Ministry curriculum repository, then capture each subject's exact level, version/effective date, outcomes/indicators, and assessment requirements. Reconcile all 14 levels against the school's approved timetable before authorising production.
