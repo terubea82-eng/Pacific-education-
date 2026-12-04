@@ -421,3 +421,39 @@ This is evidence of the Ministry's 2020–2021 examination administration and su
 - Obtain the current syllabus/prescription and assessment specification for each subject and cohort before mapping outcomes.
 - New exact current achievement indicators extracted: **0**.
 - Current full-year mappings remain **0 complete**; production eligibility remains **0**.
+
+
+## 21. National Education Policy Framework 2024–2033 — curriculum and assessment controls (4 December 2026)
+
+### 21.1 Framework status and what it does not provide
+
+The Ministry-hosted *2023 Denarau Declaration — Fiji National Education Policy Framework 2024–2033* is a national policy framework, not a subject-by-subject syllabus or a table of classroom achievement indicators. It sets policy directions for curriculum reform, assessment, quality assurance and digital education. Source: https://www.education.gov.fj/wp-content/uploads/2024/02/2023-Denarau-Declration.pdf
+
+### 21.2 Primary literacy and numeracy priorities
+
+The framework states that Years 1–3 should continue to focus on foundational literacy and numeracy. It proposes a robust literacy and numeracy curriculum for the first eight years, review of LANA, and consideration of LANA administration at Years 3, 5 and 7. It also mentions possible Year 3 vernacular administration in line with a proposed Language of Instruction Policy (printed pages 15–16).
+
+**Audit control:** These are national policy priorities/proposals. They do not publish the exact English/Mathematics year-level learning outcomes or establish that a proposed assessment schedule has been implemented. Do not treat proposed Year 3/5/7 LANA arrangements as current operational examination instructions without a separate Ministry implementation circular.
+
+### 21.3 Secondary assessment and quality assurance
+
+The framework proposes a Formative Assessment Framework for Years 9–11 and a Quality Assurance Framework, explicitly noting an assessment quality-assurance gap at Years 9–11 and the need to monitor internal assessment. It also proposes alignment of national assessment/examination procedures with curriculum reform (printed page 16).
+
+**Audit control:** This is a policy development direction, not evidence that the frameworks have already been implemented or a replacement for the current subject prescription or EAU assessment specification.
+
+### 21.4 Digital education policy direction
+
+The framework proposes development and implementation of a Digital Education curriculum from ECE to Year 13 and says it should be compulsory (printed page 35). This is a proposed strategy in the framework. Do not automatically create a compulsory Digital Education subject box or assume year-level indicators exist until the Ministry publishes an approved curriculum and implementation direction.
+
+### 21.5 Assessment safeguards for PacEdu baseline tests
+
+The Ministry's *Policy in National Curriculum, Assessment and Reporting* says assessment from preschool to Class 2 is to support learning and development and not be used to select or rank children (policy sections 2.8 and 6.8; printed pages 2 and 7). It also defines learning outcomes as values, skills and attitudes and requires assessment to be equitable, developmentally appropriate, and based on explicit criteria (sections 2.1–2.7 and 4.10).
+
+**PacEdu implementation control:** Day-1 subject baseline/skill checks may be used diagnostically to identify support and next learning steps. For ECE through Class 2, do not rank learners or use Copper/Bronze/Silver/Gold labels as public ability ranks or selection decisions. If ability bands are retained for internal differentiation, make them private, provisional, non-stigmatizing and instructional only; allow movement and teacher override. For every level, document criteria and accessibility accommodations.
+
+### 21.6 Audit result
+
+- National policy framework source verified and its policy directions separated from operational curriculum documents.
+- No subject-specific current achievement indicators extracted from the 2024–2033 framework.
+- Proposed initiatives (LANA years 3/5/7, Years 9–11 formative-assessment framework, ECE–Year 13 Digital Education) remain proposals until implementation evidence is located.
+- Current full-year subject mappings remain **0 complete**; production eligibility remains **0**.
