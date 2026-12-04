@@ -321,3 +321,11 @@ This candidate target does not establish an official Ministry outcome or approve
 | Review status | TEACHER_REVIEWED: NO; QUALITY_CHECKED: NO; RELEASE_APPROVED: NO |
 
 **Traceability note:** Tracking IDs are internal PacEdu identifiers, not Ministry codes. Current official outcome, strand, syllabus edition/page and school applicability remain unverified. Keep SOURCE_VERIFIED: NO and files NOT_FOR_RELEASE until all review gates close.
+
+
+## Day 1 baseline candidate traceability
+- PacEdu tracking IDs: PACEDU-C3-ART-D001-01; PACEDU-C3-ART-D001-02; PACEDU-C3-ART-D001-03; PACEDU-C3-ART-D001-04.
+- Objective: Explore and communicate ideas through line, shape, pattern, material and design choices. PACEDU_SUGGESTED — NOT OFFICIAL.
+- Official indicator/source edition/page/URL: PENDING_VERIFICATION; SOURCE_VERIFIED: NO. Subject applicability and actual school offering: PENDING.
+- Four separate learner files are stored, with embedded teacher-only guidance and learner-facing pathway labels removed; teacher-only guide and lesson package are separate.
+- USER_REVIEWED: NO; TEACHER_REVIEWED: PENDING; QUALITY_CHECKED: PENDING; RELEASE_APPROVED: NO. Manifest STAGED_NOT_INSERTED. All files NOT_FOR_RELEASE.
