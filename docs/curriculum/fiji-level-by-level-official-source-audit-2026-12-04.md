@@ -730,3 +730,53 @@ A Ministry-hosted copy of the current Years 9–13 Home Economics syllabus, the 
 **Next targeted retrieval:** current Home Economics syllabus for Years 9–13; Year 11 instructional guide circulated by the Ministry; Year 12/13 syllabus and assessment specifications; and any official revised subject scope-and-sequence.
 
 **Progress control:** exact Home Economics indicators extracted in this pass: **0**. Full-year, all-subject, source-verified mappings across the 14 levels remain **0 complete**; production eligibility remains **0**.
+
+
+## Section 29 — Office Technology source-chain audit (Years 9–13)
+
+### 29.1 Ministry subject applicability and assessment
+
+The Ministry's 2022–2023 Annual Report, printed page 115, lists Office Technology across Years 9–13:
+- Years 9–10: CBA; the report remarks that Office Technology was introduced to align with Secretarial Studies.
+- Year 11: CBA.
+- Years 12–13: CAT and examinations.
+
+The same report's Table 65 records student participation in Office Technology for each of Years 9–13. This corroborates programme delivery during the reporting period, but does not prove that the user's school currently offers it.
+
+Source: Ministry of Education, *Annual Report 2022–2023*, printed p.115, “Subjects Offered” and Table 65: https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-Education-Annual-Report-2022%E2%80%932023.pdf (search evidence: turn370204search5).
+
+### 29.2 Development and controlled-document status
+
+The Ministry's 2020–2021 Annual Report (Table 20, printed p.56) records:
+- Office Technology textbooks amended for Years 9–13;
+- reviewed Year 11 resources implemented in schools;
+- a Year 12 activity book developed;
+- Year 12 syllabus questionnaires analysed;
+- Year 12 and 13 instructional/IA guides developed and circulated to schools;
+- Office Technology Level 1 and Level 2 national qualifications developed and approved by the National Qualifications Council;
+- COVID-19 curriculum alignment materials for Years 9–13 compiled and sent to schools.
+
+The Ministry's 2021–2022 Annual Report (Table 23, printed p.60) repeats the Office Technology Year 11 resource implementation, Year 12 activity book development, Year 12 syllabus questionnaire analysis, Years 12–13 guide circulation, and Level 1/2 qualification status.
+
+Sources:
+- Ministry, *Annual Report 2020–2021*, Table 20, printed p.56: https://www.parliament.gov.fj/wp-content/uploads/2023/09/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2020%E2%80%932021.pdf (search evidence: turn370204search0).
+- Ministry, *Annual Report 2021–2022*, Table 23, printed p.60: https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-EducationHeritage-and-Arts-Annual-Report-2021%E2%80%932022.pdf (search evidence: turn370204search1).
+
+These are Ministry development and distribution records. The reports do not reproduce the controlled Office Technology syllabus, activity book, guide, or exact year-level outcomes. The Year 12 questionnaire analysis is evidence of review activity, not proof of the final approved syllabus. The National Qualifications Council approval relates to qualifications and must not be conflated with approval of the school syllabus or its achievement indicators.
+
+### 29.3 Exact indicator extraction result
+
+**No exact Office Technology indicator, CLO, learning outcome code, or full outcome statement was extracted in this pass.** A current controlled Years 9–13 syllabus/prescription and the circulated Years 12–13 instructional guides were not located in the targeted public Ministry search.
+
+### 29.4 PacEdu mapping disposition
+
+- Preserve the exact subject title **Office Technology**.
+- Retain Years 9–10, Year 11, and Years 12–13 as Ministry-reported applicability and assessment bands from the 2022–2023 report.
+- Keep the report's Secretarial Studies alignment remark as context only; do not rename the subject without an approved syllabus or school subject list.
+- Do not use the Level 1/2 qualification approval as a proxy for syllabus indicator verification.
+- Do not generate worksheets from annual-report activity descriptions, textbook amendments, or assessment categories.
+- Obtain the current controlled syllabus and exact year-level outcome pages, plus the Years 12–13 guides, before mapping. Confirm the school's approved offering separately.
+
+**Next targeted retrieval:** official Office Technology syllabi/prescriptions for Years 9–13, the Year 11 reviewed resources, Year 12 activity book, and Years 12–13 instructional guides; record version/date, exact code and wording, and page.
+
+**Progress control:** exact Office Technology indicators extracted in this pass: **0**. Full-year, all-subject, source-verified mappings across the 14 levels remain **0 complete**; production eligibility remains **0**.
