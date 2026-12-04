@@ -780,3 +780,53 @@ These are Ministry development and distribution records. The reports do not repr
 **Next targeted retrieval:** official Office Technology syllabi/prescriptions for Years 9–13, the Year 11 reviewed resources, Year 12 activity book, and Years 12–13 instructional guides; record version/date, exact code and wording, and page.
 
 **Progress control:** exact Office Technology indicators extracted in this pass: **0**. Full-year, all-subject, source-verified mappings across the 14 levels remain **0 complete**; production eligibility remains **0**.
+
+
+## Section 30 — Computer Studies source-chain audit (Years 11–13)
+
+### 30.1 Ministry subject applicability and assessment
+
+The Ministry's 2022–2023 Annual Report, printed page 115, “Subjects Offered”, lists Computer Studies under Computer Education:
+- Year 11 — CBA;
+- Years 12–13 — CAT and examinations.
+
+The same report's Table 65 records Computer Studies student participation in Years 11, 12 and 13, with no Year 9 or Year 10 enrolments listed. The 2020–2021 Ministry report likewise lists Computer Studies enrolments only for Years 11–13. This is Ministry programme evidence for those reporting periods, not proof of the user's school's approved current offering.
+
+Sources:
+- Ministry, *Annual Report 2022–2023*, printed p.115: https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-Education-Annual-Report-2022%E2%80%932023.pdf (search evidence: turn786339search0).
+- Ministry, *Annual Report 2020–2021*, printed p.59, Table 24: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2020%E2%80%932021.pdf (search evidence: turn982660search5).
+
+### 30.2 Development and controlled-document status
+
+The Ministry's 2016–2017 Annual Report records:
+- Year 12 Computer Studies syllabus review meetings conducted with the curriculum workgroup;
+- Year 11 Computer Studies textbook review;
+- development of a Year 11 practical book.
+
+The Ministry's 2018–2019 Annual Report then records a Year 11 syllabus review and textbooks reviewed/developed for Years 11 and 12. It also states that TEST resources were still in progress and Year 11 curriculum vetting was ongoing at that reporting point.
+
+Sources:
+- Ministry, *Annual Report 2016–2017*, printed p.59, TEST curriculum review/textbooks table: https://www.education.gov.fj/wp-content/uploads/2022/06/MEHA-Annual-Report-2016-2017.pdf (search evidence: turn982660search1).
+- Ministry, *Annual Report 2018–2019*, printed p.69, Table 60: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2018%E2%80%932019.pdf (search evidence: turn982660search0).
+
+The Ministry's 2020–2021 Annual Report confirms external examination papers were prepared for Computer Studies at Years 12 and 13 and records Year 12 and Year 13 examination participation/results. This demonstrates examination administration, not the contents or approval date of the current syllabus.
+
+Source: Ministry, *Annual Report 2020–2021*, printed pp.57–59, Tables 21–24: https://www.parliament.gov.fj/wp-content/uploads/2023/09/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2020%E2%80%932021.pdf (search evidence: turn786339search1; turn982660search2; turn982660search5).
+
+### 30.3 Exact indicator extraction result
+
+**No exact Computer Studies achievement indicator, CLO, learning outcome code, or full outcome statement was extracted in this pass.** The annual reports establish subject/year bands, historical syllabus review, textbook/practical-book development and examination administration. They do not reproduce the controlled syllabus or its year-level learning outcomes.
+
+The current controlled Years 11–13 Computer Studies syllabus/prescription, Year 11 practical book, Years 11–12 textbooks and any Years 12–13 subject guide were not located in this targeted public search. The 2016–2017 report's “Year 12 syllabus review” is a review activity, not evidence that the final syllabus was approved. The 2018–2019 “Year 11 syllabus reviewed” record is historical and does not establish the version in force in 2026.
+
+### 30.4 PacEdu mapping disposition
+
+- Preserve the exact subject title **Computer Studies** and Ministry department **Computer Education**.
+- Retain Year 11 (CBA) and Years 12–13 (CAT and examinations) as dated Ministry-reported assessment bands from 2022–2023.
+- Do not infer a Year 9 or Year 10 offering from general technology or digital-literacy themes; the Ministry TEST records examined here list Computer Studies only at Years 11–13.
+- Do not derive indicators from textbook titles, practical-book references, examination papers or results tables.
+- Obtain the current controlled syllabus/prescription and year-specific outcomes before mapping. Confirm the actual school's approved subject offering separately.
+
+**Next targeted retrieval:** current Computer Studies syllabus/prescription for Years 11–13; Year 11 practical book; Years 11–12 textbooks; and any official Year 12/13 teaching/assessment guides. Record each document's issue/revision date, exact printed indicator/CLO, code and page.
+
+**Progress control:** exact Computer Studies indicators extracted in this pass: **0**. Full-year, all-subject, source-verified mappings across the 14 levels remain **0 complete**; production eligibility remains **0**.
