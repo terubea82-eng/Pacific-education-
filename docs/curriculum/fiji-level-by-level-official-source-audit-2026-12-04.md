@@ -301,3 +301,33 @@ The Ministry's 2019–2020 Annual Report describes Curriculum Advisory Services 
 - Do not use the 2015 Y6/Y8 guide as the 2020–2021 revised curriculum, and do not infer missing year-level indicators from the framework graphic or historical textbooks.
 - Current full-year production mapping remains **0 complete**; production eligibility remains **0**.
 - Next authoritative route is to obtain the year-level scope-and-sequence / teacher-guide files from the Ministry's Curriculum Advisory Services or an official school-issued controlled copy, then record version, effective cohort, exact outcome/indicator, and page.
+
+
+## 17. Primary science, healthy living and social studies — evidence classification pass (4 December 2026)
+
+### 17.1 Ministry free-resource policy: confirm textbook/resource presence only
+
+The Ministry-hosted *Policy on Free Educational Resources* includes year-by-year primary resource tables. Its appendix lists, among other items:
+- Year 3: Healthy Living Year 3, Elementary Science Y3, Social Studies Year 3, English Communication Year 3, Mathematics Year 3, language readers and Performing Arts/Visual Arts resources (PDF printed page 9).
+- Year 4: Healthy Living Year 4, Elementary Science Year 4 and Social Studies Year 4 (PDF printed page 10).
+- Year 5: Healthy Living Year 5, Elementary Science Year 5 and Social Studies Year 5 (PDF printed page 11).
+- Year 6: Healthy Living Year 6, Elementary Science Year 6 and Social Studies Year 6 (PDF printed page 11).
+
+Source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf
+
+**Evidence boundary:** These are historical resource/textbook supply lists in a policy appendix, not current subject prescriptions, achievement indicators, or proof of the present compulsory status of each subject. No outcome wording or indicator IDs have been extracted from these tables. They may help locate the correct historical textbooks but cannot authorize 115-day production mappings.
+
+### 17.2 Years 7–8 terminology: Ministry annual report evidence
+
+The Ministry's 2018–2019 Annual Report reports 20 video resources developed for “Basic Science Year 7–8” and broadcasts in “Social Studies and Social Science,” “Elementary and Basic Science,” and “Healthy Living.” Source: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2018%E2%80%932019.pdf (printed page 67; Table 58).
+
+**Evidence boundary:** This is evidence that the Ministry used those labels in its 2018–2019 resource/broadcast programme. It is not a current syllabus or indicator document. Preserve the exact source terminology in the historical register; do not silently map Year 7–8 “Basic Science” onto the Year 1–6 “Elementary Science” course or infer a subject equivalence without a Ministry crosswalk.
+
+### 17.3 Search outcome and mapping status
+
+A targeted Ministry-domain search for current primary Elementary Science, Healthy Living, Social Studies, Basic Science and Social Science syllabi did not retrieve the actual current syllabus/prescription files or year-level achievement-indicator tables. The policy appendix and annual-report resource references above are retained as discovery evidence only.
+
+- New exact current achievement indicators extracted in this pass: **0**.
+- Current full-year mappings for these subject groups: **pending source retrieval**.
+- Keep each subject/year mapping blocked until its current syllabus or Ministry-authorized prescription is obtained and inspected.
+- Do not use the historical textbook tables as a proxy for current syllabus content or as a basis for generated indicator codes.
