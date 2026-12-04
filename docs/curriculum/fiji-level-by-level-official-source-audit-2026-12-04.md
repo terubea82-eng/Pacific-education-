@@ -569,3 +569,54 @@ Source: Ministry of Education, *Pre-Primary Education Policy*, printed page 8: h
 - No new exact subject indicators extracted in this pass.
 - Current full-year mappings remain **0 complete**; production eligibility remains **0**.
 - Next retrieval target: obtain the Ministry's actual Year 1–8 English and Mathematics scope-and-sequence and teacher guides, then locate controlled syllabi/prescriptions for the remaining primary and secondary subjects. Do not generate indicators from the annual report or policy framework.
+
+
+## Section 25 — 2022–2023 Ministry report: revised primary Literacy/Numeracy status and secondary TEST subject/year matrix
+
+**Source:** Ministry of Education, *Annual Report 2022–2023*, Parliamentary Paper No. 109/24. The PDF is hosted on the Parliament of Fiji website and identifies the Ministry as author: https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-Education-Annual-Report-2022%E2%80%932023.pdf
+
+### 25.1 Primary Years 1–8 Literacy and Numeracy (English and Mathematics)
+
+The report states that the Ministry engaged the Fiji Program Support Facility in 2019 to develop scope-and-sequence documents for Years 1–8 Literacy and Numeracy. The process included reviewing ECE–Year 8 curriculum, identifying gaps, developing vertical scope-and-sequence overviews, revising syllabi, developing year-level scope-and-sequence documents and revising teacher guides. The report explicitly says Years 1–4 were trialled in 90 schools, final copies were printed, and Years 5–8 were then in Phase 2 trial. (Printed pp.107–109; PDF text lines 5119–5155; source search/open reference: turn421990view0.)
+
+The report records:
+- 648 final syllabi and Literacy/Numeracy guides for Years 1–4 supplied to all primary schools;
+- 250 draft copies for the Phase 1 trial schools;
+- curriculum documents such as syllabi uploaded to FEMIS and Moodle;
+- Years 1–4 implementation in all primary schools began in 2023;
+- the Years 5–8 revised curriculum was still in Phase 2 trial at the reporting point.
+
+**Important status qualification:** this is a 2022–2023 report and is the latest source retrieved in this pass. It establishes a historical implementation state, not the current 2026 status. It does not contain the actual year-by-year CLO/indicator text or the final syllabus documents. The report's references to CLOs and elaborations show that the revised curriculum uses those structures; they are not a substitute for the actual controlled documents. No exact Year 1–4 or Year 5–8 indicator wording or codes are extracted here.
+
+**Retrieval route recorded:** the report says syllabi and related curriculum documents were uploaded to FEMIS and Moodle and that training/webinar links were distributed through district offices. These controlled Ministry/school channels are the next source route for the actual syllabus, year-level scope-and-sequence, and teacher guides. Public annual reports alone cannot complete the mapping.
+
+### 25.2 Secondary TEST subject/year evidence — preserve the Ministry's exact names
+
+The same report's printed page 114 contains a table headed “Subjects Offered” for technical subjects in secondary schools. It provides the following year applicability in the 2022–2023 reporting period:
+
+| Ministry department | Exact subject name | Year(s) recorded |
+|---|---|---|
+| Home Economics | Home Economics | Y9, Y10, Y11, Y12, Y13 |
+| Industrial Arts | Basic Technology | Y9, Y10 |
+| Industrial Arts | Basic Graphics Technology | Y9, Y10 |
+| Industrial Arts | Applied Technology | Y11, Y12, Y13 |
+| Industrial Arts | Technical Drawing | Y11, Y12, Y13 |
+| Agricultural Education | Agricultural Science | Y9, Y10, Y11, Y12, Y13 |
+| Office Technology | Office Technology | Y9, Y10, Y11, Y12, Y13 |
+| Computer Education | Computer Studies | Y11, Y12, Y13 |
+
+Source: same Ministry Annual Report, printed p.114, “Subjects Offered” (PDF text lines 5512–5537 in turn421990view0).
+
+The report notes Basic Technology incorporates woodwork/metalwork/technical drawing; Basic Graphics Technology incorporates technical drawing/graphics; Applied Technology incorporates metalwork and engineering technology; and Technical Drawing is listed separately for Y11–Y13, with Introduction to Technology phased out. The table is a Ministry-wide subject/year offering record for that reporting period. It does **not** prove that every school offers every subject, and it does not provide achievement indicators. Do not treat the table as the actual school's approved subject offering.
+
+### 25.3 Mapping and production implications
+
+- This is direct Ministry evidence that Agricultural Science was listed from Y9 through Y13 in the 2022–2023 secondary TEST matrix; it is not evidence for Classes 1–8.
+- The 2022–2023 table gives a better level-applicability baseline for TEST than the older annual-report fragments already recorded. Preserve the 2022–2023 source date and do not silently apply it as current 2026 approval.
+- The school's actual approved subject offering is still required before generating school-specific subject worksheets.
+- No exact achievement indicators were extracted in this pass. Do not fabricate codes or CLO wording from this subject/year table.
+- The revised Years 1–4 English/Mathematics documents are evidenced as final and rolled out in 2023; Years 5–8 were still in Phase 2 trial in the report. Current 2026 controlled versions still need retrieval/confirmation.
+
+**Progress control:** all 14 levels remain in the audit scope. Current full-year, all-subject, source-verified mappings remain **0 complete**; production eligibility remains **0**. This section adds a dated primary curriculum-status record and a secondary TEST subject/year matrix only; it does not mark any level production-ready.
+
+**Next retrieval priority:** obtain the actual controlled Years 1–4 final syllabus and LN guides, then the current Years 5–8 Phase 2 final/trial status and controlled documents; separately obtain current controlled syllabi/prescriptions and indicator pages for Forms 3–7. Use FEMIS/Moodle or an authenticated Ministry/school copy where the public annual report points to controlled access.
