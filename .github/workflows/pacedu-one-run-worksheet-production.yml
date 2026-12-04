@@ -1,25 +1,23 @@
-name: PacEdu One-Run Worksheet Batch (Fail-Closed)
+name: PacEdu One-Run Complete Worksheet Production (Fail-Closed)
 
 on:
   workflow_dispatch:
     inputs:
       batch:
-        description: "Single batch to process in this run"
+        description: "Single batch to compile"
         required: true
         type: choice
-        options:
-          - A
-          - B
-          - C
+        options: [A, B, C]
         default: A
   push:
     branches:
       - "pacedu/**"
     paths:
       - ".github/workflows/pacedu-one-run-worksheet-production.yml"
+      - "automation/pacedu_worksheet_production_engine.py"
       - "automation/pacedu_one_run_batch_scaffolder.py"
-      - "automation/curriculum_pack_generator.py"
       - "automation/curriculum-outcomes/*.json"
+      - "tests/test_pacedu_worksheet_production_engine.py"
 
 permissions:
   contents: read
@@ -29,51 +27,44 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  one-run:
-    name: One invocation — validate and scaffold one batch
+  compile:
+    name: Compile complete authored worksheet packs
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Checkout selected staging ref
         uses: actions/checkout@v4
         with:
           ref: ${{ github.ref }}
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: Validate runner syntax
-        run: python -m py_compile automation/pacedu_one_run_batch_scaffolder.py automation/curriculum_pack_generator.py
-
-      - name: Execute one batch invocation
+      - name: Syntax and regression tests
+        run: |
+          python -m py_compile automation/pacedu_worksheet_production_engine.py automation/pacedu_one_run_batch_scaffolder.py
+          python -m unittest discover -s tests -p "test_pacedu_worksheet_production_engine.py"
+      - name: Compile selected batch
         env:
           SELECTED_BATCH: ${{ inputs.batch || 'A' }}
         run: |
           set -euo pipefail
-          python automation/pacedu_one_run_batch_scaffolder.py \
-            --batch "$SELECTED_BATCH" \
-            --input-dir automation/curriculum-outcomes \
-            --output-dir pacedu-one-run-output
-
-      - name: Publish run report to job summary
+          python automation/pacedu_worksheet_production_engine.py --batch "$SELECTED_BATCH" --input-dir automation/curriculum-outcomes --output-dir pacedu-worksheet-output
+      - name: Publish report to job summary
         if: always()
         shell: bash
         run: |
-          set -euo pipefail
-          report="pacedu-one-run-output/batch-${{ inputs.batch || 'A' }}-run-report.md"
+          report="pacedu-worksheet-output/batch-${{ inputs.batch || 'A' }}-run-report.md"
           if [[ -f "$report" ]]; then
             cat "$report" >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "No run report was produced; inspect the preceding step logs." >> "$GITHUB_STEP_SUMMARY"
+            echo "No production report generated; inspect job logs." >> "$GITHUB_STEP_SUMMARY"
           fi
-
-      - name: Upload one-run report and generated scaffolds
+      - name: Upload compiled packs and audit reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: pacedu-one-run-batch-${{ inputs.batch || 'A' }}-${{ github.run_number }}
-          path: pacedu-one-run-output/
+          name: pacedu-complete-worksheet-batch-${{ inputs.batch || 'A' }}-${{ github.run_number }}
+          path: pacedu-worksheet-output/
           if-no-files-found: warn
           retention-days: 30
