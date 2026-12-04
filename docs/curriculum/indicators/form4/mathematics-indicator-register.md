@@ -25,3 +25,12 @@ Planning aid only. Confirm that Mathematics is an approved subject in the actual
 | PACEDU-F4-MATH-D025-04 | `docs/worksheets/form4/form4-mathematics-day-025-gold-candidate-draft.md` | Multi-step modelling, equivalent transformations, error analysis and creation | PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED NO |
 
 **Source record:** Current official Fiji Form 4 Mathematics syllabus, exact outcome/code, edition, page/section and stable source URL remain unverified. “NOT_FOUND IN SOURCES CHECKED” is not a claim that no official indicator exists. Mathematics subject applicability and actual school offering remain pending. All four files and guide remain NOT_FOR_RELEASE. Teacher/specialist review and release approval pending.
+
+
+## Day 1 baseline candidate entry
+- Tracking IDs: PACEDU-F4-MATH-D001-01; PACEDU-F4-MATH-D001-02; PACEDU-F4-MATH-D001-03; PACEDU-F4-MATH-D001-04.
+- Objective: Demonstrate algebraic, numerical and geometric reasoning using expressions, equations, graphs, sequences and suitable checks. PACEDU_SUGGESTED — NOT OFFICIAL.
+- Official indicator/outcome/code/source edition/page/URL: PENDING_VERIFICATION; SOURCE_VERIFIED: NO.
+- Four separate learner files: `docs/worksheets/form4/mathematics/day-001/`; separate teacher guide and lesson package created.
+- Form 4 Mathematics selected-subject applicability and actual school offering: PENDING. USER_REVIEWED: NO; TEACHER_REVIEWED: PENDING; QUALITY_CHECKED: PENDING; RELEASE_APPROVED: NO.
+- Manifest: `docs/worksheets/form4/mathematics/day-001/subject-box-insertion-manifest.md`; STAGED_NOT_INSERTED. NOT_FOR_RELEASE.
