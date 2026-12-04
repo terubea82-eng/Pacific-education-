@@ -265,3 +265,39 @@ The Ministry's 2020–2021 Annual Report (published on the Ministry domain) repo
 - Exact current full-year indicator extraction remains **0 complete** for the 14-level production mapping.
 - Year 6/8 Term 3 teacher-guide indicators already transcribed in Section 9 remain limited-purpose post-examination guidance, not a full-year syllabus map.
 - Production-eligible mappings remain **0**. No worksheet production run, merge, or deployment is authorized by this audit update.
+
+
+## 16. Follow-up document discovery — revised Y1–Y8 English/Mathematics package (4 December 2026)
+
+### 16.1 Ministry evidence about the package structure
+
+The Ministry's 2020–2021 Annual Report identifies the Y1–Y8 Literacy and Numeracy curriculum review and states that changes were made to the primary English and Mathematics syllabus. It names the associated artefacts as:
+- Fiji National Curriculum Framework;
+- curriculum framework;
+- scope-and-sequence overviews;
+- year-level scope and sequence; and
+- teacher guides.
+
+It also refers to improvements to the Reading and Viewing strand at primary level. Ministry report search extract: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2020%E2%80%932021.pdf (printed page 50; search evidence captured 4 December 2026).
+
+### 16.2 Current public-document discovery attempts
+
+A targeted search of the Ministry-hosted education.gov.fj document index for:
+- “Fiji National Curriculum Framework” with “Scope and Sequence” and English/Mathematics;
+- “Reading and Viewing Strand” primary curriculum;
+- “Y1-Y8” syllabus; and
+- English/Mathematics “Achievement Indicators” for Year 1
+
+did not surface the revised year-level scope-and-sequence files or the actual revised English/Mathematics syllabus. The only directly retrievable Y6/Y8 teacher guide found in this pass is the 2015 Term 3 post-examination guide already documented in Section 9; it is not a substitute for the revised full-year package. Search failure is an access/discovery gap, not evidence that the files do not exist.
+
+### 16.3 Curriculum Advisory Services responsibility
+
+The Ministry's 2019–2020 Annual Report describes Curriculum Advisory Services as responsible for designing, developing and reviewing curriculum, scope and sequencing of primary and secondary curriculum, teacher support, and learning/teaching resources. Source: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2019%E2%80%932020.pdf (printed page 50; Ministry-hosted search extract).
+
+### 16.4 Audit outcome
+
+- No new exact English or Mathematics achievement indicator has been added in this pass because the revised primary documents were not retrieved.
+- Keep Y1–Y8 English and Mathematics at `MINISTRY_REVISION_REPORTED_DOCUMENT_NOT_RETRIEVED`.
+- Do not use the 2015 Y6/Y8 guide as the 2020–2021 revised curriculum, and do not infer missing year-level indicators from the framework graphic or historical textbooks.
+- Current full-year production mapping remains **0 complete**; production eligibility remains **0**.
+- Next authoritative route is to obtain the year-level scope-and-sequence / teacher-guide files from the Ministry's Curriculum Advisory Services or an official school-issued controlled copy, then record version, effective cohort, exact outcome/indicator, and page.
