@@ -25,3 +25,12 @@ Planning aid only. Confirm this subject is in the individual learner's actual se
 | PACEDU-F6-MATH-D025-04 | `docs/worksheets/form6/form6-mathematics-day-025-gold-candidate-draft.md` | Derivation, geometric model, finite sum, critique and creation | PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED NO |
 
 **Source record:** Current official Fiji Form 6 Mathematics syllabus, exact outcome/code, edition, page/section and stable source URL remain unverified. “NOT_FOUND IN SOURCES CHECKED” is not a claim that no official indicator exists. Form 6 subjects are individually selected; actual learner selection and school offering must be confirmed. All four files and guide remain NOT_FOR_RELEASE. Teacher/specialist review and release approval pending.
+
+
+## Day 1 baseline candidate entry
+- Tracking IDs: PACEDU-F6-MATH-D001-01; PACEDU-F6-MATH-D001-02; PACEDU-F6-MATH-D001-03; PACEDU-F6-MATH-D001-04.
+- Objective: Analyse number patterns, sequences and functions, derive rules and use suitable formulas to solve and check problems. PACEDU_SUGGESTED — NOT OFFICIAL.
+- Official indicator/outcome/code/source edition/page/URL: PENDING_VERIFICATION; SOURCE_VERIFIED: NO.
+- Four separate learner files: `docs/worksheets/form6/mathematics/day-001/`; separate teacher guide and lesson package created.
+- Individual Form 6 subject selection and actual school offering: NOT CONFIRMED. USER_REVIEWED: NO; TEACHER_REVIEWED: PENDING; QUALITY_CHECKED: PENDING; RELEASE_APPROVED: NO.
+- Manifest: `docs/worksheets/form6/mathematics/day-001/subject-box-insertion-manifest.md`; STAGED_NOT_INSERTED. NOT_FOR_RELEASE.
