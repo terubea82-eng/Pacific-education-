@@ -2183,3 +2183,36 @@ Source: Year 3 Moral Values and Civic Education Teacher's Guide (2022), Ministry
 - `CLASS_3_MCE_RELATIONSHIP_STRAND_FULL_LESSON_REGISTER: INCOMPLETE`
 - `CLASS_3_MCE_OFFICIAL_INDICATOR_MAP: NOT_VERIFIED`
 - `CLASS_3_MCE_115_DAY_PACK: BLOCKED_PENDING_FULL_LESSON_EXTRACTION_AND_CONTROLLED_SOURCE_CHECK`
+
+
+## Class 3 MCE — Respect sub-strand lesson register expanded (5 December 2026)
+
+Source inspected: Ministry-origin *Year 3 Moral Values and Civic Education Teacher's Guide* (2022), hosted copy at https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/. The guide identifies Ministry/CDAU copyright and says it is based on the Years 1–3 MCE syllabi (2022). This remains a third-party-hosted discovery copy; verify every page against the Ministry-controlled copy before release.
+
+### Sub-strand 2.2 Respect — lesson sequence now identified
+
+1. **Lesson 1 — What Is Respect?** (guide printed pages 78–79): objective — define respect. The guide describes respect through care for oneself and others, valuing differences, listening, kind words, following rules, helping others and respecting property. Activities ask learners to describe what respect looks, sounds and feels like and discuss respectful responses to everyday scenarios.
+2. **Lesson 2 — Treat People with Respect** (printed pages 80–81): objective — show respect for other people and their property. Activity: build paper chains from examples of respectful conduct and rights, such as not pushing in a queue.
+3. **Lesson 3 — Respect for Pets/Animals** (printed pages 82–83; verify exact page boundary in controlled copy): objective — show respect for pets/animals. Activities include a story discussion and identifying gentle, patient and safe treatment of animals.
+4. **Lesson 4 — Respect for School Environment and Materials** (printed page 86 in the retrieved page display; confirm page boundary): objective — care for the school environment and shared learning materials. Examples include using books carefully, disposing of rubbish properly and keeping shared spaces safe.
+5. **Lesson 5 — Animal Safety** (printed pages 88–89): objective — identify safety tips when with pets/animals. The guide discusses recognising potentially unsafe animal behaviour and includes an animal-art activity. PacEdu adaptation must prioritise not approaching unfamiliar/agitated animals and seeking a trusted adult; do not encourage children to handle animals.
+6. **Lesson 6 — Treat Others the Way You Want to Be Treated** (printed page 91): objective — treat others as they would want to be treated. The guide emphasises listening, valuing opinions, sensitivity to feelings, avoiding insults/teasing, respecting differences and not pressuring others.
+7. A **Respect self-evaluation** follows the lesson sequence (retrieved on printed page 92): checks understanding of respect, animal safety and care of the school environment. Confirm whether the guide labels this as a separate lesson or assessment section before assigning a lesson number.
+
+Source page references and excerpts:
+- Lesson 1 and Lesson 2: https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/88/
+- Lesson 3 and Lesson 4: https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/91/ and https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/95/
+- Lesson 5 and Lesson 6: https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/98/ and https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/100/
+
+### Extraction decision and safeguards
+- This is a substantially expanded lesson register for Respect, but not a full transcription of every teaching note, concept, assessment prompt or resource.
+- The guide's lesson objectives are recorded as `MINISTRY_GUIDE_LEARNING_OUTCOME`, not official coded achievement indicators. No official indicator codes have been verified.
+- Use safe, inclusive scenarios. Do not instruct children to approach, touch or manage unfamiliar or angry animals. Do not require disclosure of personal experiences of bullying. Offer accessible non-writing/non-cutting response options.
+- `CLASS_3_MCE_STRAND_2_2_RESPECT: LESSONS_1_TO_6_OBJECTIVES_AND_CORE_ACTIVITY_TYPES_IDENTIFIED`
+- `CLASS_3_MCE_STRAND_2_2_RESPECT: SELF_EVALUATION_FOUND_LESSON_STATUS_UNCONFIRMED`
+- `CLASS_3_MCE_RELATIONSHIP_STRAND_FULL_LESSON_REGISTER: INCOMPLETE`
+- `CLASS_3_MCE_OFFICIAL_INDICATOR_MAP: NOT_VERIFIED`
+- `CLASS_3_MCE_CONTROLLED_MINISTRY_SOURCE_AND_ERRATA_CHECK: PENDING`
+- `CLASS_3_MCE_115_DAY_PACK: BLOCKED_PENDING_FULL_TEN_SUBSTRAND_EXTRACTION_CURRENT_SOURCE_CONFIRMATION_AND_TEACHER_REVIEW`
+
+Next: finish the Love and Teamwork lesson sequences, then extract all lessons under Health, Wellbeing and Safety (3.1 and 3.2). Do not infer a 115-day teaching sequence by equating each guide lesson with one PacEdu day.
