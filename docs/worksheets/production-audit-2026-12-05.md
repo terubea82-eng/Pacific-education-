@@ -2216,3 +2216,50 @@ Source page references and excerpts:
 - `CLASS_3_MCE_115_DAY_PACK: BLOCKED_PENDING_FULL_TEN_SUBSTRAND_EXTRACTION_CURRENT_SOURCE_CONFIRMATION_AND_TEACHER_REVIEW`
 
 Next: finish the Love and Teamwork lesson sequences, then extract all lessons under Health, Wellbeing and Safety (3.1 and 3.2). Do not infer a 115-day teaching sequence by equating each guide lesson with one PacEdu day.
+
+
+## Class 3 MCE — Love and Teamwork lesson registers expanded (5 December 2026)
+
+Source: Ministry-origin *Year 3 Moral Values and Civic Education Teacher's Guide* (2022), hosted copy: https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/. The guide identifies Ministry/CDAU copyright and says it is based on the Years 1–3 MCE syllabi (2022). This is still a third-party-hosted discovery copy; obtain and compare the controlled Ministry copy and any amendments before release. Printed page references below follow the guide pagination; confirm exact boundaries against the controlled copy.
+
+### Sub-strand 2.1 Love — lesson sequence identified
+
+1. **Lesson 1 — Unconditional Love** (printed pp.48–50): define unconditional love and identify stages/forms of love from birth to Year 3. Activities include drawing an object, person, place or animal the learner loves and explaining the choice. Avoid requiring disclosure of family circumstances; allow a trusted person, community, or fictional example.
+2. **Lesson 2 — Five Languages of Love and Acts of Service** (printed pp.51–54): identify the five love languages and describe acts of service. Guide examples include helping family/community and caring for people in need. Keep examples age-appropriate and avoid equating gifts or physical affection with a duty to show love.
+3. **Lesson 3 — Physical Touch** (printed pp.55–56): define physical touch and identify safe touch. PacEdu safeguarding adaptation must teach body autonomy, consent, personal boundaries and the right to say no; no learner-to-learner touch or touch-based guessing activity is required.
+4. **Lesson 4 — Words of Affirmation** (printed pp.56–58): define words of affirmation/encouragement and practise using positive phrases in suitable situations.
+5. **Lesson 5 — Quality Time** (printed pp.59–60): define quality time and identify ways of spending attentive time together. Guide activity includes discussing time at home/school and a classroom clean-up; make clean-up optional, supervised and accessible.
+6. **Lesson 6 — Receiving Gifts** (printed pp.60–61): list occasions when gifts may be received and describe reactions to receiving a gift. Do not require learners to bring gifts or disclose family resources; use hypothetical examples.
+7. **Lesson 7 — Choosing Love** (printed pp.62–65): identify the guide's formula for choosing love, define courage and describe courage. Concepts include courage, gratitude, forgiveness and compassion in action.
+8. **Lesson 8 — Forgiveness** (printed pp.66–68): define forgiveness and practise safe, appropriate ways of responding. Do not pressure learners to forgive abuse, bullying or harm, or to reconcile with an unsafe person.
+9. **Lesson 9 — Gratitude** (printed pp.69–70): define gratitude and practise expressing appreciation.
+10. **Compassion in Action** (appears after Lesson 9 and before Lesson 11; likely Lesson 10, but the heading/number must be confirmed from the controlled guide): define compassion in action and describe what it means; activities ask learners to identify practical caring responses.
+11. **Lesson 11 — Caring for Each Other** (printed pp.73–75): explain different ways family and friends should care for one another. Activities include a caring relay/poster and sharing examples of cooperation.
+
+The guide includes a self-evaluation after the Love sequence. Confirm its printed page and exact placement before recording it as a separate assessment.
+
+### Sub-strand 2.3 Teamwork — lesson sequence identified
+
+1. **Lesson 1 — Importance of Teamwork** (printed pp.94–97): define teamwork and state its importance. Story-based activity (“Tom's Ark”) explores group problem-solving and shared responsibility.
+2. **Lesson 2 — Importance of Teamwork** (printed pp.98–99): revisit teamwork and explain how working together can achieve goals that individuals may find difficult alone; discuss characters and lessons from “Tom's Ark.”
+3. **Lesson 3 — Good Communication Skills** (printed pp.100–101): develop communication skills and work well with others as a team; introduces verbal and non-verbal communication.
+4. **Lesson 4 — Good Communication Skills** (printed pp.102–103): consolidate communication and teamwork through reflection on a team game and discussion of communication, fair participation, rules and lessons learned. The guide references tug-of-war; PacEdu must provide non-physical and accessible alternatives and must not require physical strength or contact.
+5. **Lesson 5 — Diversity** (printed pp.104–105): recognise and value diversity in a school environment, including differences in culture, race, gender and abilities.
+6. **Lesson 6 — Diversity** (printed pp.106–107): consolidate valuing diversity through a guest-speaker activity. A guest speaker is optional; use safe, school-approved alternatives such as a prepared case study or teacher-led discussion.
+7. **Lesson 7 — Benefits of Teamwork** (printed pp.107–108): state benefits of teamwork, including interaction, communication, handling different viewpoints, leadership, trust, confidence and presenting ideas. Guide suggests group jump-rope; provide seated, non-physical and communication-based alternatives.
+
+A self-evaluation follows the Teamwork sequence (guide printed p.108); verify its exact page and scoring/response format against the controlled copy.
+
+### Production and safeguarding decisions
+- These entries expand the guide lesson register but do not yet constitute a complete transcription of all teaching notes, questions, concepts, skills, assessment expectations or resource links.
+- Record objectives as `MINISTRY_GUIDE_LEARNING_OUTCOME`. No official coded achievement-indicator register has been verified; do not invent codes.
+- Love lessons involving affection, touch, gifts, forgiveness and family relationships require opt-in, non-disclosing alternatives and safeguarding review. Respect body autonomy; never imply that children owe affection or forgiveness.
+- Teamwork tasks must be accessible to learners with different mobility, sensory, communication and learning needs. Physical games are optional and replaceable by equivalent collaborative tasks.
+- `CLASS_3_MCE_STRAND_2_1_LOVE: LESSONS_1_TO_9_AND_11_IDENTIFIED; COMPASSION_IN_ACTION_HEADING_NUMBER_PENDING`
+- `CLASS_3_MCE_STRAND_2_3_TEAMWORK: LESSONS_1_TO_7_OBJECTIVES_AND_CORE_ACTIVITY_TYPES_IDENTIFIED`
+- `CLASS_3_MCE_RELATIONSHIP_STRAND_LESSON_REGISTER: SUBSTANTIALLY_EXPANDED_NOT_CONTROLLED_SOURCE_VERIFIED`
+- `CLASS_3_MCE_OFFICIAL_INDICATOR_MAP: NOT_VERIFIED`
+- `CLASS_3_MCE_CONTROLLED_MINISTRY_SOURCE_AND_ERRATA_CHECK: PENDING`
+- `CLASS_3_MCE_115_DAY_PACK: BLOCKED_PENDING_FULL_TEN_SUBSTRAND_EXTRACTION_CURRENT_SOURCE_CONFIRMATION_AND_TEACHER_REVIEW`
+
+Next: extract all lessons under Strand 3 Health, Wellbeing and Safety — 3.1 Personal Hygiene and General Health, then 3.2 Safety Awareness. Do not convert guide lessons directly into PacEdu teaching days without a separate 115-day scope-and-sequence.
