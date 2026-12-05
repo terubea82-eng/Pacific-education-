@@ -2925,3 +2925,36 @@ Updated status:
 - `CLASS_3_TECHNOLOGY_DIGITAL_LITERACY_115_DAY_PACK: BLOCKED_FROM_RELEASE`
 
 No Technology/Digital Literacy worksheets, downloads, subject-box insertion, runtime, Firebase, workflows, APK or production deployment were changed. PR #341 remains outside scope and must remain untouched.
+
+## Agriculture subject-level correction — Form 3 / Year 9 starting point — 6 December 2026
+
+### Curriculum-framework evidence
+
+The Fiji Islands National Curriculum Framework (N​​CF) progression table places Agricultural Science under the Technology Key Learning Area from **Form 3**. The earlier levels show Technology as the general learning area/subject; the table does not list Agricultural Science as a separate subject in Class 3. This supports the user's correction: Agriculture is not a Class 3 subject and must not be inserted into the Class 3 subject register or worksheet sequence.
+
+Official framework copy hosted by UNESCO's NEQMAP: https://neqmap.bangkok.unesco.org/wp-content/uploads/2019/08/The-Fiji-Islands-National-Curriculum-Framework.pdf (printed page 42 / PDF page 52). The framework is an older document, so it is useful for the progression distinction but does not by itself establish the current detailed syllabus or any later amendments.
+
+### Year 9 / Form 3 Agricultural Science evidence
+
+A Ministry-attributed *Agricultural Science for Year 9, 2019* textbook discovery copy reproduces its copyright and preface pages. Those pages state that it is a Ministry of Education, Heritage and Arts publication, issued free to schools, and based on the revised Year 9 Agricultural Science Syllabus implemented in 2019. The preface also explains that the textbook complements the syllabus rather than replacing it. The copy is hosted by a third party, not the Ministry; therefore it is a discovery lead for the Ministry-origin resource and not a verified current controlled copy.
+
+Discovery source: https://fliphtml5.com/gjgbb/jxam/Year_9_Agricultural_Science/ (copyright/preface pages 2–3).
+
+The Ministry's *Policy on Free Educational Resources*, Appendix B, also lists Agricultural Science resources in the secondary prescribed textbook inventory, but the retrieved extract does not itself establish the current full syllabus or the current subject-choice rules for every school.
+
+Official Ministry resource policy: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf (Appendix B, secondary prescribed textbook list).
+
+### PacEdu decision and controls
+
+- `CLASS_3_AGRICULTURE_SUBJECT_STATUS: NOT_LISTED_AS_A_SEPARATE_SUBJECT_IN_NCF_PROGRESSION`
+- `CLASS_3_AGRICULTURE_WORKSHEETS: NOT_APPLICABLE — DO_NOT_CREATE_OR_INSERT`
+- `AGRICULTURAL_SCIENCE_STARTING_LEVEL: FORM_3_YEAR_9_SUPPORTED_BY_NCF_PROGRESSION_AND_YEAR_9_MINISTRY_TEXTBOOK_LEAD`
+- Do not add Agriculture as a Class 3 subject, subject-box tile, daily worksheet stream or 115-day pack.
+- Keep Agricultural Science as a Form 3 / Year 9 subject candidate under the Technology learning area, subject to confirmation of the current approved syllabus, timetable/subject availability and any current subject-choice requirements.
+- Before producing a Form 3 pack, obtain the current Ministry-controlled Agricultural Science syllabus/prescription, scope-and-sequence, teacher guide and textbook edition; record exact strands, outcomes and achievement indicators with page references and effective date.
+- Do not treat the third-party textbook copy as current approval evidence, and do not invent official indicators from its contents.
+- The Education Act 2026's broad reference to practical life skills and climate change/sustainability does not create a Class 3 Agricultural Science subject or replace the subject-specific syllabus. The Act's commencement notice under section 1(2) has not been verified in this audit.
+
+### Release boundary
+
+This correction is a curriculum-register and audit decision only. It does not create worksheets, downloads or subject-box links and does not change runtime code, Firebase, workflows, APKs or production deployment. PR #341 remains outside scope and must remain untouched.
