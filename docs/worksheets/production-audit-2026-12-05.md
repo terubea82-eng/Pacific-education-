@@ -2086,3 +2086,42 @@ Do not classify MCE as an unconfirmed subject. Add it as a separate Class 3 curr
 - `CLASS_3_MCE_115_DAY_PACK: BLOCKED_PENDING_FULL_LESSON_OUTCOME_EXTRACTION_CURRENT_SOURCE_CONFIRMATION_AND_TEACHER_REVIEW`
 
 Next audit work: extract every lesson title, objective/outcome, concepts/skills, suggested activity and printed page from all ten sub-strands; cross-check against the controlled Years 1–3 syllabus and any errata; then construct a 115-day alignment map without assuming one guide lesson equals one PacEdu teaching day.
+
+
+## Class 3 MCE — lesson-level extraction sample, Strand 1 and early Strand 2 (5 December 2026)
+
+Source inspected: Year 3 Moral Values and Civic Education Teacher's Guide (2022), Ministry-origin copy hosted on FlipHTML5. The guide itself identifies the Ministry/CDAU copyright and Years 1–3 MCE Syllabi (2022); page references below are the guide's printed page numbers. Source landing page: https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/.
+
+### Strand 1 — Character Building
+**Sub-strand 1.1 Choices and Decision Making**
+- Lesson 1, “Choice 1” (printed guide page 2): objective — define choice. Activity uses a story and discussion of choices in family/community celebrations; teacher note encourages discussion of different festivals celebrated in the community. (Search result exposes lesson text; verify exact printed page in controlled PDF before final citation.)
+- Lesson 2, “Choice 2” (printed guide page 5): objective — define choice; activity — make a thank-you card for a family member who helped the learner make a right decision.
+- Lesson 3, “Making Informed Decisions” (printed guide page 8): objective — define informed decision; story discussion and questions about whether a character made a right decision.
+- Lesson 4, “Importance of Decision-Making” (printed guide page 9): objective — discuss the importance of decision making; picture-story/group discussion considers options and decisions in everyday situations.
+- Lesson 5, “Choices and the Future” (printed guide page 10): objective — relate choices and decisions to the future; story and sentence stems encourage reflection on future behaviour and aspirations.
+- Lesson 6, “Choice, Decision & Consequences” (printed guide page 11): objective — discuss the relationship between decisions, choices and consequences; peer compliment activity supports positive interaction.
+- Lesson 7, “Choices and Decision Making” (printed guide page 15): objective — highlight factors contributing to right choices and informed decisions; learners discuss a song's message and create a classroom behaviour rule. Source page: https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/24/.
+- Lesson 3 objective independently surfaced on guide page 8: https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/17/.
+
+**Sub-strand 1.2 Good Manners — initial extraction**
+- Lesson 1 “Magic Words 1” (guide printed page 18 onward): objective — list examples of acceptable behaviour and good manners; story-based teaching.
+- A later lesson “To Do or Not to Do – 2” (guide printed page 26) has objective — differentiate acceptable and unacceptable behaviour; examples are organised by home, friend's house, town/city, bus/boat and places of worship. Ensure inclusive, non-coercive treatment of religious settings in any PacEdu adaptation.
+
+### Strand 2 — Relationship
+**Sub-strand 2.1 Love — sample**
+- Lesson 4 “Words of Affirmation” (guide printed page 56): objectives — define words of affirmation/encouragement and practise using them; activity asks learners to select a positive phrase and describe a suitable situation. Source page: https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/65/.
+
+**Sub-strand 2.3 Teamwork — sample**
+- Lesson 7 “Benefits of Teamwork” (guide printed page 107): objective — state benefits of teamwork; guide highlights interaction, communication, handling differing viewpoints, leadership, trust, confidence and presenting ideas. Source page: https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/116/.
+
+### Extraction limitations and safeguards
+- These are lesson-title/objective/activity samples, not a complete transcription of all lessons or a validated indicator map. Several lesson page references above are guide printed-page numbers inferred from the viewer's page display and must be checked against the controlled Ministry PDF before release.
+- The guide provides objectives/learning outcomes but no verified official indicator codes have been extracted in this pass. Do not invent codes.
+- Adapt culturally specific examples to local school/community context; offer equivalent non-religious options for activities referring to church/temple/mosque. Use the guide's contextualisation guidance, but do not assume all learners celebrate the same festivals or hold the same beliefs.
+- `CLASS_3_MCE_STRAND_1_1_LESSONS_1_TO_7: PARTIAL_OBJECTIVE_AND_ACTIVITY_EXTRACTION`
+- `CLASS_3_MCE_STRAND_1_2_GOOD_MANNERS: INITIAL_EXTRACTION_ONLY`
+- `CLASS_3_MCE_STRAND_2_1_LOVE: SAMPLE_LESSON_EXTRACTED`
+- `CLASS_3_MCE_STRAND_2_3_TEAMWORK: SAMPLE_LESSON_EXTRACTED`
+- `CLASS_3_MCE_FULL_LESSON_REGISTER: INCOMPLETE`
+- `CLASS_3_MCE_OFFICIAL_INDICATOR_MAP: NOT_VERIFIED`
+- `CLASS_3_MCE_115_DAY_PACK: BLOCKED_PENDING_FULL_EXTRACTION_AND_CONTROLLED_SOURCE_CHECK`
