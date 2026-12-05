@@ -859,3 +859,43 @@ The Ministry inventory and annual report provide useful resource and historical 
 Only create a language pack if the school offers the subject and an authorised teacher can review it. Any provisional objective must be labelled PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL; each draft remains PENDING_TEACHER_REVIEW. Keep Urdu and Rotuman separate, and do not invent script or orthographic rules.
 
 No learner worksheets, 115-day downloads, subject-box insertions, runtime, Firebase, APK or production deployment were changed by this source-map note. The complete-pack release gate remains closed.
+
+
+## Class 3 Music and Visual Arts source-map follow-up — 5 December 2026
+
+### Music — Ministry resource evidence
+
+The Ministry's *Policy on Free Educational Resources*, Year Three inventory (page 10), lists *Music is Fun Year 3 (Student Workbook)* and the *Performing Arts Teacher's Guide for Primary School Years 3–8*. The same guide is listed across multiple primary year levels, and the inventory shows a separate Year 3 student workbook. This establishes Ministry-listed resource leads, not the current Music syllabus, scope-and-sequence, official achievement indicators, textbook edition or effective date.
+Source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=10
+
+Music mapping decision:
+- RESOURCE_INVENTORY_LISTED — Year 3 Music student workbook and Years 3–8 Performing Arts Teacher's Guide are listed.
+- CURRENT_CLASS_3_MUSIC_SYLLABUS_NOT_RETRIEVED.
+- CURRENT_CLASS_3_MUSIC_SCOPE_AND_SEQUENCE_NOT_RETRIEVED.
+- OFFICIAL_CLASS_3_MUSIC_ACHIEVEMENT_INDICATORS_NOT_VERIFIED.
+- CURRENT_WORKBOOK_AND_TEACHER_GUIDE_EDITION_AND_EFFECTIVE_DATE_NOT_VERIFIED.
+- Obtain authorised copies and inspect the Music-specific sections, outcomes, activities, assessment guidance and page references. Do not assume that the broader Performing Arts guide makes Music and Visual Arts one subject pack.
+
+### Visual Arts — Ministry resource evidence
+
+The same Ministry Year Three inventory lists *Art IS Fun 3* under the separate VISUAL ARTS heading. This supports maintaining Visual Arts as a separate PacEdu strand/subject entry from Music, but does not provide the current Visual Arts syllabus, scope-and-sequence, official achievement indicators, edition or effective date.
+Source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=10
+
+The Ministry inventory also lists *Art IS Fun* resources at other primary year levels, including Years 2, 4, 5, 6, 7 and 8. This suggests a sequence of resource titles, but title progression alone cannot establish curriculum progression or achievement standards.
+Source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=8
+
+Visual Arts mapping decision:
+- RESOURCE_INVENTORY_LISTED — *Art IS Fun 3* is listed for Year Three.
+- CURRENT_CLASS_3_VISUAL_ARTS_SYLLABUS_NOT_RETRIEVED.
+- CURRENT_CLASS_3_VISUAL_ARTS_SCOPE_AND_SEQUENCE_NOT_RETRIEVED.
+- OFFICIAL_CLASS_3_VISUAL_ARTS_ACHIEVEMENT_INDICATORS_NOT_VERIFIED.
+- CURRENT_BOOK_EDITION_AND_EFFECTIVE_DATE_NOT_VERIFIED.
+- Obtain the authorised book, current syllabus/prescription, teacher guide, assessment guidance and exact outcome/indicator text with page references.
+
+### Shared production decision
+
+Music and Visual Arts remain separate subject strands and require separate Day 1 baseline approaches and separate Days 2–115 learning sequences. Confirm each school's actual subject offering, timetable allocation, available materials and authorised teacher-review capacity before finalising the 115-day scope. Do not infer official indicators from book titles or create one combined Performing Arts worksheet pack.
+
+If provisional PacEdu planning is authorised before current Ministry outcome documents are obtained, label each objective PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL and every worksheet PENDING_TEACHER_REVIEW. Keep the two source gates open until current approved evidence is inspected.
+
+No learner worksheets, 115-day downloads, subject-box insertions, runtime, Firebase, APK or production deployment were changed by this source-map note. The complete-pack release gate remains closed.
