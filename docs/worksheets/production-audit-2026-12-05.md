@@ -1521,3 +1521,63 @@ All Vosa Vakaviti learner worksheets must be written entirely in Vosa Vakaviti. 
 - `CLASS_3_VOSA_VAKAVITI_115_DAY_PACK: BLOCKED_FROM_RELEASE`
 
 No Vosa Vakaviti worksheet content, downloads, subject-box insertion, runtime, Firebase, APK, production deployment or PR #341 changes were made by this source audit.
+
+
+## Class 3 Fiji Hindi — official-source and curriculum-evidence check — 5 December 2026
+
+### Ministry resource inventory
+
+The Ministry of Education's *Policy on Free Educational Resources*, Year Three inventory (PDF page 9), lists these Hindi resources:
+- Shashwat Gyan 3 — textbook;
+- Soopan 2;
+- Samajh Dhar Kaawa;
+- Chi Chi Chuha;
+- Sharwan Kumar.
+
+The inventory marks supply information for the listed resources. This verifies the Ministry's Year 3 resource inventory, but not the current complete syllabus, prescribed sequence or official achievement indicators.
+
+Official source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9
+
+### Devanagari/Indian-script teaching evidence
+
+A 2021 Raviravi Sangam School Year 3 Hindi home-study package displays its Hindi learning strands, sub-strands and learner text in Devanagari. It includes listening and speaking, reading and viewing, writing and creating, and culture. The document is school-board material, not a Ministry-controlled syllabus; its codes and outcomes are therefore leads only and must not be copied as current official Ministry indicators without validation.
+
+Supplementary source: https://sangamedu.ac.fj/wp-content/uploads/2021/09/Home-Study-Package-Year-3-14.pdf#page=12
+
+### Current resource change reported in 2026
+
+FBC News reported on 26 April 2026 that the Arya Pratinidhi Sabha of Fiji had Ministry approval to reintroduce older Hindi textbooks as supplementary learning resources alongside current Ministry materials. The report also records concerns raised by the Sabha about the difficulty of some current textbooks. This is a relevant update to the supplementary-resource landscape, but it does not identify a replacement Year 3 syllabus, establish a new official indicator map, or authorise PacEdu to replace prescribed Ministry materials.
+
+Secondary news source: https://www.fbcnews.com.fj/news/arya-sabha-revives-older-hindi-textbooks-to-strengthen-hindi-teaching-in-schools/
+
+### Fiji Hindi versus general Hindi — language identity and script gate
+
+The Ministry resource inventory labels the subject simply as HINDI and lists Shashwat Gyan 3 and other titles. The 2021 school-board package provides Devanagari-language content. These sources do not establish that every listed book is written in the Fiji Hindi variety or specify a complete approved Year 3 Fiji Hindi language standard.
+
+PacEdu's user-defined production rule remains stricter than the inventory label: learner-facing Fiji Hindi worksheets must be written only in Fiji Hindi and Devanagari/Indian script. Do not transliterate into Roman script, mix English instructions into learner papers, or assume Standard Hindi vocabulary is interchangeable with Fiji Hindi. Fiji Hindi language accuracy and local vocabulary must be reviewed by a competent Fiji Hindi reviewer before release. Internal audit metadata and separate teacher-facing notes may be in English.
+
+### Required Ministry source request before SOURCE_VERIFIED
+
+Request from Curriculum Advisory Services / the responsible Hindi curriculum officer:
+- current approved Year 3 Hindi syllabus/prescription, version, revision and effective date;
+- confirmation of whether the prescribed subject is Fiji Hindi, standard Hindi, or a defined combination, and the approved language/orthography expectations;
+- Year 3 term-by-term scope-and-sequence, strands and sub-strands;
+- exact current learning outcomes and achievement-indicator wording with page/section references;
+- current Ministry-controlled copies and edition/reprint details for Shashwat Gyan 3 and the other listed Year 3 texts;
+- confirmation of which older Arya Sabha books have been approved as supplementary materials and the limits of their use;
+- any Gazette commencement notice, Authority-approved curriculum standards, circulars or amendments relevant to Year 3 Hindi.
+
+### Updated status
+
+- `YEAR_3_HINDI_RESOURCE_INVENTORY: MINISTRY_LISTED`
+- `SHASHWAT_GYAN_3_AND_OTHER_YEAR_3_TEXTS: MINISTRY_INVENTORY_TITLES_FOUND`
+- `YEAR_3_HINDI_DEvanagari_SCHOOL_PACKAGE: SUPPLEMENTARY_SCHOOL_BOARD_EVIDENCE_FOUND`
+- `2026_ARYA_SABHA_OLDER_HINDI_BOOKS: MINISTRY_APPROVAL_FOR_SUPPLEMENTARY_USE_REPORTED_BY_FBC`
+- `CURRENT_APPROVED_YEAR_3_HINDI_SYLLABUS_AND_PRESCRIPTION: NOT_RETRIEVED`
+- `FIJI_HINDI_VERSUS_STANDARD_HINDI_APPROVED_VARIETY: NOT_CONFIRMED_BY_MINISTRY_SOURCE`
+- `CURRENT_YEAR_3_HINDI_SCOPE_AND_SEQUENCE: NOT_RETRIEVED`
+- `CURRENT_OFFICIAL_YEAR_3_HINDI_OUTCOMES_AND_INDICATORS: NOT_VERIFIED`
+- `MINISTRY_CONTROLLED_TEXTBOOK_EDITION_AND_SUPPLEMENTARY_BOOK_LIST: NOT_CONFIRMED`
+- `CLASS_3_FIJI_HINDI_115_DAY_PACK: BLOCKED_FROM_RELEASE`
+
+No Fiji Hindi worksheet content, downloads, subject-box insertion, runtime, Firebase, APK, production deployment or PR #341 changes were made by this source audit.
