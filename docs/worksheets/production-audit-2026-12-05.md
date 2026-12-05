@@ -2958,3 +2958,24 @@ Official Ministry resource policy: https://www.education.gov.fj/wp-content/uploa
 ### Release boundary
 
 This correction is a curriculum-register and audit decision only. It does not create worksheets, downloads or subject-box links and does not change runtime code, Firebase, workflows, APKs or production deployment. PR #341 remains outside scope and must remain untouched.
+
+### Ministry primary-resource and secondary-subject cross-check — 6 December 2026
+
+A further check of Ministry-controlled publications strengthens the level distinction:
+
+- The Ministry's *Policy on Free Educational Resources*, Appendix A, is explicitly headed “2016 Textbook List” and organises primary resources by Year. Its Year 3 list contains primary resource areas such as Mathematics, Healthy Living, Elementary Science, Social Studies, languages and arts; Agriculture/Agricultural Science is not listed as a Year 3 primary subject in that inventory. This is inventory evidence, not a complete current curriculum register. Official source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf (Appendix A, Year 3 section; PDF page 10).
+- The Ministry's 2022–2023 Annual Report, “Subjects Offered” table, lists Agricultural Science under Agricultural Education at Years 9, 10, 11, 12 and 13, with assessment arrangements by level. It does not list Agricultural Science as a primary Years 1–8 subject in that secondary technical-subject table. Official source: https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-Education-Annual-Report-2022%E2%80%932023.pdf (printed page 115 / PDF page 117).
+- The Ministry's 2018–2019 Annual Report records that Year 9 Agricultural Science syllabus/textbook resources were reviewed and implemented in schools in 2018, and a Year 9 Agricultural Science teacher guide was developed and implemented. This is historical implementation evidence, not proof that the same edition remains current. Official source: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2018%E2%80%932019.pdf (Agricultural Science resources table, PDF page 76).
+
+### Consolidated decision
+
+The evidence now triangulates the intended boundary: **do not create a Class 3 Agriculture subject or worksheet stream; retain Agricultural Science for secondary level beginning at Year 9/Form 3.** The Ministry 2022–2023 subject table also shows it continuing through Years 10–13, but the current detailed prescriptions and school-specific subject availability still require confirmation before Form 3–7 pack production.
+
+Status additions:
+- `MINISTRY_2016_PRIMARY_YEAR_3_RESOURCE_INVENTORY_AGRICULTURE: NOT_LISTED`
+- `MINISTRY_2022_2023_AGRICULTURAL_SCIENCE_SUBJECT_LEVELS: YEARS_9_TO_13_LISTED`
+- `MINISTRY_2018_2019_YEAR_9_AGRICULTURAL_SCIENCE_SYLLABUS_AND_TEACHER_GUIDE: IMPLEMENTED_REPORTED`
+- `CLASS_3_AGRICULTURE_WORKSHEETS: NOT_APPLICABLE — DO_NOT_CREATE_OR_INSERT`
+- `FORM_3_YEAR_9_AGRICULTURAL_SCIENCE_CURRENT_PRESCRIPTION: STILL_TO_BE_RETRIEVED`
+
+No worksheet, download, subject-box link, runtime, Firebase, workflow, APK or production deployment changed in this cross-check.
