@@ -1841,3 +1841,49 @@ Keep Visual Arts separate from Music/Performing Arts and from any combined Arts 
 - `CLASS_3_VISUAL_ARTS_115_DAY_PACK: BLOCKED_FROM_RELEASE`
 
 No Visual Arts worksheet content, downloads, subject-box insertion, runtime, Firebase, APK, production deployment or PR #341 changes were made by this source audit.
+
+
+## Class 3 Physical Education — official-source and curriculum-evidence check — 5 December 2026
+
+### Ministry policy and curriculum evidence
+
+The Ministry's 2022 Schools Standard Monitoring and Inspection Policy includes PE as a distinct primary-school curriculum coverage area and asks inspectors to check current prescriptions, schemes of work, teacher workbooks and lesson plans. This is evidence that PE is treated as a distinct monitored subject; it does not supply Year 3 outcomes or confirm a current Year 3 prescription.
+Official Ministry source: https://www.education.gov.fj/wp-content/uploads/2022/11/Schools_Standard_Monitoring_and_Inspection_Policy-_Reviewed_2014.pdf#page=30
+
+The Education Act 2026 identifies physical education and sports as a thematic area to be covered by the curriculum. The Act's curriculum provisions do not themselves give Year 3 PE indicators. Commencement and operational status of the National Curriculum and Assessment Authority must be checked against the required Gazette notice before treating the Authority provisions as operational.
+Official Act: https://www.parliament.gov.fj/wp-content/uploads/2026/06/Act-5-Education-Act-2026.pdf#page=20
+
+### Ministry-origin primary PE guide discovery lead
+
+A publicly accessible copy of *PE is Fun for Year 5* identifies Ministry of Education copyright, first edition 2016, free issue to schools and publication by Curriculum Development and Advisory Services. Its introduction says Years 3–8 syllabi guide primary PE teaching and links the syllabi to the Fiji National Curriculum Framework. This is a useful Ministry-origin series lead, but it is a Year 5 resource hosted by a third party and cannot be used as Year 3 indicators.
+Third-party-hosted copy: https://fliphtml5.com/gjgbb/qvuu/Year_5_PE_IS_FUN_5_%2825.08.22%29/
+
+A third-party listing for a Year 3 PE handbook labels it a **trial version** and refers generally to motor skills, health-related fitness and positive attitudes. Because the copy is third-party hosted and marked trial, it is not sufficient evidence of the current approved Year 3 syllabus or exact indicator wording.
+Third-party discovery lead: https://www.scribd.com/document/390798256/PE-4-FUN-3-Copy-pdf
+
+The Ministry-hosted Years 6 and 8 Teachers' Guide confirms a PE strand and gives examples of outcomes and achievement indicators at those year levels. It is not a substitute for Year 3 curriculum evidence.
+Official Ministry-hosted guide: https://www.education.gov.fj/wp-content/uploads/2022/07/Y6_Y8_Guideline_2-Teachers_Guide.pdf#page=8
+
+### Separation from Healthy Living and safe delivery
+
+Maintain Physical Education as a distinct practical subject from Healthy Living. Do not copy health-class content into PE as a replacement for movement learning. Practical tasks must be developmentally appropriate, risk-assessed, inclusive and adaptable for disability, injury, weather, available space and equipment. Provide non-competitive and seated/low-impact alternatives where appropriate; do not make fitness scores, body composition or public performance a condition of learner dignity or participation. Traditional games and cultural activities require local teacher verification and respectful, voluntary participation.
+
+### Source request before SOURCE_VERIFIED
+
+Request the current Ministry-controlled Year 3 PE syllabus/prescription and its edition/effective date; Year 3 scope-and-sequence and term allocation; exact strand, sub-strand, learning-outcome and achievement-indicator wording with page references; current Year 3 student resource and teacher guide; status of the Year 3 *PE is Fun* trial resource; and any approved amendments or Authority standards. Confirm the curriculum time allocation from the current approved source rather than inferring it from a neighbouring year.
+
+### Updated status
+
+- `PRIMARY_SCHOOL_PHYSICAL_EDUCATION_AS_DISTINCT_MONITORED_SUBJECT: MINISTRY_POLICY_CONFIRMED`
+- `EDUCATION_ACT_2026_PHYSICAL_EDUCATION_AND_SPORTS_THEME: ACT_TEXT_CONFIRMED`
+- `PE_IS_FUN_PRIMARY_SERIES: MINISTRY_ORIGIN_2016_SERIES_LEAD`
+- `YEAR_3_PE_HANDBOOK: TRIAL_VERSION_THIRD_PARTY_DISCOVERY_ONLY`
+- `YEARS_6_AND_8_PE_GUIDE: MINISTRY_HOSTED_BUT_NOT_YEAR_3_EVIDENCE`
+- `CURRENT_APPROVED_YEAR_3_PE_SYLLABUS_AND_PRESCRIPTION: NOT_CONFIRMED`
+- `CURRENT_YEAR_3_PE_SCOPE_AND_SEQUENCE: NOT_VERIFIED`
+- `CURRENT_OFFICIAL_YEAR_3_PE_OUTCOMES_AND_INDICATORS: NOT_VERIFIED`
+- `CURRENT_YEAR_3_PE_TIME_ALLOCATION: NOT_VERIFIED`
+- `PHYSICAL_EDUCATION_SEPARATE_FROM_HEALTHY_LIVING: PACEDU_SUBJECT_GATE_RETAINED`
+- `CLASS_3_PHYSICAL_EDUCATION_115_DAY_PACK: BLOCKED_FROM_RELEASE`
+
+No PE worksheet content, downloads, subject-box insertion, runtime, Firebase, APK, production deployment or PR #341 changes were made by this source audit.
