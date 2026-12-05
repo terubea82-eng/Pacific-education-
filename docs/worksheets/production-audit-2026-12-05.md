@@ -2362,3 +2362,42 @@ Sources: guide pages https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Ci
 - CLASS_3_MCE_STRAND_3_2_SAFETY_AWARENESS: LESSONS_1_TO_15_TITLES_AND_MOST_OBJECTIVES_PARTIALLY_IDENTIFIED; LESSON_13_EVACUATION_PLAN_CONFIRMED; LESSON_14_EVACUATION_DRILL_CONFIRMED; LESSON_15_CYBER_SAFETY_CONFIRMED; FULL_PAGE_BY_PAGE_EXTRACTION_AND_CONTROLLED_SOURCE_CHECK_PENDING
 - The guide's lesson 14 includes a note that its activities may span multiple lessons; do not assume each activity equals a separately numbered lesson.
 - Lesson 12 title remains tsunami per the prior extraction; check printed/viewer page mapping in controlled copy before release.
+
+
+## Class 3 MCE — Strand 3.1 extended; Strand 4 initial extraction (5 December 2026)
+
+### Sub-strand 3.1 — Personal Hygiene and General Health
+
+The 2022 Year 3 MCE Teacher's Guide pages now expose the following additional lesson headings/objectives:
+
+- **Lesson 3 — Personal Hygiene and Long Life** (printed pp.115–116; viewer pp.124–125): explain ways healthy habits contribute to long life. Guide examples include balanced diet, exercise, adequate sleep/rest, toothbrushing, bathing, handwashing and drinking water. PacEdu must avoid unqualified medical claims that any single habit guarantees longevity; teach habits as supporting health.
+- **Lesson 4 — Applying Personal Hygiene Daily** (printed pp.117–118; viewer pp.126–127): practise proper personal hygiene and healthy habits in daily life. Activity: hygiene charades and discussion of germ transmission. Provide a non-performance alternative for learners who do not wish to act.
+- **Lesson 5 — Importance of Hydration** (printed p.119 onward; viewer p.128 onward): the lesson heading is visible; full objective, teaching content, sequence and any subsequent lessons/self-evaluation still need extraction. Do not invent the rest of the lesson.
+
+Source: https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/124/ ; /125/ ; /126/ ; /127/ ; /128/.
+
+Status: CLASS_3_MCE_STRAND_3_1_LESSONS_1_TO_5_IDENTIFIED; LESSON_5_FULL_OBJECTIVE_AND_REMAINDER_OF_SUBSTRAND_PENDING; CONTROLLED_SOURCE_CHECK_PENDING. Lesson 1–2 details remain in the preceding audit entries.
+
+### Strand 4 — Citizenship: first lesson register
+
+**Sub-strand 4.1 — Patriotism**
+- Lesson 1 — Definition of Patriotism (printed p.169): identify/define patriotism; full objective and activities still need page-level extraction.
+- Lesson 2 — Promoting Love for Community/Village (printed p.170): identify ways to show love for community/village; full objective and activities pending.
+- Lesson 3 — Love Towards Your Country (printed pp.171–172): identify ways to show love for country through sports; explain teamwork when representing a country.
+- Lesson 4 — Love for Country / person with disability (printed p.173): page heading and disability-related representation need exact lesson-title/objective verification before registering; use respectful, non-tokenising representation and do not imply that patriotism depends on ability.
+- Lesson 5 — School Pride (printed p.174): preliminary heading recorded earlier; full objective and activities pending.
+
+**Sub-strand 4.2 — Civic Pride**
+- Lesson 1 — Upholding National Identity (printed pp.183–184): define/relate national identity and cultural identity to Fiji; group discussion and presentation.
+- Lesson 2 — Civic Pride (printed p.184): define civic pride and relate it to village/town/city pride; community project discussion/activity. Any home/community project must be optional, safe and not require family resources.
+- Lesson 3 — Civic Responsibilities (printed pp.188–190): identify and discuss civic responsibilities; guide uses a song/verse activity. Verify full page sequence and objective against controlled copy.
+- Lesson 4 — Knowing Civic Responsibilities of Young People (printed p.190 onward): explain civic responsibilities of a good citizen; group recall activity. Avoid presenting contested or age-inappropriate political content as required doctrine.
+- Lesson 5 — Care for Public Amenities (printed p.192 onward): heading recorded from prior extraction; full objective/activity details pending.
+
+Sources: https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/184/ ; /193/ ; /199/ ; /201/.
+
+### Strand 3–4 source and release status
+- CLASS_3_MCE_STRAND_3_1: LESSONS_1_TO_5_IDENTIFIED; FULL_SUBSTRAND_EXTRACTION_PENDING.
+- CLASS_3_MCE_STRAND_4_1_PATRIOTISM: LESSONS_1_TO_5_PRELIMINARILY_REGISTERED; OBJECTIVE_AND_ACTIVITY_EXTRACTION_PENDING.
+- CLASS_3_MCE_STRAND_4_2_CIVIC_PRIDE: LESSONS_1_TO_5_PRELIMINARILY_REGISTERED; FULL_SEQUENCE_AND_OBJECTIVE_VERIFICATION_PENDING.
+- Official coded achievement indicators remain unverified. The third-party-hosted 2022 guide is a Ministry-origin source, not a confirmed controlled Ministry-hosted current copy. No MCE worksheet pack is approved for release.
