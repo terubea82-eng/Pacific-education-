@@ -2564,3 +2564,14 @@ Request the following through the school's Ministry Moodle/Textbook Drive access
 - `MCE_Y7_TO_Y8`: Year 8 Ministry-origin 2023 guide discovered; Year 7 guide and controlled source set pending; implementation evidence still incomplete.
 - `MCE_ECE_AND_FORMS_3_TO_7`: intended pathway mentioned in Year 8 guide, but current implementation/source status not verified.
 - `MCE_CLASS3_RELEASE_GATE` remains BLOCKED for the previously recorded reasons. No worksheet pack generated, no subject-box insertion, no runtime/Firebase/APK change, no merge and no deployment.
+
+
+## Class 3 Mathematics Ministry-source recheck — 5 December 2026
+
+A fresh targeted search for a Ministry-hosted Year 3 Mathematics syllabus, teacher guide or achievement-indicator table did not retrieve a qualifying document. Search results continued to surface the third-party FutureSchool Fiji Year 3 Mathematics topic index. It contains a broad topic sequence and lesson objectives, but it is not a Ministry-controlled source, does not establish the current approved syllabus edition, and includes repeated/irregular lesson numbering and some topic/objective inconsistencies. It may be retained only as a non-official discovery checklist; do not convert its topics or wording into official outcomes or indicators.
+
+Reference (non-official only): https://education.futureschool.com/fiji-curriculum/
+
+The Ministry's historical Curriculum Advisory Services remit confirms that the Ministry unit is responsible for developing/reviewing primary syllabi, scope-and-sequence, teaching resources and assessments; this supports the existing formal source-request route but supplies no Year 3 Mathematics outcomes itself. Source: https://www.parliament.gov.fj/wp-content/uploads/2019/05/Ministry-of-Education-Heritage-and-Arts-2016-2017-Annual-Report.pdf#page=46.
+
+Decision unchanged: `CLASS_3_MATHEMATICS_SOURCE_GATE=SOURCE_VERIFICATION_PENDING`. Obtain the current controlled Year 3 Mathematics syllabus/prescription, scope-and-sequence, teacher guide and indicator wording from the Ministry/Curriculum Advisory Services before claiming official alignment. Any interim lesson drafting must use `PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL` and `PENDING_TEACHER_REVIEW`. No complete pack, download, subject-box insertion or release is authorized by this search.
