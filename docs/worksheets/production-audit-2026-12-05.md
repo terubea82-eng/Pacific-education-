@@ -2483,3 +2483,20 @@ The guide places a self-evaluation after the Patriotism lesson sequence. The exa
 - CLASS_3_MCE_STRAND_4_1_PATRIOTISM: LESSONS_1_TO_5_OBJECTIVES_AND_CORE_ACTIVITY_TYPES_IDENTIFIED; SELF_EVALUATION_FULL_TEXT_PENDING; CONTROLLED_GUIDE_AND_ERRATA_PENDING.
 - CLASS_3_MCE_OFFICIAL_CODED_INDICATORS: NOT_VERIFIED.
 - MCE pack remains blocked from `APPROVED_FOR_RELEASE` until controlled source/errata, all page-level extraction, indicator mapping and teacher review are complete.
+
+
+## MCE controlled-source / errata retrieval checkpoint (5 December 2026)
+
+### New official evidence
+- Fiji Ministry of Education, Heritage & Arts 2021–2022 Annual Report, Part II, page 57 (Parliament-hosted official report): the Years 1–3 MCE workshop objectives included familiarising teachers with the new curriculum, contextualising Teacher's Guide activities, developing innovative/integrated activities, and amending/recommending changes to ERRATA sheets provided. It records 1,630 teachers and Heads of Schools participating.
+- Interpretation: this confirms that ERRATA sheets existed and were distributed to workshop participants. It does **not** publish the errata text, prove that all proposed amendments were adopted, or identify a final controlled corrected Year 3 guide. Therefore do not silently apply imagined corrections or label the 2022 third-party-hosted guide as corrected/current.
+- Ministry 2022–2023 Annual Report, page 101 (Parliament-hosted official report): confirms Years 4–6 MCE implementation in 2023 and says those guides were available to teachers through Ministry Moodle/Textbook Drive. It does not confirm a Years 1–3 replacement or provide the Years 1–3 errata.
+- Public Year 3 guide copy continues to identify itself as the 2022 Ministry/CDAU guide, based on Years 1–3 MCE syllabi (2022), issued free to schools, copyright 11 April 2022. This is provenance evidence only; current control status remains unconfirmed.
+
+### Retrieval outcome
+- Searched Ministry-facing/publicly indexed sources for Years 1–3 MCE errata and controlled Year 3 syllabus/guide. Retrieved the official annual-report evidence above, but **did not retrieve the errata sheets themselves or a current controlled Ministry file**.
+- Required next source request: obtain the school's Ministry-issued Years 1–3 MCE syllabus, Year 3 Teacher's Guide and the ERRATA sheets distributed at the Years 1–3 workshop; record file/version/date and every applicable correction against printed page/lesson. Until then use `SOURCE_STATUS=MINISTRY_ORIGIN_COPY_ONLY` and `ERRATA_STATUS=NOT_RETRIEVED`.
+- No official coded Year 3 MCE achievement-indicator register retrieved. Keep guide objectives as `MINISTRY_GUIDE_LEARNING_OUTCOME`; any proposed measurable indicators must be `PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL` and `PENDING_TEACHER_REVIEW`.
+
+### Pack gate
+`CLASS_3_MCE_RELEASE_GATE=BLOCKED` — controlled syllabus/guide and errata missing; official indicator map missing; page-by-page extraction and teacher review incomplete. No pack generated, no subject-box insertion, no merge, no deployment.
