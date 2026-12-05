@@ -688,3 +688,49 @@ Before expanding Class 3 beyond the four priority subjects, establish the applic
 5. Insert download links into the matching subject boxes only after the actual files, checksums, level/subject/day coverage and four-group differentiation are verified.
 
 No learner pack, download file, subject-box insertion, runtime, Firebase, APK or production deployment was changed by this consolidation. The complete-pack release gate remains closed.
+
+
+## Class 3 subject applicability register — Ministry inventory cross-check — 5 December 2026
+
+### What the Ministry's Year Three inventory actually lists
+
+A direct check of pages 9–10 of the Ministry Policy on Free Educational Resources confirms these Year Three entries:
+- English: English Communication Year 3 (CDU-supplied).
+- Mathematics: Mathematics Year 3 (CDU-supplied).
+- Healthy Living: Healthy Living Year 3 (CDU-supplied).
+- Elementary Science: Elementary Science Y3 (CDU-supplied).
+- Social Studies: Social Studies Year 3 (CDU-supplied).
+- Vosa Vakaviti: Na Salavata Tolu and Na Viti Tolu (CDU-supplied).
+- Hindi: Shashwat Gyan 3 — Textbook, Soopan 2, Samajh Dhar Kaawa, Chi Chi Chuha and Sharwan Kumar (the inventory's supply columns vary by title; verify the exact column before assuming a CDU/bookshop source).
+- Urdu: Fiji Urdu Reader Book 3, Pakke Amrood, Sachi Dosti, Shahad ki Makhkhi, Laaraib and Imaan-o-Akhlaq (the inventory's supply columns vary by title; verify exact source/availability).
+- Rotuman: Rotuma 3 — a‘fo‘oua; Vak ‘on Mạnsiạn; Hiko (Mere Nakaora); Ri Rou; Ag Fak Rotuma (Folu se Vạlu); Hạihanisiga; Maf ne Puku (Letters of the Rotuman Alphabet); Maf ne Puku (Vowels of the Rotuman Alphabet); Tales of a Lonely Island; A Rotuman Dictionary; Rotuman Proverbs (the inventory's supply columns vary by title; verify exact source/availability).
+- Performing Arts / Music: Music is Fun Year 3 (Student Workbook) and Performing Arts Teacher's Guide for Primary School Years 3–8 (CDU-supplied).
+- Visual Arts: Art IS Fun 3 (CDU-supplied).
+
+Sources: Ministry Policy on Free Educational Resources, Year Three inventory, pages 9–10:
+https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9
+https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=10
+
+### Applicability and source-control decisions
+
+- The inventory gives concrete Class 3 textbook/resource leads for English, Mathematics, Healthy Living, Elementary Science, Social Studies, Vosa Vakaviti, Hindi, Urdu, Rotuman, Music and Visual Arts.
+- Keep Music and Visual Arts as separate PacEdu strands/subject entries even though the Ministry inventory groups resources under Performing Arts.
+- The inventory does not by itself establish the current syllabus, sequence, achievement indicators, edition/effective date, language-of-instruction rules, or that every school offers every language subject. Confirm school offerings and authorised copies before generating packs.
+- The inventory pages 9–10 do not list a standalone Year Three PE, Technology/Digital Literacy or Agriculture textbook in the rows checked. Record these as NOT_LISTED_IN_THIS_RESOURCE_INVENTORY, not as proof that the subject is not taught or has no approved curriculum. Seek the current subject prescription and school timetable/offerings before inclusion.
+- Agriculture remains excluded from Classes 1–8 unless current Fiji-controlled evidence confirms otherwise.
+- For Hindi, confirm whether the applicable Class 3 language is Fiji Hindi and validate the user's Devanagari-only worksheet rule against the school's approved programme. Do not silently substitute a generic Hindi text.
+- For Urdu and Rotuman, verify actual school offering, teacher review capacity and source availability. If not offered, do not manufacture a learner pack.
+- For every listed book, retrieve the actual title page, edition/publication details, approval/effective date and relevant teacher-guide/syllabus pages before claiming current source verification. Inventory presence is not an outcome map.
+
+### Updated Class 3 subject register state
+
+RESOURCE_INVENTORY_LISTED:
+English; Mathematics; Healthy Living; Elementary Science; Social Studies; Vosa Vakaviti; Hindi; Urdu; Rotuman; Music; Visual Arts.
+
+NOT_LISTED_IN_THIS_RESOURCE_INVENTORY:
+Standalone PE; standalone Technology/Digital Literacy; Agriculture.
+
+CURRENT_SYLLABUS_AND_INDICATORS_NOT_YET_VERIFIED:
+All listed subjects pending current Ministry-controlled syllabus/prescription, scope-and-sequence, teacher guidance and official indicator evidence.
+
+No worksheets, download packs, subject-box insertions, app runtime, Firebase, APK or production deployment were changed by this register update.
