@@ -1277,3 +1277,61 @@ Request from the Ministry Curriculum Advisory Services / responsible Elementary 
 - `CLASS_3_ELEMENTARY_SCIENCE_115_DAY_PACK: BLOCKED_FROM_RELEASE`
 
 No Science worksheet content, downloads, subject-box insertion, runtime, Firebase, APK, production deployment or PR #341 changes were made by this source audit.
+
+
+## Class 3 Healthy Living — official-source and curriculum-evidence check — 5 December 2026
+
+### Ministry-controlled Year 3 resource inventory
+
+The Ministry of Education's *Policy on Free Educational Resources*, Year Three inventory (PDF page 9), lists **Healthy Living Y3** as a Year 3 subject/resource. This confirms that Healthy Living is represented in the Ministry's resource inventory; the inventory does not reproduce the current syllabus, learning outcomes, achievement indicators, scope-and-sequence or current textbook edition.
+
+Official source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9
+
+### Official National School Health Policy — evidence of syllabus review responsibility
+
+The Ministry's *National School Health Policy*, section 7.0.9.1 (PDF page 10), assigns the Curriculum Development Unit's Senior Education Officers for Health and Family Life responsibility to collaborate with the Ministry of Health while reviewing the existing school “Healthy Living and Family Life” syllabi.
+
+Official source: https://www.education.gov.fj/wp-content/uploads/2022/06/National_School_Health_Policy.pdf#page=10
+
+This establishes an official review responsibility and the combined Healthy Living/Family Life policy context. It does not state which Year 3 syllabus version is currently approved, whether a review was completed, or the effective date and indicator wording of any revised syllabus.
+
+### Historical textbook revision notice — secondary report, not current curriculum authority
+
+A 15 June 2017 Fiji Times letter attributed to the Ministry stated that Healthy Living textbooks had been reviewed in 2015, sensitive content removed, and revised books distributed to primary schools from the beginning of 2016, replacing earlier editions. This is a useful historical edition-control warning: an old textbook must not be assumed current. It does not establish that the 2016 edition remains the current approved Year 3 resource in December 2026.
+
+Secondary report: https://www.fijitimes.com.fj/sex-education-clarification/
+
+### Early childhood guide — scope boundary
+
+The Ministry-hosted *Na Noda Mataniciva: Kindergarten Curriculum Guidelines* identifies Healthy Living within the Kindergarten Physical Development, Health and Well-Being learning area, with Nutrition, Hygiene and Safe Practices sub-strands. This is a Kindergarten/ECE source only. It must not be used to populate Class 3 outcomes or indicators.
+
+Official source: https://www.education.gov.fj/wp-content/uploads/2022/06/Na-Noda-Mataniciva.pdf#page=25
+
+### Curriculum status and release decision
+
+The Ministry's 2022–2023 Annual Report documents the revised Years 1–4 rollout as Literacy and Numeracy (English and Mathematics); it does not verify a contemporaneous Year 3 Healthy Living revision. The National School Health Policy confirms review responsibility, not completed revision. No current Ministry-controlled Year 3 Healthy Living syllabus, complete teacher guide, scope-and-sequence, or exact current achievement-indicator text was retrieved in this audit.
+
+Do not infer Class 3 indicators from Kindergarten guidelines, old textbooks, school-board packages, general health policy, or public-health programme material. Keep Healthy Living separate from Physical Education; do not merge their learning outcomes merely because both may be coordinated through a school health programme.
+
+### Required Ministry source request before SOURCE_VERIFIED
+
+Request from Curriculum Advisory Services / the responsible Senior Education Officer for Health and Family Life:
+- current approved Year 3 Healthy Living syllabus/prescription, edition/revision number and effective date;
+- Year 3 term-by-term scope-and-sequence, strands and sub-strands;
+- exact learning outcomes and achievement-indicator wording with page/section references;
+- current Year 3 textbook and teacher guide, including copyright/edition pages, and confirmation that the superseded editions have been withdrawn;
+- guidance for age-appropriate content, safeguarding, inclusion, assessment and teacher-led discussion;
+- confirmation whether the “Healthy Living and Family Life” syllabus review referenced in the National School Health Policy has been completed and whether any amendments/circulars are in force.
+
+### Updated status
+
+- `YEAR_3_HEALTHY_LIVING_RESOURCE_INVENTORY: MINISTRY_LISTED`
+- `NATIONAL_SCHOOL_HEALTH_POLICY_SYLLABUS_REVIEW_RESPONSIBILITY: OFFICIALLY_DOCUMENTED`
+- `2015_2016_HEALTHY_LIVING_TEXTBOOK_REVISION: HISTORICAL_SECONDARY_REPORT_ONLY`
+- `KINDERGARTEN_HEALTHY_LIVING_STRANDS: OFFICIAL_ECE_SOURCE_ONLY_NOT_CLASS_3`
+- `CURRENT_YEAR_3_HEALTHY_LIVING_SYLLABUS_AND_EDITION: NOT_RETRIEVED`
+- `CURRENT_YEAR_3_HEALTHY_LIVING_SCOPE_AND_SEQUENCE: NOT_RETRIEVED`
+- `CURRENT_OFFICIAL_YEAR_3_HEALTHY_LIVING_OUTCOMES_AND_INDICATORS: NOT_VERIFIED`
+- `CLASS_3_HEALTHY_LIVING_115_DAY_PACK: BLOCKED_FROM_RELEASE`
+
+No Healthy Living worksheet content, downloads, subject-box insertion, runtime, Firebase, APK, production deployment or PR #341 changes were made by this source audit.
