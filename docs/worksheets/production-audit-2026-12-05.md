@@ -2979,3 +2979,39 @@ Status additions:
 - `FORM_3_YEAR_9_AGRICULTURAL_SCIENCE_CURRENT_PRESCRIPTION: STILL_TO_BE_RETRIEVED`
 
 No worksheet, download, subject-box link, runtime, Firebase, workflow, APK or production deployment changed in this cross-check.
+
+## Class 3 Mathematics — primary numeracy review status and generator re-check — 6 December 2026
+
+### Ministry resource status and review context
+
+The Ministry's *Policy on Free Educational Resources*, Appendix A (identified in the document as the 2016 textbook list), lists **Mathematics Year 3** in its Year 3 resource inventory. This confirms a Ministry-listed resource, but it is not the current detailed syllabus, scope-and-sequence or achievement-indicator register. Official source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf (Year 3 table, PDF page 10).
+
+A DFAT/Australia Fiji Education Program opportunity posted 22 September 2026 and closed 30 September 2026 sought a Numeracy Curriculum Specialist to support an evidence-informed review of Fiji's **primary numeracy curriculum for Years 1–4**. The published terms of reference explicitly included syllabi, teacher guides, scope-and-sequence, pacing, assessment guidance, curriculum progression, teaching resources and recommendations to the Ministry and selected teacher-training institutions. It lists a diagnostic review, options/recommendations paper and consolidated final report as deliverables. This is strong evidence that a primary numeracy review process was being commissioned; it is **not** evidence that the review was completed, its recommendations adopted, or a revised Year 3 syllabus formally approved. Source: https://ausconnect.dfat.gov.au/opportunities/independent-numeracy-curriculum-specialist-australia-fiji-education-fiji-program (posted 22 September 2026; application closed 30 September 2026).
+
+The Ministry's *Policy in National Curriculum Assessment and Reporting* requires assessment criteria to be explicit and assessments to be valid, reliable, equitable and relevant; it also says Class 3 onwards achievement reporting uses A–E grades accompanied by descriptive statements. These are assessment safeguards, not a substitute for Mathematics syllabus outcomes. Official source: https://www.education.gov.fj/wp-content/uploads/2022/11/POLICY-IN-NATIONAL-CURRICULUM-ASSESSMENT-AND-REPORTING.pdf (sections 2.1–2.5 and 6.6.2.4–6.6.2.5).
+
+### PacEdu source and code re-check
+
+The latest main-branch source re-check confirms:
+
+- 'src/js/paceduDailyWorksheetContent.js' still identifies its content as original PacEdu pilot questions, not a verified import of Ministry achievement indicators.
+- The Mathematics bank still contains only three seed lesson records: “Sharing books equally”, “Market money” and “Rainfall data”.
+- The existing daily selection logic cycles through the available bank by day index; this does not create 114 distinct teaching-day lessons after Day 1.
+- 'src/js/paceduDownloadableClassPacks.js' can generate term selections, but it does not create missing source-aligned lesson content. Its subject list includes Agriculture without a class-level restriction in the subject catalogue; the separate curriculum register says subjects must be generated only when applicable. The previously recorded Agriculture correction remains authoritative for this audit: do not create Class 3 Agriculture; retain Agricultural Science for Form 3 / Year 9 pending current subject-specific verification.
+- The existing exporter and answer-guide limitations recorded in the earlier Download-generator verification section remain unresolved; this checkpoint does not claim a 115-day subject-pack export exists.
+
+### Mapping and release decision
+
+- 'YEAR_3_MATHEMATICS_MINISTRY_RESOURCE_INVENTORY: LISTED_IN_2016_POLICY'
+- 'PRIMARY_NUMERACY_YEARS_1_4_CURRICULUM_REVIEW: SPECIALIST_REVIEW_COMMISSIONING_OPPORTUNITY_POSTED_2026_09'
+- 'PRIMARY_NUMERACY_REVIEW_FINAL_REPORT_AND_MINISTRY_ADOPTION: NOT_VERIFIED'
+- 'CURRENT_APPROVED_YEAR_3_MATHEMATICS_SYLLABUS_AND_SCOPE_SEQUENCE: NOT_RETRIEVED'
+- 'CURRENT_OFFICIAL_YEAR_3_MATHEMATICS_OUTCOMES_AND_ACHIEVEMENT_INDICATORS: NOT_VERIFIED'
+- 'PACEDU_CLASS_3_MATHEMATICS_UNIQUE_DAILY_LESSONS: THREE_SEEDS_ONLY'
+- 'CLASS_3_MATHEMATICS_115_DAY_PACK: BLOCKED_FROM_RELEASE'
+
+Do not convert the FutureSchool third-party topic index into official indicator wording or a fixed current teaching sequence. It may remain a discovery checklist only. Before source verification, obtain from the Ministry/Curriculum Advisory Services the current approved Year 3 Mathematics syllabus/prescription, Year 3 scope-and-sequence, teacher guide and textbook edition, exact outcome/indicator wording, page references, assessment guidance, and any approved amendments arising from the Years 1–4 numeracy review. Ask whether the review's final diagnostic and recommendations have been accepted and whether any revised syllabus is in force.
+
+Before any pack release, author 115 distinct daily lesson records (Day 1 baseline, Days 2–115 instruction), four genuinely differentiated Copper/Bronze/Silver/Gold papers for each day, teacher-only marking/answer guides, accessible response modes, and a validated export manifest. Keep provisional objectives marked 'PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL' and 'PENDING_TEACHER_REVIEW'. Do not claim complete downloads or insert them into the Mathematics subject box.
+
+No worksheet content, download, subject-box link, runtime, Firebase, workflow, APK or production deployment changed in this checkpoint. PR #341 remains untouched.
