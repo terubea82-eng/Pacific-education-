@@ -81,14 +81,14 @@
       "additionalProperties": false,
       "required": ["all_days_unique", "four_independent_papers_each_day", "teacher_key_each_day", "source_mapping_complete", "language_accessibility_reviewed", "teacher_review_complete", "export_integrity_passed", "subject_box_insertion_authorized"],
       "properties": {
-        "all_days_unique": { "const": false },
-        "four_independent_papers_each_day": { "const": false },
-        "teacher_key_each_day": { "const": false },
-        "source_mapping_complete": { "const": false },
-        "language_accessibility_reviewed": { "const": false },
-        "teacher_review_complete": { "const": false },
-        "export_integrity_passed": { "const": false },
-        "subject_box_insertion_authorized": { "const": false }
+        "all_days_unique": { "type": "boolean", "default": false },
+        "four_independent_papers_each_day": { "type": "boolean", "default": false },
+        "teacher_key_each_day": { "type": "boolean", "default": false },
+        "source_mapping_complete": { "type": "boolean", "default": false },
+        "language_accessibility_reviewed": { "type": "boolean", "default": false },
+        "teacher_review_complete": { "type": "boolean", "default": false },
+        "export_integrity_passed": { "type": "boolean", "default": false },
+        "subject_box_insertion_authorized": { "type": "boolean", "default": false }
       }
     }
   },
