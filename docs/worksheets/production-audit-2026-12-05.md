@@ -570,3 +570,32 @@ A separate Year 3 Moral Values and Civic Education Teacher's Guide (2022) was al
 - Complete-download and subject-box insertion gates remain closed.
 
 Sources: Ministry Year 3 resource inventory, page 9: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9 ; Parliament of Fiji Our S.a.Y., Years 3 and 4 Social Studies, printed page 6: https://www.parliament.gov.fj/newitems/A4Primarymodules.pdf#page=8 ; third-party-hosted Year 3 Moral Values and Civic Education Teacher's Guide (2022), discovery only: https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/.
+
+
+## Class 3 Mathematics source-map follow-up — 5 December 2026
+
+### Ministry inventory and curriculum-review status
+
+The Ministry-hosted Policy on Free Educational Resources lists Mathematics Year 3 as a resource supplied by CDU (Year Three table, page 9). This confirms the resource inventory only; it does not provide the detailed Year 3 syllabus, scope-and-sequence or achievement-indicator wording.
+Source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9
+
+A February 2024 FBC News report quotes the Ministry Permanent Secretary as saying curriculum review had been completed for English and Mathematics literacy/numeracy for Classes 1–8, with piloting mentioned for Years 9–10. This is a relevant lead that a primary Mathematics curriculum revision/review may exist; it is secondary reporting, and the report does not publish the actual Class 3 Mathematics syllabus, its effective date, approved scope-and-sequence or indicator wording.
+Source: https://www.fbcnews.com.fj/news/curriculum-review-in-progress/
+
+The Ministry-hosted 2022–2023 Annual Report describes Curriculum Advisory Services functions including review/development of primary and secondary curriculum and syllabi, learning resources and teacher support. This supports routing a request for the revised Class 3 Mathematics materials through the Ministry curriculum office, but is not itself a Year 3 Mathematics syllabus.
+Source: https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-Education-Annual-Report-2022%E2%80%932023.pdf#page=101
+
+### Current Mathematics mapping decision
+
+- RESOURCE_INVENTORY_VERIFIED — Mathematics Year 3 is listed in the Ministry resource inventory.
+- CURRICULUM_REVIEW_LEAD_FOUND — SECONDARY_REPORTING — 2024 report indicates a Classes 1–8 Mathematics literacy/numeracy review was completed; actual approved documents and implementation status remain to be obtained.
+- CURRENT_CLASS_3_SYLLABUS_NOT_RETRIEVED.
+- CURRENT_CLASS_3_SCOPE_AND_SEQUENCE_NOT_RETRIEVED.
+- OFFICIAL_CLASS_3_ACHIEVEMENT_INDICATORS_NOT_VERIFIED.
+- TEXTBOOK_EDITION_AND_EFFECTIVE_DATE_NOT_VERIFIED.
+
+Do not infer that the old or third-party topic lists are the post-review official Class 3 sequence. Request from Curriculum Advisory Services / the responsible Ministry curriculum officers: the current approved Year 3 Mathematics syllabus or prescription; primary Mathematics scope-and-sequence; teacher guide; current Year 3 textbook edition; exact strand/outcome/achievement-indicator wording and page references; and the revision's approval/effective date. Confirm whether the 2024 review resulted in approved materials now in force.
+
+If original PacEdu lesson planning proceeds before those documents are obtained, use PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL, preserve the missing-source flags and keep content PENDING_TEACHER_REVIEW. Do not promote any Mathematics outcome to SOURCE_VERIFIED based solely on a resource inventory or news report.
+
+No 115-day learner packs, downloads, subject-box links, runtime files, Firebase, APK or production deployment were changed by this source-map note. The complete-pack release gate remains closed.
