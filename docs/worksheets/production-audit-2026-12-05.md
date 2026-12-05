@@ -76,3 +76,16 @@ A public search located a third-party Fiji curriculum index that lists Year 3 Ma
 Reference: FutureSchool, “Fijian Curriculum: School Subjects, Years and Syllabus” (third-party index): https://www.futureschool.com/fiji-curriculum/
 
 Decision: do not convert this index into official indicator codes. Retain the source-mapping BLOCKED status until Ministry-controlled syllabus/teacher-guide evidence is available. If provisional lesson planning is undertaken, mark every objective `PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL` and `PENDING_TEACHER_REVIEW`.
+
+
+## Download-generator verification — 5 December 2026
+
+A fresh source inspection of `src/js/paceduSeparateDailyResourceDownloads.js` on `main` confirms the current download UI is a lesson/week tool, not a complete 115-day subject-pack exporter:
+
+- `weeklyBookDownload()` iterates only the five days in the selected week and creates a five-day HTML classwork book. It does not assemble the 45 + 45 + 25 teaching days into one complete subject pack.
+- `commonData()` loads the `expected` ability worksheet as its shared base. `teacherDownload()` then builds the teacher answer guide from that shared base's questions and answer key, not four separate group-specific assessment sets.
+- The learner download path does request a group-specific worksheet, but this alone does not establish that the underlying subject bank contains 115 distinct daily lessons or four fully independent differentiated papers.
+- The download UI itself says all four groups share the same learning objective. This may be appropriate for a common objective with differentiated tasks, but it does not satisfy the user's requirement for genuinely differentiated complete ability papers unless question/task sets, scaffolding, expected evidence and marking guidance are independently verified.
+- Current download format is generated HTML, not the requested checked PDF/DOCX subject-pack delivery.
+
+Decision: do not activate or advertise the existing weekly exporter as a complete 115-day download. Before subject-box insertion, build a validated pack manifest (level, subject, 115 days, 4 ability groups, separate teacher key, curriculum source/status, file checksums) and test the exporter against it. Preserve all current UI and protected voice/navigation behaviour while doing this work.
