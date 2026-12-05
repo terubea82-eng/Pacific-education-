@@ -2016,3 +2016,22 @@ Ask the Ministry to identify the current responsible subject officers and the au
 The user has already reviewed draft worksheet examples, but that does not constitute current source verification, complete 115-day content validation, four independent ability papers for every day, teacher-key QA, export-integrity testing or final teacher approval. Do not re-display drafts. Do not claim autonomous background work. Continue safe source verification and staged pack preparation only.
 
 No worksheet files, downloads, subject-box links, app runtime, Firebase, APK, production deployment or PR #341 changes were made by this consolidation note.
+
+
+## Class 3 Moral and Civic Education — status check (5 December 2026)
+
+### Ministry evidence
+- The Ministry's Fiji National Education Policy Framework 2024–2033 says to review the current values programme (moral and civic education) and strengthen values teaching across all programmes and levels. This is policy direction; it does not establish a separate approved Year 3 subject, syllabus, scope-and-sequence, or achievement indicators. Official source: https://www.education.gov.fj/wp-content/uploads/2024/02/2023-Denarau-Declration.pdf (page 14).
+- The Ministry's 2022 Years 6 and 8 Teachers' Guide contains constitutional/citizenship content and achievement-indicator tables for those levels. It is not Class 3 evidence. Official source: https://www.education.gov.fj/wp-content/uploads/2022/07/Y6_Y8_Guideline_2-Teachers_Guide.pdf (PDF page 13 / guide page 10).
+- The Ministry's 2024 disability-inclusive education guide describes the 2013 Fiji National Curriculum Framework as inclusive and culturally responsive. This is an inclusion/pedagogy reference, not a Class 3 Moral and Civic Education syllabus. Official source: https://www.education.gov.fj/wp-content/uploads/2024/09/SIE-guide-high-res-web-version-1.pdf (page 17 and page 35).
+
+### Audit decision
+- `MORAL_AND_CIVIC_EDUCATION_VALUES_PROGRAMME: MINISTRY_POLICY_REVIEW_REQUIRED`
+- `VALUES_EDUCATION_ACROSS_ALL_LEVELS: MINISTRY_POLICY_DIRECTION_CONFIRMED`
+- `STANDALONE_CLASS_3_MORAL_AND_CIVIC_EDUCATION_SUBJECT: NOT_CONFIRMED`
+- `CURRENT_CLASS_3_SYLLABUS_AND_SCOPE_SEQUENCE: NOT_VERIFIED`
+- `CURRENT_CLASS_3_OFFICIAL_ACHIEVEMENT_INDICATORS: NOT_VERIFIED`
+- `YEARS_6_AND_8_CITIZENSHIP_GUIDE_AS_CLASS_3_SOURCE: NOT_PERMITTED`
+- `CLASS_3_MORAL_AND_CIVIC_EDUCATION_115_DAY_PACK: BLOCKED_PENDING_MINISTRY_CONFIRMATION`
+
+Do not add this as a separate Class 3 subject or create a 115-day pack until the Ministry confirms the Year 3 subject status and provides current approved outcomes/indicators. Values can be integrated carefully into relevant subjects only where supported by their approved curriculum, without presenting integrated values activities as a separate subject.
