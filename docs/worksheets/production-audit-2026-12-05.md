@@ -2832,3 +2832,58 @@ Updated status:
 - `CLASS_3_MUSIC_PERFORMING_ARTS_115_DAY_PACK: BLOCKED_FROM_RELEASE`
 
 No Music/Performing Arts worksheet content, downloads, subject-box insertion, runtime, Firebase, workflows, APK, production deployment or PR #341 changes were made by this checkpoint.
+
+
+## Class 3 Visual Arts — Ministry inventory and Education Act cross-check — 5 December 2026
+
+### Ministry inventory confirmation
+
+The Ministry's *Policy on Free Educational Resources* Appendix A identifies its appendix as the **2016 textbook list**. In the Year Three section (printed policy page 9; PDF page 10), it lists *Art IS Fun 3* under VISUAL ARTS, separately from *Music is Fun Year 3* and the Years 3–8 Performing Arts Teacher's Guide under Performing Arts. The policy explains that free educational resources include textbooks, teacher guides, syllabi and related resources intended to supplement teaching and learning. This is Ministry inventory evidence for a distinct Visual Arts resource area, not proof that the 2016 list or a particular book remains the current prescribed edition.
+
+Official source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9
+
+### Ministry-origin Art IS FUN 3 — first edition 2016
+
+The third-party hosted copy's copyright page identifies *Art IS Fun 3* as a Ministry of Education, Heritage & Arts Fiji publication, first edition 2016, issued free to schools, with copyright held by the Ministry. The accessible book describes its focus as the Element of Art: Shape. Treat this as a Ministry-origin historical textbook lead only: the host is not the Ministry, and the copy does not establish current prescription, later amendments, the approved current syllabus or exact current achievement indicators.
+
+Discovery copy: https://fliphtml5.com/gjgbb/yhom/Year_3_Art_is_Fun_3_%2812.2.22%29/
+
+### Arts Syllabi Years 3–8 — trial-version limitation
+
+A third-party reproduced document titled *Arts Syllabi Years 3–8* identifies itself as a 2015 Ministry Curriculum Development Unit **Trial Version**. Its contents list separate Year 3 Performing Arts and Visual Arts course-content sections, as well as time allocation, resources, teacher notes, assessment and planning documents. Because this is a trial version on a third-party host, it cannot be used as the current approved syllabus or as SOURCE_VERIFIED indicator wording.
+
+Discovery source: https://www.collegesidekick.com/study-docs/4637039
+
+### Education Act 2026 cross-check
+
+Section 23(3)(f) of the enacted Education Act 2026 includes “music and the arts” among the thematic areas the National Curriculum and Assessment Authority must ensure are covered. Section 23(1) requires registered and recognised schools to meet standards developed, designed and approved by the Authority. This broad statutory theme does not set out Year 3 Visual Arts content, outcomes, indicators, assessment or time allocation. Section 1(2) says the Act comes into force on a date or dates appointed by Ministerial Gazette notice; the commencement notice has not been verified in this audit.
+
+Official Act: https://www.parliament.gov.fj/wp-content/uploads/2026/06/Act-5-Education-Act-2026.pdf
+
+### Required current-source request
+
+Request from Curriculum Advisory Services / the responsible Visual Arts curriculum officer:
+- the current approved Year 3 Visual Arts syllabus or prescription, its version, revision and effective date;
+- current Year 3 term-by-term scope-and-sequence, elements/principles, strands and sub-strands;
+- exact current learning outcomes and achievement-indicator wording with page/section references;
+- current Ministry-controlled *Art IS Fun 3* and any teacher guide, including copyright/edition and amendment pages;
+- written confirmation whether the 2015 Arts Syllabi Years 3–8 trial version was approved, superseded or amended, and which version is in force;
+- applicable Authority-approved standards, circulars and amendments, and any Gazette commencement notice relevant to the Act.
+
+### PacEdu subject, safety and accessibility gates
+
+Keep Visual Arts separate from Music/Performing Arts and from Arts and Crafts unless the current approved syllabus and school timetable explicitly require integration. Use safe, age-appropriate, low-cost materials; offer accessible alternatives for different vision, sensory, mobility and fine-motor needs. Do not require culturally sensitive designs or personal/community symbols without permission and context. Do not invent cultural meanings. Require a competent Fiji Visual Arts educator review before any worksheet is marked reviewed or released.
+
+Updated status:
+- `YEAR_3_ART_IS_FUN_3_MINISTRY_INVENTORY: LISTED_IN_2016_TEXTBOOK_APPENDIX`
+- `ART_IS_FUN_3_MINISTRY_ORIGIN: FIRST_EDITION_2016_COPYRIGHT_PAGE_DISCOVERY_LEAD`
+- `ART_IS_FUN_3_PRIMARY_FOCUS: SHAPE_ELEMENT_IDENTIFIED`
+- `ARTS_SYLLABI_YEARS_3_8_2015: TRIAL_VERSION_THIRD_PARTY_COPY_ONLY`
+- `EDUCATION_ACT_2026_SECTION_23_3_F_MUSIC_AND_ARTS_THEME: EXPRESSLY_INCLUDED`
+- `EDUCATION_ACT_2026_COMMENCEMENT_NOTICE_VERIFIED: NO`
+- `CURRENT_APPROVED_YEAR_3_VISUAL_ARTS_SYLLABUS_AND_INDICATORS: NOT_VERIFIED`
+- `CURRENT_MINISTRY_CONTROLLED_ART_IS_FUN_3_AND_TEACHER_GUIDE: NOT_RETRIEVED`
+- `VISUAL_ARTS_SEPARATE_FROM_PERFORMING_ARTS: MINISTRY_INVENTORY_CONFIRMED`
+- `CLASS_3_VISUAL_ARTS_115_DAY_PACK: BLOCKED_FROM_RELEASE`
+
+No Visual Arts worksheet content, downloads, subject-box insertion, runtime, Firebase, workflows, APK, production deployment or PR #341 changes were made by this checkpoint.
