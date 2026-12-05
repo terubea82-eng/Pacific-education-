@@ -146,3 +146,21 @@ A further Ministry-hosted annual report gives a more recent documented remit tha
 The formal curriculum source request should be routed to the Ministry's Curriculum Advisory Services, requesting for Class/Year 3 each of Mathematics, Elementary Science, Healthy Living and Social Studies: (1) current syllabus/prescription and revision date; (2) primary scope-and-sequence; (3) teacher guide and relevant textbook; (4) strand/outcome/achievement-indicator wording with page references; (5) assessment guidance; and (6) confirmation of any curriculum revisions currently in force. Ask CAS to identify the responsible subject officer and any approved curriculum advisory contact for follow-up.
 
 This strengthens the source-acquisition route but does NOT close the subject-level source gates. Detailed current Year 3 outcome evidence remains SOURCE_VERIFICATION_PENDING for all four subjects. No worksheet content, downloads, subject-box links, app runtime, Firebase, APK or production deployment were changed.
+
+
+## Assessment-policy safeguard for Day 1 baseline tests — 5 December 2026
+
+The Ministry's *Policy in National Curriculum Assessment and Reporting* contains important rules for PacEdu's baseline-assessment design:
+
+- Section 6.6.2.4 says student achievement is reported using grades A–E from Class 3 onwards.
+- Section 6.6.2.5 says grades must be accompanied by descriptive statements emphasising what students have demonstrated they can do.
+- Section 6.8.1 says assessment from Preschool to Class 2 should be used only to improve student learning and development.
+- Section 6.8.2 says assessment data must not be used to select and rank children from Preschool to Class 2.
+
+Official source: Ministry of Education, *Policy in National Curriculum Assessment and Reporting*, sections 6.6.2.4–6.6.2.5 and 6.8.1–6.8.2: https://www.education.gov.fj/wp-content/uploads/2022/11/POLICY-IN-NATIONAL-CURRICULUM-ASSESSMENT-AND-REPORTING.pdf.
+
+### PacEdu implementation rule to preserve
+
+Day 1 baseline assessments remain subject-specific, but Preschool–Class 2 results must be used formatively to identify support and next learning steps; do not rank learners or use these results for selection. From Class 3 onwards, any achievement reporting must follow the applicable A–E grading policy and include descriptive evidence of demonstrated learning. Do not assume a worksheet score alone is a report grade or that this policy supplies the subject's achievement indicators.
+
+This is a policy-alignment requirement for future implementation and QA, not a claim that the current app already enforces it. No runtime code, learner records, downloads, subject-box links, Firebase, APK or production deployment were changed.
