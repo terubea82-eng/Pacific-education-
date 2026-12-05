@@ -3164,3 +3164,58 @@ Next source retrieval must request the current Ministry-controlled Year 3 Social
 Until verified, do not mark Class 3 Social Studies `SOURCE_VERIFIED`. Any provisional objective must be labelled `PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL`; every worksheet remains `PENDING_TEACHER_REVIEW`. Release requires a reconciled 115-day calendar (Day 1 baseline plus 114 teaching days), 115 distinct daily lesson plans, four genuinely differentiated Copper/Bronze/Silver/Gold papers for each day, separate teacher-only marking guides, accessibility QA and verified file manifests. Do not claim a complete downloadable pack or subject-box insertion.
 
 No worksheet content, download, subject-box link, runtime, Firebase, workflow, APK or production deployment changed in this audit update. PR #341 remains untouched.
+
+## Consolidated Class 3 priority-subject readiness review — 6 December 2026
+
+### Scope and verified source boundary
+
+This review consolidates the four priority subjects: Mathematics, Elementary Science, Healthy Living and Social Studies. The Ministry's *Policy on Free Educational Resources*, Appendix A / Year Three inventory (printed page 9), lists all four Year 3 resources as supplied by the Curriculum Development Unit. This is evidence that the resources are in the Ministry inventory; it is not proof that the listed editions are the currently approved syllabus, scope-and-sequence or achievement-indicator set.
+
+The Ministry's 2022–2023 Annual Report describes a broad Years 1–8 curriculum-review programme, including review of current syllabi, development of year-level scope-and-sequence documents, teacher-guide revision and staged trials. It reports Phase 2 trial activity for Years 5–8. This confirms curriculum development work, but does not identify the current approved Year 3 documents for these four subjects. The 2026 Education Act section 23 requires schools to meet standards developed, designed and approved by the Authority; its thematic areas are not a substitute for subject/year-level outcomes.
+
+### Consolidated readiness table
+
+| Subject | Ministry Year 3 resource inventory | Current controlled syllabus / scope-and-sequence / indicators retrieved | PacEdu main-branch seed lessons | Release status |
+|---|---|---|---:|---|
+| Mathematics | Listed | Not retrieved / not verified | 3 | BLOCKED |
+| Elementary Science | Listed | Not retrieved / not verified | 3 | BLOCKED |
+| Healthy Living | Listed | Not retrieved / not verified | 2 | BLOCKED |
+| Social Studies (resolver label: Social Science) | Listed | Not retrieved / not verified | 3 | BLOCKED |
+
+### Generator and content findings
+
+The main-branch `src/js/paceduDailyWorksheetContent.js` currently contains **11 seed lesson records across these four banks**: Mathematics 3, Science 3, Healthy Living 2 and Social Studies 3. The source file header explicitly says these are original PacEdu pilot questions, not a verified import of Ministry achievement indicators. The class-pack resolver maps user-facing Social Science to Social Studies and Health to Healthy Living; Science is treated as Elementary Science practice for Classes 1–6 with an explicit instruction to confirm the current syllabus and indicator.
+
+The available seed count is not a completed daily programme. Existing generator behavior reuses bank content across scheduled days; a 45+45+25 term schedule describes 115 calendar slots, not 115 distinct subject-specific lesson plans. Four selectable ability labels do not, by themselves, establish four independently authored and validated papers. The existing generic class-pack builder supplies suggested rubrics, but does not remedy missing unique lesson content or official curriculum mapping.
+
+### Common release gates — all four subjects
+
+- Current Ministry-controlled Year 3 syllabus/prescription, scope-and-sequence, authorised textbook and teacher guide, amendments, exact subject naming, effective date and version must be retrieved from the Curriculum Advisory Services / Ministry-controlled FEMIS or Moodle pathway.
+- Official learning outcomes and achievement indicators must be mapped to each daily lesson without invented codes. Until then, use `PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL`; never set `SOURCE_VERIFIED`.
+- Preserve `USER_REVIEWED` separately from `SOURCE_VERIFIED`; worksheets remain `PENDING_TEACHER_REVIEW` until the appropriate review is complete.
+- Reconcile the 115-day plan exactly: Day 1 is the subject-specific baseline/skill test and Days 2–115 are 114 teaching days. Do not accidentally create 116 days by adding a baseline to 115 teaching days.
+- Author 115 distinct daily lesson plans per subject and four genuinely differentiated Copper, Bronze, Silver and Gold papers per day, with complete instructions, response spaces, subject-appropriate Bloom progression, teacher-only answer/marking guides, CAM/scanner-compatible identifiers, accessibility checks and suggested time explicitly labelled `PACEDU_SUGGESTED_TIME`.
+- Keep the established language rules: English for these four subjects; Vosa Vakaviti only in Vosa Vakaviti and Fiji Hindi only in Devanagari. Keep Physical Education separate from Healthy Living.
+- No pack may be described as downloadable, complete or inserted into its subject box until its files are actually generated, checked and connected to that subject box. Agriculture is excluded from Classes 1–8; Agricultural Science begins at Form 3 / Year 9, not Class 3.
+
+### Consolidated status
+
+- `CLASS_3_PRIORITY_SUBJECTS_MINISTRY_RESOURCE_INVENTORY: ALL_FOUR_LISTED`
+- `CLASS_3_PRIORITY_SUBJECTS_CURRENT_APPROVED_SYLLABI_AND_SCOPE_SEQUENCE: NOT_RETRIEVED`
+- `CLASS_3_PRIORITY_SUBJECTS_OFFICIAL_OUTCOMES_AND_ACHIEVEMENT_INDICATORS: NOT_VERIFIED`
+- `PACEDU_CLASS_3_PRIORITY_SUBJECT_SEED_LESSONS: 11_TOTAL (MATHEMATICS_3; ELEMENTARY_SCIENCE_3; HEALTHY_LIVING_2; SOCIAL_STUDIES_3)`
+- `CLASS_3_PRIORITY_SUBJECTS_115_DISTINCT_DAY_PACKS: BLOCKED_FROM_RELEASE`
+- `CLASS_3_PRIORITY_SUBJECTS_FOUR_ABILITY_PAPERS_PER_DAY: NOT_VERIFIED_AS_INDEPENDENT_CONTENT`
+- `CLASS_3_PRIORITY_SUBJECTS_DOWNLOADS_AND_SUBJECT_BOX_INSERTION: NOT_COMPLETED`
+
+### Source references
+
+- Ministry *Policy on Free Educational Resources*, Appendix A, Year Three inventory, printed page 9: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9
+- Ministry of Education Annual Report 2022–2023, curriculum review and Years 1–8 programme, printed page 108: https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-Education-Annual-Report-2022%E2%80%932023.pdf#page=110
+- Education Act 2026, section 23: https://www.parliament.gov.fj/wp-content/uploads/2026/06/Act-5-Education-Act-2026.pdf#page=20
+
+### Decision and next action
+
+**Decision: HOLD all four Class 3 priority-subject packs from production release.** The next prerequisite is to obtain and verify the current Ministry-controlled Year 3 curriculum documents and map their actual outcomes/indicators. After that, complete distinct daily content and differentiated papers, quality assurance and file generation before subject-box insertion.
+
+This was an audit-only update. No worksheet content, downloads, subject-box links, runtime, Firebase, workflows, APK or production deployment were changed. PR #341 remains untouched.
