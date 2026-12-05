@@ -2500,3 +2500,22 @@ The guide places a self-evaluation after the Patriotism lesson sequence. The exa
 
 ### Pack gate
 `CLASS_3_MCE_RELEASE_GATE=BLOCKED` — controlled syllabus/guide and errata missing; official indicator map missing; page-by-page extraction and teacher review incomplete. No pack generated, no subject-box insertion, no merge, no deployment.
+
+
+## MCE Ministry resource-channel and policy review checkpoint (5 December 2026)
+
+### Additional official evidence found
+- The Ministry's 2022–2023 Annual Report states that the Years 4–6 MCE curriculum was implemented in 2023; teachers were directed through Circular 02/2022 and Circular 08/2023 to use electronic guides accessible through Ministry Moodle and the Textbook Drive. It explicitly says the Years 4–6 guides are electronic copies. This gives a credible Ministry-controlled resource channel to request access to the Years 1–3 syllabus/guide and the Years 1–3 errata; it does not itself establish that the Year 3 2022 guide was amended or replaced. Source: https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-Education-Annual-Report-2022%E2%80%932023.pdf (Part II, p.101).
+- Fiji National Education Policy Framework 2024–2033, page 14, calls for review of the current values programme (moral and civic education) and strengthening values teaching across programmes and levels. Treat this as a policy direction to review, not proof that MCE has been withdrawn, replaced, or that a new Year 3 syllabus is already in force. Source: https://www.education.gov.fj/wp-content/uploads/2024/02/2023-Denarau-Declration.pdf (policy framework, p.14).
+- Parliament Hansard, 10 July 2024, records a question about continuity of Moral and Civic Education beyond Class 3 and a response that a development/rollout programme was a one-off completed programme. This is a parliamentary exchange, not a Ministry circular withdrawing the curriculum. Do not infer discontinuation from the budget exchange alone. Source: https://www.parliament.gov.fj/wp-content/uploads/2024/07/Daily-Hansard-Wednesday-10th-July-2024.pdf.
+- Public Year 3 guide copy states it is based on the Years 1–3 MCE syllabi (2022), and the 2021–2022 Annual Report confirms errata sheets were distributed. Neither the errata text nor a current controlled Years 1–3 file was retrieved.
+
+### Next source-verification action
+Request the following through the school's Ministry Moodle/Textbook Drive access or the relevant Ministry curriculum officer: (1) Years 1–3 MCE syllabus (2022) with any subsequent revision/version date; (2) Year 3 Teacher's Guide controlled file; (3) the complete Years 1–3 MCE ERRATA sheets and any circular/notice confirming adoption; (4) current Year 3 learning outcomes/achievement indicators. Compare each received file against the public 2022 copy and record corrections by strand, lesson and printed page before changing the audit.
+
+### Updated source/release status
+- `MCE_POLICY_STATUS=REVIEW_DIRECTION_RECORDED; NO_CONFIRMED_WITHDRAWAL_OR_REPLACEMENT`.
+- `MCE_RESOURCE_CHANNEL=MINISTRY_MOODLE_AND_TEXTBOOK_DRIVE_IDENTIFIED_FOR_TEACHER_ACCESS`.
+- `YEARS_1_TO_3_ERRATA=CONFIRMED_EXISTENCE; CONTENT_NOT_RETRIEVED`.
+- `YEAR_3_CONTROLLED_GUIDE=NOT_RETRIEVED`; `OFFICIAL_CODED_INDICATORS=NOT_VERIFIED`.
+- `CLASS_3_MCE_RELEASE_GATE=BLOCKED`. No worksheet pack generation/release or subject-box insertion in this checkpoint.
