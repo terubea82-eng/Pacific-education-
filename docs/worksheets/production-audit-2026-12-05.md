@@ -2263,3 +2263,32 @@ A self-evaluation follows the Teamwork sequence (guide printed p.108); verify it
 - `CLASS_3_MCE_115_DAY_PACK: BLOCKED_PENDING_FULL_TEN_SUBSTRAND_EXTRACTION_CURRENT_SOURCE_CONFIRMATION_AND_TEACHER_REVIEW`
 
 Next: extract all lessons under Strand 3 Health, Wellbeing and Safety — 3.1 Personal Hygiene and General Health, then 3.2 Safety Awareness. Do not convert guide lessons directly into PacEdu teaching days without a separate 115-day scope-and-sequence.
+
+
+## Class 3 MCE — Strand 3 extraction started: Personal Hygiene and General Health (5 December 2026)
+
+Source inspected: Ministry-origin *Year 3 Moral Values and Civic Education Teacher's Guide* (2022), third-party-hosted copy at https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/. The guide identifies Ministry/CDAU copyright and is based on the Years 1–3 MCE syllabi (2022). This is not yet a controlled Ministry-hosted copy; printed-page references and current status require confirmation.
+
+### Sub-strand 3.1 — Personal Hygiene and General Health: verified lesson sample
+
+- **Lesson 2 — Importance of Proper Personal Hygiene** (guide printed p.114): objective — state the importance of personal hygiene and healthy habits. Activity: matching hygiene tools (e.g. soap, toothbrush, nail clippers) with body parts/actions; learners discuss why each practice matters. Teacher notes explain that handwashing with soap helps prevent infectious disease transmission. Source: https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/123/.
+- A preceding **Lesson 1** is indicated by the page sequence and a teacher-preparation note for a personal-hygiene video, but its exact title, objective and activity register were not fully visible in the retrieved excerpt. Do not infer the lesson title/objective. Source page: https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/122/.
+- The guide includes an activity asking learners to list hygiene examples and describe hygiene practices in everyday contexts (travel, shopping, after using the washroom, coughing and sneezing). Use current public-health guidance and avoid stigmatizing learners who lack access to water, soap, laundry or hygiene products.
+- The guide includes a self-evaluation on personal hygiene, healthy habits, sickness prevention, hydration and rest. Confirm exact page, question wording and sequence against the controlled copy before adding it to the lesson register.
+
+### Sub-strand 3.1 — current extraction status
+
+- CLASS_3_MCE_STRAND_3_1_PERSONAL_HYGIENE: LESSON_2_OBJECTIVE_AND_ACTIVITY_IDENTIFIED
+- CLASS_3_MCE_STRAND_3_1_FULL_LESSON_SEQUENCE: NOT_EXTRACTED
+- CLASS_3_MCE_STRAND_3_1_CONTROLLED_SOURCE_PAGE_CHECK: PENDING
+- CLASS_3_MCE_OFFICIAL_INDICATOR_MAP: NOT_VERIFIED
+
+### PacEdu health and inclusion safeguards
+
+- Teach hygiene as health-supporting practice, not as a measure of a child's worth or cleanliness.
+- Never shame learners for poverty, disability, illness, menstruation, body differences or limited household facilities.
+- Offer accessible alternatives for learners with sensory, motor or communication needs; do not require sharing private health information.
+- Videos and external images are optional resources only; verify availability, copyright, suitability and accessible alternatives before use.
+- Hydration, rest and infection-prevention content must be checked against current authoritative health guidance before learner-facing release.
+
+Next: continue extracting the complete 3.1 lesson sequence and then 3.2 Safety Awareness, keeping source-derived guide objectives separate from official coded achievement indicators.
