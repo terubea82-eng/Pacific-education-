@@ -403,3 +403,50 @@ Do not mark Class 3 Healthy Living `SOURCE_VERIFIED`. Do not infer Class 3 indic
 | Social Studies | Listed | Pending separate retrieval | Not verified |
 
 All 115-day download and subject-box release gates remain closed until the complete content, current outcome mapping (or explicit PacEdu-suggested labels), differentiated question sets, teacher guides and file integrity are validated.
+
+
+## Class 3 Social Studies source-retrieval result — 5 December 2026
+
+### Official resource inventory
+
+The Ministry's *Policy on Free Educational Resources*, Year Three inventory (PDF page 9), lists **Social Studies Year 3** as a Year Three resource supplied through the Curriculum Development Unit. This is official resource-inventory evidence only; it does not provide the book contents, current syllabus, scope-and-sequence, teacher guide or current approval/edition status.
+Official source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9
+
+### School resource discovery leads — not official source verification
+
+Sangam Education Board Year 3 materials provide examples of possible strand/sub-strand and content-learning-outcome references:
+
+- **Time, Continuity and Change — Understanding the Past:** family celebrations; the package states a content learning outcome about naming special events celebrated by families and communities.
+  Source: https://sangamedu.ac.fj/wp-content/uploads/2021/07/Home-Study-Package-Year-3-16.pdf#page=7
+- **Place and Environment — Features of Places:** compare and contrast features and functions of homes and schools.
+  Source: https://sangamedu.ac.fj/wp-content/uploads/2021/08/Home-Study-Package-Year-3-Solution-4.pdf#page=4
+- **Time, Continuity and Change — Understanding the Past:** outline family origin and identity.
+  Source: https://sangamedu.ac.fj/wp-content/uploads/2021/08/Home-Study-Package-Year-3-29.pdf#page=6
+
+These are school-board home-study packages/solutions, not the current Ministry syllabus or official achievement-indicator publication. Their codes and wording are discovery leads only. They must be checked against an authoritative current curriculum document before being treated as official. Do not copy their worksheet text into PacEdu; develop original learning activities and verify any third-party rights before reuse.
+
+### Current status and production decision
+
+- `RESOURCE_INVENTORY_VERIFIED`
+- `SCHOOL_PACKAGE_DISCOVERY_LEADS_FOUND`
+- `MINISTRY_YEAR_3_TEXTBOOK_CONTENT_NOT_RETRIEVED`
+- `CURRENT_YEAR_3_SYLLABUS_NOT_RETRIEVED`
+- `OFFICIAL_YEAR_3_ACHIEVEMENT_INDICATORS_NOT_VERIFIED`
+- `TEXTBOOK_EDITION_AND_CURRENT_APPROVAL_NOT_VERIFIED`
+
+Do not mark Class 3 Social Studies `SOURCE_VERIFIED`. Do not infer the current syllabus solely from school worksheet packages or their outcome statements.
+
+### Four-subject Class 3 priority register
+
+| Priority subject | Ministry Year 3 resource inventory | School/third-party discovery lead | Current official outcomes |
+|---|---|---|---|
+| Mathematics | Listed | Topic index/school resources | Not retrieved |
+| Elementary Science | Listed | S3.2.2 Materials and S3.2.2.1/.2 cited in school package | Not verified |
+| Healthy Living | Listed | H3.3.1 Personal Safety / H3.3.1.2 cited in school package | Not verified |
+| Social Studies | Listed | Family celebrations; features of homes/schools; family origin and identity | Not verified |
+
+### Next controlled action
+
+The four priority subjects now have an initial source-retrieval record. The next step is not to label them curriculum-verified. It is to obtain current Ministry-issued Year 3 textbooks and the matching syllabus/prescription, scope-and-sequence and teacher guides, with issuing authority, edition, effective date and page references. If those cannot be obtained, PacEdu may continue original drafting only with `PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL` and `PENDING_TEACHER_REVIEW` labels.
+
+The 115-day download and subject-box release gates remain closed until the complete 115-day coverage, four independent ability-group papers, marking guidance, source/status mapping and file-integrity checks are validated.
