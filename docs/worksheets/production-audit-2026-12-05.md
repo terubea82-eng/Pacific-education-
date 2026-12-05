@@ -2671,3 +2671,27 @@ This is important revision-history evidence: the older 2015 Year 3 Language, Lit
 ### Updated gate
 
 `CLASS_3_ENGLISH_COMMUNICATION_SOURCE_GATE=SOURCE_VERIFICATION_PENDING` — Ministry resource inventory, historical Ministry-origin textbook and official evidence of a Y1–Y8 literacy syllabus revision are identified; the actual current revised Year 3 syllabus, scope-and-sequence, teacher guide, outcomes/indicators and subsequent amendments remain unverified. **No 115-day pack is approved for release.** No worksheet files, subject-box links, runtime, Firebase, workflows, APK or production deployment changed in this checkpoint.
+
+
+## Class 3 Vosa Vakaviti — conversational-resource distinction and evidence follow-up — 5 December 2026
+
+### Verified content from the Ministry-origin Years 1–3 conversational textbook
+
+The publicly accessible 2021 revised edition's title/copyright pages identify it as a Ministry of Education / Curriculum Development Unit resource, first produced in 2018 and revised in 2021, for Years 1–3 teachers and students. Its introduction explicitly describes it as a **combined conversational language textbook** with English, Vosa VakaViti and Fiji Hindi, containing 30 lessons (10 per year level). The Year 3 section lists ten themes: My Body, Jobs/Professions, Kitchen Utensils, Musical Instruments, Feelings, Action Words, Behaviour, Gardening Tools, Food Items and Root Crops. It also gives lesson outcomes and student activities, for example identifying and naming basic vocabulary and counting 1–10 in the conversational language context. Source (third-party hosted copy of a Ministry-origin book): https://fliphtml5.com/gjgbb/ulpm/Year_3_Conversational_Vosa_VakaViti_and_Fiji_Hindi_Years_1_-_3/ (book pages 2–5 and Year 3 contents, printed pages 100–145; web text lines 287–495).
+
+### Important subject distinction
+
+This book is explicitly **conversational Vosa VakaViti / Fiji Hindi**, not proof of the complete formal Year 3 Vosa Vakaviti language-literacy syllabus. Do not treat its ten conversational themes as the entire formal Vosa Vakaviti programme, or assume they replace Na Salavata Tolu / Na Viti Tolu or the Ministry's current formal prescription. Keep the conversational strand/resource separately tagged until Curriculum Advisory Services confirms the relationship, prescribed status and current scope.
+
+A 2014 Ministry announcement reported Vosa VakaViti and Hindi as compulsory primary vernacular subjects from Year 1 to Year 8, alongside the conversational programme. This is historical implementation context only; it does not establish the current Year 3 syllabus details. Secondary report: https://www.fijitimes.com.fj/tri-lingualism-in-schools/.
+
+### PacEdu production rule
+
+- Maintain separate curriculum/source records for **formal Vosa Vakaviti** and **Conversational Vosa VakaViti**; do not merge them without Ministry confirmation.
+- Learner-facing Vosa Vakaviti worksheets remain entirely in Vosa Vakaviti. If the conversational resource is used, the Vosa VakaViti learner activity must be separated from English and Fiji Hindi columns/prompts; do not reproduce a trilingual mixed-language worksheet as the Vosa-only subject pack.
+- Have a competent Vosa Vakaviti reviewer verify spelling, orthography, grammar, idiom and cultural appropriateness. The source book's existence does not remove this review requirement.
+- Request the Ministry-controlled 2021 revised conversational textbook and current formal Year 3 Vosa Vakaviti syllabus/prescription, term sequence, teacher guide, formal reading/writing/oral language outcomes, indicators and amendments. Obtain written confirmation of which resources are compulsory/prescribed and how conversational lessons relate to the formal subject.
+
+### Updated gate
+
+`CLASS_3_VOSA_VAKAVITI_SOURCE_GATE=SOURCE_VERIFICATION_PENDING` — Ministry-origin 2021 revised conversational textbook content is now better evidenced, but the current formal Year 3 Vosa Vakaviti syllabus, its complete indicators, Ministry-controlled copy, and the formal/conversational curriculum relationship remain unverified. **No 115-day Vosa Vakaviti pack is approved for release.** No worksheet files, subject-box links, runtime, Firebase, workflows, APK or production deployment changed in this checkpoint.
