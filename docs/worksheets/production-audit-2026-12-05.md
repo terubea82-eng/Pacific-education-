@@ -1456,3 +1456,68 @@ Request from Curriculum Advisory Services / the responsible English curriculum o
 - `CLASS_3_ENGLISH_COMMUNICATION_115_DAY_PACK: BLOCKED_FROM_RELEASE`
 
 No English Communication worksheet content, downloads, subject-box insertion, runtime, Firebase, APK, production deployment or PR #341 changes were made by this source audit.
+
+
+## Class 3 Vosa Vakaviti — official-source and curriculum-evidence check — 5 December 2026
+
+### Ministry resource inventory
+
+The Ministry of Education's *Policy on Free Educational Resources*, Year Three inventory (PDF page 9), lists Year 3 Vosa Vakaviti resources including Na Salavata Tolu and Na Viti Tolu. This confirms Ministry-listed resource titles, not the current detailed syllabus, term sequence or achievement indicators.
+
+Official source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9
+
+### Ministry-produced Conversational Vosa VakaViti / Fiji Hindi textbook — Years 1–3
+
+A publicly accessible copy of the *Conversational Vosa VakaViti / Fiji Hindi Years 1–3* textbook states:
+- Produced by the Ministry of Education, Suva, Fiji, through the Curriculum Development Unit.
+- First produced in 2018; revised edition 2021.
+- Prepared for Years 1–3 teachers and students.
+- Year 3 themes include My Body, Jobs/Professions, Kitchen Utensils, Musical Instruments, Feelings, Action Words, Behaviour, Gardening Tools, Food Items and Root Crops.
+- It includes a national anthem and rhymes section for Years 1–3.
+
+Publicly accessible copy (third-party host): https://fliphtml5.com/gjgbb/ulpm/Year_3_Conversational_Vosa_VakaViti_and_Fiji_Hindi_Years_1_-_3/
+
+This is a strong Ministry-origin teaching-resource lead and confirms a 2021 revised conversational textbook edition. It is not, by itself, the full Vosa Vakaviti syllabus/prescription or a complete current Year 3 achievement-indicator map. Because the accessible copy is hosted outside the Ministry domain, obtain the Ministry-controlled copy and confirm current prescribed status before treating it as the authoritative current classroom edition.
+
+### Fiji language and curriculum governance
+
+The Education Act 2026 (Act No. 5 of 2026), section 23(3)(c), names formal learning of Vosa Vaka Viti, Hindi, Rotuman and other prescribed Fiji languages among curriculum thematic areas. Section 23(1) places school curriculum standards under the National Curriculum and Assessment Authority. The Act's commencement depends on a Ministerial Gazette notice; this audit has not verified that notice or any Authority-approved replacement Year 3 Vosa Vakaviti syllabus.
+
+Official Act: https://www.parliament.gov.fj/wp-content/uploads/2026/06/Act-5-Education-Act-2026.pdf#page=20
+
+Cabinet endorsed a review of the 2013 Fiji National Curriculum Framework in October 2025 and established a taskforce for initial planning. This is evidence of a review process, not proof that a replacement framework or Year 3 Vosa Vakaviti syllabus has been approved and implemented.
+
+Official Government source: https://www.fiji.gov.fj/14TH-CABINET-MEETING-DECISIONS-7-OCTOBER-2025/
+
+### Supplementary school-board worksheet evidence — not Ministry syllabus verification
+
+A Sangam Education Board Year 3 Vosa Vakaviti worksheet/answer scheme provides a sample lesson under Strand 1 Wilivola and Sub-strand 1.1, with the topic *Yaca ni Siga ena Veimacawa*. This is useful evidence of school-board teaching practice and language-specific material, but it is not a Ministry-controlled current syllabus or authority to adopt its strand codes as official current indicators.
+
+Supplementary source: https://sangamedu.ac.fj/wp-content/uploads/2021/07/Home-Study-Package-Year-3-Solution-7.pdf#page=7
+
+### Required Ministry source request before SOURCE_VERIFIED
+
+Request from Curriculum Advisory Services / the responsible Vosa Vakaviti curriculum officer:
+- current approved Year 3 Vosa Vakaviti syllabus/prescription, version, revision and effective date;
+- Year 3 term-by-term scope-and-sequence, strands and sub-strands;
+- exact current learning outcomes and achievement-indicator wording with page/section references;
+- current Year 3 Vosa Vakaviti textbook and teacher guide, including Ministry-controlled copy and edition/reprint pages;
+- confirmation whether Na Salavata Tolu, Na Viti Tolu and the 2021 revised conversational textbook remain prescribed or supplementary, and which syllabus version each supports;
+- any Gazette commencement notice, Authority-approved curriculum standards, circulars or amendments relevant to Year 3 Vosa Vakaviti.
+
+### PacEdu language gate
+
+All Vosa Vakaviti learner worksheets must be written entirely in Vosa Vakaviti. Do not mix English prompts into learner-facing worksheet content. English may be used in separate internal source/audit metadata and teacher-facing production records where necessary. Language quality and orthography must be checked by a competent Vosa Vakaviti reviewer before release.
+
+### Updated status
+
+- `YEAR_3_VOSA_VAKAVITI_RESOURCE_INVENTORY: MINISTRY_LISTED`
+- `CONVERSATIONAL_VOSA_VAKAVITI_FIJI_HINDI_Y1_Y3_2021_REVISED_EDITION: MINISTRY_ORIGIN_RESOURCE_FOUND`
+- `YEAR_3_CONVERSATIONAL_TEXTBOOK_THEMES: IDENTIFIED`
+- `CURRENT_APPROVED_YEAR_3_VOSA_VAKAVITI_SYLLABUS_AND_PRESCRIPTION: NOT_RETRIEVED`
+- `CURRENT_YEAR_3_VOSA_VAKAVITI_SCOPE_AND_SEQUENCE: NOT_RETRIEVED`
+- `CURRENT_OFFICIAL_YEAR_3_VOSA_VAKAVITI_OUTCOMES_AND_INDICATORS: NOT_VERIFIED`
+- `MINISTRY_CONTROLLED_COPY_AND_CURRENT_PRESCRIBED_STATUS: NOT_CONFIRMED`
+- `CLASS_3_VOSA_VAKAVITI_115_DAY_PACK: BLOCKED_FROM_RELEASE`
+
+No Vosa Vakaviti worksheet content, downloads, subject-box insertion, runtime, Firebase, APK, production deployment or PR #341 changes were made by this source audit.
