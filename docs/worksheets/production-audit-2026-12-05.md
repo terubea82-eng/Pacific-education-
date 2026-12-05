@@ -1207,3 +1207,73 @@ No worksheet content, downloads, subject-box insertion, runtime, Firebase, APK, 
 - `CLASS_3_MATHEMATICS_PACK_RELEASE: BLOCKED_PENDING_CURRENT_MINISTRY_DOCUMENTS`
 
 No worksheet content, downloads, subject-box insertion, runtime, Firebase, APK, production deployment or PR #341 changes were made by this source audit.
+
+
+## Class 3 Elementary Science — official-source and curriculum-evidence check — 5 December 2026
+
+### Ministry-controlled Year 3 resource evidence
+
+The Ministry of Education's *Policy on Free Educational Resources*, Year Three inventory (PDF page 9), lists **Elementary Science Y3** in the Year 3 subject/resource table, with the supply mark under the Curriculum Development Unit column. The policy identifies the Curriculum Advisory Section as policy owner.
+
+Official source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9
+
+This verifies the Ministry-listed Year 3 resource area and its curriculum-advisory provenance. It does **not** provide the current Year 3 syllabus, detailed scope-and-sequence, exact outcome/achievement-indicator wording, edition or effective date.
+
+### Historical official curriculum lead — not current indicator authority
+
+A Fiji Parliament ministerial statement dated 21 March 2017 includes a table headed “Current Science Syllabi”. For Year 3 it describes environmental learning as respecting plants and animals in the local environment and highlighting the importance of, and ways to, conserve energy.
+
+Official parliamentary source: https://www.parliament.gov.fj/wp-content/uploads/2017/03/TUESDAY-21ST-MARCH-2017.pdf#page=47
+
+This is useful historical evidence of two Year 3 science emphases. It is not the full syllabus, does not identify a current edition or exact outcome/indicator codes, and predates subsequent curriculum reviews. Do not treat this summary as the current official Year 3 sequence.
+
+### Third-party school-board discovery leads — not Ministry verification
+
+Search results from Sangam Education Board Year 3 home-study packages show possible topic leads:
+- Matter / Materials, including describing physical properties and identifying uses of materials; one package labels this Strand 2 and Sub-strand S3.2.2, with recap references S3.2.2.1 / S3.2.2.2.
+- Energy sources and transfer, including sources and forms of energy.
+- Other package exercises refer to natural and man-made materials, material changes, decomposition and energy sources.
+
+Examples:
+- https://sangamedu.ac.fj/wp-content/uploads/2021/09/Home-Study-Package-Year-3-14.pdf
+- https://sangamedu.ac.fj/wp-content/uploads/2021/07/Home-Study-Package-Year-3-29.pdf
+- https://sangamedu.ac.fj/wp-content/uploads/2021/08/Home-Study-Package-Year-3-Solution-8.pdf
+
+These are school-board resources and are discovery/corroboration leads only. The strand/sub-strand codes and content learning outcomes must not be copied into PacEdu's official indicator map until matched against a current Ministry-controlled Year 3 syllabus or guide.
+
+### Related revised Year 4 resource — cannot be substituted for Year 3
+
+A third-party-hosted FlipHTML5 copy of a document titled *Year 4 Elementary Science (2022 Revised)* displays Ministry Curriculum Advisory Services branding and a 2023 revised-edition statement, with acknowledgements to a Year 3 and 4 science workgroup. This suggests a revised Year 3/4 resource development pathway may exist, but the inspected copy is a Year 4 book hosted outside the Ministry's official site. It does not establish the Year 3 book's contents, edition or current approval.
+
+Discovery lead: https://fliphtml5.com/gjgbb/qpxi/YEAR_4_ELEMENTARY_SCIENCE_%282022_REVISED%29/
+
+Do not infer Year 3 outcomes from the Year 4 book. Request the matching current Year 3 Elementary Science resource directly from Curriculum Advisory Services / the Ministry or obtain an authorised school copy with its cover, copyright/edition page and complete contents.
+
+### Curriculum-reform context
+
+The Ministry's 2022–2023 Annual Report describes the revised Years 1–4 rollout specifically as a **Literacy and Numeracy (English and Mathematics)** curriculum. It does not establish that Elementary Science was part of that particular rollout. The wider 2013 Fiji National Curriculum Framework review and subsequent education reform context are recorded elsewhere in this audit; no approved replacement Year 3 Science syllabus or effective date was found in this check.
+
+### Required source request before SOURCE_VERIFIED
+
+Request from the Ministry Curriculum Advisory Services / responsible Elementary Science curriculum officer:
+- current approved Year 3 Elementary Science syllabus/prescription and revision/effective date;
+- Year 3 scope-and-sequence for all terms and strands/sub-strands;
+- exact strand, sub-strand, learning outcome and achievement-indicator wording with page/section references;
+- current Year 3 textbook and teacher guide, including edition/copyright pages;
+- practical activity, materials, safety, inclusion and assessment guidance;
+- confirmation whether any 2022/2023 revised Year 3/4 Science materials exist and whether they remain approved/current;
+- confirmation of any post-publication circulars, amendments or changes arising from the FNCF review.
+
+### Updated status
+
+- `YEAR_3_ELEMENTARY_SCIENCE_RESOURCE_INVENTORY: MINISTRY_LISTED`
+- `2017_YEAR_3_ENVIRONMENT_AND_ENERGY_SYLLABUS_SUMMARY: OFFICIAL_HISTORICAL_LEAD_ONLY`
+- `YEAR_3_MATTER_MATERIALS_AND_ENERGY_TOPICS: THIRD_PARTY_SCHOOL_PACKAGE_LEADS_ONLY`
+- `2023_REVISED_YEAR_4_SCIENCE_RESOURCE: THIRD_PARTY_HOSTED_DISCOVERY_LEAD_ONLY`
+- `CURRENT_YEAR_3_ELEMENTARY_SCIENCE_SYLLABUS: NOT_RETRIEVED`
+- `CURRENT_YEAR_3_SCOPE_AND_SEQUENCE: NOT_RETRIEVED`
+- `CURRENT_OFFICIAL_YEAR_3_SCIENCE_OUTCOMES_AND_INDICATORS: NOT_VERIFIED`
+- `CURRENT_YEAR_3_TEXTBOOK_AND_TEACHER_GUIDE_EDITION: NOT_VERIFIED`
+- `CLASS_3_ELEMENTARY_SCIENCE_115_DAY_PACK: BLOCKED_FROM_RELEASE`
+
+No Science worksheet content, downloads, subject-box insertion, runtime, Firebase, APK, production deployment or PR #341 changes were made by this source audit.
