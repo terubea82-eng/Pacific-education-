@@ -1094,3 +1094,40 @@ Findings:
 - COMPLETE_CLASS_3_MATHS_DOWNLOAD: NOT_READY.
 - SUBJECT_BOX_INSERTION: NOT_AUTHORIZED_BY_RELEASE_GATES.
 - Runtime, Firebase, APK, production deployment and PR #341: unchanged.
+
+
+## Class 3 Mathematics — stronger Ministry evidence for Years 1–4 rollout — 5 December 2026
+
+### New official source checked
+
+Ministry of Education, *Annual Report 2022–2023*, Chapter 5, “Implementation of the Revised Y1–Y4 Literacy and Numeracy (English and Mathematics) Curriculum”, report pages 107–110 (PDF page labels around 107–110; relevant extracted lines 5119–5252).
+
+The report states:
+- the Ministry engaged the Fiji Program Support Facility in 2019 to develop Years 1–8 Literacy and Numeracy scope-and-sequence documents;
+- the revision process reviewed ECE–Year 8 curriculum, revised syllabuses, developed scope-and-sequence overviews and year-level scope-and-sequence documents, and revised teacher guides;
+- revised documents were trialled in 90 selected schools for Years 1–4, then edited, finalised, printed and supported with teacher training;
+- 648 final Syllabus and Literacy/Numeracy Guides for Years 1–4 were supplied to all primary schools;
+- implementation of the revised Years 1–4 curriculum began in all primary schools in 2023.
+
+This is strong official evidence that a revised Year 3 Mathematics/Literacy-Numeracy curriculum package was implemented nationally from 2023. It supersedes the earlier weaker description that only a general primary curriculum review lead had been found.
+
+### What this evidence does not establish
+
+The annual report is an implementation account, not the actual Year 3 Mathematics syllabus or guide. It does not reproduce the detailed Year 3 Mathematics outcome/indicator text, full term-by-term scope and sequence, worked teaching elaborations, exact current edition/revision number, or confirm whether later changes superseded the 2023 rollout package by December 2026.
+
+Targeted searches of the Ministry domain did not retrieve the underlying Year 3 syllabus or Literacy/Numeracy Guide file. The report states that curriculum documents were uploaded to FEMIS/Moodle; those controlled access locations may be the route for retrieval.
+
+### Revised status
+
+- `RESOURCE_INVENTORY_VERIFIED`
+- `OFFICIAL_Y1_Y4_REVISED_LITERACY_NUMERACY_ROLLOUT_CONFIRMED_IN_2022_2023_ANNUAL_REPORT`
+- `YEAR_3_MATHEMATICS_CURRENT_SYLLABUS_FILE_NOT_RETRIEVED`
+- `YEAR_3_MATHEMATICS_EXACT_OUTCOMES_AND_INDICATORS_NOT_EXTRACTED`
+- `YEAR_3_MATHEMATICS_CURRENT_EDITION_AND_POST_2023_AMENDMENTS_NOT_VERIFIED`
+- `OFFICIAL_SOURCE_MAP_NOT_RELEASE_READY`
+
+### Production decision
+
+Use the revised Years 1–4 package as the priority source to obtain from the Ministry/FEMIS/Moodle or an authorised school copy. Do not copy Year 3 topic lists or objectives from third-party curriculum indexes into the official indicator map. Do not label PacEdu-created objectives as official. Once the actual current Year 3 documents are available, record the exact outcome wording, page, strand, scope-and-sequence position, edition and effective status before authoring the 115-day sequence.
+
+No worksheet content, downloads, subject-box insertion, runtime, Firebase, APK, production deployment or PR #341 changes were made by this source audit.
