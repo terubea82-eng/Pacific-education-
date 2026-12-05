@@ -1887,3 +1887,52 @@ Request the current Ministry-controlled Year 3 PE syllabus/prescription and its 
 - `CLASS_3_PHYSICAL_EDUCATION_115_DAY_PACK: BLOCKED_FROM_RELEASE`
 
 No PE worksheet content, downloads, subject-box insertion, runtime, Firebase, APK, production deployment or PR #341 changes were made by this source audit.
+
+
+## Class 3 Technology / Digital Literacy — official-source and curriculum-evidence check — 5 December 2026
+
+### National policy direction — digital learning and literacy
+
+The Ministry-hosted Fiji National Education Policy Framework 2024–2033 (Denarau Declaration) identifies digital literacy as a cross-cutting curriculum skill and proposes curriculum infusion across subjects and levels. Its Digital Learning and Transformation theme calls for a policy framework, infrastructure, inclusive assistive technology, digital content and e-learning services. These are national policy directions and proposed strategies, not a complete approved Year 3 Technology/Digital Literacy syllabus or exact achievement-indicator map.
+Official Ministry source: https://www.education.gov.fj/wp-content/uploads/2024/02/2023-Denarau-Declration.pdf#page=12 and #page=34
+
+The Ministry's 2023–2026 Strategic Plan separately identifies Information Technology and Digital Learning as a strategic area, with infrastructure, capacity building, e-learning platforms and digital resources as objectives. This is system-level implementation direction, not evidence that Technology/Digital Literacy is a separately timetabled Year 3 subject.
+Official Ministry source: https://www.education.gov.fj/wp-content/uploads/2024/04/2023-2026-MOE-SP.pdf#page=23
+
+The Ministry's Free Educational Resources Policy describes the One Electronic Device per Child initiative as a step toward global digital literacy and improved computer skills. This documents policy intent and device access initiatives; it does not establish Year 3 curriculum content, device availability in every school or a subject prescription.
+Official Ministry source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=2
+
+### Computer Education textbook evidence — Years 7 and 8 only
+
+A Ministry-hosted *Computer Education Textbook for Primary School — Year 7 & 8* includes topics such as computer networks, the Internet, online communication and safe-use rules. It is an official resource lead for those year levels only and must not be used to infer Year 3 outcomes or copy senior-level content into Class 3.
+Official Ministry source: https://www.education.gov.fj/wp-content/uploads/2022/07/Computer_Education_TextBook_for_Primary_School_-_Year_7__8.pdf
+
+### Implementation and subject-status caution
+
+The Ministry's 2024–2033 framework states that a digital education curriculum from ECE to Year 13 is to be developed and implemented, with compulsory status proposed. The policy language is prospective; it is not proof that the full curriculum, Year 3 syllabus, teaching materials or implementation timetable have already been approved and rolled out. The same framework distinguishes digital education from the broader infrastructure and digital-learning agenda.
+
+For PacEdu, retain Technology/Digital Literacy as a proposed combined learning strand only until the current Ministry-approved curriculum and the school's actual timetable establish whether it is a standalone subject, a cross-curricular component or an integrated strand. Do not silently duplicate the same lesson in multiple subject boxes.
+
+### Safe, offline-first and inclusive design gates
+
+Any eventual Class 3 activities must work without assuming every learner has a personal device, reliable internet, electricity or a school computer lab. Teach safe handling, privacy, respectful communication and cyber-safety at an age-appropriate level; do not ask learners to publish personal data, create public accounts or disclose passwords. Provide equivalent unplugged activities and accessible alternatives for learners using assistive technology. Distinguish device operation and digital citizenship from general technology/design-and-making activities unless the approved syllabus explicitly integrates them.
+
+### Source request before SOURCE_VERIFIED
+
+Request the current Ministry-controlled ECE–Year 13 Digital Education curriculum and implementation circular; approved Year 3 syllabus/prescription and effective date; Year 3 term-by-term scope-and-sequence; exact learning outcomes and achievement indicators with page references; current Year 3 student and teacher resources; and clarification of whether the school-level subject is named Computer Education, Technology, Digital Literacy or an integrated curriculum component. Confirm compulsory status and actual rollout year from an official implementation notice, not policy proposals alone.
+
+### Updated status
+
+- `DIGITAL_LITERACY_AS_CROSS_CUTTING_CURRICULUM_SKILL: MINISTRY_POLICY_CONFIRMED`
+- `ECE_TO_YEAR_13_DIGITAL_EDUCATION_CURRICULUM: POLICY_PROPOSED_IMPLEMENTATION_NOT_CONFIRMED`
+- `MINISTRY_2023_2026_IT_AND_DIGITAL_LEARNING_STRATEGY: SYSTEM_LEVEL_OBJECTIVES_CONFIRMED`
+- `FREE_EDUCATIONAL_RESOURCES_ONE_DEVICE_INITIATIVE: POLICY_CONTEXT_CONFIRMED`
+- `COMPUTER_EDUCATION_TEXTBOOK_YEARS_7_8: MINISTRY_HOSTED_NOT_YEAR_3_EVIDENCE`
+- `YEAR_3_TECHNOLOGY_DIGITAL_LITERACY_SUBJECT_STATUS: NOT_CONFIRMED_STANDALONE_VS_INTEGRATED`
+- `CURRENT_APPROVED_YEAR_3_DIGITAL_EDUCATION_SYLLABUS: NOT_RETRIEVED`
+- `CURRENT_YEAR_3_SCOPE_AND_SEQUENCE: NOT_VERIFIED`
+- `CURRENT_OFFICIAL_YEAR_3_OUTCOMES_AND_INDICATORS: NOT_VERIFIED`
+- `YEAR_3_DEVICE_AND_CONNECTIVITY_ASSUMPTIONS: NOT_VERIFIED`
+- `CLASS_3_TECHNOLOGY_DIGITAL_LITERACY_115_DAY_PACK: BLOCKED_FROM_RELEASE`
+
+No Technology/Digital Literacy worksheet content, downloads, subject-box insertion, runtime, Firebase, APK, production deployment or PR #341 changes were made by this source audit.
