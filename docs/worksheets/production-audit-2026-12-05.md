@@ -2430,3 +2430,31 @@ Sources: Ministry-origin *Year 3 Moral Values and Civic Education Teacher's Guid
 - CLASS_3_MCE_STRAND_4_2: LESSON_1_TO_5_TITLES_IDENTIFIED; LESSON_4_OBJECTIVE_CONFIRMED; LESSON_3_AND_5_FULL_OBJECTIVES_PENDING; FULL_TEACHING_SEQUENCE_PENDING.
 - CLASS_3_MCE_OFFICIAL_CODED_INDICATORS: NOT_VERIFIED.
 - The 2022 guide is Ministry-origin but currently accessed through a third-party host. Confirm controlled Ministry copy, subsequent amendments and errata before source verification or release. No MCE pack approved.
+
+
+## Class 3 MCE — Strand 3.1 hydration and Strand 4.2 Lesson 5 fully recovered (5 December 2026)
+
+### Sub-strand 3.1 — Lesson 5: Importance of Hydration
+
+- **Objective:** understand the importance of proper daily hydration (guide wording; retain as `MINISTRY_GUIDE_LEARNING_OUTCOME`, not an official coded indicator).
+- **Guide content:** introduces why hydration supports bodily functions, including heart, brain and muscles; includes a Hydration Diary activity in which learners note fluids consumed through the day and recognise that fruits and vegetables also contribute water.
+- **Self-evaluation:** asks whether personal hygiene is important, whether it relates to health habits, whether poor habits contribute to sickness, whether daily hygiene improves lifespan, and whether hydration and rest are important.
+- **Page correction:** Lesson 5 begins at printed p.118 (viewer page 127); activity and self-evaluation continue through printed pp.119–120 (viewer pages 128–129). Correct the earlier approximate p.119 heading reference.
+- PacEdu health review: avoid prescribing a universal daily volume from this guide. Hydration advice, symptoms and fluid needs must be checked against current Fiji health guidance; accommodate heat, activity, illness, disability and safe drinking-water access. The diary must not become surveillance or shame learners who cannot access water freely.
+
+### Sub-strand 4.2 — Lesson 5: Care for Public Amenities
+
+- **Objective:** maintain care and respect for public amenities.
+- **Content:** defines public amenities/facilities and provides examples including roads, bridges, traffic lights, bus stops, parks, public toilets, public transport, health care, schools, sanitation and water.
+- **Activity:** groups list ways to maintain/safeguard six pictured amenities (public road, toilet, hospital, tap water, public transport and national airline); teacher-led discussion and summary.
+- **Self-evaluation:** after Lesson 5, the guide presents four checks on national identity, community identification, civic/community responsibilities and ways to perform those responsibilities. This appears to close the Civic Pride sub-strand; confirm against controlled copy.
+- **Page correction:** lesson heading/objective and content begin printed p.193 (viewer page 202); activity/self-evaluation continues printed pp.194–195 (viewer pages 203–204). Prior “printed p.192 onward” was approximate and should be updated.
+- PacEdu accessibility: provide local, low-cost classroom examples; do not require family-funded projects or travel to public facilities. Teach care and reporting hazards without asking children to repair unsafe infrastructure or handle waste/sharps.
+
+Sources: Ministry-origin *Year 3 Moral Values and Civic Education Teacher's Guide* (2022), third-party-hosted copy: https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/127/ ; /128/ ; /129/ ; /202/ ; /203/ ; /204/. The guide identifies itself as based on Years 1–3 MCE syllabi (2022) and copyright ©11 April 2022; this does not establish that it is the currently controlled Ministry edition.
+
+### Updated Strand 3–4 status
+- CLASS_3_MCE_STRAND_3_1_PERSONAL_HYGIENE: LESSONS_1_TO_5_OBJECTIVES_AND_CORE_ACTIVITIES_IDENTIFIED; SELF_EVALUATION_IDENTIFIED; FULL_CONTROLLED_SOURCE_CHECK_PENDING.
+- CLASS_3_MCE_STRAND_4_2_CIVIC_PRIDE: LESSONS_1_TO_5_TITLES_AND_OBJECTIVES_IDENTIFIED; LESSON_5_ACTIVITY_AND_SUBSTRAND_SELF_EVALUATION_IDENTIFIED; FULL_CONTROLLED_SOURCE_CHECK_PENDING.
+- CLASS_3_MCE_STRAND_4_1_PATRIOTISM: LESSONS_1_TO_5_OBJECTIVES_IDENTIFIED_OR_CONFIRMED; FULL_TEACHING_SEQUENCE_AND_ASSESSMENT_EXTRACTION_PENDING.
+- CLASS_3_MCE_OFFICIAL_CODED_INDICATORS: NOT_VERIFIED. No MCE pack approved for release.
