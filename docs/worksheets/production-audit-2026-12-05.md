@@ -2599,3 +2599,25 @@ Decision unchanged: `CLASS_3_MATHEMATICS_SOURCE_GATE=SOURCE_VERIFICATION_PENDING
 ### Updated gate
 
 `CLASS_3_ELEMENTARY_SCIENCE_SOURCE_GATE=SOURCE_VERIFICATION_PENDING` — Ministry resource inventory and historical high-level priorities found; current controlled syllabus, full outcome/indicator map and amendment status not retrieved. **No 115-day pack is approved for release.** No worksheet files, subject-box links, runtime, Firebase, workflows, APK or production deployment changed in this checkpoint.
+
+
+## Class 3 Healthy Living source-verification checkpoint — 5 December 2026
+
+### Ministry evidence and current-status limits
+
+- The Ministry-hosted *Policy on Free Educational Resources* includes a Year 3 Healthy Living resource in its Year 3 subject/resource inventory (PDF page 9; inventory evidence already recorded in this audit). This confirms a recognised Year 3 resource, not the detailed current syllabus or achievement-indicator wording. Source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9.
+- The Ministry's *National School Health Policy* section 7.0.9.1 assigns the Senior Education Officer Health and Senior Education Officer Family Life to collaborate with the Ministry of Health and Medical Services while reviewing the existing school Healthy Living and Family Life syllabi. Section 7.6.1.1 also calls for consultation with the Ministry of Education to develop the health curriculum with the Ministry of Health. These clauses establish a review/collaboration pathway; they do not identify the current Year 3 syllabus edition, confirm completion of a review, or supply Year 3 outcomes. Source: https://www.education.gov.fj/wp-content/uploads/2022/06/National_School_Health_Policy.pdf (sections 7.0.9.1 and 7.6.1.1).
+- The 2015 Fiji Healthy Living syllabus publicly indexed on a third-party education platform says it guides teaching from Year 3 to Year 8. It is a useful historical source lead only: its hosting is not Ministry-controlled, its edition is 2015, and the policy records a syllabus-review collaboration. Do not assume it remains current or that its Year 3 outcomes are unchanged. Reference: https://www.studocu.com/row/document/the-university-of-the-south-pacific/pacific-worlds/yr-7-8-healthy-living-syllabi-ministry-of-education-2015/160384437.
+- A 2017 newspaper letter states revised Healthy Living textbooks were distributed from January 2016 after earlier content concerns. This is secondary reporting, not a controlled Year 3 syllabus or evidence of the latest amendments. Reference: https://www.fijitimes.com.fj/healthy-living-textbooks/.
+- The Education Act 2026 section 23 requires registered schools to meet curriculum, assessment and educational standards developed, designed and approved by the Authority; its thematic coverage includes health and nutrition and physical education/sports. This supports keeping Healthy Living and PE as distinct curriculum work areas and obtaining the approved current curriculum, but it does not itself supply Class 3 Healthy Living lesson outcomes. Source: https://www.parliament.gov.fj/wp-content/uploads/2026/06/Act-5-Education-Act-2026.pdf#page=20.
+
+### PacEdu mapping and safeguarding decision
+
+- Keep the 2015 syllabus as **HISTORICAL_MINISTRY_ORIGIN_SOURCE_LEAD_ONLY** until a controlled current copy and revision status are obtained.
+- Do not invent official Class 3 codes or claim that school-health programme themes are syllabus indicators. Any provisional objective must be labelled **PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL** and **PENDING_TEACHER_REVIEW**.
+- Request the current Year 3 Healthy Living syllabus/prescription, scope-and-sequence, teacher guide and pupil textbook, assessment guidance, amendments/errata and confirmation of the Health/Family Life review outcome through Curriculum Advisory Services and the Ministry of Health curriculum liaison. Record the exact edition, date, page and outcome wording.
+- Keep Healthy Living distinct from PE. Health topics must be age-appropriate, culturally respectful, non-stigmatising and accessible; do not require children to disclose personal or family health information, demonstrate physical ability, purchase materials, or undertake unsafe activities. Refer sensitive safeguarding or health concerns to authorised school staff, not peer discussion.
+
+### Updated gate
+
+`CLASS_3_HEALTHY_LIVING_SOURCE_GATE=SOURCE_VERIFICATION_PENDING` — Year 3 resource inventory and Ministry policy review pathway identified; current controlled Year 3 syllabus, completed-review status, detailed outcomes/indicators and amendments not retrieved. **No 115-day pack is approved for release.** No worksheet files, subject-box links, runtime, Firebase, workflows, APK or production deployment changed in this checkpoint.
