@@ -2401,3 +2401,32 @@ Sources: https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Educatio
 - CLASS_3_MCE_STRAND_4_1_PATRIOTISM: LESSONS_1_TO_5_PRELIMINARILY_REGISTERED; OBJECTIVE_AND_ACTIVITY_EXTRACTION_PENDING.
 - CLASS_3_MCE_STRAND_4_2_CIVIC_PRIDE: LESSONS_1_TO_5_PRELIMINARILY_REGISTERED; FULL_SEQUENCE_AND_OBJECTIVE_VERIFICATION_PENDING.
 - Official coded achievement indicators remain unverified. The third-party-hosted 2022 guide is a Ministry-origin source, not a confirmed controlled Ministry-hosted current copy. No MCE worksheet pack is approved for release.
+
+
+## Class 3 MCE — Strand 3.1 and Strand 4 extraction update (5 December 2026)
+
+### Sub-strand 3.1 — Personal Hygiene and General Health
+
+- **Lesson 5 — Importance of Hydration** (guide printed p.119 onward; viewer p.128): lesson heading confirmed. The accessible page extract did not expose a complete objective, teaching sequence, assessment or the remaining sub-strand pages. Record heading only; do not infer a hydration target, medical advice, lesson count or self-evaluation sequence. Retrieve the full page image/controlled Ministry PDF before expanding this entry.
+- PacEdu safety note: any later hydration content must be checked against current Fiji health guidance, account for water access and local conditions, and avoid fixed one-size-fits-all drinking quantities.
+
+### Sub-strand 4.1 — Patriotism: objective corrections confirmed
+
+- **Lesson 4 — Love for the Country** (printed p.173): objective — recognise one's love for their country despite disability. The guide uses the example of Paralympic athlete Iliesa Delana. Adapt with respectful disability representation, accessible participation and no implication that disabled learners must demonstrate exceptional achievement to belong.
+- Lesson 3 — Love Towards Your Country: objective confirmed — identify ways to show love for country through sports and explain the importance of teamwork in representing a country.
+- Lesson 5 — School Pride: objective confirmed — explain the importance of school pride in building a successful school community. Activity includes recognising and thanking people who contribute to the school community; provide non-costly, accessible alternatives and do not require family purchases.
+
+### Sub-strand 4.2 — Civic Pride: lesson objectives and activity notes
+
+- **Lesson 3 — Civic Responsibilities**: lesson heading and verse/song activity confirmed; the page extract available here does not show the full objective statement. Register the topic/activity only pending full page verification.
+- **Lesson 4 — Knowing Civic Responsibilities of Young People**: objective — explain the civic responsibilities of a good citizen. Guide distinguishes legal civic duties from civic responsibilities that are not necessarily required by law. Preserve that distinction; check legal examples against current Fiji law before teaching them as requirements.
+- **Lesson 5 — Care for Public Amenities** (printed p.192 onward): objective begins “maintain care and respect…”; the remainder is truncated in the available page extract. Record as partial only until the full objective and activity are retrieved.
+
+Sources: Ministry-origin *Year 3 Moral Values and Civic Education Teacher's Guide* (2022), third-party-hosted copy. General guide and contents: https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/ ; hydration page: https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/128/ ; Patriotism/Civic Pride pages: viewer pp.179, 193, 199, 201.
+
+### Updated extraction/release status
+- CLASS_3_MCE_STRAND_3_1: LESSONS_1_TO_5_TITLES_IDENTIFIED; LESSON_5_OBJECTIVE_AND_FULL_SEQUENCE_PENDING; COMPLETE_SUBSTRAND_AND_SELF_EVALUATION_PENDING.
+- CLASS_3_MCE_STRAND_4_1: LESSON_1_TO_5_OBJECTIVES_IDENTIFIED_OR_CONFIRMED; FULL_TEACHING_SEQUENCE_AND_ASSESSMENT_EXTRACTION_PENDING.
+- CLASS_3_MCE_STRAND_4_2: LESSON_1_TO_5_TITLES_IDENTIFIED; LESSON_4_OBJECTIVE_CONFIRMED; LESSON_3_AND_5_FULL_OBJECTIVES_PENDING; FULL_TEACHING_SEQUENCE_PENDING.
+- CLASS_3_MCE_OFFICIAL_CODED_INDICATORS: NOT_VERIFIED.
+- The 2022 guide is Ministry-origin but currently accessed through a third-party host. Confirm controlled Ministry copy, subsequent amendments and errata before source verification or release. No MCE pack approved.
