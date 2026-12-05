@@ -183,3 +183,35 @@ Official source: Ministry of Education, *Policy in National Curriculum Assessmen
 Do not treat every level's Day 1 activity as a formal test. For ECE/Preschool, use developmentally appropriate informal observation, play/work samples, anecdotal records and learning journals; do not administer formal tests. For Classes 1–2, use developmentally appropriate formative tasks and observations, never ranking or selection. For Classes 3–8 and Forms 3–4, baseline tasks may inform teaching and learner support, but must not be used for selection or ranking; any reporting grade is a teacher's professional judgment from a range of evidence and must include descriptive feedback. Forms 5–7 require separate alignment with the applicable examination and course requirements; do not invent selection rules beyond the policy's stated examination context.
 
 This supersedes any earlier shorthand suggesting that only Preschool–Class 2 are protected from ranking, or that a Class 3+ worksheet score automatically becomes an A–E grade. The policy evidence is a design/QA rule; it does not mean the current PacEdu app already enforces it. No runtime code, learner records, downloads, subject-box links, Firebase, APK or production deployment were changed.
+
+
+## Assessment-policy acceptance checks for worksheet packs — 5 December 2026
+
+The Ministry policy was checked against its actual wording in sections 2.8, 6.6.2.4–6.6.2.5, 6.8.1–6.8.2, 7.6 and 7.8. Apply the following as pack-level release gates; these are requirements for future content validation, not a claim that the current application already enforces them.
+
+| Learner phase | Acceptable Day 1 evidence | Prohibited use / release check |
+|---|---|---|
+| ECE / Preschool | Play-based observation, work samples, anecdotal notes and learning journals | No formal tests or ranking; do not label a worksheet as a formal baseline examination |
+| Classes 1–2 | Developmentally appropriate formative tasks, observation and feedback | No selection or ranking; avoid test-only judgments |
+| Classes 3–8 | Subject-specific diagnostic/formative tasks and a range of classroom evidence | No selection or ranking; descriptive feedback accompanies any A–E achievement grade |
+| Forms 3–4 | Course-aligned classroom assessment and evidence across learning | No selection or ranking; use applicable course outcomes and assessment guidance |
+| Forms 5–6 | Assessment aligned to the approved course and Fiji School Leaving Certificate examination requirements | Do not create PacEdu ranking/selection rules or claim examination equivalence without authoritative guidance |
+| Form 7 | Assessment aligned to the approved course and Fiji Seventh Form Certificate examination requirements | Do not invent examination requirements, ranking procedures or certification claims |
+
+### Pack-level QA checklist
+
+- [ ] Every Day 1 activity is correctly labelled for its phase: informal observation for ECE; formative assessment for Classes 1–2; diagnostic/formative baseline for Classes 3–8 and Forms 3–4; course/examination-aligned assessment for Forms 5–7.
+- [ ] Copper, Bronze, Silver and Gold are learning-support pathways, not public rank labels, class positions or selection bands.
+- [ ] A learner's group assignment is not derived from a public comparative ranking; the teacher can review support needs and adjust grouping.
+- [ ] Marking guides describe evidence of learning and next steps, not only a score or pass/fail label.
+- [ ] Any A–E reporting output is reserved for the school's reporting process and is not automatically generated from one worksheet or one Day 1 result.
+- [ ] For Class 3 onwards, any proposed report-grade workflow requires multiple sources of evidence and a descriptive statement of demonstrated learning.
+- [ ] ECE packs contain no formal examination-style paper, timed test or ranking table.
+- [ ] Senior packs cite the exact approved subject/course and current examination guidance before being marked source-verified.
+- [ ] All packs retain `PENDING_TEACHER_REVIEW` until reviewed; source verification and teacher approval remain separate statuses.
+
+### Current production consequence
+
+The 115-day schedule may still be structured as 45 + 45 + 25 teaching days, but Day 1 must use the phase-appropriate evidence type above. This policy audit does not establish that subject content or achievement indicators are verified. The four priority Class 3 subject indicator mappings remain pending primary Ministry syllabus/teacher-guide evidence. Do not generate a complete-download claim or activate subject-box links until content coverage, source mapping, differentiation and file-integrity gates all pass.
+
+Official policy source: https://www.education.gov.fj/wp-content/uploads/2022/11/POLICY-IN-NATIONAL-CURRICULUM-ASSESSMENT-AND-REPORTING.pdf
