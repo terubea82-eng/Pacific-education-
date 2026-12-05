@@ -67,3 +67,12 @@ Therefore:
 - Do not invent indicator codes or convert generic lesson objectives into official outcomes.
 - If content drafting proceeds before the official source is obtained, label the alignment as **PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL**, preserve the source gap, and keep every worksheet marked **PENDING_TEACHER_REVIEW**.
 - Apply the Ministry policy's explicit-criteria and equitable-assessment principles to the worksheet QA checklist, without claiming this substitutes for syllabus alignment.
+
+
+## Supplementary Year 3 Mathematics topic lead — non-official reference only
+
+A public search located a third-party Fiji curriculum index that lists Year 3 Mathematics topics including units of time, reading minutes to and past the hour, analogue/digital time, fractions (halves, quarters, eighths), and comparing/ordering fractions. The index is not hosted by the Fiji Ministry of Education and does not provide sufficient source provenance to certify official indicators. It may be used only as a provisional topic-discovery checklist, not as the authoritative scope, achievement indicators or approval evidence.
+
+Reference: FutureSchool, “Fijian Curriculum: School Subjects, Years and Syllabus” (third-party index): https://www.futureschool.com/fiji-curriculum/
+
+Decision: do not convert this index into official indicator codes. Retain the source-mapping BLOCKED status until Ministry-controlled syllabus/teacher-guide evidence is available. If provisional lesson planning is undertaken, mark every objective `PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL` and `PENDING_TEACHER_REVIEW`.
