@@ -1131,3 +1131,41 @@ Targeted searches of the Ministry domain did not retrieve the underlying Year 3 
 Use the revised Years 1–4 package as the priority source to obtain from the Ministry/FEMIS/Moodle or an authorised school copy. Do not copy Year 3 topic lists or objectives from third-party curriculum indexes into the official indicator map. Do not label PacEdu-created objectives as official. Once the actual current Year 3 documents are available, record the exact outcome wording, page, strand, scope-and-sequence position, edition and effective status before authoring the 115-day sequence.
 
 No worksheet content, downloads, subject-box insertion, runtime, Firebase, APK, production deployment or PR #341 changes were made by this source audit.
+
+
+## Class 3 Mathematics — September 2026 primary numeracy curriculum review commission — 5 December 2026
+
+### New programme evidence checked
+
+The Australia–Fiji Education Program / Fiji Program Support Platform published an **Independent Numeracy Curriculum Specialist** opportunity on 22 September 2026; applications closed 30 September 2026. The notice says the specialist would support an evidence-informed review and critical appraisal of Fiji's primary numeracy curriculum, specifically Years 1–4, working with selected teacher-training institutions and the Ministry of Education.
+
+The stated review scope explicitly includes:
+- existing syllabuses, teacher guides, scope and sequence, instructional expectations, pacing and assessment guidance;
+- progression across number sense, operations, mental mathematics, reasoning, problem solving, measurement, geometry, patterns, data and mathematical language;
+- classroom resources, textbooks, teacher guides, manipulatives and assessment tools;
+- Fiji's multilingual, cultural, inclusive and classroom implementation context.
+
+The notice describes deliverables including an inception brief, a 10–12 page curriculum diagnostic review, an options/recommendations paper, a validation session and a consolidated final report. It does **not** publish the review findings, revised syllabus, approved new indicators, or an implementation date for any changes.
+
+Official programme source: https://ausconnect.dfat.gov.au/opportunities/independent-numeracy-curriculum-specialist-australia-fiji-education-fiji-program
+
+### Interpretation and production consequence
+
+This is evidence that a further review of the existing Years 1–4 numeracy curriculum was commissioned in September 2026. It is **not evidence that the 2023 revised curriculum has already been replaced**. The notice closed on 30 September 2026; the public page does not disclose whether the specialist was appointed, whether the work was completed, or whether the Ministry accepted or implemented recommendations.
+
+Therefore:
+- Retain the 2023 revised Years 1–4 curriculum rollout as the last publicly confirmed implementation baseline found in this audit.
+- Add a mandatory current-status check for any 2026 review outputs, Ministry decisions, circulars or approved amendments before final Year 3 Mathematics source mapping.
+- Do not infer new Year 3 outcomes from the review's research topics or anticipated recommendations.
+- The current Year 3 syllabus, exact official outcomes/indicators, current edition and any post-2023 amendments remain **NOT VERIFIED** until the actual Ministry-controlled documents and effective status are inspected.
+
+### Updated status
+
+- `2023_REVISED_Y1_Y4_IMPLEMENTATION: OFFICIALLY_CONFIRMED`
+- `SEPTEMBER_2026_Y1_Y4_NUMERACY_REVIEW_COMMISSION: OFFICIAL_PROGRAM_NOTICE_FOUND`
+- `2026_REVIEW_FINDINGS_AND_FINAL_REPORT: NOT_PUBLISHED_ON_PUBLIC_NOTICE`
+- `MINISTRY_ACCEPTANCE_OR_IMPLEMENTATION_OF_RECOMMENDATIONS: NOT_VERIFIED`
+- `CURRENT_YEAR_3_MATHEMATICS_SYLLABUS_AND_INDICATORS: NOT_RETRIEVED_OR_VERIFIED`
+- `CLASS_3_MATHEMATICS_PACK_RELEASE: BLOCKED`
+
+No worksheet content, downloads, subject-box insertion, runtime, Firebase, APK, production deployment or PR #341 changes were made by this source audit.
