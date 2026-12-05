@@ -308,3 +308,47 @@ The public search did not retrieve the actual Mathematics Year 3 textbook file, 
 ### PR metadata check
 
 At the time of this update, PR #411 was open, draft and unmerged. The previously noted metadata lag had resolved: PR head SHA `7a3d8b103288fff1808de7145f6cc870b7c0f48e` matched the current audit-branch commit before this new entry was written.
+
+
+## Class 3 Elementary Science source-retrieval result — 5 December 2026
+
+### Official resource inventory
+
+The Ministry's *Policy on Free Educational Resources*, Year Three inventory (PDF page 9), names **Elementary Science Y3** and marks it as supplied by the Curriculum Development Unit. This confirms an official resource-inventory entry, not the contents or current approval status of the book.
+Official source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9
+
+### Public school resource discovery lead — not official source verification
+
+A Sangam Education Board Year 3 home-study package hosted on a school resource site includes an Elementary Science page with:
+- Strand 2: Matter
+- Sub-strand S3.2.2: Materials
+- A content-learning-outcome reference to S3.2.2.1 / S3.2.2.2
+- An activity about describing physical properties of materials and identifying their uses.
+
+Source: https://sangamedu.ac.fj/wp-content/uploads/2021/09/Home-Study-Package-Year-3-14.pdf#page=8
+
+This is useful as a discovery lead and may help locate the underlying realigned curriculum documentation. It is not the Ministry-issued syllabus, full textbook or teacher guide. The school-board package does not independently establish whether the outcome codes, wording or curriculum version are current, complete or approved. Do not copy its worksheet text into PacEdu; verify source rights and independently develop original activities.
+
+A second school-hosted Year 3 worksheet also contains Elementary Science questions about plant structures, animal adaptations and materials, but is likewise a school worksheet rather than an authoritative outcome source:
+https://sangamedu.ac.fj/wp-content/uploads/2021/07/Worksheet-1-Year-3.pdf#page=4
+
+### Current status and production decision
+
+- `RESOURCE_INVENTORY_VERIFIED`
+- `SCHOOL_PACKAGE_DISCOVERY_LEAD_FOUND`
+- `MINISTRY_TEXTBOOK_CONTENT_NOT_RETRIEVED`
+- `CURRENT_SYLLABUS_NOT_RETRIEVED`
+- `OFFICIAL_ACHIEVEMENT_INDICATORS_NOT_VERIFIED`
+
+Do not mark Class 3 Elementary Science `SOURCE_VERIFIED`. Preserve the school package's strand/sub-strand/outcome codes only as **unverified discovery references** pending comparison with an authoritative Ministry-issued syllabus, teacher guide or current approved curriculum document. Do not silently convert them into official indicators.
+
+### Updated priority register
+
+| Priority subject | Ministry Year 3 resource inventory | Additional discovery lead | Current official outcomes |
+|---|---|---|---|
+| Mathematics | Listed | Third-party topic index/school resources | Not retrieved |
+| Elementary Science | Listed | School package cites S3.2.2 Materials and S3.2.2.1/.2 | Not verified |
+| Healthy Living | Listed | Pending separate retrieval | Not verified |
+| Social Studies | Listed | Pending separate retrieval | Not verified |
+
+The 115-day and four-ability-group release gates remain closed until the complete content, current outcome mapping (or explicit PacEdu-suggested labels), differentiated question sets, teacher guides and file integrity are validated.
