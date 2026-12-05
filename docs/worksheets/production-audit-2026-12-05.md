@@ -2794,3 +2794,41 @@ Obtain from the Ministry/Curriculum Advisory Services or the designated Rotuman 
 - `CLASS_3_ROTUMAN_115_DAY_PACK: BLOCKED_FROM_RELEASE`
 
 No Rotuman worksheet content, downloads, subject-box insertion, runtime, Firebase, workflows, APK, production deployment or PR #341 changes were made by this source audit.
+
+
+## Class 3 Music / Performing Arts — Ministry inventory and Education Act cross-check — 5 December 2026
+
+### Ministry inventory confirmation
+
+A fresh retrieval of page 10 of the Ministry's *Policy on Free Educational Resources* confirms the Year 3 Performing Arts entries:
+- *Music is Fun Year 3* (Student Workbook);
+- *Performing Arts Teacher's Guide for Primary School Year 3–8*.
+
+The same page lists *Art IS Fun 3* separately under Visual Arts. This supports separate PacEdu Music/Performing Arts and Visual Arts workstreams. It is resource-inventory evidence, not a current syllabus or indicator register.
+
+Official Ministry source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=10
+
+### Education Act 2026 cross-check
+
+Section 23(3)(f) of the enacted Education Act 2026 includes **music and the arts** among the thematic areas that the National Curriculum and Assessment Authority must ensure are covered in curriculum, in addition to standard subjects. Section 23(1) requires registered and recognised schools to meet curriculum, assessment and educational standards developed, designed and approved by the Authority. This statutory theme does not specify the Year 3 Music/Performing Arts syllabus, detailed outcomes, time allocation or achievement indicators. The Act's commencement notice under section 1(2) has not been verified in this audit.
+
+Official enacted Act: https://www.parliament.gov.fj/wp-content/uploads/2026/06/Act-5-Education-Act-2026.pdf (sections 1(2), 23(1), 23(3)(f), PDF page 20).
+
+### Source-quality and curriculum decision
+
+- Retain the Ministry-origin 2016 Year 3 Performing Arts workbook as a historical Ministry resource lead; it references the 2005 Music Prescription, 2013 PEMAC IDEA Book and 2016 Arts Syllabi Years 3–8.
+- Retain the third-party copy of *Arts Syllabi Years 3–8* as a **2015 TRIAL VERSION discovery lead only**. It is not an approved controlled copy.
+- Do not assume the 2016 workbook or 2015 trial syllabus remains current or complete. Obtain the controlled current syllabus/prescription, Year 3 scope-and-sequence, teacher guide, pupil workbook, precise outcomes/indicators, amendments and written approval/effective-date confirmation from Curriculum Advisory Services.
+- Do not use the statutory phrase “music and the arts” as a substitute for subject-level Year 3 outcomes or proof of a separate Music subject's current compulsory status.
+- Continue to keep Music/Performing Arts separate from Visual Arts and from Arts and Crafts in PacEdu. Require culturally respectful, accessible activities and non-performance response alternatives where appropriate.
+
+Updated status:
+- `MINISTRY_YEAR_3_MUSIC_IS_FUN_AND_PERFORMING_ARTS_GUIDE: INVENTORY_CONFIRMED`
+- `EDUCATION_ACT_2026_SECTION_23_3_F_MUSIC_AND_ARTS_THEME: EXPRESSLY_INCLUDED`
+- `EDUCATION_ACT_2026_COMMENCEMENT_NOTICE_VERIFIED: NO`
+- `CURRENT_APPROVED_YEAR_3_PERFORMING_ARTS_SYLLABUS_AND_INDICATORS: NOT_VERIFIED`
+- `CURRENT_MINISTRY_CONTROLLED_WORKBOOK_AND_GUIDE_EDITION: NOT_RETRIEVED`
+- `MUSIC_AND_VISUAL_ARTS_SUBJECT_SEPARATION: MINISTRY_INVENTORY_CONFIRMED`
+- `CLASS_3_MUSIC_PERFORMING_ARTS_115_DAY_PACK: BLOCKED_FROM_RELEASE`
+
+No Music/Performing Arts worksheet content, downloads, subject-box insertion, runtime, Firebase, workflows, APK, production deployment or PR #341 changes were made by this checkpoint.
