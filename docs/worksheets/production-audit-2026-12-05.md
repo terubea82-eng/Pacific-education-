@@ -2159,3 +2159,27 @@ Source: Ministry-origin Year 3 Moral Values and Civic Education Teacher's Guide 
 - `CLASS_3_MCE_CONTROLLED_MINISTRY_PDF_PAGE_CHECK: PENDING`
 - `CLASS_3_MCE_OFFICIAL_INDICATOR_MAP: NOT_VERIFIED`
 - `CLASS_3_MCE_115_DAY_PACK: BLOCKED_PENDING_FULL_EXTRACTION_AND_TEACHER_REVIEW`
+
+
+## Class 3 MCE — Relationship strand follow-up (5 December 2026)
+
+Source: Year 3 Moral Values and Civic Education Teacher's Guide (2022), Ministry-origin copy hosted on FlipHTML5. Exact lesson excerpts found in the source search:
+
+### Sub-strand 2.1 Love
+- Lesson 4, “Words of Affirmation” (guide printed page 56): objectives are to define words of affirmation/encouragement and practise using them. Learners select a positive phrase and describe a suitable situation in which to use it. Source: https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/65/.
+- Another guide page in the Love sequence contains caring activities: planting/decorating a caring flower, making paper caring flowers, and caring handprints; teacher note suggests selecting one or two group activities and sharing learning. Source: https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/84/. The lesson title/objective and printed page need confirmation before adding to the definitive register.
+
+### Sub-strand 2.2 Respect
+- A story “The Taxi Ride” is used to discuss treating others with respect, including kindness and empathy toward an elderly passenger. The retrieved page is printed guide page 92, but the lesson heading/objective was not visible in the excerpt. Source: https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/101/.
+- Do not turn this story into an expectation that children enter vehicles, travel alone, or handle strangers; use safe classroom discussion and age-appropriate scenarios.
+
+### Sub-strand 2.3 Teamwork
+- Lesson 7, “Benefits of Teamwork” (guide printed page 107): objective — state the benefits of teamwork. The guide identifies interaction, communication, handling differing viewpoints, leadership, trust, confidence and presenting ideas. The suggested group jump-rope activity requires balance and coordination; provide non-physical and accessible teamwork alternatives. Source: https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/116/.
+
+### Extraction status
+- `CLASS_3_MCE_STRAND_2_1_LOVE: LESSON_4_OBJECTIVES_VERIFIED_AND_CARING_ACTIVITY_SAMPLE`
+- `CLASS_3_MCE_STRAND_2_2_RESPECT: STORY_ACTIVITY_FOUND_LESSON_OBJECTIVE_NOT_YET_VERIFIED`
+- `CLASS_3_MCE_STRAND_2_3_TEAMWORK: LESSON_7_OBJECTIVE_AND_BENEFITS_VERIFIED`
+- `CLASS_3_MCE_RELATIONSHIP_STRAND_FULL_LESSON_REGISTER: INCOMPLETE`
+- `CLASS_3_MCE_OFFICIAL_INDICATOR_MAP: NOT_VERIFIED`
+- `CLASS_3_MCE_115_DAY_PACK: BLOCKED_PENDING_FULL_LESSON_EXTRACTION_AND_CONTROLLED_SOURCE_CHECK`
