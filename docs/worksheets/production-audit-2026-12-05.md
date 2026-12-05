@@ -2125,3 +2125,37 @@ Source inspected: Year 3 Moral Values and Civic Education Teacher's Guide (2022)
 - `CLASS_3_MCE_FULL_LESSON_REGISTER: INCOMPLETE`
 - `CLASS_3_MCE_OFFICIAL_INDICATOR_MAP: NOT_VERIFIED`
 - `CLASS_3_MCE_115_DAY_PACK: BLOCKED_PENDING_FULL_EXTRACTION_AND_CONTROLLED_SOURCE_CHECK`
+
+
+## Class 3 MCE — further lesson extraction: Discipline and Citizenship (5 December 2026)
+
+Source: Ministry-origin Year 3 Moral Values and Civic Education Teacher's Guide (2022), third-party hosted copy. Use the guide's printed page numbers and verify against the controlled Ministry PDF before release: https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/.
+
+### Strand 1 — Character Building, Sub-strand 1.3 Discipline
+- Lesson 2 “Discipline” (guide printed page 35; viewer page 44): objective — define discipline and identify behaviours associated with discipline. Introductory content describes discipline as helping learners learn how to behave, setting limits/consequences and encouraging good behaviour; it emphasizes a warm, loving teacher–student relationship. Activity: teacher explanation followed by a sing-along/video resource and discussion of self-discipline/order. Source page: https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/44/.
+- This is a partial extraction of one lesson, not the complete Discipline sub-strand. The video link in the guide must be checked for availability, suitability, copyright and accessibility; do not make video playback mandatory. Provide text/audio/visual alternatives.
+
+### Strand 4 — Citizenship, Sub-strand 4.1 Patriotism (lesson sequence sample)
+- Lesson 1 “Definition of Patriotism” (guide printed page 169): objective — define patriotism; source text frames it as love/commitment to country. Activity uses a Fiji historical figure story and questions. Avoid glorifying violence or asking children to endorse self-sacrifice; adapt age-appropriately.
+- Lesson 2 “Promoting Love for the Community/Village” (printed page 170 onward): objective — express love for one's community/village/team/school; activity connects community participation and voluntary service.
+- Lesson 3 “Love Towards Your Country” (printed page 171 onward): objectives — identify ways to show love of country through sport and explain teamwork when representing a country.
+- Lesson 4 “Love for the Country” (printed page 173 onward): objective — recognise contribution to country by a person with disability; guide uses a Fiji athlete example. Ensure disability is represented respectfully and avoid framing disability as something to overcome for others' approval.
+- Lesson 5 “School Pride” (printed page 174 onward): objective — explain the importance of school pride in building a successful school community; activities recognise school community contributions.
+- The printed-page references for Lessons 2–5 are approximate section locations and must be confirmed from the controlled source before final source-map release.
+
+### Strand 4 — Citizenship, Sub-strand 4.2 Civic Pride (lesson sequence sample)
+- Lesson 1 “Upholding National Identity” (printed page 183): objective — define national identity.
+- Lesson 2 “Civic Pride” (printed page 184): objective — define civic pride; examples include caring for one's community and participating in community clean-up projects.
+- Lesson 3 “Civic Responsibilities” (printed page 188 onward): guide introduces responsibilities in public spaces and community life. Exact objective wording/page needs controlled-source verification.
+- Lesson 4 “Knowing Civic Responsibilities of Young People” (printed page 190 onward): objective — explain civic responsibilities of a good citizen.
+- Lesson 5 “Care for Public Amenities” (printed page 192 onward): objective — maintain care and respect for public amenities (objective text continues beyond the retrieved excerpt; verify full sentence/page).
+- The sequence above is not a full lesson transcription; it is a preliminary index of visible headings and objective text.
+
+### Extraction status update
+- `CLASS_3_MCE_STRAND_1_3_DISCIPLINE: LESSON_2_PARTIAL_EXTRACTION`
+- `CLASS_3_MCE_STRAND_4_1_PATRIOTISM: LESSONS_1_TO_5_PRELIMINARY_INDEX`
+- `CLASS_3_MCE_STRAND_4_2_CIVIC_PRIDE: LESSONS_1_TO_5_PRELIMINARY_INDEX`
+- `CLASS_3_MCE_FULL_TEN_SUBSTRAND_LESSON_REGISTER: INCOMPLETE`
+- `CLASS_3_MCE_CONTROLLED_MINISTRY_PDF_PAGE_CHECK: PENDING`
+- `CLASS_3_MCE_OFFICIAL_INDICATOR_MAP: NOT_VERIFIED`
+- `CLASS_3_MCE_115_DAY_PACK: BLOCKED_PENDING_FULL_EXTRACTION_AND_TEACHER_REVIEW`
