@@ -254,3 +254,26 @@ The next retrieval target is the actual Ministry-issued Year 3 textbook and acco
 ### PR metadata reconciliation
 
 After the latest audit-file commit, the GitHub PR metadata now reports head SHA `e0acd146d8a3af0c9e0e19212602dce2bd406935`, matching the audit commit. The earlier stale-head discrepancy is resolved. PR #411 remains open, draft and unmerged.
+
+
+## Education Act 2026 commencement verification — 5 December 2026
+
+A legal-status qualification is required for the statutory curriculum-authority note above.
+
+Section 1(2) of the Education Act 2026 states that the Act comes into force on a date or dates appointed by the Minister by notice in the Gazette. The Act's assent date (2 June 2026) is not itself proof of commencement. The official Act therefore establishes the intended statutory framework, including the National Curriculum and Assessment Authority and its functions in section 29, but the audit must not describe those provisions as operational without the relevant Gazette commencement notice.
+
+Official Act: https://www.parliament.gov.fj/wp-content/uploads/2026/06/Act-5-Education-Act-2026.pdf (sections 1(2), 24 and 29).
+
+A targeted public-web search did not locate the commencement notice. This is recorded as **COMMENCEMENT_NOTICE_NOT_VERIFIED**, not as proof that no notice exists. Before treating the Authority as the currently operational approval body for PacEdu source verification, retrieve the Gazette notice and any relevant regulations/transition provisions from an authoritative Fiji Government source or obtain confirmation from the Ministry.
+
+### Current source-governance rule for worksheet release
+
+- Continue to record the Ministry's named Year 3 textbooks as official resource-inventory evidence only.
+- Record the 2013 Fiji National Curriculum Framework review as Cabinet-endorsed in October 2025; do not imply that the review has already replaced the framework.
+- Record the Education Act 2026 as assented legislation whose commencement date requires Gazette verification.
+- Do not infer current approval status, syllabus currency or achievement indicators from a textbook inventory, historical annual report, or third-party curriculum page.
+- Mark each subject's current syllabus, scope-and-sequence, achievement indicators and teacher guide **SOURCE_VERIFICATION_PENDING** until the actual document, edition, issuing authority and effective status are evidenced.
+
+Cabinet's official 7 October 2025 decision endorsed review of the 2013 Fiji National Curriculum Framework and stated that a taskforce was established for initial planning: https://www.fiji.gov.fj/14th-cabinet-meeting-decisions-7-october-2025/.
+
+This qualification supersedes any wording in this audit that could be read as asserting the Authority is already operational solely because the Act was assented to.
