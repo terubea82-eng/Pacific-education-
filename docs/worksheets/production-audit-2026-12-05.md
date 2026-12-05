@@ -89,3 +89,12 @@ A fresh source inspection of `src/js/paceduSeparateDailyResourceDownloads.js` on
 - Current download format is generated HTML, not the requested checked PDF/DOCX subject-pack delivery.
 
 Decision: do not activate or advertise the existing weekly exporter as a complete 115-day download. Before subject-box insertion, build a validated pack manifest (level, subject, 115 days, 4 ability groups, separate teacher key, curriculum source/status, file checksums) and test the exporter against it. Preserve all current UI and protected voice/navigation behaviour while doing this work.
+
+
+## Official Year 3 resource evidence — Ministry of Education
+
+The Ministry-hosted *Policy on Free Educational Resources* (PDF, page 10) lists the following Year 3 resources in its subject/resource tables: Mathematics Year 3, Healthy Living Year 3, Elementary Science Year 3, and Social Studies Year 3. It also lists language and arts resources. This is Ministry-controlled evidence that these subject resource areas are recognised for Year 3 and supports the user's priority order for Class 3 work.
+
+Official source: Ministry of Education, Fiji, *Policy on Free Educational Resources*: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf (page 10).
+
+Limit: a resource inventory is not the detailed syllabus or achievement-indicator register. It does not supply strand-level outcome wording, indicator codes, term sequence, or confirmation that any third-party topic list is the Ministry's current teaching sequence. Therefore Class 3 Mathematics detailed indicator mapping remains `SOURCE_VERIFICATION_PENDING`; do not label provisional topics official. Obtain the actual Year 3 Mathematics textbook/teacher guide and syllabus/prescription through the Ministry/Director Curriculum Advisory Services before final approval.
