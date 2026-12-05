@@ -551,3 +551,22 @@ Discovery source (third-party host): https://fliphtml5.com/gjgbb/qpxi/YEAR_4_ELE
 | Social Studies | Listed | 2017 Parliament Year 3/4 module corroboration; school package leads | Not retrieved / not verified |
 
 No subject in this four-subject priority group is currently marked `SOURCE_VERIFIED` for current Year 3 outcomes. The official Ministry resource inventory confirms the resource titles only. The 115-day production and release gate remains closed pending current, year-specific Ministry curriculum source verification or explicit PacEdu-suggested outcome labelling and teacher review.
+
+
+## Social Studies outcome-map cross-check and subject-boundary note — 5 December 2026
+
+A fresh Ministry-domain search for a current Year 3 Social Studies syllabus and official achievement indicators did not retrieve a Year 3 syllabus or outcome register. The Ministry's Year 3 resource inventory continues to confirm that Social Studies Year 3 is listed as a resource supplied by CDU; this is inventory evidence only.
+
+The Parliament of Fiji Our S.a.Y. Years 3 and 4 Social Studies module was independently surfaced again. It records the Place and Environment strand and the references SS3.3.1 (compare/contrast features and functions of homes and schools) and SS3.3.2.1 (formulate basic rules for home and school resources and explain why rules matter). Treat these as historical/institutional corroboration from the 2017 module, not as verified current Ministry indicators. Keep the module's source, printed page and year attached to any provisional map entry.
+
+A separate Year 3 Moral Values and Civic Education Teacher's Guide (2022) was also discovered on a third-party flipbook host. Its front matter states that it is a Ministry-owned guide based on Years 1–3 Moral Values and Civic Education syllabi, 2022, and it includes a Citizenship strand. This is a different curriculum subject/resource from Social Studies. Do not silently merge its MCE outcomes into the Social Studies pack. The current Ministry-hosted original and permission/edition details must be obtained before relying on it as a production source.
+
+### Outcome-map decision
+
+- Social Studies map may include the two Parliament module outcomes as HISTORICAL_INSTITUTIONAL_REFERENCE — CURRENT_STATUS_UNVERIFIED.
+- Any other topic planning before receipt of current Ministry material must use PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL and PENDING_TEACHER_REVIEW.
+- Do not use the 2022 MCE guide as a Social Studies syllabus or indicator source.
+- Current Ministry Year 3 Social Studies syllabus, scope-and-sequence, teacher guide, textbook edition and official achievement indicators remain NOT_RETRIEVED / NOT_VERIFIED.
+- Complete-download and subject-box insertion gates remain closed.
+
+Sources: Ministry Year 3 resource inventory, page 9: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9 ; Parliament of Fiji Our S.a.Y., Years 3 and 4 Social Studies, printed page 6: https://www.parliament.gov.fj/newitems/A4Primarymodules.pdf#page=8 ; third-party-hosted Year 3 Moral Values and Civic Education Teacher's Guide (2022), discovery only: https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/.
