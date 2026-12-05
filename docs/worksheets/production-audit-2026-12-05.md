@@ -2054,3 +2054,35 @@ A further source search located stronger Ministry-origin evidence that corrects 
 - `CLASS_3_MCE_115_DAY_PACK: NOT_RELEASE_READY_PENDING_CURRENT_SYLLABUS_AND_INDICATOR_EXTRACTION`
 
 Do not classify MCE as an unconfirmed subject. Add it as a separate Class 3 curriculum area in the subject register, subject to confirming current status, extracting the official Year 3 syllabus/guide outcomes and indicators with page references, and teacher review. The Ministry's policy to review the values programme must be tracked as a possible update, not treated as an automatic replacement.
+
+
+## Class 3 Moral Values and Civic Education — Year 3 guide extraction (5 December 2026)
+
+### Source identity and curriculum structure
+- The Year 3 Teacher's Guide states that it is a Ministry of Education, Heritage & Arts / Curriculum Development Advisory Unit publication, copyright dated 11 April 2022, based on the Years 1–3 MCE syllabi (2022), and issued free to schools. The copy inspected is hosted on FlipHTML5 rather than the Ministry domain; treat it as a Ministry-origin source discovery and obtain the official controlled file/version before final release. Source: https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/ (guide printed pages i–v; viewer lines 377–411).
+- Foreword confirms four Year 3 strands and describes their intended learning focus: Character Building (moral values, good character, informed choices, manners/behaviour); Relationship (positive interpersonal relationships); Health, Wellbeing and Safety (hygiene, healthy habits and safety practices); Citizenship (patriotism and civic pride). (Guide printed pages iii–iv; viewer lines 446–482.)
+- Table of contents gives the complete sub-strand map (guide printed page vii; viewer lines 656–686):
+  - Strand 1 Character Building: 1.1 Choices and Decision Making (starts p.4); 1.2 Good Manners (p.18); 1.3 Discipline (p.32).
+  - Strand 2 Relationship: 2.1 Love (p.47); 2.2 Respect (p.77); 2.3 Teamwork (p.94).
+  - Strand 3 Health, Wellbeing and Safety: 3.1 Personal Hygiene and General Health (p.111); 3.2 Safety Awareness (p.122).
+  - Strand 4 Citizenship: 4.1 Patriotism (p.169); 4.2 Civic Pride (p.182).
+- The guide says teachers should study strands, sub-strands, concepts, skills, learning outcomes and teaching/learning practices, then select projects based on the learning outcomes (guide printed page v; viewer lines 552–561).
+- Guide lesson allocation: one 30-minute period per lesson; begin with brainstorming and conclude by summarising main concepts. It also says teaching the National Anthem in three languages for one 30-minute period each week is mandatory (guide printed page v; viewer lines 563–576). Treat this as a source-stated timetable instruction, subject to current Ministry confirmation.
+- Pedagogy includes cooperative/group learning, student-centred activities, whole-class discussion, technology and practical/visual activities (guide printed pages v–vii; viewer lines 578–650).
+
+### Outcome and indicator extraction status
+- The guide contains lesson-level objectives/outcomes and activity/teacher notes (examples include informed decision making, respect for people/property, patriotism and civic pride), but this audit entry is a structural extraction only; it is not yet a complete transcription and page-by-page validation of every Year 3 lesson objective, concept, skill, or assessment expectation.
+- The guide does not establish a consistently coded achievement-indicator register in the material extracted so far. Do not invent indicator codes. Record each verified lesson objective in the future source map as `MINISTRY_GUIDE_LEARNING_OUTCOME` with printed page and lesson title; where the approved syllabus has a distinct indicator, capture it verbatim with syllabus page. Where no official indicator is found, label the proposed alignment `PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL` and `PENDING_TEACHER_REVIEW`.
+- The Ministry 2021–2022 Annual Report confirms training on the new Years 1–3 MCE curriculum and contextualisation of Teacher's Guide activities; 1,630 teachers and Heads of Schools attended district training. Source: https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-EducationHeritage-and-Arts-Annual-Report-2021%E2%80%932022.pdf (printed report page 57 / PDF page 59).
+- The Ministry 2022–2023 Annual Report states that Years 4–6 MCE curriculum was implemented in 2023, and that teacher guides were distributed through Moodle/Textbook Drive. This confirms programme expansion, not a replacement of the Years 1–3 curriculum. Source: https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-Education-Annual-Report-2022%E2%80%932023.pdf (printed report page 101 / PDF page 103).
+
+### Production decision
+- `CLASS_3_MCE_FOUR_STRANDS_AND_TEN_SUBSTRANDS: GUIDE_CONTENT_EXTRACTED`
+- `CLASS_3_MCE_GUIDE_LESSON_TIME: 30_MINUTES_PER_LESSON_SOURCE_STATED`
+- `CLASS_3_MCE_NATIONAL_ANTHEM_WEEKLY_PERIOD: 30_MINUTES_SOURCE_STATED_CURRENT_STATUS_UNCONFIRMED`
+- `CLASS_3_MCE_LESSON_OBJECTIVES_AND_INDICATORS: PARTIAL_EXTRACTION_ONLY`
+- `OFFICIAL_MINISTRY_HOSTED_CONTROLLED_2022_YEAR_3_GUIDE_AND_SYLLABUS: NOT_RETRIEVED`
+- `POST_2022_YEARS_1_TO_3_MCE_REVISIONS_OR_ERRATA: NOT_CHECKED_OR_NOT_CONFIRMED`
+- `CLASS_3_MCE_115_DAY_PACK: BLOCKED_PENDING_FULL_LESSON_OUTCOME_EXTRACTION_CURRENT_SOURCE_CONFIRMATION_AND_TEACHER_REVIEW`
+
+Next audit work: extract every lesson title, objective/outcome, concepts/skills, suggested activity and printed page from all ten sub-strands; cross-check against the controlled Years 1–3 syllabus and any errata; then construct a 115-day alignment map without assuming one guide lesson equals one PacEdu teaching day.
