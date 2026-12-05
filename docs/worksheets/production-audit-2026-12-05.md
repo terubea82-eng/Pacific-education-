@@ -1034,3 +1034,63 @@ Request from the Ministry Curriculum Advisory Services / responsible primary Mat
 - YEAR_3_MATHEMATICS_TEACHING_AND_BASELINE_LANGUAGE_REQUIREMENTS: CURRENT_APPROVED_RULE_NOT_VERIFIED.
 
 Do not promote Mathematics content to SOURCE_VERIFIED or generate a final 115-day download from these policy/report leads alone. Provisional PacEdu objectives remain PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL; learner papers remain PENDING_TEACHER_REVIEW. No worksheet files, subject-box links, app runtime, Firebase, APK or production deployment were changed.
+
+
+## Class 3 Mathematics — manifest and generator gap check — 5 December 2026
+
+### Manifest contract added
+
+A JSON Schema validation contract is now present at:
+`docs/worksheets/class3-115-day-pack-manifest.schema.json`
+
+It requires:
+- exactly 115 day records, with T1=45, T2=45 and T3=25;
+- Day 1 labelled as the baseline and Days 2–115 as teaching/learning;
+- strand, objective, indicator status, source document and page/section;
+- explicit teaching/worksheet language and baseline-assessment language fields;
+- Bloom level and `PACEDU_SUGGESTED_TIME` metadata;
+- accessibility/response-mode and scanner-ID metadata;
+- separate Copper, Bronze, Silver and Gold learner-paper records;
+- a separate teacher key/marking-guidance record per day;
+- teacher review status and release gates.
+
+The schema is a template/validation contract only. It contains no fabricated outcomes, day-by-day lessons or official indicator codes. Release-gate booleans are false by default and must only be changed after evidence-backed checks.
+
+### Read-only inspection of current Class 3 Mathematics generator
+
+Files inspected on `main`:
+- `src/js/paceduDailyWorksheetContent.js`
+- `src/js/paceduSeparateDailyResourceDownloads.js`
+- `src/js/paceduDownloadableClassPacks.js`
+- `docs/worksheets/class3-mathematics-ability-pack.md`
+
+Findings:
+1. The Mathematics content array contains exactly three seed lessons: “Sharing books equally”, “Market money” and “Rainfall data”.
+2. The generic `make(level, subject, day, ability)` function selects content using a modulo operation based on the length of the subject pack. For Mathematics, this repeats the three seed lessons rather than providing distinct day-by-day content.
+3. The ability pathway adds group-specific support instructions (Copper modelling, Bronze hint, Silver independent check, Gold extension prompt), but the underlying four question prompts and answer set are shared. This does not meet the requirement for four independently authored learner papers.
+4. The scheduled curriculum worksheet function calculates a day number for the selected week/day and calls the same repeating content generator. It does not create new Mathematics content for each scheduled day.
+5. The separate daily resource download module describes one shared objective per lesson and four flexible pathways. Its existence does not establish 115 unique lessons or independent ability papers.
+6. The existing Class 3 Mathematics ability-pack Markdown file contains a short sample across four ability bands. It is not a complete 115-day set and is not proof of four independent daily exports.
+7. The source content itself explicitly states that official Fiji syllabus outcome mapping is pending. No current Ministry Year 3 Mathematics outcomes were verified by this code inspection.
+
+### Required work before a release pack can be built
+
+- Obtain the current Ministry-approved Year 3 Mathematics syllabus/prescription, scope-and-sequence, teacher guide and textbook edition, including effective date and exact outcome/indicator text.
+- Create a 115-row manifest with no repeated day IDs; map the 45/45/25 term structure and all source evidence.
+- Author Day 1 as a developmentally appropriate diagnostic/formative baseline, separate from Days 2–115.
+- Author distinct Mathematics content for every teaching day; do not cycle the three seed lessons as the daily sequence.
+- Author four genuinely differentiated question sets per day, with separate answer/marking guidance; common objectives may remain shared only where appropriate.
+- Verify language, accessibility, response spaces, suggested timings and scanner IDs.
+- Test the exporter to produce separate subject-level files in the requested formats, inspect the files and record checksums.
+- Keep every pack `PENDING_TEACHER_REVIEW` until reviewed; activate a subject-box download only after all release gates pass.
+
+### Status after this check
+
+- MANIFEST_SCHEMA: CREATED_AND_JSON_PARSED.
+- CURRENT_MATHS_SEED_LESSONS: 3.
+- DISTINCT_115_DAY_MATHS_SEQUENCE: NOT_PRESENT.
+- FOUR_INDEPENDENT_ABILITY_PAPERS_PER_DAY: NOT_PRESENT.
+- CURRENT_OFFICIAL_YEAR_3_MATHS_OUTCOME_MAP: NOT_VERIFIED.
+- COMPLETE_CLASS_3_MATHS_DOWNLOAD: NOT_READY.
+- SUBJECT_BOX_INSERTION: NOT_AUTHORIZED_BY_RELEASE_GATES.
+- Runtime, Firebase, APK, production deployment and PR #341: unchanged.
