@@ -112,3 +112,23 @@ A further Ministry-source check located two useful documents:
 For each of the four priority Year 3 subjects, obtain the current Ministry-controlled syllabus/prescription, teacher guide and relevant textbook/achievement-indicator pages through the Curriculum Advisory Section / Curriculum Development Unit. Record title, edition/revision, page/section and exact indicator wording. For Healthy Living, also verify the current syllabus status with the responsible Health/Family Life curriculum officers because the Ministry policy documents a syllabus review collaboration.
 
 Status remains **SOURCE_VERIFICATION_PENDING** for detailed outcomes in all four subjects until those source documents are inspected. The Year 3 resource inventory must not be mistaken for outcome-level approval. No worksheets, downloads, subject-box links, app runtime, Firebase, APK or production deployment were changed by this source-trail note.
+
+
+## Curriculum Advisory Services responsibility evidence — 5 December 2026
+
+A Ministry-hosted annual report for 2016–2017 describes the Curriculum Advisory Services (CAS) responsibilities. It states that CAS refines and develops teaching/learning resources, provides professional advice on curriculum delivery, and has functions including developing/reviewing ECCE, Primary and Secondary syllabi; teacher in-service training; school visitations; developing teaching resources; printing/dispatching textbooks and syllabuses; and reviewing internal assessment guidelines. This supports routing the source request through Curriculum Advisory Services rather than treating a generic web topic list as authoritative.
+
+Official source: Ministry of Education, *Annual Report 2016–2017*, Chapter 7, “Curriculum Advisory Section”, page 46: https://www.education.gov.fj/wp-content/uploads/2022/06/MEHA-Annual-Report-2016-2017.pdf#page=46.
+
+Age/authority caveat: this is a historical annual report, not proof that every listed unit title, staffing arrangement or responsibility remains unchanged in 2026. Use it as a documented historical remit and confirm the current office/contact through the Ministry. It does not contain Year 3 subject indicators or authorize worksheet approval.
+
+### Class 3 source register — current gate
+
+| Priority subject | Ministry Year 3 resource listed | Detailed current syllabus / indicator evidence | Pack release gate |
+|---|---|---|---|
+| Mathematics | Yes — Mathematics Year 3 | Not yet obtained | SOURCE_VERIFICATION_PENDING |
+| Elementary Science | Yes — Elementary Science Y3 | Not yet obtained | SOURCE_VERIFICATION_PENDING |
+| Healthy Living | Yes — Healthy Living Year 3 | Not yet obtained; policy documents Health/Family Life syllabus review collaboration | SOURCE_VERIFICATION_PENDING |
+| Social Studies | Yes — Social Studies Year 3 | Not yet obtained | SOURCE_VERIFICATION_PENDING |
+
+No lesson has been promoted to SOURCE_VERIFIED by this register. No worksheets, downloads, subject-box links, app runtime, Firebase, APK or production deployment were changed.
