@@ -2332,3 +2332,19 @@ Sources: guide pages https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Ci
 - CLASS_3_MCE_CONTROLLED_MINISTRY_SOURCE_AND_POST_2022_AMENDMENTS: PENDING
 - Keep child-safety, emergency-response and cyber-safety content age-appropriate and aligned to current Fiji/local authority guidance. Do not ask learners to disclose personal unsafe experiences; provide safe, private reporting routes. Avoid frightening role-play, unsafe demonstrations or unmoderated online links.
 - This is a source audit only, not worksheet approval. No pack is approved for release.
+
+
+## Class 3 MCE — Safety Awareness lesson 12 confirmed (5 December 2026)
+
+### Sub-strand 3.2 — Natural Disasters: Tsunami
+
+- **Lesson 12 — Natural Disasters: Tsunami** (guide printed pp.155–157; viewer pages 164–166): objectives — identify tsunami as a natural disaster and recognise safety precautions. The guide's teaching sequence includes identifying tsunami warning signs, moving immediately to higher ground/inland, and community preparedness discussion. Sources: https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/164/ ; /165/ ; /166/.
+- PacEdu safety adaptation: teach immediate evacuation to designated higher ground using the current Fiji NDMO/local emergency plan; never send children to the coast to observe a tsunami, never delay evacuation for videos or classroom discussion, and do not treat warning signs as a substitute for official local procedures. Any external videos are optional and must be pre-screened; lesson must work without internet.
+- **Lesson 13 remains unresolved.** The next inspected guide pages continue Lesson 12 material; no Lesson 13 title/objective is assigned from inference. Re-check the contents and page transition in a controlled Ministry copy before finalising the sequence.
+
+### Revised Strand 3.2 extraction status
+
+- CLASS_3_MCE_STRAND_3_2_SAFETY_AWARENESS: LESSONS_1_TO_12_AND_14_TO_15_PARTIALLY_IDENTIFIED; LESSON_13_PENDING; CONTROLLED_SOURCE_CHECK_PENDING
+- Lesson 11 — Natural Disasters: Earthquake (printed pp.152–154) is confirmed in the inspected guide page sequence.
+- Lesson 12 — Natural Disasters: Tsunami (printed pp.155–157) is confirmed.
+- Official coded achievement indicators remain unverified. Guide objectives must remain labelled MINISTRY_GUIDE_LEARNING_OUTCOME, not presented as official coded indicators.
