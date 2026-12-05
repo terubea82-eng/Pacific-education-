@@ -352,3 +352,54 @@ Do not mark Class 3 Elementary Science `SOURCE_VERIFIED`. Preserve the school pa
 | Social Studies | Listed | Pending separate retrieval | Not verified |
 
 The 115-day and four-ability-group release gates remain closed until the complete content, current outcome mapping (or explicit PacEdu-suggested labels), differentiated question sets, teacher guides and file integrity are validated.
+
+
+## Class 3 Healthy Living source-retrieval result — 5 December 2026
+
+### Official resource inventory
+
+The Ministry's *Policy on Free Educational Resources*, Year Three inventory (PDF page 9), lists **Healthy Living Year 3** as supplied by the Curriculum Development Unit. This confirms an official resource-inventory entry only; the inventory does not provide the book's contents, syllabus outcomes or current edition/approval status.
+Official source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9
+
+### Ministry Kindergarten curriculum guidance — related context, not Class 3 evidence
+
+The Ministry-hosted *Na Noda Mataniciva: Kindergarten Curriculum Guidelines* identifies Healthy Living strands including Nutrition, Hygiene and Safe Practices in the early-years Foundation Area of Learning and Development. This is official early-childhood guidance, not a Class 3 syllabus and must not be used to assign Class 3 outcome codes.
+Official source: https://www.education.gov.fj/wp-content/uploads/2022/06/Na-Noda-Mataniciva.pdf#page=25
+
+### School-package discovery lead — not authoritative
+
+A Sangam Education Board Year 3 home-study package lists:
+- Strand 3: Safety
+- Sub-strand H3.3.1: Personal Safety
+- A recap reference to H3.3.1.2.
+
+Source: https://sangamedu.ac.fj/wp-content/uploads/2021/10/Home-Study-Package-Year-3-1.pdf#page=5
+
+This school-hosted package is a discovery lead only. The strand/sub-strand and outcome reference must be checked against the actual current Ministry-issued Year 3 syllabus, scope-and-sequence or teacher guide before being treated as official or current. The worksheet text is not to be copied into PacEdu; develop original learning tasks and verify any third-party copyright/licensing before reuse.
+
+### Version-control caution for Healthy Living content
+
+A 2017 Fiji Times clarification quoting the Ministry stated that Healthy Living textbooks had been revised in 2015, with revised copies distributed from 2016 to replace older copies and schools advised to shelve old versions. This reinforces the need to identify the actual edition/version before using any scanned or reposted Healthy Living textbook. The newspaper is secondary reporting of a Ministry statement, not a substitute for the Ministry's current edition record.
+Source: https://www.fijitimes.com.fj/sex-education-clarification/
+
+### Current status and production decision
+
+- `RESOURCE_INVENTORY_VERIFIED`
+- `SCHOOL_PACKAGE_DISCOVERY_LEAD_FOUND`
+- `MINISTRY_YEAR_3_TEXTBOOK_CONTENT_NOT_RETRIEVED`
+- `CURRENT_YEAR_3_SYLLABUS_NOT_RETRIEVED`
+- `OFFICIAL_YEAR_3_ACHIEVEMENT_INDICATORS_NOT_VERIFIED`
+- `TEXTBOOK_EDITION_AND_CURRENT_APPROVAL_NOT_VERIFIED`
+
+Do not mark Class 3 Healthy Living `SOURCE_VERIFIED`. Do not infer Class 3 indicators from Kindergarten guidance or from the school package alone. In particular, sensitive or age-dependent content must follow the correct revised Ministry textbook, current syllabus and teacher guidance; do not restore material reported as removed from older editions.
+
+### Updated priority register
+
+| Priority subject | Ministry Year 3 resource inventory | Additional discovery lead | Current official outcomes |
+|---|---|---|---|
+| Mathematics | Listed | Third-party topic index/school resources | Not retrieved |
+| Elementary Science | Listed | School package cites S3.2.2 Materials and S3.2.2.1/.2 | Not verified |
+| Healthy Living | Listed | School package cites H3.3.1 Personal Safety / H3.3.1.2 | Not verified |
+| Social Studies | Listed | Pending separate retrieval | Not verified |
+
+All 115-day download and subject-box release gates remain closed until the complete content, current outcome mapping (or explicit PacEdu-suggested labels), differentiated question sets, teacher guides and file integrity are validated.
