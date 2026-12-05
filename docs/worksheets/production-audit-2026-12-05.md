@@ -767,3 +767,50 @@ Request the currently approved Year 3 English Communication syllabus/prescriptio
 Do not infer Year 3 English indicator codes from other year levels or use generic English standards as Fiji official outcomes. If provisional PacEdu planning proceeds before current documents are obtained, label objectives PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL and retain PENDING_TEACHER_REVIEW.
 
 No 115-day English packs, downloads, subject-box links, runtime files, Firebase, APK or production deployment were changed by this source-map note. The complete-pack release gate remains closed.
+
+
+## Class 3 Vosa Vakaviti and Hindi source-map follow-up — 5 December 2026
+
+### Vosa Vakaviti — Ministry inventory evidence
+
+The Ministry's Policy on Free Educational Resources lists two Year Three Vosa Vakaviti resources: Na Salavata Tolu and Na Viti Tolu. The inventory marks them as supplied by CDU. This is official evidence that the titles appear in the Year Three resource list, but it does not supply their contents, syllabus sequence, current edition/effective date or achievement indicators.
+Source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9
+
+The Ministry's 2018–2019 Annual Report records a Vosa VakaViti Student Activity Book for Year 9 and a Vosa VakaViti Teachers Guide for Year 9 among curriculum resources developed/amended for 2020. These are secondary-level resources and cannot be used as evidence for Class 3 outcomes.
+Source: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2018%E2%80%932019.pdf#page=65
+
+Vosa Vakaviti mapping decision:
+- RESOURCE_INVENTORY_VERIFIED — Na Salavata Tolu and Na Viti Tolu are listed for Year Three.
+- CURRENT_CLASS_3_VOSA_VAKAVITI_SYLLABUS_NOT_RETRIEVED.
+- CURRENT_CLASS_3_SCOPE_AND_SEQUENCE_NOT_RETRIEVED.
+- OFFICIAL_CLASS_3_VOSA_VAKAVITI_ACHIEVEMENT_INDICATORS_NOT_VERIFIED.
+- CURRENT_BOOK_EDITION_AND_EFFECTIVE_DATE_NOT_VERIFIED.
+- Obtain authorised copies of both Year Three books, their title/copyright pages, current Vosa Vakaviti syllabus/prescription, teacher guide, scope-and-sequence and exact approved outcome/indicator text with page references. Draft any learner worksheet entirely in Vosa Vakaviti; do not translate English worksheets and present them as official language curriculum.
+
+### Hindi — Ministry inventory evidence and unresolved language variant
+
+The Ministry's Year Three inventory lists SHASHWAT GYAN 3 — TEXTBOOK, SOOPAN 2, SAMAJH DHAR KAAWA, CHI CHI CHUHA and SHARWAN KUMAR. The inventory shows differing supply marks across titles, so availability/source should be checked title by title rather than assuming every listed item is a CDU-supplied current textbook.
+Source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9
+
+The inventory labels the subject as HINDI; it does not establish that the specific Year Three programme/texts are Fiji Hindi, whether the texts use Devanagari, or whether the listed editions are still approved. The Ministry ECE policy refers to Hindi as one of the vernacular languages used in ECE, but that ECE-specific statement must not be used to infer Class 3 language prescriptions.
+Source: https://www.education.gov.fj/wp-content/uploads/2022/06/ECE_Policy_.pdf#page=2
+
+The Ministry 2018–2019 Annual Report records a Hindi Novel for Year 8 and Hindi Culture Book for Years 9–10 among resources developed/amended for 2020. These are not Year 3 syllabus evidence.
+Source: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2018%E2%80%932019.pdf#page=65
+
+Hindi mapping decision:
+- RESOURCE_INVENTORY_LISTED — five named Year Three Hindi resources appear in the Ministry inventory.
+- FIJI_HINDI_VARIANT_NOT_CONFIRMED.
+- DEVANAGARI_SCRIPT_REQUIREMENT_NOT_VERIFIED_FROM_CLASS_3_MINISTRY_SOURCE.
+- CURRENT_CLASS_3_HINDI_SYLLABUS_NOT_RETRIEVED.
+- CURRENT_CLASS_3_SCOPE_AND_SEQUENCE_NOT_RETRIEVED.
+- OFFICIAL_CLASS_3_HINDI_ACHIEVEMENT_INDICATORS_NOT_VERIFIED.
+- CURRENT_BOOK_EDITION_AND_EFFECTIVE_DATE_NOT_VERIFIED.
+
+Before drafting, confirm with the current Ministry syllabus and the school's approved programme whether this is Fiji Hindi, which listed title is the core Year Three textbook, the approved script and orthographic conventions, and the current outcome/indicator wording. Preserve the user's required Devanagari/Indian-script-only rule for Fiji Hindi worksheet output; do not substitute Roman transliteration. If the approved programme does not match that assumption, flag it for teacher confirmation rather than silently changing the rule.
+
+### Shared production decision
+
+Neither Vosa Vakaviti nor Hindi is SOURCE_VERIFIED for current Class 3 official outcome mapping. The Ministry resource list provides textbook leads only. All provisional PacEdu objectives must be labelled PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL and worksheets PENDING_TEACHER_REVIEW until current approved sources and language conventions are confirmed.
+
+No learner worksheets, 115-day downloads, subject-box insertions, runtime, Firebase, APK or production deployment were changed by this source-map note.
