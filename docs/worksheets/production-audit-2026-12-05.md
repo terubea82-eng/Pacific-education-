@@ -215,3 +215,42 @@ The Ministry policy was checked against its actual wording in sections 2.8, 6.6.
 The 115-day schedule may still be structured as 45 + 45 + 25 teaching days, but Day 1 must use the phase-appropriate evidence type above. This policy audit does not establish that subject content or achievement indicators are verified. The four priority Class 3 subject indicator mappings remain pending primary Ministry syllabus/teacher-guide evidence. Do not generate a complete-download claim or activate subject-box links until content coverage, source mapping, differentiation and file-integrity gates all pass.
 
 Official policy source: https://www.education.gov.fj/wp-content/uploads/2022/11/POLICY-IN-NATIONAL-CURRICULUM-ASSESSMENT-AND-REPORTING.pdf
+
+
+## New curriculum-governance and Year 3 resource evidence — 5 December 2026
+
+### Ministry Year 3 resource inventory clarified
+
+The Ministry's *Policy on Free Educational Resources*, page 9, explicitly lists the Year Three resource set:
+- Mathematics — Mathematics Year 3
+- Healthy Living — Healthy Living Year 3
+- Elementary Science — Elementary Science Y3
+- Social Studies — Social Studies Year 3
+- English Communication Year 3 and language resources are also listed.
+
+This is stronger and more specific than merely confirming the four subject names: it establishes the existence of named Year 3 textbooks/resources in the Ministry's official inventory. It still does **not** expose the full textbook contents, current syllabus, scope-and-sequence, achievement-indicator wording, edition status or page references. Therefore it is resource-inventory evidence only, not outcome-level source verification.
+
+Official source: Ministry of Education, *Policy on Free Educational Resources*, page 9: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf
+
+### Statutory governance update
+
+The Education Act 2026, Part 5, section 23, establishes the National Curriculum and Assessment Authority framework and requires registered and recognised schools to meet curriculum, assessment and educational standards developed, designed and approved by the Authority. It also names thematic coverage including digital literacy/AI, civic responsibility, prescribed Fiji languages, health and nutrition, physical education/sports, music/arts, practical life skills, climate change/sustainability, and local cultures/history.
+
+Official source: Education Act 2026, Part 5, section 23: https://www.parliament.gov.fj/wp-content/uploads/2026/06/Act-5-Education-Act-2026.pdf
+
+This is a material governance update. Do not assume that historical Ministry Curriculum Advisory Services documents alone establish the current approval authority or that a historical syllabus remains current after the statutory change. For release-grade source verification, identify the currently approved curriculum documents and responsible authority, including any transition/commencement arrangements relevant to the specific syllabus.
+
+### Updated Class 3 source gate
+
+| Subject | Official Year 3 resource named in Ministry inventory | Detailed current outcome/indicator source |
+|---|---|---|
+| Mathematics | Mathematics Year 3 | Not yet retrieved |
+| Elementary Science | Elementary Science Y3 | Not yet retrieved |
+| Healthy Living | Healthy Living Year 3 | Not yet retrieved |
+| Social Studies | Social Studies Year 3 | Not yet retrieved |
+
+The next retrieval target is the actual Ministry-issued Year 3 textbook and accompanying current syllabus/scope-and-sequence/teacher guide for Mathematics, followed by the other three subjects. Any third-party repost or school worksheet is discovery evidence only until authorship, edition and current approval are independently established.
+
+### PR metadata reconciliation
+
+After the latest audit-file commit, the GitHub PR metadata now reports head SHA `e0acd146d8a3af0c9e0e19212602dce2bd406935`, matching the audit commit. The earlier stale-head discrepancy is resolved. PR #411 remains open, draft and unmerged.
