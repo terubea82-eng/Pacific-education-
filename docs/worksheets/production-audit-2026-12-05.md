@@ -2695,3 +2695,30 @@ A 2014 Ministry announcement reported Vosa VakaViti and Hindi as compulsory prim
 ### Updated gate
 
 `CLASS_3_VOSA_VAKAVITI_SOURCE_GATE=SOURCE_VERIFICATION_PENDING` — Ministry-origin 2021 revised conversational textbook content is now better evidenced, but the current formal Year 3 Vosa Vakaviti syllabus, its complete indicators, Ministry-controlled copy, and the formal/conversational curriculum relationship remain unverified. **No 115-day Vosa Vakaviti pack is approved for release.** No worksheet files, subject-box links, runtime, Firebase, workflows, APK or production deployment changed in this checkpoint.
+
+
+## Class 3 Fiji Hindi — conversational-language resource and formal Hindi distinction — 5 December 2026
+
+### Ministry-origin Years 1–3 conversational textbook cross-check
+
+The Ministry-origin *Conversational Vosa VakaViti / Fiji Hindi Years 1–3* book (first produced 2018, revised edition 2021) is a combined conversational-language resource. Its introduction says it teaches basic terms in English, Vosa VakaViti and Fiji Hindi, and its contents assign ten themes to Year 3: My Body, Jobs/Professions, Kitchen Utensils, Musical Instruments, Feelings, Action Words, Behaviour, Gardening Tools, Food Items and Root Crops. The book is useful evidence for a **conversational Fiji Hindi** component, but it is not proof of the complete formal Year 3 Hindi syllabus or literacy sequence. Source (third-party-hosted copy of Ministry-origin book): https://fliphtml5.com/gjgbb/ulpm/Year_3_Conversational_Vosa_VakaViti_and_Fiji_Hindi_Years_1_-_3/ (printed pages 2–5 and 100–145).
+
+### Separate formal Hindi and conversational Hindi records
+
+- Keep the Ministry resource inventory's formal **HINDI** Year 3 titles (including Shashwat Gyan 3 and listed readers) distinct from the combined conversational textbook.
+- Do not assume that the inventory's Hindi subject means Fiji Hindi rather than Standard Hindi, or that the combined conversational resource is a replacement for formal reading, writing and language study.
+- The 2021 Sangam Year 3 home-study package is Devanagari school-level evidence only. Its strand labels/codes and content are not a Ministry-controlled current syllabus and must not be represented as official indicators.
+- The 2026 report about approved older Arya Sabha books concerns supplementary resources, not an approved change to the formal Year 3 syllabus or assessment standards.
+- PacEdu's language gate remains: every learner-facing Fiji Hindi worksheet must use Fiji Hindi only and Devanagari/Indian script. Do not mix English prompts, Roman transliteration or Standard Hindi wording without reviewer confirmation of local Fiji Hindi usage. A competent Fiji Hindi reviewer must check vocabulary, idiom, grammar and script.
+
+### Governance context
+
+Section 23(3)(c) of the Education Act 2026 expressly includes formal learning of Hindi among curriculum thematic areas, while the Act assigns curriculum standards to the National Curriculum and Assessment Authority. This statutory theme does not identify which Hindi variety is approved for Year 3, the detailed syllabus, or its indicators. Source: https://www.parliament.gov.fj/wp-content/uploads/2026/06/Act-5-Education-Act-2026.pdf#page=20.
+
+### Ministry clarification required
+
+Request the current controlled Year 3 Hindi syllabus/prescription and scope-and-sequence; identify whether it prescribes Fiji Hindi, Standard Hindi or a defined combination; obtain the current teacher guide and pupil textbook with edition details; request the formal outcomes and achievement indicators; and confirm how the 2021 conversational textbook and approved supplementary books relate to formal Hindi instruction. Record exact edition, page, effective date and amendment history.
+
+### Updated gate
+
+`CLASS_3_FIJI_HINDI_SOURCE_GATE=SOURCE_VERIFICATION_PENDING` — Ministry inventory titles, a Ministry-origin combined conversational textbook and school-level Devanagari materials are identified, but the current formal Year 3 Hindi syllabus, approved variety/orthography, full outcomes/indicators and controlled textbook editions remain unverified. **No 115-day Fiji Hindi pack is approved for release.** No worksheet files, subject-box links, runtime, Firebase, workflows, APK or production deployment changed in this checkpoint.
