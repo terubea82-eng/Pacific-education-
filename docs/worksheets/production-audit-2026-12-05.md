@@ -1169,3 +1169,41 @@ Therefore:
 - `CLASS_3_MATHEMATICS_PACK_RELEASE: BLOCKED`
 
 No worksheet content, downloads, subject-box insertion, runtime, Firebase, APK, production deployment or PR #341 changes were made by this source audit.
+
+
+## Fiji-wide curriculum reform and Education Commission recommendations — 5 December 2026
+
+### New official / current evidence checked
+
+1. **Fiji Parliament Hansard, 25 May 2026 — Ministerial Statement.** The Minister stated that the Ministry had officially launched a comprehensive review of the 2013 Fiji National Curriculum Framework (FNCF), appointed two local consultants, and held an inception workshop on 13 May 2026. The statement says the final findings and reviewed FNCF would be submitted for Cabinet endorsement in the near future. It identifies proposed areas for consideration, including TVET and entrepreneurship, culture and indigenous languages, digital technology and AI, bilingual resources, critical thinking and problem solving. This is evidence that the FNCF review process had begun; it is not evidence that a replacement framework had already been approved or that Year 3 Mathematics indicators had changed.
+   Source: https://www.parliament.gov.fj/wp-content/uploads/2026/06/Daily-Hansard-Monday-25th-May-2026.pdf#page=21
+
+2. **FBC News, 4 December 2026 — Cabinet-backed Fiji Education Commission recommendations.** The report says Cabinet endorsed 136 recommendations in the Fiji Education Commission's 2026 report and that the Ministry would assess them for practical policy priorities. The report identifies curriculum overload, teacher recruitment/retention, professional development, infrastructure and digital access among the issues. It does not publish an approved Year 3 Mathematics syllabus, outcome list, or implementation circular.
+   Source: https://www.fbcnews.com.fj/news/teacher-training-among-priorities-in-cabinet-backed-review/
+
+3. **FBC News, 20 August 2026 — 2026 LANA.** The report says the Minister announced that the 2026 Literacy and Numeracy Assessment had been conducted and results were expected to inform understanding of student performance. This is an assessment-cycle lead, not a curriculum syllabus or outcome source.
+   Source: https://www.fijitimes.com.fj/assess-to-improve/
+
+4. **Ministry of Education, 2023 Denarau Declaration / Fiji National Education Policy Framework 2024–2033.** The document describes proposed review of LANA and consideration of Year 3 LANA administration in the vernacular in line with a proposed Language of Instruction Policy. This remains a policy strategy/consideration in the cited document; do not treat it as proof of an implemented language mandate for all Year 3 Mathematics teaching worksheets.
+   Source: https://www.education.gov.fj/wp-content/uploads/2024/02/2023-Denarau-Declration.pdf#page=16
+
+### Interpretation for PacEdu
+
+- Keep the 2023 revised Years 1–4 Literacy and Numeracy curriculum as the last publicly confirmed implementation baseline found in this audit.
+- Treat the May 2026 FNCF review and December 2026 Education Commission recommendations as live reform context requiring a current Ministry status check.
+- Do not infer that Cabinet endorsement of the Commission's recommendations equals approval of a replacement curriculum, a revised Year 3 syllabus, or new Mathematics achievement indicators.
+- Do not infer that the 2026 LANA results themselves provide the official teaching sequence or syllabus indicators.
+- Keep teaching/worksheet language separate from baseline-assessment language; confirm the current approved school programme and any implemented Ministry direction before finalising the language fields.
+- Before final mapping, request from the Ministry the current Year 3 Mathematics syllabus/prescription, scope-and-sequence, teacher guide, textbook edition, exact outcomes/indicators, effective date, and any approved post-2023 amendments or circulars. Also ask whether the FNCF review or Education Commission recommendations have resulted in any formally approved curriculum changes applicable to Year 3.
+
+### Updated status
+
+- `2023_REVISED_Y1_Y4_LN_IMPLEMENTATION: LAST_PUBLICLY_CONFIRMED_BASELINE_FOUND`
+- `MAY_2026_FNCF_REVIEW_LAUNCHED: OFFICIAL_HANSARD_EVIDENCE_FOUND`
+- `DEC_2026_EDUCATION_COMMISSION_136_RECOMMENDATIONS: CABINET_ENDORSEMENT_REPORTED`
+- `REPLACEMENT_FNCF_APPROVED_AND_IN_FORCE: NOT_VERIFIED`
+- `NEW_YEAR_3_MATHEMATICS_SYLLABUS_OR_INDICATORS_APPROVED: NOT_VERIFIED`
+- `2026_LANA_RESULTS_AS_CURRICULUM_SOURCE: NOT_APPLICABLE`
+- `CLASS_3_MATHEMATICS_PACK_RELEASE: BLOCKED_PENDING_CURRENT_MINISTRY_DOCUMENTS`
+
+No worksheet content, downloads, subject-box insertion, runtime, Firebase, APK, production deployment or PR #341 changes were made by this source audit.
