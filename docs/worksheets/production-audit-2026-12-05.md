@@ -1581,3 +1581,62 @@ Request from Curriculum Advisory Services / the responsible Hindi curriculum off
 - `CLASS_3_FIJI_HINDI_115_DAY_PACK: BLOCKED_FROM_RELEASE`
 
 No Fiji Hindi worksheet content, downloads, subject-box insertion, runtime, Firebase, APK, production deployment or PR #341 changes were made by this source audit.
+
+
+## Class 3 Urdu — official-source and curriculum-evidence check — 5 December 2026
+
+### Ministry resource inventory
+
+The Ministry of Education's *Policy on Free Educational Resources*, Year Three inventory (PDF page 9), lists:
+1. Fiji Urdu Reader Book 3;
+2. Pakke Amrood;
+3. Sachi Dosti;
+4. Shahad ki Makhkhi;
+5. Laaraib;
+6. Imaan-o-Akhlaq.
+
+The inventory identifies these as Year 3 Urdu resources. It does not provide the complete syllabus, term sequence, learning outcomes or achievement indicators, and it does not by itself specify the language variety or script policy for every title.
+
+Official source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9
+
+### Ministry annual report — Urdu syllabus and textbook development
+
+The Ministry's 2018–2019 Annual Report states that new syllabi and textbooks were developed for Urdu and Rotuman. Its curriculum-resources table records *Ibtada-e-Urdu* for Years 1–3 as a resource developed/amended for 2020. This is stronger Ministry evidence that Urdu curriculum and teaching resources were developed than the inventory alone, but it does not reproduce the current Year 3 Urdu syllabus, exact indicator wording, edition history or current approval status as at December 2026.
+
+Official Ministry annual report: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2018%E2%80%932019.pdf#page=65
+
+### Education Act 2026 — language curriculum governance
+
+The Education Act 2026, section 23(3)(c), includes formal learning of Vosa Vaka Viti, Hindi, Rotuman and other prescribed Fiji languages among curriculum thematic areas. Urdu is not expressly named in that specific list, but the Act also refers to standard subjects and other prescribed languages. This clause alone therefore cannot establish Urdu's removal or current subject status. Section 23(1) places school curriculum standards under the National Curriculum and Assessment Authority. The Act's commencement depends on a Ministerial Gazette notice; this audit has not verified the notice or a new Authority-approved Year 3 Urdu syllabus.
+
+Official Act: https://www.parliament.gov.fj/wp-content/uploads/2026/06/Act-5-Education-Act-2026.pdf#page=20
+
+### Required Ministry source request before SOURCE_VERIFIED
+
+Request from Curriculum Advisory Services / the responsible Urdu curriculum officer:
+- current approved Year 3 Urdu syllabus/prescription, version, revision and effective date;
+- confirmation of the prescribed Urdu variety, script/orthography and spelling conventions for Year 3 learner materials;
+- Year 3 term-by-term scope-and-sequence, strands and sub-strands;
+- exact current learning outcomes and achievement-indicator wording with page/section references;
+- current Ministry-controlled copy and edition/reprint details for Fiji Urdu Reader Book 3, *Ibtada-e-Urdu* and each listed supplementary reader;
+- confirmation of the status and alignment of the 2020 Years 1–3 *Ibtada-e-Urdu* resource with the current Year 3 syllabus;
+- any Gazette commencement notice, Authority-approved curriculum standards, circulars or amendments relevant to Year 3 Urdu.
+
+### PacEdu language gate
+
+Do not assume Urdu language variety, script conventions or vocabulary from a title alone. Learner worksheets must follow the Ministry-confirmed Year 3 Urdu language and script specification, and must be reviewed by a competent Urdu language reviewer before release. Keep internal audit metadata separate from learner-facing Urdu.
+
+### Updated status
+
+- `YEAR_3_URDU_RESOURCE_INVENTORY: MINISTRY_LISTED`
+- `FIJI_URDU_READER_BOOK_3_AND_FIVE_OTHER_TITLES: MINISTRY_INVENTORY_FOUND`
+- `MINISTRY_2018_2019_REPORT_URDU_SYLLABI_AND_TEXTBOOKS_DEVELOPED: OFFICIAL_HISTORICAL_EVIDENCE_FOUND`
+- `IBTADA_E_URDU_YEARS_1_3_2020_RESOURCE: MINISTRY_ANNUAL_REPORT_LISTED`
+- `CURRENT_APPROVED_YEAR_3_URDU_SYLLABUS_AND_PRESCRIPTION: NOT_RETRIEVED`
+- `CURRENT_YEAR_3_URDU_LANGUAGE_VARIETY_AND_SCRIPT_SPECIFICATION: NOT_CONFIRMED`
+- `CURRENT_YEAR_3_URDU_SCOPE_AND_SEQUENCE: NOT_RETRIEVED`
+- `CURRENT_OFFICIAL_YEAR_3_URDU_OUTCOMES_AND_INDICATORS: NOT_VERIFIED`
+- `CURRENT_MINISTRY_CONTROLLED_TEXTBOOK_EDITION_AND_ALIGNMENT: NOT_CONFIRMED`
+- `CLASS_3_URDU_115_DAY_PACK: BLOCKED_FROM_RELEASE`
+
+No Urdu worksheet content, downloads, subject-box insertion, runtime, Firebase, APK, production deployment or PR #341 changes were made by this source audit.
