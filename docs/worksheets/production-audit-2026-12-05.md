@@ -1335,3 +1335,68 @@ Request from Curriculum Advisory Services / the responsible Senior Education Off
 - `CLASS_3_HEALTHY_LIVING_115_DAY_PACK: BLOCKED_FROM_RELEASE`
 
 No Healthy Living worksheet content, downloads, subject-box insertion, runtime, Firebase, APK, production deployment or PR #341 changes were made by this source audit.
+
+
+## Class 3 Social Studies — official-source and curriculum-evidence check — 5 December 2026
+
+### Ministry resource inventory
+
+The Ministry of Education's *Policy on Free Educational Resources*, Year Three inventory (PDF page 9), lists **Social Studies Y3** among Year 3 learning resources. This verifies the Ministry-listed resource area, not the current detailed syllabus, term sequence, learning outcomes or achievement indicators.
+
+Official source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9
+
+### Fiji Parliament primary-school module — official supporting material, not a current Ministry syllabus
+
+The Parliament of the Republic of Fiji's *Our S.a.Y. Modules for Primary Schools* (2017), Years 3 and 4 Social Studies section, records:
+- Strand: Place and Environment.
+- A broad outcome concerning relationships between people, places and environments, adaptation and sustainable development.
+- SS3.3.1: compare and contrast features and functions of homes and schools.
+- SS3.3.2.1: formulate basic rules for home and school resources and explain why rules are important.
+
+The publication acknowledges Social Studies/Social Science Education officers from the Ministry's Curriculum Advisory Services and teachers who helped trial the parliamentary education materials. Its introduction says the Parliament modules complement Social Science syllabus strands and learning objectives.
+
+Official Parliament source: https://www.parliament.gov.fj/newitems/A4Primarymodules.pdf#page=8
+
+This is useful institutional evidence and a teaching-resource lead. It is a 2017 Parliament civic-education module for combined Years 3 and 4, not the complete current Ministry Year 3 Social Studies syllabus. Its codes and outcome wording must not be represented as the current complete official indicator map without matching them to the currently approved Ministry syllabus and teacher guide.
+
+### Education Act 2026 — important legal transition to track
+
+The *Education Act 2026* (Act No. 5 of 2026), assented to 2 June 2026, provides that it comes into force on a date or dates appointed by the Minister by notice in the Gazette (section 1(2)). Section 23 says registered and recognised schools must meet curriculum, assessment and educational standards developed, designed and approved by the National Curriculum and Assessment Authority. Section 29 assigns that Authority functions to develop, review, approve and implement national curriculum frameworks, syllabi and learning standards, and to publish curriculum information.
+
+Official Parliament Act: https://www.parliament.gov.fj/wp-content/uploads/2026/06/Act-5-Education-Act-2026.pdf
+
+The Act also names civic responsibility, morality and discipline, and the cultures, customs and history of indigenous people and local communities among curriculum thematic areas (section 23(3)). These are broad statutory themes, not Year 3 Social Studies lesson indicators.
+
+The Act text itself makes commencement dependent on a Gazette notice. This audit did not verify the commencement notice, the operational establishment/status of the Authority, or any Authority-approved replacement Year 3 Social Studies syllabus. Do not treat enactment/assent alone as proof that a new Year 3 syllabus is already in force.
+
+### Curriculum reform status
+
+Cabinet endorsed review of the 2013 Fiji National Curriculum Framework in October 2025 and established a taskforce for initial planning. This is official evidence that a framework review was authorised, not evidence that a replacement framework or Year 3 Social Studies syllabus has been approved and implemented.
+
+Official Government source: https://www.fiji.gov.fj/14TH-CABINET-MEETING-DECISIONS-7-OCTOBER-2025/
+
+The broader 2026 FNCF review launch and education reform context are recorded in the earlier audit sections. No current Ministry-controlled complete Year 3 Social Studies syllabus, scope-and-sequence or current teacher guide was retrieved in this check.
+
+### Required Ministry source request before SOURCE_VERIFIED
+
+Request from Curriculum Advisory Services / the responsible Social Studies curriculum officer:
+- current approved Year 3 Social Studies syllabus/prescription, version, revision and effective date;
+- Year 3 term-by-term scope-and-sequence, strands and sub-strands;
+- exact current learning outcomes and achievement-indicator wording with page/section references;
+- current Year 3 Social Studies textbook and teacher guide, including copyright/edition pages;
+- confirmation whether the 2017 Parliament module remains a recommended supplement and which syllabus version its codes align to;
+- any Gazette commencement notice, Authority-approved curriculum standards, circulars or amendments relevant to Year 3 Social Studies.
+
+### Updated status
+
+- `YEAR_3_SOCIAL_STUDIES_RESOURCE_INVENTORY: MINISTRY_LISTED`
+- `2017_PARLIAMENT_YEARS_3_4_SOCIAL_STUDIES_MODULE: OFFICIAL_SUPPORTING_RESOURCE_FOUND`
+- `2017_PLACE_AND_ENVIRONMENT_OUTCOME_AND_CODES: HISTORICAL_COMBINED_YEAR_3_4_LEAD_ONLY`
+- `EDUCATION_ACT_2026_CURRICULUM_AUTHORITY_AND_APPROVAL_FRAMEWORK: ENACTED_TEXT_FOUND_COMMENCEMENT_NOTICE_NOT_VERIFIED`
+- `OCT_2025_FNCF_REVIEW_CABINET_ENDORSEMENT: OFFICIAL_EVIDENCE_FOUND`
+- `CURRENT_YEAR_3_SOCIAL_STUDIES_SYLLABUS_AND_EDITION: NOT_RETRIEVED`
+- `CURRENT_YEAR_3_SOCIAL_STUDIES_SCOPE_AND_SEQUENCE: NOT_RETRIEVED`
+- `CURRENT_OFFICIAL_YEAR_3_SOCIAL_STUDIES_OUTCOMES_AND_INDICATORS: NOT_VERIFIED`
+- `CLASS_3_SOCIAL_STUDIES_115_DAY_PACK: BLOCKED_FROM_RELEASE`
+
+No Social Studies worksheet content, downloads, subject-box insertion, runtime, Firebase, APK, production deployment or PR #341 changes were made by this source audit.
