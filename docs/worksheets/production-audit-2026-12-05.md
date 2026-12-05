@@ -2649,3 +2649,25 @@ Decision unchanged: `CLASS_3_MATHEMATICS_SOURCE_GATE=SOURCE_VERIFICATION_PENDING
 ### Updated gate
 
 `CLASS_3_SOCIAL_STUDIES_SOURCE_GATE=SOURCE_VERIFICATION_PENDING` — Ministry resource inventory and historical Parliament module located, but current approved Year 3 subject status, controlled syllabus, scope-and-sequence, current outcomes/indicators and amendment status remain unverified. **No 115-day pack is approved for release.** No worksheet files, subject-box links, runtime, Firebase, workflows, APK or production deployment changed in this checkpoint.
+
+
+## Class 3 English Communication — primary literacy revision follow-up — 5 December 2026
+
+### Additional Ministry annual-report evidence
+
+The Ministry's 2020–2021 Annual Report contains a section titled **Review of the Literacy and Numeracy Curriculum at the Y1–Y8 Levels**. It states that the Facility, in collaboration with the Senior Curriculum Services officers for English and Mathematics at primary level, made changes to the Year 1–Year 8 syllabus. The report's accompanying curriculum architecture identifies a curriculum framework, scope-and-sequence overviews, year-level scope-and-sequence and teacher guides.
+
+Official Ministry annual report: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2020%E2%80%932021.pdf#page=51.
+
+This is important revision-history evidence: the older 2015 Year 3 Language, Literacy and Communication textbook (edited by Year 3/4 teacher groups in 2019) cannot alone establish the full current Year 3 English curriculum. The annual-report extract confirms a Y1–Y8 syllabus change/review, but does not expose the exact revised Year 3 outcomes, effective version, complete indicator wording or whether a later revision superseded it. Do not infer those details from the report heading or textbook.
+
+### PacEdu decision and retrieval gate
+
+- Add the Ministry 2020–2021 annual report to the source register as **OFFICIAL_REVISION_HISTORY — PRIMARY LITERACY Y1–Y8 SYLLABUS CHANGES REPORTED**.
+- Retain the 2015/2019 Year 3 textbook as a Ministry-origin historical resource lead only, pending a controlled current copy and crosswalk to the revised syllabus.
+- Obtain the actual revised Year 1–8 English syllabus, Year 3 scope-and-sequence overview, Year 3 teacher guide, current textbook edition, detailed learning outcomes/achievement indicators and any post-2021 amendments from the Ministry/Curriculum Advisory Services. Capture version, effective date, pages and exact outcome wording.
+- Do not mark English Communication SOURCE_VERIFIED on the basis of the resource inventory, annual-report summary or third-party textbook copy alone. Interim objectives remain **PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL** and **PENDING_TEACHER_REVIEW**.
+
+### Updated gate
+
+`CLASS_3_ENGLISH_COMMUNICATION_SOURCE_GATE=SOURCE_VERIFICATION_PENDING` — Ministry resource inventory, historical Ministry-origin textbook and official evidence of a Y1–Y8 literacy syllabus revision are identified; the actual current revised Year 3 syllabus, scope-and-sequence, teacher guide, outcomes/indicators and subsequent amendments remain unverified. **No 115-day pack is approved for release.** No worksheet files, subject-box links, runtime, Firebase, workflows, APK or production deployment changed in this checkpoint.
