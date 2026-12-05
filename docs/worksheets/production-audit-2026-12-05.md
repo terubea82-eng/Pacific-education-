@@ -1781,3 +1781,63 @@ Keep Music/Performing Arts separate from Visual Arts. Do not merge Music into Ar
 - `CLASS_3_MUSIC_PERFORMING_ARTS_115_DAY_PACK: BLOCKED_FROM_RELEASE`
 
 No Music/Performing Arts worksheet content, downloads, subject-box insertion, runtime, Firebase, APK, production deployment or PR #341 changes were made by this source audit.
+
+
+## Class 3 Visual Arts — official-source and curriculum-evidence check — 5 December 2026
+
+### Ministry resource inventory
+
+The Ministry of Education's *Policy on Free Educational Resources*, Year Three inventory (PDF page 10), lists *Art IS Fun 3* under Visual Arts, separately from Performing Arts resources (*Music is Fun Year 3* and the Years 3–8 Performing Arts Teacher's Guide). This confirms a distinct Year 3 Visual Arts resource area in the Ministry inventory and supports keeping Visual Arts separate from Music/Performing Arts in PacEdu.
+
+Official source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=10
+
+### Ministry-origin Art IS FUN 3 — 2016 first edition
+
+A publicly accessible copy of *Art IS FUN 3* identifies:
+- Ministry of Education, Heritage & Arts, Fiji, copyright © 2016;
+- first edition 2016; issued free to schools;
+- compiled for Year 3 by Mrs Komera Tuicakau;
+- the book is the third of an eight-book primary art series;
+- its stated focus is the Element of Art: Shape, including two-dimensional shape, geometric and organic shapes, and observing shapes in everyday objects and shadows;
+- it is intended as a resource for teachers and students, with coverage and order determined by the teacher.
+
+Publicly accessible copy (third-party host): https://fliphtml5.com/gjgbb/yhom/Year_3_Art_is_Fun_3_%2812.2.22%29/
+
+This is a strong Ministry-origin textbook lead, but its third-party hosting and 2016 first-edition date mean its current prescribed status, later amendments and alignment to any currently approved syllabus must be confirmed from a Ministry-controlled copy. The book's theme/content does not itself supply a complete current Year 3 Visual Arts syllabus or full achievement-indicator map.
+
+### Arts Syllabi Years 3–8 — trial-version discovery lead
+
+A third-party study-resource page reproduces a 2015 Ministry Curriculum Development Unit document titled *Arts Syllabi Years 3–8*. Its table of contents lists separate Year 3 Performing Arts and Year 3 Visual Arts course-content sections, plus time allocation, resources, teacher notes, assessment and planning documents. The reproduced document explicitly identifies itself as a **Trial Version 2015**.
+
+Third-party text discovery source: https://www.collegesidekick.com/study-docs/4637039
+
+A trial-version document hosted by a third party cannot certify the current approved Year 3 Visual Arts syllabus. Obtain a Ministry-controlled copy and written confirmation of approval, effective date and amendments before extracting official indicators.
+
+### Current source request before SOURCE_VERIFIED
+
+Request from Curriculum Advisory Services / the responsible Visual Arts curriculum officer:
+- current approved Year 3 Visual Arts syllabus or prescription, version, revision and effective date;
+- Year 3 term-by-term scope-and-sequence, elements/principles, strands and sub-strands;
+- exact current learning outcomes and achievement-indicator wording with page/section references;
+- current Ministry-controlled *Art IS Fun 3* student book and teacher guide, including copyright/edition and amendment pages;
+- confirmation whether the 2015 Arts Syllabi Years 3–8 trial version was approved, superseded or amended, and which version is in force;
+- any Gazette commencement notice, Authority-approved curriculum standards, circulars or amendments relevant to Year 3 Visual Arts.
+
+### PacEdu subject, safety and accessibility gates
+
+Keep Visual Arts separate from Music/Performing Arts and from any combined Arts and Crafts category unless the current school timetable and approved syllabus explicitly require integration. Provide safe, age-appropriate materials and accessible alternatives for learners who cannot use particular tools, textures, colours or fine-motor processes. Do not require culturally sensitive designs or personal/community symbols without appropriate permission and context. Mark any local art examples as teacher-verified rather than inventing cultural meanings.
+
+### Updated status
+
+- `YEAR_3_VISUAL_ARTS_RESOURCE_INVENTORY: MINISTRY_LISTED`
+- `ART_IS_FUN_3: MINISTRY_ORIGIN_FIRST_EDITION_2016_DISCOVERY_LEAD`
+- `ART_IS_FUN_3_PRIMARY_FOCUS: SHAPE_ELEMENT_OF_ART_IDENTIFIED`
+- `ARTS_SYLLABI_YEARS_3_8_2015: TRIAL_VERSION_THIRD_PARTY_COPY_ONLY`
+- `CURRENT_APPROVED_YEAR_3_VISUAL_ARTS_SYLLABUS_AND_PRESCRIPTION: NOT_CONFIRMED`
+- `CURRENT_YEAR_3_VISUAL_ARTS_SCOPE_AND_SEQUENCE: NOT_VERIFIED`
+- `CURRENT_OFFICIAL_YEAR_3_VISUAL_ARTS_OUTCOMES_AND_INDICATORS: NOT_VERIFIED`
+- `CURRENT_MINISTRY_CONTROLLED_ART_IS_FUN_3_EDITION_AND_TEACHER_GUIDE: NOT_RETRIEVED`
+- `VISUAL_ARTS_SEPARATE_FROM_PERFORMING_ARTS: MINISTRY_INVENTORY_CONFIRMED`
+- `CLASS_3_VISUAL_ARTS_115_DAY_PACK: BLOCKED_FROM_RELEASE`
+
+No Visual Arts worksheet content, downloads, subject-box insertion, runtime, Firebase, APK, production deployment or PR #341 changes were made by this source audit.
