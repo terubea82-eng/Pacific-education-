@@ -46,3 +46,24 @@ This audit does not change application runtime files, subject-box links, Firebas
 ## Audit conclusion
 
 **No complete Class 3 Mathematics 115-day download can honestly be issued from the current content bank.** The current generator can repeat a small seed set across many dates. The next implementation must create and validate real daily content before adding a “complete” download to the PacEdu Mathematics subject box.
+
+
+## Additional official-source check — 5 December 2026
+
+A follow-up public-source search was completed before proceeding with Class 3 Mathematics mapping.
+
+### Official sources located
+
+- **Fiji Ministry of Education, National Curriculum Assessment and Reporting Policy** (official Ministry PDF, published on the Ministry website): requires assessment to be valid, reliable, equitable and relevant; assessment criteria should be explicit; student achievement should be reported against outcomes from the appropriate syllabuses. It also distinguishes assessment for learning in primary levels. Source: https://www.education.gov.fj/wp-content/uploads/2022/11/POLICY-IN-NATIONAL-CURRICULUM-ASSESSMENT-AND-REPORTING.pdf
+- **Fiji Government Cabinet decisions, 7 October 2025**: records endorsement of a review of the 2013 Fiji National Curriculum Framework and establishment of a taskforce for initial planning. This confirms that the framework review is underway; it does not itself supply replacement Class 3 Mathematics indicators. Source: https://www.fiji.gov.fj/14th-cabinet-meeting-decisions-7-october-2025/
+- **Education Act 2026**, published by the Parliament of Fiji: states that registered schools must meet curriculum, assessment and educational standards developed, designed and approved by the Authority. Source: https://www.parliament.gov.fj/wp-content/uploads/2026/06/Act-5-Education-Act-2026.pdf
+
+### Mapping decision
+
+The public-source check did **not** locate a current, Ministry-hosted Class 3 Mathematics syllabus or primary-level scope-and-sequence document containing the detailed official strand/outcome/achievement-indicator wording needed to certify the 115-day pack. A third-party curriculum page is not sufficient evidence for an official Ministry indicator.
+
+Therefore:
+- Keep the Class 3 Mathematics source-mapping gate **BLOCKED** pending the actual Ministry syllabus, prescription, teacher guide or other Ministry-controlled source.
+- Do not invent indicator codes or convert generic lesson objectives into official outcomes.
+- If content drafting proceeds before the official source is obtained, label the alignment as **PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL**, preserve the source gap, and keep every worksheet marked **PENDING_TEACHER_REVIEW**.
+- Apply the Ministry policy's explicit-criteria and equitable-assessment principles to the worksheet QA checklist, without claiming this substitutes for syllabus alignment.
