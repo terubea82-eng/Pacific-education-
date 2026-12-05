@@ -525,3 +525,29 @@ This is stronger institutional corroboration than an un-attributed worksheet rep
 - `CURRENT_TEXTBOOK_EDITION_AND_APPROVAL_NOT_VERIFIED`
 
 This additional source improves the evidence trail but does not open the complete-pack or subject-box release gate.
+
+
+## Further Year 3 curriculum-source sweep — 5 December 2026
+
+### Healthy Living: additional school-board discovery lead
+
+A Sabeto Sangam School Year 3 Healthy Living worksheet lists the strand **Building Healthy Relationships**, content **Good Manners / Listening When Someone Is Talking**, and a learning outcome about identifying, valuing and coping with feelings and emotions in socially acceptable ways.
+Source: https://sangamedu.ac.fj/wp-content/uploads/2021/07/Home-Study-Package-Year-3-3.pdf#page=7
+
+This adds a second topic area beyond the previously recorded Personal Safety lead. It remains a Sangam Education Board school resource, not a current Ministry syllabus or official achievement-indicator publication. Record as `SCHOOL_PACKAGE_DISCOVERY_LEAD_FOUND`; do not treat its wording as an official current indicator and do not copy the worksheet.
+
+### Curriculum edition caution: Year 4 is not Year 3
+
+A search located a reposted Year 4 Elementary Science resource that identifies Curriculum Advisory Services, Ministry of Education, a 2023 revised edition and a copyright/issuance statement. The hosting site is not the Ministry's official domain, and the resource is explicitly Year 4. It is not evidence for Year 3 content or edition. It does, however, reinforce that subject resources may have revised editions and must be checked by exact year and issuing authority.
+Discovery source (third-party host): https://fliphtml5.com/gjgbb/qpxi/YEAR_4_ELEMENTARY_SCIENCE_%282022_REVISED%29/
+
+### Updated four-subject Class 3 evidence map
+
+| Subject | Ministry Year 3 resource inventory | Additional non-current discovery evidence | Current Ministry Year 3 syllabus / indicators |
+|---|---|---|---|
+| Mathematics | Listed | School worksheet/topic discovery leads | Not retrieved / not verified |
+| Elementary Science | Listed | School package cites materials strand; Year 4 revised book is not transferable to Year 3 | Not retrieved / not verified |
+| Healthy Living | Listed | Personal Safety; Building Healthy Relationships / Good Manners | Not retrieved / not verified |
+| Social Studies | Listed | 2017 Parliament Year 3/4 module corroboration; school package leads | Not retrieved / not verified |
+
+No subject in this four-subject priority group is currently marked `SOURCE_VERIFIED` for current Year 3 outcomes. The official Ministry resource inventory confirms the resource titles only. The 115-day production and release gate remains closed pending current, year-specific Ministry curriculum source verification or explicit PacEdu-suggested outcome labelling and teacher review.
