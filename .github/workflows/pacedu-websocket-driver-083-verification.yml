@@ -1,0 +1,51 @@
+name: PacEdu websocket-driver 0.8.3 lockfile verification
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/pacedu-websocket-driver-083-verification.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pacedu-websocket-driver-083-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regenerate-and-verify:
+    name: Regenerate lockfile and verify dependency tree
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Regenerate lockfile from package manifest
+        run: npm install --package-lock-only --ignore-scripts
+      - name: Clean install from regenerated lockfile
+        run: npm ci
+      - name: Confirm websocket-driver version
+        run: |
+          npm ls websocket-driver
+          node -e "const p=require('./node_modules/websocket-driver/package.json'); if (p.version !== '0.8.3') { console.error('Expected websocket-driver 0.8.3, got '+p.version); process.exit(1); }"
+      - name: Run regression suite
+        run: npm test
+      - name: Audit dependencies
+        run: npm audit --audit-level=high
+      - name: Upload generated lockfile for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pacedu-websocket-driver-083-generated-lockfile
+          path: package-lock.json
+          if-no-files-found: warn
+          retention-days: 7
