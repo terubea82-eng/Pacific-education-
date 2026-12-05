@@ -2348,3 +2348,17 @@ Sources: guide pages https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Ci
 - Lesson 11 — Natural Disasters: Earthquake (printed pp.152–154) is confirmed in the inspected guide page sequence.
 - Lesson 12 — Natural Disasters: Tsunami (printed pp.155–157) is confirmed.
 - Official coded achievement indicators remain unverified. Guide objectives must remain labelled MINISTRY_GUIDE_LEARNING_OUTCOME, not presented as official coded indicators.
+
+
+## Class 3 MCE — Safety Awareness Lesson 13 recovered; numbering corrected (5 December 2026)
+
+- **Lesson 13 — Evacuation Plan** (guide printed pp.158–159; viewer page 167): objectives — describe an evacuation plan and draw a classroom evacuation plan. The guide defines the plan as a diagram of safe emergency exit routes to a place of safety; activities mark exits, movement routes and an assembly point. Source: https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/167/.
+- **Lesson 14 — Evacuation Drill** (guide printed p.160 onward; viewer page 169): objective — practise a classroom evacuation drill for earthquake and fire. The guide requires school leadership/teachers to know it is a drill and says occupational health and safety rules must be followed. Source: https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/169/.
+- This resolves the prior numbering ambiguity: Lesson 13 is the plan-drawing lesson; Lesson 14 is the drill. Do not list Lesson 14 as the plan lesson.
+- PacEdu safeguard: only school-approved, accessible routes and assembly points; no surprise drills, simulated panic, blocked exits, or unsupervised evacuation. Follow the current school emergency plan and Fiji Ministry/NDMO requirements. The Fiji Ministry Education in Emergencies Policy states that relevant school emergency drills should be conducted at least once each term; confirm the currently operative policy/circular before using this as a school compliance statement. Source: https://www.education.gov.fj/wp-content/uploads/2022/11/EiE_Policy.pdf#page=12.
+
+### Updated Strand 3.2 status
+
+- CLASS_3_MCE_STRAND_3_2_SAFETY_AWARENESS: LESSONS_1_TO_15_TITLES_AND_MOST_OBJECTIVES_PARTIALLY_IDENTIFIED; LESSON_13_EVACUATION_PLAN_CONFIRMED; LESSON_14_EVACUATION_DRILL_CONFIRMED; LESSON_15_CYBER_SAFETY_CONFIRMED; FULL_PAGE_BY_PAGE_EXTRACTION_AND_CONTROLLED_SOURCE_CHECK_PENDING
+- The guide's lesson 14 includes a note that its activities may span multiple lessons; do not assume each activity equals a separately numbered lesson.
+- Lesson 12 title remains tsunami per the prior extraction; check printed/viewer page mapping in controlled copy before release.
