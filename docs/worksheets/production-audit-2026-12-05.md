@@ -132,3 +132,17 @@ Age/authority caveat: this is a historical annual report, not proof that every l
 | Social Studies | Yes — Social Studies Year 3 | Not yet obtained | SOURCE_VERIFICATION_PENDING |
 
 No lesson has been promoted to SOURCE_VERIFIED by this register. No worksheets, downloads, subject-box links, app runtime, Firebase, APK or production deployment were changed.
+
+
+## Stronger Curriculum Advisory Services remit and official directory check — 5 December 2026
+
+A further Ministry-hosted annual report gives a more recent documented remit than the 2016–2017 report:
+
+- **Ministry of Education, Annual Report 2019–2020**, Curriculum Advisory Services, page 50 (PDF page 51): CAS is described as the primary vehicle for quality curriculum and assessment delivery through teaching-resource development and teacher training. Listed functions include curriculum design/development/review, primary and secondary curriculum scope-and-sequence, teacher in-service support, professional advice, learning/teaching resources and examination/assessment work. This directly supports requesting the Primary Year 3 scope-and-sequence and source documents from CAS. Source: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2019%E2%80%932020.pdf#page=51.
+- **MyFiji@Gov official Ministry organisation directory** lists Curriculum Advisory Services as a Ministry division and lists a Director, Curriculum Advisory Services. Directory page: https://directory.digital.gov.fj/organisation?orgId=20. Treat the live directory as the contact-routing reference; verify the office's current personnel and contact details at the time of any correspondence.
+
+### PacEdu action based on this evidence
+
+The formal curriculum source request should be routed to the Ministry's Curriculum Advisory Services, requesting for Class/Year 3 each of Mathematics, Elementary Science, Healthy Living and Social Studies: (1) current syllabus/prescription and revision date; (2) primary scope-and-sequence; (3) teacher guide and relevant textbook; (4) strand/outcome/achievement-indicator wording with page references; (5) assessment guidance; and (6) confirmation of any curriculum revisions currently in force. Ask CAS to identify the responsible subject officer and any approved curriculum advisory contact for follow-up.
+
+This strengthens the source-acquisition route but does NOT close the subject-level source gates. Detailed current Year 3 outcome evidence remains SOURCE_VERIFICATION_PENDING for all four subjects. No worksheet content, downloads, subject-box links, app runtime, Firebase, APK or production deployment were changed.
