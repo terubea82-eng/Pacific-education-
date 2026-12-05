@@ -3109,3 +3109,58 @@ Next source retrieval must obtain the current Ministry-controlled Year 3 Healthy
 Until that evidence is retrieved, do not mark Class 3 Healthy Living `SOURCE_VERIFIED`. Any provisional objective must be labelled `PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL`; every worksheet remains `PENDING_TEACHER_REVIEW`. Release still requires a reconciled 115-day calendar (Day 1 baseline plus 114 teaching days), 115 distinct daily lesson plans, four genuinely differentiated Copper/Bronze/Silver/Gold papers for each day, separate teacher-only marking guides, accessibility QA and verified file manifests. Do not claim a complete downloadable pack or subject-box insertion.
 
 No worksheet content, download, subject-box link, runtime, Firebase, workflow, APK or production deployment changed in this audit update. PR #341 remains untouched.
+
+## Class 3 Social Studies — source currency and generator re-check — 6 December 2026
+
+### Ministry resource and curriculum-revision evidence
+
+The Ministry's *Policy on Free Educational Resources*, Appendix A / Year Three inventory (printed page 9), lists **Social Studies Year 3** as a resource supplied by the Curriculum Development Unit. This confirms a Ministry-listed resource, not the present syllabus, its scope-and-sequence or current achievement indicators. The same policy defines free educational resources as including textbooks, supplementary notes, teacher guides and syllabi, and notes electronic copies may be available through Ministry channels.
+
+The Ministry's 2022–2023 Annual Report says curriculum documents such as syllabuses are uploaded to FEMIS/Moodle. Its reported revised Years 1–4 rollout and final syllabus/guide supply are specifically described for Literacy and Numeracy; do not infer that Social Studies was part of that revision.
+
+There is also a material currency warning: in April–May 2022, the Minister for Education was reported in Parliament and the press as saying the Ministry was revising Social Science and History curriculum. That is evidence a revision was underway at that time, not proof that a new Year 3 Social Studies syllabus was completed, approved or implemented. In May 2026, Parliament recorded the launch of a comprehensive review of the 2013 National Curriculum Framework. This is broader review context, not a replacement Year 3 Social Studies syllabus or outcome set. The 2026 Education Act establishes that registered/recognised schools must meet curriculum, assessment and educational standards developed, designed and approved by the Authority; its broad thematic areas do not provide Class 3 Social Studies indicators.
+
+Sources:
+- Ministry *Policy on Free Educational Resources*, Appendix A, Year Three inventory, printed page 9: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9
+- Ministry of Education Annual Report 2022–2023, printed page 109: https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-Education-Annual-Report-2022%E2%80%932023.pdf#page=111
+- Parliamentary/press reporting of Social Science and History curriculum revision underway in 2022: https://www.fijitimes.com.fj/fijis-education-ministry-works-on-curriculum-revisions/
+- Parliamentary record of the National Curriculum Framework review launch, 25 May 2026: https://www.parliament.gov.fj/wp-content/uploads/2026/06/Daily-Hansard-Monday-25th-May-2026.pdf#page=21
+- Education Act 2026, section 23: https://www.parliament.gov.fj/wp-content/uploads/2026/06/Act-5-Education-Act-2026.pdf#page=20
+
+### School-hosted discovery references — not official verification
+
+Additional Year 3 school packages surfaced possible learning areas: Place and Environment / Features of Places (including homes and schools), and Resources and Economic Activities / earning a living and budgeting. Another package refers to Time, Continuity and Change / Understanding the Past, including family celebrations and family origins. These are Sangam Education Board school packages/solutions and remain discovery leads. Their labels, codes and outcome wording must not be treated as current Ministry-approved indicators without matching them to the authorised current syllabus. Do not copy their worksheet content into PacEdu.
+
+Examples:
+- Raviravi Year 3 Social Studies, Place and Environment / Features of Places: https://sangamedu.ac.fj/wp-content/uploads/2021/07/Home-Study-Package-Year-3-29.pdf#page=4
+- Nadi Year 3 Social Studies, Resources and Economic Activities / Learning about Budget: https://sangamedu.ac.fj/wp-content/uploads/2021/10/Home-Study-Package-Year-3-6.pdf#page=6
+- Raviravi Year 3 Social Studies recap, SS3.3.1 Features of Places: https://sangamedu.ac.fj/wp-content/uploads/2021/09/Home-Study-Package-Year-3-14.pdf#page=7
+
+### PacEdu generator re-check — main branch
+
+The latest main-branch `src/js/paceduDailyWorksheetContent.js` contains **three Social Studies seed lessons**:
+1. Caring for a shared place
+2. Community services
+3. A local environmental problem
+
+The file header identifies these as original PacEdu pilot questions, not a verified import of Ministry achievement indicators. The daily selector chooses a seed by calculating the scheduled day offset modulo the subject bank length. With three Social Studies seeds, the same three lessons repeat through the schedule; this is not 115 distinct daily lesson plans.
+
+The class-pack resolver in `src/js/paceduDownloadableClassPacks.js` maps the user-facing **Social Science** subject to the **Social Studies** content bank and provides a suggested Social Studies marking rubric. The term pack builder iterates the 45, 45 and 25 scheduled slots across T1, T2 and T3. These are schedule slots, not unique lesson content. The generator's four ability selections do not establish four independently authored and validated daily papers; the underlying three-seed bank is reused. Curriculum alignment remains explicitly `DRAFT_REQUIRES_OFFICIAL_OUTCOME_MAPPING` / `NOT_YET_MAPPED` in the worksheet API.
+
+### Status and release decision
+
+- `MINISTRY_YEAR_3_SOCIAL_STUDIES_RESOURCE: LISTED_IN_FREE_EDUCATIONAL_RESOURCES_INVENTORY`
+- `SOCIAL_SCIENCE_AND_HISTORY_CURRICULUM_REVISION: REPORTED_UNDERWAY_IN_2022; COMPLETION_AND_YEAR_3_APPROVAL_NOT_VERIFIED`
+- `NATIONAL_CURRICULUM_FRAMEWORK_REVIEW: LAUNCHED_MAY_2026; NOT_A_CLASS_3_SYLLABUS`
+- `CURRENT_MINISTRY_YEAR_3_SOCIAL_STUDIES_SYLLABUS_AND_SCOPE_SEQUENCE: NOT_RETRIEVED`
+- `CURRENT_OFFICIAL_YEAR_3_SOCIAL_STUDIES_OUTCOMES_AND_ACHIEVEMENT_INDICATORS: NOT_VERIFIED`
+- `FEMIS_MOODLE_CURRICULUM_ACCESS_PATHWAY: REPORTED_BY_MINISTRY; EXACT_SOCIAL_STUDIES_FILES_NOT_RETRIEVED`
+- `SANGAM_YEAR_3_SOCIAL_STUDIES_TOPICS_AND_CODES: SCHOOL_DISCOVERY_ONLY`
+- `PACEDU_CLASS_3_SOCIAL_STUDIES_SEED_LESSONS: THREE`
+- `CLASS_3_SOCIAL_STUDIES_115_DISTINCT_DAY_PACK: BLOCKED_FROM_RELEASE`
+
+Next source retrieval must request the current Ministry-controlled Year 3 Social Studies/Social Science syllabus or prescription, scope-and-sequence, textbook and teacher guide, exact subject naming, achievement indicators, amendments and effective/version date through Curriculum Advisory Services or FEMIS/Moodle. Confirm whether the 2022 Social Science/History revision affected Year 3 Social Studies and whether a newer authorised resource supersedes the inventory-listed book.
+
+Until verified, do not mark Class 3 Social Studies `SOURCE_VERIFIED`. Any provisional objective must be labelled `PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL`; every worksheet remains `PENDING_TEACHER_REVIEW`. Release requires a reconciled 115-day calendar (Day 1 baseline plus 114 teaching days), 115 distinct daily lesson plans, four genuinely differentiated Copper/Bronze/Silver/Gold papers for each day, separate teacher-only marking guides, accessibility QA and verified file manifests. Do not claim a complete downloadable pack or subject-box insertion.
+
+No worksheet content, download, subject-box link, runtime, Firebase, workflow, APK or production deployment changed in this audit update. PR #341 remains untouched.
