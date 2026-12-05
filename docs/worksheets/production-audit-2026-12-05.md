@@ -2887,3 +2887,41 @@ Updated status:
 - `CLASS_3_VISUAL_ARTS_115_DAY_PACK: BLOCKED_FROM_RELEASE`
 
 No Visual Arts worksheet content, downloads, subject-box insertion, runtime, Firebase, workflows, APK, production deployment or PR #341 changes were made by this checkpoint.
+
+
+## Class 3 Technology / Digital Literacy — Education Act and implementation-status clarification — 5 December 2026
+
+### Enacted statutory wording
+
+A direct check of section 23(3)(a) of the enacted Education Act 2026 confirms that the curriculum thematic areas include **“digital literacy and learning, including artificial intelligence.”** Section 23(1) requires registered and recognised schools to meet standards developed, designed and approved by the National Curriculum and Assessment Authority. This is a statutory thematic direction; it does not itself provide a Year 3 syllabus, subject name, learning outcomes, achievement indicators, term sequence or assessment criteria. Section 1(2) makes commencement dependent on Ministerial Gazette notice; this audit has not verified the applicable commencement notice.
+
+Official enacted Act: https://www.parliament.gov.fj/wp-content/uploads/2026/06/Act-5-Education-Act-2026.pdf (sections 1(2), 23(1), 23(3)(a)).
+
+### Primary digital-literacy curriculum development status
+
+A FijiVillage report dated 13 August 2025 quotes the Minister for Education saying development of a primary digital-literacy curriculum was at an early stage, with responsible social-media use and appropriate online behaviour among the intended priorities, and that formal approval was still required. This is a media report of a ministerial interview, not the curriculum or an approval instrument. It reinforces the need to obtain a Ministry implementation circular before asserting that a fully approved Year 3 programme is already in force.
+
+Source: https://www.fijivillage.com/news/Education-Ministry-to-begin-work-on-digital-literacy-curriculum-for-primary-schools-5x4r8f/
+
+The Ministry 2022–2023 Annual Report describes a revised Years 1–4 curriculum trial, selected trial schools and distribution of final syllabus and literacy/numeracy guides. The cited section does not establish a Year 3 Technology/Digital Literacy syllabus; do not mistake the Years 1–4 literacy/numeracy materials for digital-literacy prescription.
+
+Official source: https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-Education-Annual-Report-2022%E2%80%932023.pdf#page=111
+
+### Clarified decision and gate
+
+- The Act's digital-literacy theme is verified in the enacted text, but operational commencement remains unverified.
+- The 2025 report indicates primary digital-literacy curriculum development was still at an early stage at that time; it does not prove later approval or non-approval as at this audit date.
+- Retain existing Ministry policy evidence for digital literacy as a cross-cutting skill and the proposed ECE–Year 13 digital-education direction, but do not describe proposals as implemented curriculum.
+- Keep Digital Literacy as the single PacEdu Technology strand pending Ministry confirmation whether it is standalone, cross-curricular or integrated with Technology/Computer Education at Year 3. Do not duplicate lessons across subject boxes.
+- Keep offline/unplugged alternatives, privacy, cyber-safety, age-appropriate AI awareness and assistive-technology access as design requirements, not claimed official Year 3 indicators.
+
+Updated status:
+- `EDUCATION_ACT_2026_SECTION_23_3_A_DIGITAL_LITERACY_AND_LEARNING: EXPRESSLY_INCLUDED`
+- `EDUCATION_ACT_2026_COMMENCEMENT_NOTICE_VERIFIED: NO`
+- `PRIMARY_DIGITAL_LITERACY_CURRICULUM_DEVELOPMENT_AUGUST_2025: EARLY_STAGE_REPORTED`
+- `LATER_MINISTRY_APPROVAL_OR_IMPLEMENTATION_CIRCULAR: NOT_VERIFIED`
+- `CURRENT_APPROVED_YEAR_3_DIGITAL_LITERACY_SYLLABUS_AND_INDICATORS: NOT_VERIFIED`
+- `YEAR_3_TECHNOLOGY_VS_STANDALONE_DIGITAL_LITERACY_STATUS: NOT_CONFIRMED`
+- `CLASS_3_TECHNOLOGY_DIGITAL_LITERACY_115_DAY_PACK: BLOCKED_FROM_RELEASE`
+
+No Technology/Digital Literacy worksheets, downloads, subject-box insertion, runtime, Firebase, workflows, APK or production deployment were changed. PR #341 remains outside scope and must remain untouched.
