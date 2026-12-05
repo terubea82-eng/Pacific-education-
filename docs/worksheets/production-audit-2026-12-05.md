@@ -734,3 +734,36 @@ CURRENT_SYLLABUS_AND_INDICATORS_NOT_YET_VERIFIED:
 All listed subjects pending current Ministry-controlled syllabus/prescription, scope-and-sequence, teacher guidance and official indicator evidence.
 
 No worksheets, download packs, subject-box insertions, app runtime, Firebase, APK or production deployment were changed by this register update.
+
+
+## Class 3 English Communication source-map follow-up — 5 December 2026
+
+### Ministry resource inventory
+
+The Ministry's Policy on Free Educational Resources lists English Communication Year 3 as supplied by CDU in the Year Three resource inventory (page 9). It also lists Tate Oral English Books 7, 8 and 9 as bookshop-supplied items. The inventory establishes that these resources were listed, not that any particular edition remains the current approved Year 3 syllabus or that its contents provide the current official achievement indicators.
+Source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9
+
+### Official curriculum-development lead
+
+The Ministry's 2020–2021 Annual Report has a section titled "Review of the Literacy and Numeracy Curriculum at the Y1-Y8 Levels". It says changes were made to the Y1–Y8 syllabus in collaboration with the relevant English and Mathematics primary subject curriculum staff, and presents a document structure including the Fiji National Curriculum Framework, scope-and-sequence overviews, year-level scope and sequence, and teacher guides. It also describes improvements to the primary Reading and Viewing strand.
+
+This is strong official evidence that primary English/literacy curriculum documents were revised or changed at that time, and it identifies the kinds of documents to request. It does not itself reproduce the current Year 3 English Communication syllabus, detailed outcome/indicator wording, approval/effective date after that report, or establish that the 2020–2021 materials remain in force in December 2026.
+Source: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2020%E2%80%932021.pdf#page=51
+
+The Ministry's 2019–2020 Annual Report describes Curriculum Advisory Services responsibilities as curriculum design, development and review; primary/secondary scope and sequencing; teacher support; and development of learning/teaching resources. This is historical organizational context, not a current subject syllabus.
+Source: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2019%E2%80%932020.pdf#page=51
+
+### Current English mapping decision
+
+- RESOURCE_INVENTORY_VERIFIED — English Communication Year 3 is listed in the Ministry resource inventory.
+- OFFICIAL_CURRICULUM_REVIEW_LEAD_FOUND — Ministry 2020–2021 Annual Report documents Y1–Y8 literacy curriculum changes and identifies scope-and-sequence and teacher-guide materials.
+- CURRENT_MINISTRY_YEAR_3_ENGLISH_SYLLABUS_NOT_RETRIEVED.
+- CURRENT_YEAR_3_ENGLISH_SCOPE_AND_SEQUENCE_NOT_RETRIEVED.
+- CURRENT_OFFICIAL_YEAR_3_ENGLISH_ACHIEVEMENT_INDICATORS_NOT_VERIFIED.
+- CURRENT_TEXTBOOK_EDITION_AND_EFFECTIVE_DATE_NOT_VERIFIED.
+
+Request the currently approved Year 3 English Communication syllabus/prescription, Reading and Viewing and other strand scope-and-sequence documents, year-level overview, teacher guide, current textbook title/edition, exact outcome/achievement-indicator wording with page references, and the approval/effective date. Specifically ask whether the Y1–Y8 revisions described in the 2020–2021 Annual Report remain the current approved documents or have since been superseded.
+
+Do not infer Year 3 English indicator codes from other year levels or use generic English standards as Fiji official outcomes. If provisional PacEdu planning proceeds before current documents are obtained, label objectives PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL and retain PENDING_TEACHER_REVIEW.
+
+No 115-day English packs, downloads, subject-box links, runtime files, Firebase, APK or production deployment were changed by this source-map note. The complete-pack release gate remains closed.
