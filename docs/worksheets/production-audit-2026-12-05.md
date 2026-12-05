@@ -641,3 +641,50 @@ Request the current approved Year 3 Elementary Science syllabus/prescription, sc
 If original PacEdu drafting proceeds before current Ministry evidence is obtained, mark each objective PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL and each unapproved worksheet PENDING_TEACHER_REVIEW. Do not label the pack officially aligned.
 
 No 115-day learner packs, downloads, subject-box links, runtime files, Firebase, APK or production deployment were changed by this source-map note. The complete-pack release gate remains closed.
+
+
+## Class 3 four-priority-subject source-map consolidation — 5 December 2026
+
+### Consolidated status
+
+The Ministry's Free Educational Resources policy lists four priority Year 3 resources as supplied by CDU: Mathematics Year 3, Healthy Living Year 3, Elementary Science Y3 and Social Studies Year 3 (page 9). This is a resource inventory, not proof of the current approved subject syllabus, detailed scope-and-sequence, current textbook edition or official achievement indicators.
+Source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9
+
+| Priority subject | Strongest evidence currently located | Production status |
+|---|---|---|
+| Mathematics | Ministry Year 3 resource inventory; 2024 FBC News secondary report that primary Mathematics literacy/numeracy curriculum review for Classes 1–8 was completed | Current syllabus, scope-and-sequence, indicators and effective edition not retrieved |
+| Elementary Science | Ministry Year 3 resource inventory; several school-package discovery leads on Matter/Materials and properties/uses | School leads only; current Ministry syllabus and indicators not verified |
+| Healthy Living | Ministry Year 3 resource inventory; school-package leads on personal safety and relationships; 2017 Fiji Times secondary report refers to a 2015 book revision | Current Ministry Year 3 syllabus, indicators and current approved edition not verified |
+| Social Studies | Ministry Year 3 resource inventory; 2017 Parliament civic-education module corroborates some Years 3–4 Place and Environment outcomes; school-package topic leads | Historical/institutional corroboration only; current Ministry syllabus and indicators not verified |
+
+### Cross-subject release decision
+
+- All four priority subjects have RESOURCE_INVENTORY_VERIFIED.
+- None of the four currently has a retrieved current Ministry-controlled Year 3 syllabus/prescription plus current official achievement-indicator wording and effective edition evidence.
+- Therefore none is yet SOURCE_VERIFIED for official Year 3 outcome mapping.
+- Third-party school packages and historical institutional resources remain discovery/corroboration evidence only. They must not be relabelled as current Ministry outcomes or copied into PacEdu worksheets.
+- Obtain, for each subject, the current approved Year 3 syllabus/prescription, scope-and-sequence, teacher guide, textbook title/edition, approval/effective date, exact strand/sub-strand/outcome/indicator wording and page references from the Ministry curriculum office or an authorised school copy.
+- If drafting is authorised before that evidence arrives, each provisional objective must be PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL; every draft remains PENDING_TEACHER_REVIEW. Do not claim official curriculum alignment or approve release.
+
+### Remaining Class 3 subject/source gaps
+
+The Ministry resource inventory also identifies Year 3 English Communication, Vosa Vakaviti books, Hindi texts, Urdu reader/resources, Rotuman resources, Performing Arts (including Music and Visual Arts) and the Performing Arts Teacher's Guide for Years 3–8 (page 9–10). This is a resource list, not a complete list of school-offered subjects or verified current syllabus outcomes.
+
+Before expanding Class 3 beyond the four priority subjects, establish the applicable school subject register and retrieve current authoritative source documents for:
+- English Communication.
+- Vosa Vakaviti.
+- Fiji Hindi (verify the relevant Fiji Hindi text and approved language/script expectations).
+- Urdu and Rotuman (confirm school offering and source/teacher validation).
+- Performing Arts: separate Music and Visual Arts strands, using the Year 3 student workbook and Years 3–8 teacher guide only after edition/current approval checks.
+- Physical Education / specialist physical development and any separate Technology/Digital Literacy offering: the current Year 3 resource inventory evidence has not yet been mapped to approved subject prescriptions.
+- Agriculture remains excluded from Classes 1–8 unless a current Fiji source establishes otherwise; do not infer it from generic global curricula.
+
+### Next safe production gate
+
+1. Request/locate current Ministry-controlled documents for the four priority subjects.
+2. Build the remaining Class 3 subject applicability/source register from school offerings and Ministry resource records.
+3. Only then complete source-to-objective mapping and draft/validate 115-day packs (Day 1 phase-appropriate baseline; Days 2–115 teaching/learning).
+4. Generate separate complete learner files for Copper, Bronze, Silver and Gold, plus teacher marking guides, only after all content and manifest checks pass.
+5. Insert download links into the matching subject boxes only after the actual files, checksums, level/subject/day coverage and four-group differentiation are verified.
+
+No learner pack, download file, subject-box insertion, runtime, Firebase, APK or production deployment was changed by this consolidation. The complete-pack release gate remains closed.
