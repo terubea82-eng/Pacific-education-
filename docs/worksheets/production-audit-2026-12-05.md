@@ -2575,3 +2575,27 @@ Reference (non-official only): https://education.futureschool.com/fiji-curriculu
 The Ministry's historical Curriculum Advisory Services remit confirms that the Ministry unit is responsible for developing/reviewing primary syllabi, scope-and-sequence, teaching resources and assessments; this supports the existing formal source-request route but supplies no Year 3 Mathematics outcomes itself. Source: https://www.parliament.gov.fj/wp-content/uploads/2019/05/Ministry-of-Education-Heritage-and-Arts-2016-2017-Annual-Report.pdf#page=46.
 
 Decision unchanged: `CLASS_3_MATHEMATICS_SOURCE_GATE=SOURCE_VERIFICATION_PENDING`. Obtain the current controlled Year 3 Mathematics syllabus/prescription, scope-and-sequence, teacher guide and indicator wording from the Ministry/Curriculum Advisory Services before claiming official alignment. Any interim lesson drafting must use `PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL` and `PENDING_TEACHER_REVIEW`. No complete pack, download, subject-box insertion or release is authorized by this search.
+
+
+## Class 3 Elementary Science source-verification checkpoint — 5 December 2026
+
+### Ministry-controlled evidence located
+
+- The Ministry-hosted *Policy on Free Educational Resources* lists **Elementary Science Y3** in the Year Three resource table (PDF page 9). This confirms that a Year 3 Elementary Science resource is recognised in the Ministry's resource inventory; it is not the detailed syllabus, scope-and-sequence or achievement-indicator register. Source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9.
+- A Fiji Parliament ministerial statement dated 21 March 2017 reproduces two Year 3 science syllabus priorities: (1) inculcate respect for plants and animals in the local environment; and (2) highlight the importance of, and ways of, conserving energy. This is an official historical statement about the then-current syllabus, not proof that the same wording remains the current 2026 syllabus or a complete outcome map. Source: https://www.parliament.gov.fj/wp-content/uploads/2023/05/TUESDAY-21ST-MARCH-2017FINAL-2.pdf#page=47.
+
+### Non-official curriculum leads — not approval evidence
+
+- 2021 Sangam Education Board Year 3 home-study packages show school-level materials labelled with Elementary Science strands/sub-strands including **Matter / Materials**, **Earth and Beyond / The Solar System**, and **Energy / Energy Source and its Transfer**. These are school-board teaching resources, not Ministry-controlled syllabus documents. Their lesson notes contain statements that require scientific correction before reuse (for example, the claim that Pluto vanished); do not copy them into PacEdu. Sources: https://sangamedu.ac.fj/wp-content/uploads/2021/09/Home-Study-Package-Year-3-3.pdf#page=9; https://sangamedu.ac.fj/wp-content/uploads/2021/09/Home-Study-Package-Year-3-9.pdf#page=10; https://sangamedu.ac.fj/wp-content/uploads/2021/07/Home-Study-Package-Year-3-19.pdf#page=9.
+- A Ministry-origin Year 5/6 Elementary Science syllabus copy is publicly hosted by Course Hero and identifies itself as a 2015 trial version. It is not Year 3, not hosted on the Ministry site, and cannot establish Class 3 outcomes. Do not extrapolate its strands or content to Year 3. Reference: https://www.coursehero.com/file/82505551/ELEMENTARY-SCpdf/.
+
+### Mapping and safety decision
+
+- The two 2017 Year 3 priorities may be retained as **HISTORICAL_MINISTRY_SYLLABUS_REFERENCE_ONLY**. Do not label them current indicators or invent indicator codes.
+- Treat the school-board topic examples only as **NON_OFFICIAL_TOPIC_DISCOVERY**. Any interim PacEdu objective must be labelled **PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL** and **PENDING_TEACHER_REVIEW**.
+- Before authoring the 115-day pack, obtain the current controlled Year 3 Elementary Science syllabus/prescription, scope-and-sequence, teacher guide/textbook and any amendments from Ministry Moodle/Textbook Drive or Curriculum Advisory Services. Record exact edition, page/section and outcome wording.
+- Science activities must not require tasting unknown substances, handling hazardous materials, unsupervised fieldwork, or unsafe experiments. Use teacher-supervised, low-cost, accessible observations and safe substitutes; verify all scientific facts against current authoritative sources.
+
+### Updated gate
+
+`CLASS_3_ELEMENTARY_SCIENCE_SOURCE_GATE=SOURCE_VERIFICATION_PENDING` — Ministry resource inventory and historical high-level priorities found; current controlled syllabus, full outcome/indicator map and amendment status not retrieved. **No 115-day pack is approved for release.** No worksheet files, subject-box links, runtime, Firebase, workflows, APK or production deployment changed in this checkpoint.
