@@ -450,3 +450,53 @@ Do not mark Class 3 Social Studies `SOURCE_VERIFIED`. Do not infer the current s
 The four priority subjects now have an initial source-retrieval record. The next step is not to label them curriculum-verified. It is to obtain current Ministry-issued Year 3 textbooks and the matching syllabus/prescription, scope-and-sequence and teacher guides, with issuing authority, edition, effective date and page references. If those cannot be obtained, PacEdu may continue original drafting only with `PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL` and `PENDING_TEACHER_REVIEW` labels.
 
 The 115-day download and subject-box release gates remain closed until the complete 115-day coverage, four independent ability-group papers, marking guidance, source/status mapping and file-integrity checks are validated.
+
+
+## Controlled 115-day production checklist — consolidated gate record
+
+### Curriculum currency and authority gate
+
+The Ministry's Year Three inventory confirms the four priority textbook/resource titles (Mathematics, Healthy Living, Elementary Science and Social Studies) are listed as supplied by CDU. It is an inventory, not the detailed curriculum specification. The same policy inventory separately identifies Year 3 English and language resources; subject coverage must still be reconciled against the approved PacEdu subject register rather than assuming this four-subject priority list is the complete Class 3 timetable.
+Official inventory: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9
+
+A Ministry-hosted Year 6 & Year 8 teacher guide demonstrates that Ministry curriculum documents can contain a structured sequence of strand, sub-strand, content learning outcomes, achievement indicators and scope of content. It is useful as a document-structure reference only and must not be used to infer Year 3 outcomes.
+Source: https://www.education.gov.fj/wp-content/uploads/2022/07/Y6_Y8_Guideline_2-Teachers_Guide.pdf#page=13
+
+Cabinet endorsed a review of the 2013 Fiji National Curriculum Framework in October 2025 and established a taskforce for initial planning. This confirms a review process was endorsed; it does not by itself establish that a replacement framework or Year 3 syllabus has been approved or brought into force.
+Source: https://www.fiji.gov.fj/14th-cabinet-meeting-decisions-7-october-2025/
+
+### Production manifest required for every subject/class pack
+
+Before any file is labelled complete, its manifest must identify:
+1. Level/class and exact subject (no merging Health with PE, Arts with Music, or unrelated language subjects).
+2. Exactly 115 teaching days: Term 1 = 45, Term 2 = 45, Term 3 = 25; 23 teaching weeks total.
+3. Day 1 phase-appropriate baseline/diagnostic or observation plan; Days 2–115 are teaching and learning activities.
+4. For each teaching day, the intended curriculum outcome or a clearly labelled `PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL`, with source, edition, page, strand and status.
+5. Four independently authored and differentiated learner papers: Copper (Support), Bronze (Developing), Silver (Expected), Gold (Extension). A shared objective is acceptable; rewording the same question set is not proof of four independent papers.
+6. Revised Bloom coverage across Remember, Understand, Apply, Analyse, Evaluate and Create over the pack, with age-appropriate progression and no artificial requirement to force every level into every short task.
+7. Full learner metadata, instructions, answer space, scanner/CAM-compatible item IDs, teacher marking guidance and a separate teacher key.
+8. Suggested timing clearly labelled `PACEDU_SUGGESTED_TIME` unless an authoritative Fiji source specifies it.
+9. Language compliance: Vosa Vakaviti only in Vosa Vakaviti papers; Fiji Hindi only in Devanagari/Indian script in Fiji Hindi papers; English for other subjects unless an approved subject-specific language requirement applies.
+10. Accessibility, print/offline usability, teacher-authorised voice writing and safe assessment treatment.
+11. `PENDING_TEACHER_REVIEW` on all unapproved content; distinct statuses for `USER_REVIEWED`, `SOURCE_VERIFIED`, `TEACHER_REVIEWED` and `APPROVED_FOR_RELEASE`.
+12. File validation: all 115 days present once, four group files present, no blank pages or broken links, marking guide matches questions, file opens on Android, and checksums recorded.
+
+### Day 1 assessment safeguards
+
+- ECE: play-based observation, work samples and anecdotal evidence; no formal test.
+- Classes 1–2: developmentally appropriate formative tasks/observations; not selection or ranking.
+- Classes 3–8 and Forms 3–4: diagnostic/formative evidence to guide teaching, not selection/ranking; a worksheet score alone is not a report grade.
+- Forms 5–7: align baseline and teaching to the approved course and relevant Fiji examination requirements.
+
+### Release sequence and current gate result
+
+1. Retrieve and verify current official curriculum sources and editions.
+2. Build the per-class/per-subject outcome map, recording official and PacEdu-suggested outcomes separately.
+3. Complete the 115-day content map and day-by-day coverage audit.
+4. Produce four independent learner papers plus teacher guide/key.
+5. Run accessibility, language, timing, answer-key, file-integrity and Android-open tests.
+6. Generate separate subject/class downloads and record checksums.
+7. Insert only validated files into the matching subject boxes on a staging branch.
+8. Verify subject-box download links read-only; obtain explicit release approval before any merge/deployment.
+
+Current gate: **NOT READY FOR COMPLETE DOWNLOAD OR SUBJECT-BOX INSERTION.** The four priority Class 3 subjects have source-retrieval notes, but the current Ministry Year 3 syllabus, official achievement indicators and textbook editions have not been verified. Existing short sample content and weekly HTML exporters do not satisfy the 115-day/four-independent-paper manifest. No new complete downloads or subject-box insertions are claimed by this audit.
