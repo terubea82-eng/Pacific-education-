@@ -599,3 +599,45 @@ Do not infer that the old or third-party topic lists are the post-review officia
 If original PacEdu lesson planning proceeds before those documents are obtained, use PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL, preserve the missing-source flags and keep content PENDING_TEACHER_REVIEW. Do not promote any Mathematics outcome to SOURCE_VERIFIED based solely on a resource inventory or news report.
 
 No 115-day learner packs, downloads, subject-box links, runtime files, Firebase, APK or production deployment were changed by this source-map note. The complete-pack release gate remains closed.
+
+
+## Class 3 Elementary Science source-map follow-up — 5 December 2026
+
+### Ministry resource inventory
+
+The Ministry-hosted Policy on Free Educational Resources lists Elementary Science Y3 in the Year Three resource table and marks it as supplied by CDU (page 9). This confirms the resource inventory only, not the detailed syllabus, current textbook edition or official achievement indicators.
+Source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9
+
+### School-package discovery leads — not current Ministry verification
+
+Several Sangam Education Board Year 3 home-study packages provide consistent topic discovery around the Matter strand and Materials sub-strand:
+- Raviravi Sangam School package: Strand 2 Matter; Sub-strand S3.2.2 Materials; recap references S3.2.2.1 / S3.2.2.2; activity asks learners to describe physical properties and uses of materials.
+  Source: https://sangamedu.ac.fj/wp-content/uploads/2021/09/Home-Study-Package-Year-3-14.pdf#page=8
+- Sabeto Sangam School package: Matter; Materials Used for Different Purposes / Nature of Materials; a stated learning outcome links material properties to their uses.
+  Source: https://sangamedu.ac.fj/wp-content/uploads/2021/07/Home-Study-Package-Year-3.pdf#page=6
+- Nanuku Sangam School package: Matter; Materials; a stated learning outcome concerns investigating physical properties and how these affect material uses.
+  Source: https://sangamedu.ac.fj/wp-content/uploads/2021/09/Home-Study-Package-Year-3-3.pdf#page=9
+- A further Sabeto package includes temporary and permanent changes as another discovery topic.
+  Source: https://sangamedu.ac.fj/wp-content/uploads/2021/07/Home-Study-Package-Year-3-3.pdf#page=5
+
+These are school-board resources, including 2021 realigned/home-study packages, not the current Ministry syllabus or official current achievement-indicator register. Their strand labels, codes and learning-outcome wording remain unverified for current use. Do not copy their worksheets or lesson notes; author original PacEdu activities and verify third-party rights before any reuse.
+
+### Revised curriculum document-access lead
+
+The Ministry's 2022–2023 Annual Report says final syllabuses and Literacy and Numeracy Guides for Years 1–4 were supplied to primary schools, while curriculum documents such as syllabuses were uploaded to FEMIS and Moodle. The report's described revised curriculum work is specifically framed around literacy and numeracy. This is a practical access lead for requesting current Year 3 documents through the Ministry/school channels; it does not establish an Elementary Science syllabus revision or supply Science indicators.
+Source: https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-Education-Annual-Report-2022%E2%80%932023.pdf#page=111
+
+### Current Elementary Science mapping decision
+
+- RESOURCE_INVENTORY_VERIFIED — Elementary Science Y3 is listed in the Ministry resource inventory.
+- SCHOOL_PACKAGE_DISCOVERY_LEADS_FOUND — Matter / Materials, properties and uses; temporary/permanent changes.
+- CURRENT_MINISTRY_YEAR_3_SYLLABUS_NOT_RETRIEVED.
+- CURRENT_MINISTRY_YEAR_3_SCOPE_AND_SEQUENCE_NOT_RETRIEVED.
+- OFFICIAL_YEAR_3_ACHIEVEMENT_INDICATORS_NOT_VERIFIED.
+- CURRENT_TEXTBOOK_EDITION_AND_EFFECTIVE_DATE_NOT_VERIFIED.
+
+Request the current approved Year 3 Elementary Science syllabus/prescription, scope-and-sequence, teacher guide, textbook edition and exact strand/outcome/achievement-indicator wording with page references and approval/effective date from the Ministry curriculum office. Do not promote the school-package references to SOURCE_VERIFIED.
+
+If original PacEdu drafting proceeds before current Ministry evidence is obtained, mark each objective PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL and each unapproved worksheet PENDING_TEACHER_REVIEW. Do not label the pack officially aligned.
+
+No 115-day learner packs, downloads, subject-box links, runtime files, Firebase, APK or production deployment were changed by this source-map note. The complete-pack release gate remains closed.
