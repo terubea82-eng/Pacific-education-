@@ -2035,3 +2035,22 @@ No worksheet files, downloads, subject-box links, app runtime, Firebase, APK, pr
 - `CLASS_3_MORAL_AND_CIVIC_EDUCATION_115_DAY_PACK: BLOCKED_PENDING_MINISTRY_CONFIRMATION`
 
 Do not add this as a separate Class 3 subject or create a 115-day pack until the Ministry confirms the Year 3 subject status and provides current approved outcomes/indicators. Values can be integrated carefully into relevant subjects only where supported by their approved curriculum, without presenting integrated values activities as a separate subject.
+
+
+## Correction — Class 3 Moral Values and Civic Education (MCE) is an established curriculum (5 December 2026)
+
+A further source search located stronger Ministry-origin evidence that corrects the preliminary status above:
+
+- The Ministry's 2021–2022 Annual Report records a Moral Values and Civic Education workshop for Years 1–3. Its objectives included teacher competence in the new Years 1–3 curriculum and contextualising the Teacher's Guide activities; 1,630 teachers and Heads of Schools participated across districts. Official source: https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-EducationHeritage-and-Arts-Annual-Report-2021%E2%80%932022.pdf (PDF page 59 / report page 57).
+- The Ministry's Year 3 MCE Teacher's Guide, 2022 discovery copy identifies itself as Ministry/Curriculum Development and Advisory Unit copyright, issued free to schools, based on the Years 1–3 MCE syllabi (2022). Its four strands are Character Building; Relationships; Health, Wellbeing and Safety; and Citizenship. This is a Ministry-origin resource discovery hosted by a third party, not a directly retrieved Ministry-hosted file: https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/.
+- The 2024–2033 Fiji National Education Policy Framework calls for review of the current values programme (moral and civic education) and strengthening values teaching across programmes and levels. This is a review direction, not evidence that the Year 3 MCE curriculum has been withdrawn or replaced: https://www.education.gov.fj/wp-content/uploads/2024/02/2023-Denarau-Declration.pdf (page 14).
+
+### Corrected audit decision
+- `CLASS_3_MORAL_VALUES_AND_CIVIC_EDUCATION: MINISTRY_CURRICULUM_AND_2022_GUIDE_DISCOVERY_CONFIRMED`
+- `YEARS_1_TO_3_MCE_TEACHER_TRAINING_AND_IMPLEMENTATION: MINISTRY_ANNUAL_REPORT_CONFIRMED`
+- `YEAR_3_MCE_FOUR_STRANDS: GUIDE_CONTENT_DISCOVERY_CONFIRMED`
+- `CURRENT_POST_2022_MCE_SYLLABUS_STATUS_AND_AMENDMENTS: NOT_VERIFIED`
+- `COMPLETE_OFFICIAL_YEAR_3_MCE_OUTCOME_AND_INDICATOR_MAP: NOT_EXTRACTED_OR_SOURCE_PAGE_VERIFIED`
+- `CLASS_3_MCE_115_DAY_PACK: NOT_RELEASE_READY_PENDING_CURRENT_SYLLABUS_AND_INDICATOR_EXTRACTION`
+
+Do not classify MCE as an unconfirmed subject. Add it as a separate Class 3 curriculum area in the subject register, subject to confirming current status, extracting the official Year 3 syllabus/guide outcomes and indicators with page references, and teacher review. The Ministry's policy to review the values programme must be tracked as a possible update, not treated as an automatic replacement.
