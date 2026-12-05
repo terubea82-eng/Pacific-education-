@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pacedu.example/schemas/class3-subject-pack-manifest.schema.json",
+  "title": "PacEdu 115-day subject pack manifest",
+  "description": "Validation contract only. It does not contain curriculum outcomes or worksheet content. Do not mark a pack complete until all evidence and export gates pass.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "level",
+    "subject",
+    "school_year",
+    "day_count",
+    "term_allocation",
+    "source_status",
+    "language",
+    "days",
+    "release_gates"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "level": { "const": "Class 3" },
+    "subject": { "type": "string", "minLength": 1 },
+    "school_year": { "type": "integer", "minimum": 2026 },
+    "day_count": { "const": 115 },
+    "term_allocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["T1", "T2", "T3"],
+      "properties": {
+        "T1": { "const": 45 },
+        "T2": { "const": 45 },
+        "T3": { "const": 25 }
+      }
+    },
+    "source_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "documents"],
+      "properties": {
+        "status": {
+          "enum": ["SOURCE_VERIFIED", "PACEDU_SUGGESTED_INDICATOR_NOT_OFFICIAL", "PENDING_SOURCE_REVIEW"]
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "issuing_authority", "edition_or_revision", "effective_date", "page_or_section", "verification_status"],
+            "properties": {
+              "title": { "type": "string", "minLength": 1 },
+              "issuing_authority": { "type": "string", "minLength": 1 },
+              "edition_or_revision": { "type": "string", "minLength": 1 },
+              "effective_date": { "type": ["string", "null"] },
+              "page_or_section": { "type": "string", "minLength": 1 },
+              "url": { "type": ["string", "null"], "format": "uri" },
+              "verification_status": { "enum": ["verified_current_ministry_source", "historical_or_inventory_only", "third_party_lead", "not_verified"] }
+            }
+          }
+        }
+      }
+    },
+    "language": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["teaching_and_worksheet_language", "baseline_assessment_language", "approval_evidence"],
+      "properties": {
+        "teaching_and_worksheet_language": { "type": "string", "minLength": 1 },
+        "baseline_assessment_language": { "type": "string", "minLength": 1 },
+        "approval_evidence": { "type": "string", "minLength": 1 }
+      }
+    },
+    "days": {
+      "type": "array",
+      "minItems": 115,
+      "maxItems": 115,
+      "items": { "$ref": "#/$defs/day" }
+    },
+    "release_gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["all_days_unique", "four_independent_papers_each_day", "teacher_key_each_day", "source_mapping_complete", "language_accessibility_reviewed", "teacher_review_complete", "export_integrity_passed", "subject_box_insertion_authorized"],
+      "properties": {
+        "all_days_unique": { "const": false },
+        "four_independent_papers_each_day": { "const": false },
+        "teacher_key_each_day": { "const": false },
+        "source_mapping_complete": { "const": false },
+        "language_accessibility_reviewed": { "const": false },
+        "teacher_review_complete": { "const": false },
+        "export_integrity_passed": { "const": false },
+        "subject_box_insertion_authorized": { "const": false }
+      }
+    }
+  },
+  "$defs": {
+    "day": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["day_number", "term", "week", "day_in_week", "phase", "strand", "learning_objective", "indicator_mapping", "bloom_level", "suggested_time", "accessibility", "learner_papers", "teacher_key", "review_status"],
+      "properties": {
+        "day_number": { "type": "integer", "minimum": 1, "maximum": 115 },
+        "term": { "enum": ["T1", "T2", "T3"] },
+        "week": { "type": "integer", "minimum": 1, "maximum": 23 },
+        "day_in_week": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "phase": { "enum": ["baseline", "teaching_learning"] },
+        "strand": { "type": "string", "minLength": 1 },
+        "learning_objective": { "type": "string", "minLength": 1 },
+        "indicator_mapping": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "code", "exact_wording", "source_document", "page_or_section"],
+          "properties": {
+            "status": { "enum": ["SOURCE_VERIFIED", "PACEDU_SUGGESTED_INDICATOR_NOT_OFFICIAL", "PENDING_SOURCE_REVIEW"] },
+            "code": { "type": ["string", "null"] },
+            "exact_wording": { "type": "string", "minLength": 1 },
+            "source_document": { "type": "string", "minLength": 1 },
+            "page_or_section": { "type": "string", "minLength": 1 }
+          }
+        },
+        "bloom_level": { "enum": ["Remember", "Understand", "Apply", "Analyse", "Evaluate", "Create"] },
+        "suggested_time": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["label", "total_minutes", "section_minutes"],
+          "properties": {
+            "label": { "const": "PACEDU_SUGGESTED_TIME" },
+            "total_minutes": { "type": "integer", "minimum": 1 },
+            "section_minutes": { "type": "array", "items": { "type": "integer", "minimum": 1 } }
+          }
+        },
+        "accessibility": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["readable_layout", "response_modes", "voice_writing_authorized_by_teacher", "scanner_ids"],
+          "properties": {
+            "readable_layout": { "type": "boolean" },
+            "response_modes": { "type": "array", "items": { "enum": ["write", "draw", "oral", "teacher_authorized_voice_writing", "manipulatives"] } },
+            "voice_writing_authorized_by_teacher": { "type": "boolean" },
+            "scanner_ids": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+          }
+        },
+        "learner_papers": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["Copper", "Bronze", "Silver", "Gold"],
+          "properties": {
+            "Copper": { "$ref": "#/$defs/paper" },
+            "Bronze": { "$ref": "#/$defs/paper" },
+            "Silver": { "$ref": "#/$defs/paper" },
+            "Gold": { "$ref": "#/$defs/paper" }
+          }
+        },
+        "teacher_key": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["file_id", "answers_and_rationale", "marking_guidance"],
+          "properties": {
+            "file_id": { "type": "string", "minLength": 1 },
+            "answers_and_rationale": { "type": "string", "minLength": 1 },
+            "marking_guidance": { "type": "string", "minLength": 1 }
+          }
+        },
+        "review_status": { "enum": ["PENDING_TEACHER_REVIEW", "TEACHER_REVIEWED", "APPROVED_FOR_RELEASE"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "day_number": { "const": 1 } }, "required": ["day_number"] },
+          "then": { "properties": { "phase": { "const": "baseline" } } },
+          "else": { "properties": { "phase": { "const": "teaching_learning" } } }
+        }
+      ]
+    },
+    "paper": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["paper_id", "file_id", "independent_question_set", "learner_fields", "instructions", "answer_spaces", "marking_guide_reference", "review_status"],
+      "properties": {
+        "paper_id": { "type": "string", "minLength": 1 },
+        "file_id": { "type": "string", "minLength": 1 },
+        "independent_question_set": { "type": "boolean" },
+        "learner_fields": { "type": "array", "uniqueItems": true, "items": { "enum": ["learner_name", "class", "subject", "term", "week", "date", "ability_group"] } },
+        "instructions": { "type": "string", "minLength": 1 },
+        "answer_spaces": { "type": "boolean" },
+        "marking_guide_reference": { "type": "string", "minLength": 1 },
+        "review_status": { "enum": ["PENDING_TEACHER_REVIEW", "TEACHER_REVIEWED", "APPROVED_FOR_RELEASE"] }
+      }
+    }
+  }
+}
