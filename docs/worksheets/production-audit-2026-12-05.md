@@ -814,3 +814,48 @@ Before drafting, confirm with the current Ministry syllabus and the school's app
 Neither Vosa Vakaviti nor Hindi is SOURCE_VERIFIED for current Class 3 official outcome mapping. The Ministry resource list provides textbook leads only. All provisional PacEdu objectives must be labelled PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL and worksheets PENDING_TEACHER_REVIEW until current approved sources and language conventions are confirmed.
 
 No learner worksheets, 115-day downloads, subject-box insertions, runtime, Firebase, APK or production deployment were changed by this source-map note.
+
+
+## Class 3 Urdu and Rotuman source-map follow-up — 5 December 2026
+
+### Urdu — Ministry inventory evidence
+
+The Ministry's *Policy on Free Educational Resources*, Year Three inventory (page 9), lists Fiji Urdu Reader Book 3, Pakke Amrood, Sachi Dosti, Shahad ki Makhkhi, Laaraib and Imaan-o-Akhlaq. The table has differing supply marks across titles; verify the exact supply/availability column and authorised copy title by title. The inventory establishes resource leads, not a current syllabus, sequence, edition or official achievement indicators.
+Source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9
+
+The Ministry's 2018–2019 Annual Report says new syllabi and textbooks had been developed for Urdu and Rotuman, and lists *Ibtada-e-Urdu* for Years 1–3 among resources developed/amended for 2020. This is a useful official historical development lead, but it does not provide the current Year 3 Urdu syllabus, indicator wording, edition or confirmation that the 2020 materials remain in force in December 2026.
+Source: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2018%E2%80%932019.pdf#page=65
+
+Urdu mapping decision:
+- RESOURCE_INVENTORY_LISTED — six Year Three Urdu titles are listed.
+- HISTORICAL_OFFICIAL_CURRICULUM_DEVELOPMENT_LEAD_FOUND — *Ibtada-e-Urdu* is reported for Years 1–3 in the 2018–2019 annual report.
+- CURRENT_CLASS_3_URDU_SYLLABUS_NOT_RETRIEVED.
+- CURRENT_CLASS_3_URDU_SCOPE_AND_SEQUENCE_NOT_RETRIEVED.
+- OFFICIAL_CLASS_3_URDU_ACHIEVEMENT_INDICATORS_NOT_VERIFIED.
+- CURRENT_CORE_TEXTBOOK_EDITION_AND_EFFECTIVE_DATE_NOT_VERIFIED.
+- Confirm the school's actual Urdu offering, approved script/orthography, core textbook and teacher-review capacity. Do not infer the script rule from the Fiji Hindi requirement; Urdu has its own approved programme conventions.
+
+### Rotuman — Ministry inventory evidence
+
+The Ministry Year Three inventory lists *Rotuma 3 — a‘fo‘oua*, *Vak ‘on Mạnsiạn*, *Hiko (Mere Nakaora)*, *Ri Rou*, *Ag Fak Rotuma (Folu se Vạlu)*, *Hạihanisiga*, two *Maf ne Puku* alphabet resources, *Tales of a Lonely Island*, *A Rotuman Dictionary* and *Rotuman Proverbs*. The inventory's supply marks vary, and one item refers to the USP Book Centre; verify each title's availability and authorised edition rather than assuming all are current CDU resources.
+Source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9
+
+The Ministry's 2018–2019 Annual Report records that new syllabi and textbooks had been developed for Urdu and Rotuman, and lists a Rotuman Culture Book for Years 1–8 among resources developed/amended for 2020. This is official historical development evidence, but it is not the current Year 3 Rotuman syllabus, a detailed scope-and-sequence or current official achievement-indicator wording.
+Source: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2018%E2%80%932019.pdf#page=65
+
+Rotuman mapping decision:
+- RESOURCE_INVENTORY_LISTED — multiple Year Three Rotuman resources are listed.
+- HISTORICAL_OFFICIAL_CURRICULUM_DEVELOPMENT_LEAD_FOUND — Rotuman Culture Book for Years 1–8 is recorded in the 2018–2019 annual report.
+- CURRENT_CLASS_3_ROTUMAN_SYLLABUS_NOT_RETRIEVED.
+- CURRENT_CLASS_3_ROTUMAN_SCOPE_AND_SEQUENCE_NOT_RETRIEVED.
+- OFFICIAL_CLASS_3_ROTUMAN_ACHIEVEMENT_INDICATORS_NOT_VERIFIED.
+- CURRENT_CORE_TEXTBOOK_EDITION_AND_EFFECTIVE_DATE_NOT_VERIFIED.
+- Confirm the school's actual Rotuman offering, the approved Year 3 core text, spelling/diacritic conventions and teacher-review capacity before drafting.
+
+### Shared production decision
+
+The Ministry inventory and annual report provide useful resource and historical development leads for both languages. They do not close either current curriculum source gate. Do not treat the inventory as an indicator map or the historical 2020 development note as proof of current approval. Obtain the current syllabus/prescription, scope-and-sequence, teacher guide, authorised Year 3 textbook and exact outcomes/indicators with page references and effective date.
+
+Only create a language pack if the school offers the subject and an authorised teacher can review it. Any provisional objective must be labelled PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL; each draft remains PENDING_TEACHER_REVIEW. Keep Urdu and Rotuman separate, and do not invent script or orthographic rules.
+
+No learner worksheets, 115-day downloads, subject-box insertions, runtime, Firebase, APK or production deployment were changed by this source-map note. The complete-pack release gate remains closed.
