@@ -2292,3 +2292,43 @@ Source inspected: Ministry-origin *Year 3 Moral Values and Civic Education Teach
 - Hydration, rest and infection-prevention content must be checked against current authoritative health guidance before learner-facing release.
 
 Next: continue extracting the complete 3.1 lesson sequence and then 3.2 Safety Awareness, keeping source-derived guide objectives separate from official coded achievement indicators.
+
+
+## Class 3 MCE — Strand 3 source extraction update (5 December 2026)
+
+### Sub-strand 3.1 — Personal Hygiene and General Health: Lessons 1–2 identified
+
+- **Lesson 1 — Examples of Personal Hygiene** (guide printed pp.112–113): objective — list examples of proper personal hygiene practices and healthy habits. Activities: video-supported discussion; list examples of hygiene; draw a household item that supports personal hygiene. Video is optional and must not be a required dependency. Source: https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/121/ and /122/.
+- **Lesson 2 — Importance of Proper Personal Hygiene** (guide printed p.114): objective — state the importance of personal hygiene and healthy habits. Activity: match hygiene tools to body parts/actions and discuss why practices matter. Source: https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/123/.
+- The guide's everyday-context prompts include travel to school, shopping, returning from a shop or washroom, coughing and sneezing. Teacher notes discuss handwashing with soap and reducing infectious-disease spread. Apply current public-health guidance and avoid shame or assumptions about household resources.
+- Status: CLASS_3_MCE_STRAND_3_1_LESSONS_1_TO_2_IDENTIFIED; complete sub-strand sequence and official indicator map remain unverified.
+
+### Sub-strand 3.2 — Safety Awareness: lesson sequence extracted in part
+
+The guide contents identify Sub-strand 3.2 beginning at printed p.122. Lesson titles/objectives retrieved include:
+
+1. **Safe Practices — Personal Safety** (printed p.123): list simple personal safety practices. Includes trusted-adult reporting and role-play; teacher note says respond sensitively and follow child-protection policy.
+2. **Safe Practices — Fall** (printed p.125): list simple safety practices at home and school; identify hazards and risk-reduction actions.
+3. **Safe Practices — Avoid Accidents Involving Poison**: list simple safety practices at home and school; teach prevention and safe storage. Never reproduce tasting/handling harmful substances as an activity.
+4. **Safety Rules** (printed p.129): list simple safety rules at home and school/classroom and explain why they matter.
+5. **Safe Practices — Sharp Objects**: demonstrate safe precautions when using sharp objects. Adult-controlled tools only; no learner handling of dangerous blades.
+6. **Fire Safety**: identify common causes of fire and demonstrate what to do in a fire. Align procedures with current local emergency advice and school plans.
+7. **Safe Practices to Avoid Drowning**: identify drowning risks and avoid situations where drowning risk exists. Emphasise close adult supervision and never entering water to attempt a rescue.
+8. **Road Safety**: follow basic road safety rules and demonstrate acceptable behaviour in public transport.
+9. **Natural Disasters — Cyclones**: identify cyclones as natural disasters and recognise safety precautions.
+10. **Natural Disasters — Floods**: identify floods as natural disasters and recognise safety precautions. Explicitly teach never crossing floodwater.
+11. **Natural Disasters — Earthquake**: identify earthquakes as natural disasters and recognise safety precautions.
+12–13. **Titles/objectives not yet recovered**; do not infer or fill these gaps.
+14. **Evacuation Plan** (printed pp.159–160): describe an evacuation plan and draw a classroom evacuation plan. The guide's following lesson also includes an earthquake/fire evacuation drill; verify whether this is Lesson 14 continuation or a separate lesson before registering.
+15. **Cyber Safety** (printed p.164): identify safe cyber practices and describe the importance of cyber safety rules.
+
+Sources: guide pages https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/132/, /134/, /138/, /139/, /149/, /150/, /151/, /153/, /159/, /160/, /168/, /173/. Page numbering above is the guide's printed page where visible; verify all page references against the controlled Ministry copy.
+
+### Strand 3 status and release controls
+
+- CLASS_3_MCE_STRAND_3_1_PERSONAL_HYGIENE: LESSONS_1_TO_2_IDENTIFIED; FULL_SEQUENCE_PENDING
+- CLASS_3_MCE_STRAND_3_2_SAFETY_AWARENESS: LESSONS_1_TO_11_AND_14_TO_15_PARTIALLY_IDENTIFIED; LESSONS_12_TO_13_PENDING
+- CLASS_3_MCE_STRAND_3_OFFICIAL_CODED_INDICATORS: NOT_VERIFIED
+- CLASS_3_MCE_CONTROLLED_MINISTRY_SOURCE_AND_POST_2022_AMENDMENTS: PENDING
+- Keep child-safety, emergency-response and cyber-safety content age-appropriate and aligned to current Fiji/local authority guidance. Do not ask learners to disclose personal unsafe experiences; provide safe, private reporting routes. Avoid frightening role-play, unsafe demonstrations or unmoderated online links.
+- This is a source audit only, not worksheet approval. No pack is approved for release.
