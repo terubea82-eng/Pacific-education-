@@ -164,3 +164,22 @@ Official source: Ministry of Education, *Policy in National Curriculum Assessmen
 Day 1 baseline assessments remain subject-specific, but Preschool–Class 2 results must be used formatively to identify support and next learning steps; do not rank learners or use these results for selection. From Class 3 onwards, any achievement reporting must follow the applicable A–E grading policy and include descriptive evidence of demonstrated learning. Do not assume a worksheet score alone is a report grade or that this policy supplies the subject's achievement indicators.
 
 This is a policy-alignment requirement for future implementation and QA, not a claim that the current app already enforces it. No runtime code, learner records, downloads, subject-box links, Firebase, APK or production deployment were changed.
+
+
+## Correction and fuller interpretation — Fiji assessment policy safeguards — 5 December 2026
+
+A closer check of the full policy text clarifies and extends the earlier Day 1 safeguard. The policy does not limit the non-selection/non-ranking rule to Preschool–Class 2:
+
+- Policy section 2.8 says assessment methods from Preschool to Class 2, and in primary Classes 3–8 and secondary Forms 3–4, are to support learning and development, **not selection and ranking**. It identifies ranking/selection at Form 5 and 6 for the Fiji School Leaving Certificate examinations and at Form 7 for the Fiji Seventh Form Certificate examinations.
+- Sections 6.6.2.4–6.6.2.5 say achievement is reported using A–E grades from Class 3 onwards and each grade must be accompanied by descriptive statements of what the learner has demonstrated.
+- Sections 6.8.1–6.8.2 say Preschool–Class 2 assessment is for improving learning and development and data must not be used to select or rank children.
+- Section 7.8 further warns that Preschool–Class 2 assessment should be descriptive and informal; recommends observation, anecdotal evidence and journals; says formal examinations and tests should not be used by preschool teachers; and cautions that tests/intrusive interviews can harm development unless specialist knowledge and expertise are applied in exceptional diagnostic circumstances.
+- Section 7.6 says term grades are professional judgments based on a range of assessment evidence, are not comparative measures, and have little meaning without a description of demonstrated learning and areas for improvement.
+
+Official source: Ministry of Education, *Policy in National Curriculum Assessment and Reporting*, especially sections 2.8, 6.6.2.4–6.6.2.5, 6.8.1–6.8.2, 7.6 and 7.8: https://www.education.gov.fj/wp-content/uploads/2022/11/POLICY-IN-NATIONAL-CURRICULUM-ASSESSMENT-AND-REPORTING.pdf.
+
+### Required PacEdu baseline-design correction
+
+Do not treat every level's Day 1 activity as a formal test. For ECE/Preschool, use developmentally appropriate informal observation, play/work samples, anecdotal records and learning journals; do not administer formal tests. For Classes 1–2, use developmentally appropriate formative tasks and observations, never ranking or selection. For Classes 3–8 and Forms 3–4, baseline tasks may inform teaching and learner support, but must not be used for selection or ranking; any reporting grade is a teacher's professional judgment from a range of evidence and must include descriptive feedback. Forms 5–7 require separate alignment with the applicable examination and course requirements; do not invent selection rules beyond the policy's stated examination context.
+
+This supersedes any earlier shorthand suggesting that only Preschool–Class 2 are protected from ranking, or that a Class 3+ worksheet score automatically becomes an A–E grade. The policy evidence is a design/QA rule; it does not mean the current PacEdu app already enforces it. No runtime code, learner records, downloads, subject-box links, Firebase, APK or production deployment were changed.
