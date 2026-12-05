@@ -98,3 +98,17 @@ The Ministry-hosted *Policy on Free Educational Resources* (PDF, page 10) lists 
 Official source: Ministry of Education, Fiji, *Policy on Free Educational Resources*: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf (page 10).
 
 Limit: a resource inventory is not the detailed syllabus or achievement-indicator register. It does not supply strand-level outcome wording, indicator codes, term sequence, or confirmation that any third-party topic list is the Ministry's current teaching sequence. Therefore Class 3 Mathematics detailed indicator mapping remains `SOURCE_VERIFICATION_PENDING`; do not label provisional topics official. Obtain the actual Year 3 Mathematics textbook/teacher guide and syllabus/prescription through the Ministry/Director Curriculum Advisory Services before final approval.
+
+
+## Year 3 curriculum advisory source trail — 5 December 2026
+
+A further Ministry-source check located two useful documents:
+
+- The Ministry's *Policy on Free Educational Resources*, page 9, explicitly lists Year 3 Mathematics Year 3, Healthy Living Year 3, Elementary Science Y3 and Social Studies Year 3 resources. The document identifies the **Curriculum Advisory Section** as policy owner. This confirms a relevant Ministry curriculum-advisory pathway and the Year 3 resource set, but remains an inventory rather than the subject syllabuses or achievement indicators. Source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf (page 9).
+- The Ministry's *National School Health Policy*, section 7.0.9.1, says the Curriculum Development Unit's Senior Education Officer Health and Senior Education Officer Family Life collaborate with the Ministry of Health while reviewing the existing school Healthy Living and Family Life syllabi. This is relevant governance context for Healthy Living; it is not the Year 3 syllabus itself. Source: https://www.education.gov.fj/wp-content/uploads/2022/06/National_School_Health_Policy.pdf (section 7.0.9.1).
+
+### Next source request / verification target
+
+For each of the four priority Year 3 subjects, obtain the current Ministry-controlled syllabus/prescription, teacher guide and relevant textbook/achievement-indicator pages through the Curriculum Advisory Section / Curriculum Development Unit. Record title, edition/revision, page/section and exact indicator wording. For Healthy Living, also verify the current syllabus status with the responsible Health/Family Life curriculum officers because the Ministry policy documents a syllabus review collaboration.
+
+Status remains **SOURCE_VERIFICATION_PENDING** for detailed outcomes in all four subjects until those source documents are inspected. The Year 3 resource inventory must not be mistaken for outcome-level approval. No worksheets, downloads, subject-box links, app runtime, Firebase, APK or production deployment were changed by this source-trail note.
