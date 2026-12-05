@@ -1640,3 +1640,78 @@ Do not assume Urdu language variety, script conventions or vocabulary from a tit
 - `CLASS_3_URDU_115_DAY_PACK: BLOCKED_FROM_RELEASE`
 
 No Urdu worksheet content, downloads, subject-box insertion, runtime, Firebase, APK, production deployment or PR #341 changes were made by this source audit.
+
+
+## Class 3 Rotuman — official-source and curriculum-evidence check — 5 December 2026
+
+### Ministry resource inventory
+
+The Ministry of Education's *Policy on Free Educational Resources*, Year Three inventory (PDF page 9), lists these Rotuman resources:
+1. ROTUMA 3 — a‘fo‘oua;
+2. Vak ‘on Mạnsiạn;
+3. Hiko (Mere Nakaora);
+4. Ri Rou;
+5. Ag Fak Rotuma (Folu se Vạlu);
+6. Hạihanisiga;
+7. Maf ne Puku [Letters of the Rotuman Alphabet];
+8. Maf ne Puku [Vowels of the Rotuman Alphabet];
+9. Tales of a Lonely Island;
+10. A Rotuman Dictionary;
+11. Rotuman Proverbs.
+
+The inventory also identifies supply routes for some resources, including the USP Book Centre. This confirms Ministry-listed Year 3 resources, not the current detailed syllabus, term sequence, exact outcomes or achievement indicators.
+
+Official source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9
+
+### Ministry annual report — Rotuman syllabus and textbook development
+
+The Ministry's 2018–2019 Annual Report states that new syllabi and textbooks were developed for Urdu and Rotuman. Its curriculum-resources table lists a *Rotuman Culture Book* for Years 1–8 among resources developed/amended for 2020. This is official historical evidence of Ministry curriculum development for Rotuman, but the report does not reproduce the current Year 3 Rotuman syllabus, precise indicator wording, edition history or current prescribed status of each inventory title.
+
+Official Ministry annual report: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2018%E2%80%932019.pdf#page=65
+
+### Year 3 ROTUMA 3 textbook discovery lead
+
+A publicly accessible publisher catalogue for a Fiji Ministry textbook uploader lists a Year 3 *ROTUMA 3* item alongside other Year 3 Ministry-origin learning materials. This is a discovery lead only; the catalogue page is not a Ministry-controlled source and does not provide sufficient evidence here to verify the book's copyright page, edition, current prescription or alignment to the current Year 3 syllabus.
+
+Third-party catalogue: https://fliphtml5.com/ms/home/gjgbb
+
+### 2026 legal and language-policy context
+
+The Education Act 2026 (Act No. 5 of 2026), section 23(3)(c), names formal learning of Vosa Vaka Viti, Hindi, Rotuman and other prescribed Fiji languages among curriculum thematic areas. Section 23(1) places school curriculum standards under the National Curriculum and Assessment Authority. The Act's commencement depends on a Ministerial Gazette notice; this audit has not verified the notice, the Authority's operational status or a newly approved Year 3 Rotuman syllabus.
+
+Official Act: https://www.parliament.gov.fj/wp-content/uploads/2026/06/Act-5-Education-Act-2026.pdf#page=20
+
+The Ministry's 2020–2021 Annual Report also lists Rotuman Language among secondary subject areas. That does not determine the current primary Year 3 course structure or indicators.
+
+Official Ministry annual report: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2020%E2%80%932021.pdf#page=53
+
+### Required Ministry source request before SOURCE_VERIFIED
+
+Request from Curriculum Advisory Services / the responsible Rotuman curriculum officer:
+- current approved Year 3 Rotuman syllabus/prescription, version, revision and effective date;
+- Year 3 term-by-term scope-and-sequence, strands and sub-strands;
+- exact current learning outcomes and achievement-indicator wording with page/section references;
+- current Ministry-controlled Year 3 *ROTUMA 3* student textbook and teacher guide, including copyright/edition pages and reprint/revision details;
+- confirmation of the current status and alignment of the other listed Year 3 readers, alphabet charts, dictionary and cultural resources;
+- approved Rotuman orthography, spelling, diacritics and language variety conventions for learner worksheets;
+- any Gazette commencement notice, Authority-approved curriculum standards, circulars or amendments relevant to Year 3 Rotuman.
+
+### PacEdu language gate
+
+Rotuman learner worksheets must use Rotuman consistently and follow Ministry-confirmed orthography and spelling. Do not copy unverified diacritics or vocabulary from isolated titles without checking against the current approved standard. Require a competent Rotuman language reviewer before release. Internal source metadata may be in English but must remain outside learner-facing papers.
+
+### Updated status
+
+- `YEAR_3_ROTUMAN_RESOURCE_INVENTORY: MINISTRY_LISTED`
+- `ROTUMA_3_AND_TEN_OTHER_RESOURCE_TITLES: MINISTRY_INVENTORY_FOUND`
+- `MINISTRY_2018_2019_REPORT_ROTUMAN_SYLLABUS_AND_TEXTBOOK_DEVELOPMENT: OFFICIAL_HISTORICAL_EVIDENCE_FOUND`
+- `ROTUMAN_CULTURE_BOOK_YEARS_1_8_2020: MINISTRY_ANNUAL_REPORT_LISTED`
+- `YEAR_3_ROTUMA_3_TEXTBOOK: THIRD_PARTY_CATALOGUE_DISCOVERY_LEAD_ONLY`
+- `CURRENT_APPROVED_YEAR_3_ROTUMAN_SYLLABUS_AND_PRESCRIPTION: NOT_RETRIEVED`
+- `CURRENT_YEAR_3_ROTUMAN_SCOPE_AND_SEQUENCE: NOT_RETRIEVED`
+- `CURRENT_OFFICIAL_YEAR_3_ROTUMAN_OUTCOMES_AND_INDICATORS: NOT_VERIFIED`
+- `CURRENT_MINISTRY_CONTROLLED_TEXTBOOK_EDITION_AND_ALIGNMENT: NOT_CONFIRMED`
+- `CURRENT_APPROVED_ROTUMAN_ORTHOGRAPHY_FOR_LEARNER_MATERIALS: NOT_CONFIRMED`
+- `CLASS_3_ROTUMAN_115_DAY_PACK: BLOCKED_FROM_RELEASE`
+
+No Rotuman worksheet content, downloads, subject-box insertion, runtime, Firebase, APK, production deployment or PR #341 changes were made by this source audit.
