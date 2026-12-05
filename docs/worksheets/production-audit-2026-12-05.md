@@ -945,3 +945,49 @@ Technology/Digital Literacy decision:
 Do not create a Class 3 PE or Technology/Digital Literacy 115-day pack solely from the resource inventory or broad policy statements. Confirm each subject's status in the school's approved timetable and subject register, then obtain current Ministry-controlled Year 3 curriculum documents and authorised teacher review. If the school confirms an area is integrated rather than a standalone subject, map it transparently to its approved host subject/strand without double-counting days.
 
 If provisional PacEdu objectives are drafted before official evidence is obtained, label them PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL and worksheets PENDING_TEACHER_REVIEW. No PE or Technology/Digital Literacy worksheet, 115-day download, subject-box insertion, runtime, Firebase, APK or production deployment was changed. The complete-pack release gate remains closed.
+
+
+
+## Consolidated Class 3 subject register and production gate — 5 December 2026
+
+This register consolidates the Class 3 source and applicability checks recorded above. It is a planning register, not a declaration that every listed area is a standalone subject at every school.
+
+| Class 3 area / strand | Ministry Year 3 resource or policy evidence located | Current detailed Year 3 syllabus, sequence and official indicators | Production decision |
+|---|---|---|---|
+| Mathematics | Mathematics Year 3 resource listed | Not retrieved / not verified | BLOCKED — highest priority source and content work |
+| Elementary Science | Elementary Science Y3 resource listed | Not retrieved / not verified | BLOCKED — second priority |
+| Healthy Living | Healthy Living Year 3 resource listed; Ministry policy records Health/Family Life syllabus-review collaboration | Not retrieved / not verified | BLOCKED — third priority |
+| Social Studies | Social Studies Year 3 resource listed; 2017 Parliament Years 3–4 civic module provides historical institutional corroboration only | Current Ministry syllabus and indicators not verified | BLOCKED — fourth priority |
+| English Communication | English Communication Year 3 listed; Ministry annual report describes Y1–Y8 syllabus changes | Current Year 3 version, scope and indicators not verified | BLOCKED |
+| Vosa Vakaviti | Na Salavata Tolu and Na Viti Tolu listed | Current Year 3 syllabus, sequence and indicators not verified | Confirm school offering and source |
+| Hindi | Five Year 3 titles listed | Fiji Hindi variant, script, current syllabus and indicators not verified | Confirm approved programme; retain Devanagari rule if Fiji Hindi |
+| Urdu | Six Year 3 titles listed; historical official development lead | Current syllabus, script convention and indicators not verified | Confirm school offering and approved source |
+| Rotuman | Multiple Year 3 titles listed; historical official development lead | Current syllabus, orthography and indicators not verified | Confirm school offering and approved source |
+| Music | Music is Fun Year 3 workbook and Performing Arts Teacher's Guide Years 3–8 listed | Current Music syllabus, sequence and indicators not verified | Keep separate from Visual Arts |
+| Visual Arts | Art IS Fun 3 listed | Current Visual Arts syllabus, sequence and indicators not verified | Keep separate from Music |
+| Physical Education | No standalone Year 3 PE resource row found in inventory pages checked | Current PE syllabus and indicators not retrieved | Confirm standalone vs integrated timetable status; do not merge silently with Healthy Living |
+| Technology / Digital Literacy | No standalone Year 3 resource row found; national Digital Education policy commitment identified | Current Year 3 syllabus, implementation sequence and indicators not retrieved | Confirm standalone vs cross-curricular/integrated status; keep Technology/Digital Literacy as one PacEdu strand |
+
+### Register-wide controls
+
+1. A resource title in the Ministry inventory proves only that the title is listed; it does not prove a current syllabus, current edition, teaching sequence, outcome wording or achievement-indicator code.
+2. Historical reports, Parliament teaching modules, school-board packages, third-party indexes and broad policy commitments are discovery/corroboration leads only. They must not be relabelled as current Ministry Year 3 indicators.
+3. Before generating any standalone pack, confirm the school's approved subject register and timetable, the current Ministry-controlled syllabus/prescription, scope-and-sequence, teacher guide, authorised textbook edition, exact outcomes/indicators and effective date.
+4. Keep PE separate from Healthy Living unless the approved school programme explicitly integrates it. Keep Music and Visual Arts separate. Technology/Digital Literacy remains one PacEdu strand; map it to an approved host area only if the school programme confirms it is integrated.
+5. For any authorised provisional drafting before official indicators are obtained, label every objective `PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL` and every worksheet `PENDING_TEACHER_REVIEW`. Never invent official codes.
+6. Class 3 Day 1 remains a subject-specific formative/diagnostic baseline, not learner selection or ranking. Any formal achievement reporting must follow the Ministry assessment policy, including descriptive evidence alongside grades where applicable.
+7. No Class 3 subject pack is eligible for a complete 115-day release until it has 115 distinct day records (T1 45, T2 45, T3 25), four genuinely differentiated Copper/Bronze/Silver/Gold learner papers per day, separate teacher marking guidance, verified source/status metadata, accessibility/language checks, and successful file/export integrity tests.
+8. Agriculture is not included in the Class 3 register; retain the user's exclusion for Classes 1–8 pending Ministry verification of the proposed Form 3 starting point.
+
+### Consolidated status
+
+- SUBJECT_REGISTER: SOURCE_AND_APPLICABILITY_REVIEWED — SCHOOL TIMETABLE CONFIRMATION STILL REQUIRED.
+- CURRENT_OFFICIAL_YEAR_3_OUTCOME_MAPS: NOT VERIFIED for every listed area.
+- COMPLETE_115_DAY_CLASS_3_PACKS: NONE RELEASE-READY.
+- SUBJECT_BOX_INSERTIONS: NONE.
+- RUNTIME / FIREBASE / APK / PRODUCTION DEPLOYMENT: UNCHANGED.
+
+### Next production gate
+
+Do not start by exporting the existing short worksheet samples. First obtain or inspect the current Ministry-controlled Year 3 source documents for the four priority subjects (Mathematics, Elementary Science, Healthy Living, Social Studies), then build a 115-day source-mapped content manifest and independently differentiated ability papers. The existing generator must be tested against that manifest before any subject-box download link is activated.
+
