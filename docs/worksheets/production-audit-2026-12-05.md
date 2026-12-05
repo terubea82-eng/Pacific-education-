@@ -277,3 +277,34 @@ A targeted public-web search did not locate the commencement notice. This is rec
 Cabinet's official 7 October 2025 decision endorsed review of the 2013 Fiji National Curriculum Framework and stated that a taskforce was established for initial planning: https://www.fiji.gov.fj/14th-cabinet-meeting-decisions-7-october-2025/.
 
 This qualification supersedes any wording in this audit that could be read as asserting the Authority is already operational solely because the Act was assented to.
+
+
+## Class 3 Mathematics source-retrieval result — 5 December 2026
+
+### What was located
+
+1. The Ministry's *Policy on Free Educational Resources*, Appendix A, Year Three inventory (PDF page 9), names **Mathematics Year 3** and marks it as supplied by the Curriculum Development Unit. The same inventory names Healthy Living Year 3, Elementary Science Y3 and Social Studies Year 3. This is official evidence that a Ministry-issued Year 3 resource was listed in the 2016 textbook inventory.
+   Source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9
+
+2. The Ministry's 2019–2020 Annual Report describes Curriculum Advisory Services' responsibilities, including curriculum design/development/review, primary and secondary scope-and-sequence, teacher advice, teaching-resource development and examination work. It also reports dispatch of teaching and learning materials for the 2020 academic year.
+   Source: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2019%E2%80%932020.pdf#page=51
+
+3. A public school-board resource page lists some Year 3 Mathematics worksheets, but it is a school resource repository, not a Ministry syllabus or achievement-indicator publication. It may be used only as a discovery lead and must not be used to certify official outcomes or reproduce content without rights/permission checks.
+   Discovery lead: https://sangamedu.ac.fj/1856-2/
+
+### What remains unavailable
+
+The public search did not retrieve the actual Mathematics Year 3 textbook file, current syllabus/prescription, scope-and-sequence, teacher guide, or exact official achievement-indicator statements. The inventory is a 2016 list and does not by itself prove that the listed book/edition or any associated outcomes remain current and approved in December 2026.
+
+**Status:** `RESOURCE_INVENTORY_VERIFIED`; `TEXTBOOK_CONTENT_NOT_RETRIEVED`; `CURRENT_SYLLABUS_NOT_RETRIEVED`; `ACHIEVEMENT_INDICATORS_NOT_VERIFIED`.
+
+### Production decision
+
+- Do not mark the Class 3 Mathematics pack `SOURCE_VERIFIED`.
+- Do not infer indicator wording from third-party topic lists, school worksheets or generic curriculum summaries.
+- Continue to label any interim PacEdu-created outcome as `PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL`, with `PENDING_TEACHER_REVIEW`.
+- Keep the 115-day download and subject-box release gates closed until all 115 days, four independently differentiated ability papers, marking guidance, official-source mapping or clearly labelled suggested indicators, and file-integrity checks are evidenced.
+
+### PR metadata check
+
+At the time of this update, PR #411 was open, draft and unmerged. The previously noted metadata lag had resolved: PR head SHA `7a3d8b103288fff1808de7145f6cc870b7c0f48e` matched the current audit-branch commit before this new entry was written.
