@@ -2540,3 +2540,27 @@ Request the following through the school's Ministry Moodle/Textbook Drive access
 - MCE_Y7_TO_Y8: included in Ministry's stated primary-level scope in 2021–2022 report; current implementation and controlled source not yet verified.
 - MCE_ECE_AND_FORMS_3_TO_7: not verified; do not generate or label official curriculum content.
 - MCE_CLASS3_RELEASE_GATE remains BLOCKED pending controlled Year 3 guide/errata, complete page-level extraction, outcome/indicator mapping and teacher review.
+
+
+## MCE Years 4–8 guide discovery checkpoint — 5 December 2026
+
+### New guide evidence located
+
+- **Year 5 MCE Teacher's Guide (2022)** — a publicly indexed copy identifies the Ministry of Education, Heritage & Arts as copyright owner; says it is based on the Years 4–6 Moral Values and Civic Education syllabi (2022), issued free to schools, and that the curriculum was expanded to Years 4–6. It acknowledges the Curriculum Development Advisory Unit and subject specialists. This is Ministry-origin provenance evidence, but the copy is hosted by FlipHTML5, not retrieved from the Ministry-controlled Moodle/Textbook Drive. Public copy: https://fliphtml5.com/gjgbb/wjxd/Year_5_MCE_Teacher_s_Guide/
+- **Year 8 MCE Teacher's Guide (2023)** — a publicly indexed copy identifies the Ministry of Education and says it was compiled by Ministry Senior Curriculum Specialists following consultations. Its foreword describes the four strands (Character Building; Relationship; Health, Wellbeing and Safety; Citizenship), and its introduction says the progressive programme is intended across twelve years from ECE to Year 11. It allocates one 30-minute period per lesson and describes a weekly 30-minute National Anthem period as mandatory. These are guide statements, not independent confirmation that every level in the intended pathway was implemented or that the allocation remains current. The copy is hosted by FlipHTML5, not retrieved from the controlled Ministry platform. Public copy: https://fliphtml5.com/gjgbb/zrwl/Year_8_MCE_Teacher_s_Guide/
+- **Ministry 2022–2023 Annual Report** independently confirms Years 4–6 MCE implementation in 2023 and says the guides were distributed electronically through Ministry Moodle and Textbook Drive. This remains the authoritative implementation evidence for Years 4–6; request the controlled copies from that channel. Source: https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-Education-Annual-Report-2022%E2%80%932023.pdf#page=103.
+- **Ministry Policy on Free Educational Resources**, page 13, lists Year 8 MCE-adjacent subject resources (including Healthy Living, Basic Science, Social Science, languages and arts) but does not itself list an MCE syllabus or prove the Year 8 guide is the current approved MCE edition. Do not treat the resource inventory as MCE outcome evidence. Source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=13.
+
+### Interpretation and next retrieval action
+
+- Years 4–6: implementation in 2023 is Ministry-report confirmed; a Year 5 Ministry-origin guide is identified. Obtain controlled Years 4, 5 and 6 guides, the Years 4–6 syllabus and current amendments from Ministry Moodle/Textbook Drive; map each year independently.
+- Years 7–8: a Year 8 Ministry-origin guide (2023) is identified, and the Ministry 2021–2022 Annual Report states MCE continues through Year 8 at primary level. The current Year 7 guide, controlled Year 7–8 syllabus, implementation circulars and current outcome/indicator tables remain to be verified. Do not infer Year 7 lesson content from Year 8 or Years 4–6.
+- The Year 8 guide's stated ECE–Year 11 progression is programme-intent evidence only. ECE and Forms 3–7 current implementation and controlled curriculum documents remain unverified.
+- A Ministry-hosted Y6/Y8 teacher guide located in search is labelled for a constitutional/citizenship strand; it is not clearly an MCE guide. Do not merge its content into MCE without verifying its subject and curriculum status.
+
+### Status update
+
+- `MCE_Y4_TO_Y6`: 2023 implementation Ministry-report confirmed; Year 5 Ministry-origin guide discovered; controlled guides/syllabus and detailed indicator mapping pending.
+- `MCE_Y7_TO_Y8`: Year 8 Ministry-origin 2023 guide discovered; Year 7 guide and controlled source set pending; implementation evidence still incomplete.
+- `MCE_ECE_AND_FORMS_3_TO_7`: intended pathway mentioned in Year 8 guide, but current implementation/source status not verified.
+- `MCE_CLASS3_RELEASE_GATE` remains BLOCKED for the previously recorded reasons. No worksheet pack generated, no subject-box insertion, no runtime/Firebase/APK change, no merge and no deployment.
