@@ -991,3 +991,46 @@ This register consolidates the Class 3 source and applicability checks recorded 
 
 Do not start by exporting the existing short worksheet samples. First obtain or inspect the current Ministry-controlled Year 3 source documents for the four priority subjects (Mathematics, Elementary Science, Healthy Living, Social Studies), then build a 115-day source-mapped content manifest and independently differentiated ability papers. The existing generator must be tested against that manifest before any subject-box download link is activated.
 
+
+
+## Class 3 Mathematics — follow-up on official curriculum and language-of-assessment evidence — 5 December 2026
+
+### Ministry evidence reconfirmed
+
+A fresh search of the Ministry's own website reconfirmed two distinct pieces of evidence:
+
+1. The Ministry *Policy on Free Educational Resources*, Year Three inventory (PDF page 9), lists **Mathematics Year 3**, with the supply mark under the Curriculum Development Unit column. This verifies a Ministry-listed resource, not the current textbook contents or outcome-level curriculum.
+   Source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9
+2. The Ministry *Annual Report 2020–2021*, section “Review of the Literacy and Numeracy Curriculum at the Y1–Y8 Levels” (PDF page 51), states that the relevant facility, in collaboration with primary English and Mathematics curriculum staff, made changes to the Y1–Y8 syllabus. It describes the curriculum document structure as including the Fiji National Curriculum Framework, scope-and-sequence overviews, year-level scope and sequence and teacher guides. The report does not reproduce the current Year 3 Mathematics syllabus or its exact achievement indicators, and it does not establish whether those documents were subsequently revised or superseded.
+   Source: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2020%E2%80%932021.pdf#page=51
+
+### Language-of-assessment distinction
+
+The 2023 Denarau Declaration discusses consideration of administering Year 3 Literacy and Numeracy Assessment (LANA) in the vernacular, in line with a proposed Language of Instruction Policy. This is a policy proposal/consideration for LANA assessment administration. It is not, by itself, evidence that all Year 3 Mathematics teaching worksheets must be written in a vernacular language, nor does it provide the approved language requirements for a school's regular Mathematics programme.
+Source: https://www.education.gov.fj/wp-content/uploads/2024/02/2023-Denarau-Declration.pdf#page=16
+
+PacEdu must therefore keep two separate fields in the Mathematics source manifest:
+- teaching_and_worksheet_language: follow the current approved school programme and the user's existing subject-language rule unless an authoritative current Ministry source or school-approved programme requires otherwise.
+- baseline_assessment_language: verify the current LANA/assessment direction and the school's approved language-of-instruction arrangements; do not treat a proposal as an implemented mandate.
+
+### Exact evidence still required before SOURCE_VERIFIED
+
+Request from the Ministry Curriculum Advisory Services / responsible primary Mathematics curriculum officer:
+- current approved Year 3 Mathematics syllabus/prescription and revision/effective date;
+- Year 3 overview and detailed scope-and-sequence for all terms;
+- exact strand, sub-strand, learning outcome and achievement-indicator wording, with document page/section;
+- current Year 3 Mathematics textbook and teacher guide, including edition/copyright pages;
+- teacher assessment guidance and approved language-of-instruction/assessment guidance relevant to Year 3 Mathematics;
+- written confirmation whether the Y1–Y8 changes described in the 2020–2021 annual report remain current or have been superseded.
+
+### Gate decision
+
+- YEAR_3_MATHEMATICS_RESOURCE_INVENTORY: VERIFIED.
+- Y1_Y8_MATHEMATICS_SYLLABUS_REVIEW_HISTORY: OFFICIAL_MINISTRY_REPORT_FOUND.
+- CURRENT_YEAR_3_MATHEMATICS_SYLLABUS: NOT_RETRIEVED.
+- CURRENT_YEAR_3_MATHEMATICS_SCOPE_AND_SEQUENCE: NOT_RETRIEVED.
+- CURRENT_OFFICIAL_YEAR_3_MATHEMATICS_ACHIEVEMENT_INDICATORS: NOT_VERIFIED.
+- CURRENT_TEXTBOOK_AND_TEACHER_GUIDE_EDITION: NOT_VERIFIED.
+- YEAR_3_MATHEMATICS_TEACHING_AND_BASELINE_LANGUAGE_REQUIREMENTS: CURRENT_APPROVED_RULE_NOT_VERIFIED.
+
+Do not promote Mathematics content to SOURCE_VERIFIED or generate a final 115-day download from these policy/report leads alone. Provisional PacEdu objectives remain PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL; learner papers remain PENDING_TEACHER_REVIEW. No worksheet files, subject-box links, app runtime, Firebase, APK or production deployment were changed.
