@@ -899,3 +899,49 @@ Music and Visual Arts remain separate subject strands and require separate Day 1
 If provisional PacEdu planning is authorised before current Ministry outcome documents are obtained, label each objective PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL and every worksheet PENDING_TEACHER_REVIEW. Keep the two source gates open until current approved evidence is inspected.
 
 No learner worksheets, 115-day downloads, subject-box insertions, runtime, Firebase, APK or production deployment were changed by this source-map note. The complete-pack release gate remains closed.
+
+
+## Class 3 Physical Education and Technology/Digital Literacy applicability check — 5 December 2026
+
+### Physical Education (PE)
+
+The Ministry's Year Three resource inventory on pages 9–10 lists English Communication, Mathematics, Healthy Living, Elementary Science, Social Studies, language resources, Music/Performing Arts and Visual Arts. It does not show a standalone Year Three Physical Education textbook/resource row in the inventory pages checked. This is only an inventory omission; it does not prove that PE is not taught, that PE has no approved curriculum, or that schools have no PE timetable allocation.
+Source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9
+
+The Ministry's 2025 PPE Policy discusses curriculum and learning outcomes for kindergarten/pre-primary centres and transition support into Years 1–3. Its pre-primary curriculum clauses cannot be treated as the Year 3 PE syllabus or achievement indicators.
+Source: https://www.education.gov.fj/wp-content/uploads/2025/04/PPE_Policy_WEB.pdf#page=19
+
+PE decision:
+- NOT_LISTED_AS_STANDALONE_YEAR_3_RESOURCE_IN_INVENTORY_PAGES_CHECKED.
+- CURRENT_CLASS_3_PE_SYLLABUS_OR_PRESCRIPTION_NOT_RETRIEVED.
+- CURRENT_CLASS_3_PE_SCOPE_AND_SEQUENCE_NOT_RETRIEVED.
+- OFFICIAL_CLASS_3_PE_ACHIEVEMENT_INDICATORS_NOT_VERIFIED.
+- Confirm whether PE is a separately timetabled subject or integrated/labelled differently in the school's approved programme. Obtain the current Ministry prescription, teacher guide, safety and inclusion guidance, lesson-time expectations and exact outcome/indicator text before preparing a distinct 115-day PE pack. Do not silently merge PE with Healthy Living.
+
+### Technology / Digital Literacy
+
+The Ministry's Year Three resource inventory pages checked do not list a standalone Year Three Technology or Digital Literacy textbook/resource row. This is not proof that digital learning is absent from the curriculum; it means the inventory does not establish a Year 3 subject pack or its outcomes.
+Source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9
+
+The 2023 Denarau Declaration identifies Digital Education as a curriculum-development commitment for ECE to Year 13 and calls for digital well-being to be integrated as a curriculum perspective. This is a national policy/development commitment, not the detailed current Year 3 syllabus, implementation confirmation, subject status or achievement-indicator register.
+Source: https://www.education.gov.fj/wp-content/uploads/2024/02/2023-Denarau-Declration.pdf#page=35
+
+The Ministry's 2023–2026 Strategic Plan includes an Information Technology and Digital Learning priority covering access, capacity building, e-learning platforms and digital resources. This is strategic direction and does not by itself establish the approved Year 3 Technology/Digital Literacy syllabus or learning sequence.
+Source: https://www.education.gov.fj/wp-content/uploads/2024/04/2023-2026-MOE-SP.pdf#page=23
+
+The 2025 PPE Policy requires a digital education component for kindergarten/pre-primary curriculum and says it should align with the digital education curriculum of primary and secondary school. This is evidence of a stated alignment relationship, but its PPE clause does not reproduce the Year 3 primary curriculum or prove its current implementation.
+Source: https://www.education.gov.fj/wp-content/uploads/2025/04/PPE_Policy_WEB.pdf#page=20
+
+Technology/Digital Literacy decision:
+- NOT_LISTED_AS_STANDALONE_YEAR_3_RESOURCE_IN_INVENTORY_PAGES_CHECKED.
+- NATIONAL_DIGITAL_EDUCATION_POLICY_COMMITMENT_FOUND — ECE–Y13 intent in the Denarau Declaration.
+- CURRENT_CLASS_3_DIGITAL_EDUCATION_SYLLABUS_NOT_RETRIEVED.
+- CURRENT_CLASS_3_SCOPE_AND_SEQUENCE_NOT_RETRIEVED.
+- OFFICIAL_CLASS_3_ACHIEVEMENT_INDICATORS_NOT_VERIFIED.
+- Confirm whether the school implements digital education as a standalone subject, cross-curricular strand or integrated learning area. Obtain the current Ministry primary digital education curriculum, implementation guidance, scope-and-sequence, teacher resources and exact Year 3 outcomes/indicators. Preserve offline-first and accessible delivery in any later PacEdu design; do not assume every learner has a device or internet access.
+
+### Shared applicability decision
+
+Do not create a Class 3 PE or Technology/Digital Literacy 115-day pack solely from the resource inventory or broad policy statements. Confirm each subject's status in the school's approved timetable and subject register, then obtain current Ministry-controlled Year 3 curriculum documents and authorised teacher review. If the school confirms an area is integrated rather than a standalone subject, map it transparently to its approved host subject/strand without double-counting days.
+
+If provisional PacEdu objectives are drafted before official evidence is obtained, label them PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL and worksheets PENDING_TEACHER_REVIEW. No PE or Technology/Digital Literacy worksheet, 115-day download, subject-box insertion, runtime, Firebase, APK or production deployment was changed. The complete-pack release gate remains closed.
