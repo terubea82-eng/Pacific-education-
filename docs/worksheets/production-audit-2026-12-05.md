@@ -2722,3 +2722,28 @@ Request the current controlled Year 3 Hindi syllabus/prescription and scope-and-
 ### Updated gate
 
 `CLASS_3_FIJI_HINDI_SOURCE_GATE=SOURCE_VERIFICATION_PENDING` — Ministry inventory titles, a Ministry-origin combined conversational textbook and school-level Devanagari materials are identified, but the current formal Year 3 Hindi syllabus, approved variety/orthography, full outcomes/indicators and controlled textbook editions remain unverified. **No 115-day Fiji Hindi pack is approved for release.** No worksheet files, subject-box links, runtime, Firebase, workflows, APK or production deployment changed in this checkpoint.
+
+
+## Class 3 Urdu — statutory wording cross-check and clarification — 5 December 2026
+
+A direct check of the enacted Education Act 2026 (Act No. 5 of 2026), section 23(3)(c), confirms that the final Act's wording is **“the formal learning of Vosa Vaka Viti, Hindi, Rotuman and other prescribed languages in Fiji.”** It does **not** expressly name Urdu in that clause. The Hansard committee-stage record of 25 May 2026, however, records discussion of an amendment to name “Hindi, Urdu, Rotuman” followed by “any other that may be prescribed”; the enacted text uses the broader phrase “other prescribed languages” rather than listing Urdu by name. Therefore, Hansard discussion is legislative history, not proof that Urdu was finally named as a prescribed language or that Year 3 Urdu is compulsory nationally.
+
+Official enacted Act: https://www.parliament.gov.fj/wp-content/uploads/2026/06/Act-5-Education-Act-2026.pdf (section 23(3)(c), PDF page 33).
+Official Parliament Hansard: https://www.parliament.gov.fj/wp-content/uploads/2026/06/Daily-Hansard-Monday-25th-May-2026.pdf (25 May 2026, committee-stage discussion, PDF pages 79–80).
+
+### Updated statutory interpretation and release gate
+
+- Retain the Year 3 Urdu resource inventory and Ministry annual-report evidence already recorded above.
+- Record the statutory status precisely as **URDU_NOT_EXPRESSLY_NAMED_IN_FINAL_SECTION_23_3_C**; whether Urdu is an “other prescribed language” must be confirmed from applicable regulations, Gazette notices, Authority-approved standards or Ministry direction.
+- Do not infer national compulsory status, current Year 3 subject status, or a current approved syllabus from the Hansard amendment discussion.
+- The Act's commencement is by Ministerial Gazette notice under section 1(2); this audit has not verified the applicable commencement notice or the operational status of the National Curriculum and Assessment Authority.
+- Continue to require the current approved Year 3 Urdu syllabus/prescription, scope-and-sequence, outcomes/indicators, controlled textbook editions and Ministry confirmation of language variety/script before any worksheet is labelled source-verified.
+
+Updated status:
+- `EDUCATION_ACT_2026_FINAL_SECTION_23_3_C_EXPLICITLY_NAMES_URDU: NO`
+- `HANSARD_COMMITTEE_STAGE_DISCUSSION_OF_URDU: VERIFIED`
+- `URDU_STATUS_AS_OTHER_PRESCRIBED_LANGUAGE: NOT_CONFIRMED`
+- `CURRENT_YEAR_3_URDU_SYLLABUS_AND_INDICATORS: NOT_VERIFIED`
+- `CLASS_3_URDU_115_DAY_PACK: BLOCKED_FROM_RELEASE`
+
+No worksheet content, downloads, subject-box insertion, runtime, Firebase, workflows, APK, production deployment or PR #341 changes were made by this clarification.
