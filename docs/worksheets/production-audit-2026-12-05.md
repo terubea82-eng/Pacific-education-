@@ -1400,3 +1400,59 @@ Request from Curriculum Advisory Services / the responsible Social Studies curri
 - `CLASS_3_SOCIAL_STUDIES_115_DAY_PACK: BLOCKED_FROM_RELEASE`
 
 No Social Studies worksheet content, downloads, subject-box insertion, runtime, Firebase, APK, production deployment or PR #341 changes were made by this source audit.
+
+
+## Class 3 English Communication — official-source and curriculum-evidence check — 5 December 2026
+
+### Ministry resource inventory
+
+The Ministry of Education's *Policy on Free Educational Resources*, Year Three inventory (PDF page 9), lists English Communication Year 3. This confirms that the Ministry inventory recognises a Year 3 resource for the subject; it does not by itself establish the current syllabus edition, full learning outcomes or achievement indicators.
+
+Official source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9
+
+### Year 3 Language, Literacy and Communication textbook — useful Ministry-origin source lead
+
+A publicly accessible copy of the Year 3 *Language, Literacy and Communication* textbook identifies the Ministry of Education, Heritage and Arts / Curriculum Development Unit as copyright owner, gives an original publication date of 2015, and records editing by Year 3 and Year 4 teacher groups in 2019. The text includes:
+- Listening and Speaking, including oral communication, listening strategies and social-cultural contexts.
+- Reading and Viewing, including comprehension of texts and visuals.
+- Writing and Shaping, including construction of images, sentences and paragraphs.
+- Themes including Family and Culture, Health and Safety, and Environment.
+
+Publicly accessible copy (not hosted on the Ministry domain): https://fliphtml5.com/gjgbb/ezji/Year_3_English_Language%2C_Literacy_and_Communication/
+
+This is a strong discovery lead for the historical Ministry-origin Year 3 resource and its content structure. Because the copy is hosted by a third party, its current approval status, exact edition/reprint history, and whether it remains the currently prescribed textbook/teacher resource must be confirmed against a Ministry-controlled copy. Do not silently relabel its 2015/2019 material as the current 2026 syllabus or claim that its textbook sections are a complete current achievement-indicator map.
+
+### Assessment and inclusion requirements
+
+The Ministry's *Policy in National Curriculum, Assessment and Reporting* states that judgments of achievement should draw on multiple kinds of evidence over time, including written and oral reports, models, performances, observations, portfolios and interviews. It also requires inclusive assessment responsive to diverse learning needs and disabilities. These are sound design requirements for PacEdu assessment modes, but they do not supply Year 3 English-specific indicators.
+
+Official source: https://www.education.gov.fj/wp-content/uploads/2022/11/POLICY-IN-NATIONAL-CURRICULUM-ASSESSMENT-AND-REPORTING.pdf#page=9
+
+### Curriculum approval transition
+
+The Education Act 2026 (Act No. 5 of 2026) describes a National Curriculum and Assessment Authority and curriculum approval responsibilities. The Act's commencement is subject to a Ministerial Gazette notice. This audit has not verified the commencement notice, operational Authority decisions, or a newly approved Year 3 English syllabus. The Act is therefore a governance-status item, not evidence that the historical textbook has been replaced or that new English indicators are in force.
+
+Official Act: https://www.parliament.gov.fj/wp-content/uploads/2026/06/Act-5-Education-Act-2026.pdf
+
+### Required Ministry source request before SOURCE_VERIFIED
+
+Request from Curriculum Advisory Services / the responsible English curriculum officer:
+- current approved Year 3 English Communication syllabus/prescription, version, revision and effective date;
+- current Year 3 term-by-term scope-and-sequence, strands and sub-strands;
+- exact current learning outcomes and achievement-indicator wording with page/section references;
+- current Year 3 student textbook and teacher guide, including copyright/edition pages and any reprint/revision notice;
+- confirmation whether the 2015 textbook edited in 2019 remains prescribed and which syllabus version it supports;
+- any Gazette commencement notice, Authority-approved curriculum standards, circulars or amendments relevant to Year 3 English Communication.
+
+### Updated status
+
+- `YEAR_3_ENGLISH_COMMUNICATION_RESOURCE_INVENTORY: MINISTRY_LISTED`
+- `YEAR_3_LANGUAGE_LITERACY_COMMUNICATION_TEXTBOOK_2015_EDITED_2019: MINISTRY_ORIGIN_COPY_DISCOVERY_LEAD`
+- `CURRENT_APPROVED_YEAR_3_ENGLISH_TEXTBOOK_EDITION: NOT_CONFIRMED_FROM_MINISTRY_CONTROLLED_COPY`
+- `CURRENT_YEAR_3_ENGLISH_SYLLABUS_AND_PRESCRIPTION: NOT_RETRIEVED`
+- `CURRENT_YEAR_3_ENGLISH_SCOPE_AND_SEQUENCE: NOT_RETRIEVED`
+- `CURRENT_OFFICIAL_YEAR_3_ENGLISH_OUTCOMES_AND_INDICATORS: NOT_VERIFIED`
+- `MINISTRY_ASSESSMENT_POLICY_MULTIPLE_EVIDENCE_AND_INCLUSION: OFFICIAL_POLICY_FOUND`
+- `CLASS_3_ENGLISH_COMMUNICATION_115_DAY_PACK: BLOCKED_FROM_RELEASE`
+
+No English Communication worksheet content, downloads, subject-box insertion, runtime, Firebase, APK, production deployment or PR #341 changes were made by this source audit.
