@@ -2458,3 +2458,28 @@ Sources: Ministry-origin *Year 3 Moral Values and Civic Education Teacher's Guid
 - CLASS_3_MCE_STRAND_4_2_CIVIC_PRIDE: LESSONS_1_TO_5_TITLES_AND_OBJECTIVES_IDENTIFIED; LESSON_5_ACTIVITY_AND_SUBSTRAND_SELF_EVALUATION_IDENTIFIED; FULL_CONTROLLED_SOURCE_CHECK_PENDING.
 - CLASS_3_MCE_STRAND_4_1_PATRIOTISM: LESSONS_1_TO_5_OBJECTIVES_IDENTIFIED_OR_CONFIRMED; FULL_TEACHING_SEQUENCE_AND_ASSESSMENT_EXTRACTION_PENDING.
 - CLASS_3_MCE_OFFICIAL_CODED_INDICATORS: NOT_VERIFIED. No MCE pack approved for release.
+
+
+## Class 3 MCE — Strand 4.1 Patriotism lesson sequence and source cautions (5 December 2026)
+
+### Lesson-by-lesson extraction (2022 Teacher's Guide)
+
+1. **Lesson 1 — Definition of Patriotism** (printed p.169; viewer page 178–179): learners define patriotism. Teacher-led explanation/story of Corporal Sukanaivalu; questions about his origin, actions at Bougainville, and service; discussion of local peacekeeping service. Guide activity asks learners to identify a family/community peacekeeper and bring a photograph. PacEdu alternative: use a public, teacher-provided example or an oral/drawn response; never require a family member, photograph or disclosure.
+2. **Lesson 2 — Promoting Love for the Community/Village** (printed p.170 onward): learners express love for their community/village/team/school. Brainstorming asks what is special about the community and voluntary work; guide defines community as where people live, work, play and solve problems together. Activities include mapping/identifying community features and explaining peaceful living and care. Keep voluntary work optional, age-appropriate and safe; no unpaid hazardous labour or family-resource expectation.
+3. **Lesson 3 — Love Towards Your Country** (printed pp.172–173; viewer around pp.181–182): learners identify ways of showing love through sports and explain teamwork when representing a country. Brainstorming about sports, national anthem, pride and athletes; discussion of Fiji's rugby sevens Olympic achievement; teamwork and representing Fiji. Offer multiple sports/cultural/community examples; participation or sports fandom must not be compulsory.
+4. **Lesson 4 — Love for the Country** (printed pp.175–176; viewer p.185): learners recognise love for country despite disability. Uses Iliesa Delana story and reflection. Adapt respectfully: disability is not a deficit or inspirational prop; highlight rights, access, teamwork and varied contributions, not only elite sport. Do not ask learners to disclose disability or identify a disabled relative.
+5. **Lesson 5 — School Pride** (printed p.177 onward; viewer p.186–187): learners explain the importance of school pride in building a successful school community. Activity recognises people who contribute to the school community and ways to show appreciation. Include learners, teachers, support staff and community contributions; no gifts, purchases or public performance required.
+
+### Self-evaluation / close
+The guide places a self-evaluation after the Patriotism lesson sequence. The exact full question set and page boundary still need a clean page-level capture from the controlled source; do not reconstruct it from partial viewer snippets. Keep this sub-strand's self-evaluation status pending until verified.
+
+### Source status and corrections
+- The publicly indexed guide text identifies itself as the Ministry of Education, Heritage & Arts / Curriculum Development Advisory Unit Year 3 Teacher's Guide, copyright 11 April 2022, based on Years 1–3 MCE syllabi (2022), issued free to schools. This supports Ministry provenance, not current controlled-copy status.
+- The Ministry's 2021–2022 Annual Report records a Years 1–3 MCE workshop, including teacher training and ERRATA sheets; therefore, the audit must explicitly seek the errata and school-issued controlled copy before locking lesson wording. Source: https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-EducationHeritage-and-Arts-Annual-Report-2021%E2%80%932022.pdf
+- The 2022–2023 Ministry Annual Report confirms Years 4–6 implementation in 2023; it does not establish a replacement for the Years 1–3 guide. Source: https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-Education-Annual-Report-2022%E2%80%932023.pdf
+- No current official Year 3 MCE coded achievement-indicator table or controlled Years 1–3 errata was retrieved in this pass. Do not create official codes or mark SOURCE_VERIFIED.
+
+### Updated Strand 4.1 status
+- CLASS_3_MCE_STRAND_4_1_PATRIOTISM: LESSONS_1_TO_5_OBJECTIVES_AND_CORE_ACTIVITY_TYPES_IDENTIFIED; SELF_EVALUATION_FULL_TEXT_PENDING; CONTROLLED_GUIDE_AND_ERRATA_PENDING.
+- CLASS_3_MCE_OFFICIAL_CODED_INDICATORS: NOT_VERIFIED.
+- MCE pack remains blocked from `APPROVED_FOR_RELEASE` until controlled source/errata, all page-level extraction, indicator mapping and teacher review are complete.
