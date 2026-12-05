@@ -3015,3 +3015,46 @@ Do not convert the FutureSchool third-party topic index into official indicator 
 Before any pack release, author 115 distinct daily lesson records (Day 1 baseline, Days 2–115 instruction), four genuinely differentiated Copper/Bronze/Silver/Gold papers for each day, teacher-only marking/answer guides, accessible response modes, and a validated export manifest. Keep provisional objectives marked 'PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL' and 'PENDING_TEACHER_REVIEW'. Do not claim complete downloads or insert them into the Mathematics subject box.
 
 No worksheet content, download, subject-box link, runtime, Firebase, workflow, APK or production deployment changed in this checkpoint. PR #341 remains untouched.
+
+## Class 3 Elementary Science — Ministry access pathway and generator re-check — 6 December 2026
+
+### Official curriculum and resource evidence
+
+The Ministry's *Policy on Free Educational Resources* lists **Elementary Science Y3** in its Year Three resource inventory. This verifies that a Ministry-listed Year 3 resource exists, but the inventory does not expose the current full syllabus, scope-and-sequence, teacher guide or exact approved achievement indicators. Official source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9.
+
+The Ministry's 2022–2023 Annual Report records a revised Years 1–4 **Literacy and Numeracy** curriculum rollout, and says curriculum documents such as syllabuses were uploaded to FEMIS and Moodle. It also records distribution of final syllabuses and Literacy/Numeracy guides for Years 1–4. Important scope distinction: this report describes the Literacy and Numeracy revision; it does not say that Elementary Science was included in that specific revised curriculum or that a new Year 3 Science syllabus was approved by that process. The FEMIS/Moodle statement is a practical official access route for curriculum documents, not proof that the exact Science files have been retrieved in this audit. Official source: https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-Education-Annual-Report-2022%E2%80%932023.pdf (printed pages 108–109 / PDF pages 110–111).
+
+A Ministry-attributed *Year 4 Elementary Science (2022 Revised)* resource surfaced on a third-party flipbook host. Its displayed copyright and acknowledgement pages identify the Ministry Curriculum Advisory Services and a 2023 revised edition. This is a discovery lead showing that at least one revised primary Elementary Science resource exists, but it is Year 4, hosted outside the Ministry website, and cannot establish the Year 3 edition or its current status. Do not use it as a substitute for the Year 3 source. Discovery source: https://fliphtml5.com/gjgbb/qpxi/YEAR_4_ELEMENTARY_SCIENCE_%282022_REVISED%29/.
+
+### School-package discovery references — not official indicator verification
+
+The previously logged Sangam Education Board Year 3 home-study package cites Strand 2 Matter, Sub-strand S3.2.2 Materials and references S3.2.2.1 / S3.2.2.2. Other Sangam school resources show possible topic areas including plant parts, living things and their environment, states of matter, temporary/permanent changes and energy conservation. These are useful search leads only. They are school-hosted materials, not the current Ministry-controlled Year 3 syllabus or official indicator register. Do not promote their codes or sequence to verified status and do not copy worksheet text into PacEdu. Sources include:
+- https://sangamedu.ac.fj/wp-content/uploads/2021/09/Home-Study-Package-Year-3-14.pdf#page=8
+- https://sangamedu.ac.fj/wp-content/uploads/2021/07/Worksheet-Year-3.pdf
+- https://sangamedu.ac.fj/wp-content/uploads/2021/07/Home-Study-Package-Year-3-3.pdf#page=5
+- https://sangamedu.ac.fj/wp-content/uploads/2021/08/Home-Study-Package-Year-3-32.pdf#page=17
+
+### PacEdu generator re-check
+
+The latest main-branch `src/js/paceduDailyWorksheetContent.js` inspection finds only **three Elementary Science seed lessons** in the generic Science bank:
+1. A fair plant investigation
+2. Safe water
+3. Weather observations
+
+The content-file header describes the questions as original PacEdu pilot material and explicitly says they are not a verified import of Ministry achievement indicators. The Class 3 Science resolver in `src/js/paceduDownloadableClassPacks.js` treats Science as an Elementary Science draft for Classes 1–6, but this does not certify curriculum mapping. As with Mathematics, a short seed bank cannot supply 114 distinct post-baseline daily lessons. The existing generic class-pack generator also does not itself establish four independently authored differentiated daily papers or a validated 115-day export.
+
+### Status and release decision
+
+- `MINISTRY_YEAR_3_ELEMENTARY_SCIENCE_RESOURCE: LISTED_IN_FREE_EDUCATIONAL_RESOURCES_INVENTORY`
+- `CURRENT_MINISTRY_YEAR_3_ELEMENTARY_SCIENCE_SYLLABUS_AND_SCOPE_SEQUENCE: NOT_RETRIEVED`
+- `CURRENT_OFFICIAL_YEAR_3_SCIENCE_OUTCOMES_AND_ACHIEVEMENT_INDICATORS: NOT_VERIFIED`
+- `FEMIS_MOODLE_CURRICULUM_ACCESS_PATHWAY: REPORTED_BY_MINISTRY; EXACT_SCIENCE_FILES_NOT_RETRIEVED`
+- `SANGAM_YEAR_3_SCIENCE_STRAND_CODES: DISCOVERY_ONLY_NOT_OFFICIAL_VERIFICATION`
+- `PACEDU_CLASS_3_ELEMENTARY_SCIENCE_SEED_LESSONS: THREE`
+- `CLASS_3_ELEMENTARY_SCIENCE_115_DAY_PACK: BLOCKED_FROM_RELEASE`
+
+Next source retrieval must request the current Ministry-controlled Year 3 Elementary Science syllabus/prescription, scope-and-sequence, teacher guide, textbook title and edition, achievement indicators, any current amendments and the official source/version date through Curriculum Advisory Services or the Ministry's FEMIS/Moodle resources. Confirm whether the school is expected to use Elementary Science as a separate subject at Year 3 and whether the listed Year 3 resource has been superseded. Then map every daily lesson to exact official wording and page/section.
+
+Until then, provisional objectives must be labelled `PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL` and each worksheet `PENDING_TEACHER_REVIEW`. Release requires 115 distinct days (Day 1 baseline plus 114 teaching days), four genuinely differentiated Copper/Bronze/Silver/Gold learner papers per day, separate teacher-only marking guides, accessibility QA and verified export manifest. Do not claim a complete download or insert one into the subject box.
+
+No worksheet content, download, subject-box link, runtime, Firebase, workflow, APK or production deployment changed in this audit update. PR #341 remains untouched.
