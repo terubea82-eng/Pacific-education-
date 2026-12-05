@@ -500,3 +500,28 @@ Before any file is labelled complete, its manifest must identify:
 8. Verify subject-box download links read-only; obtain explicit release approval before any merge/deployment.
 
 Current gate: **NOT READY FOR COMPLETE DOWNLOAD OR SUBJECT-BOX INSERTION.** The four priority Class 3 subjects have source-retrieval notes, but the current Ministry Year 3 syllabus, official achievement indicators and textbook editions have not been verified. Existing short sample content and weekly HTML exporters do not satisfy the 115-day/four-independent-paper manifest. No new complete downloads or subject-box insertions are claimed by this audit.
+
+
+## Supplementary institutional source — Class 3 Social Studies (Parliament of Fiji)
+
+A further source was located: the Parliament of the Republic of Fiji's *Our S.a.Y. Modules for Primary Schools* (2017), section “Years 3 and 4 — Social Studies” (printed pages 6–7; PDF pages 8–9). The document says the modules were developed by Parliament's Civic Education and Media Unit, with acknowledgement to Social Studies/Social Science Education officers at the Ministry's Curriculum Advisory Services and teachers who trialled the material in 2015–2016. It also says the Parliament topics sit within the Social Science syllabi and complement the strands and learning objectives (introductory page 5).
+Source: https://www.parliament.gov.fj/newitems/A4Primarymodules.pdf#page=8
+
+The Year 3/4 module identifies:
+- Strand: Place and Environment.
+- A broad strand outcome about people's interdependent relationship with places and environments.
+- SS3.3.1 — compare and contrast features and functions of homes and schools.
+- SS3.3.2.1 — formulate basic rules for home and school resources and explain why rules are important.
+
+This is stronger institutional corroboration than an un-attributed worksheet repost, and it provides traceable wording and page references. However, it is a 2017 Parliament educational module, not the current Ministry-issued Year 3 syllabus or an official current achievement-indicator register. The introductory note describes the modules as complementary educational material; it does not certify that the cited outcomes remain current. Therefore record it as `INSTITUTIONAL_CURRICULUM_CORROBORATION_2017`, not `CURRENT_MINISTRY_SOURCE_VERIFIED`. Use the outcome references only as historical/discovery evidence pending current Ministry confirmation. Do not copy the module's activities or wording into PacEdu; create original tasks and confirm reuse permissions.
+
+### Revised Class 3 Social Studies status
+
+- `RESOURCE_INVENTORY_VERIFIED`
+- `INSTITUTIONAL_CURRICULUM_CORROBORATION_2017`
+- `SCHOOL_PACKAGE_DISCOVERY_LEADS_FOUND`
+- `CURRENT_MINISTRY_YEAR_3_SYLLABUS_NOT_RETRIEVED`
+- `CURRENT_OFFICIAL_YEAR_3_ACHIEVEMENT_INDICATORS_NOT_VERIFIED`
+- `CURRENT_TEXTBOOK_EDITION_AND_APPROVAL_NOT_VERIFIED`
+
+This additional source improves the evidence trail but does not open the complete-pack or subject-box release gate.
