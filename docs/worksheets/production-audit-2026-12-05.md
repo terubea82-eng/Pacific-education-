@@ -2621,3 +2621,31 @@ Decision unchanged: `CLASS_3_MATHEMATICS_SOURCE_GATE=SOURCE_VERIFICATION_PENDING
 ### Updated gate
 
 `CLASS_3_HEALTHY_LIVING_SOURCE_GATE=SOURCE_VERIFICATION_PENDING` — Year 3 resource inventory and Ministry policy review pathway identified; current controlled Year 3 syllabus, completed-review status, detailed outcomes/indicators and amendments not retrieved. **No 115-day pack is approved for release.** No worksheet files, subject-box links, runtime, Firebase, workflows, APK or production deployment changed in this checkpoint.
+
+
+## Class 3 Social Studies source-verification checkpoint — 5 December 2026
+
+### Ministry and parliamentary evidence
+
+- The Ministry-hosted *Policy on Free Educational Resources* includes Social Studies Year 3 in its Year 3 resource inventory (PDF page 9; resource-inventory evidence only). This confirms a recognised resource listing, not the current syllabus edition, detailed scope-and-sequence or achievement indicators. Source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9.
+- The Parliament-hosted *Our S.a.Y. Modules for Primary Schools* contains a combined Years 3 and 4 Social Studies module under the strand **Place and Environment**. The module gives a broad outcome about relationships between people, places and environments, and historical codes including **SS3.3.1** (compare and contrast features/functions of homes and schools) and **SS3.3.2.1** (formulate basic rules for home and school resources and explain why rules matter). This is an official parliamentary-hosted historical module, not evidence that these codes or wording remain in the current approved syllabus. Do not mark them current official indicators without a current controlled syllabus cross-check. Source: https://www.parliament.gov.fj/newitems/A4Primarymodules.pdf#page=8.
+- The Ministry's 2019–2020 Annual Report describes Curriculum Advisory Services as responsible for curriculum design/development/review, primary and secondary scope-and-sequence, teaching resources and teacher support. This supports requesting the controlled current documents from CAS; it does not itself provide Class 3 Social Studies outcomes. Source: https://www.parliament.gov.fj/wp-content/uploads/2023/09/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2019%E2%80%932020.pdf#page=51.
+- The Education Act 2026 section 23 requires registered schools to meet curriculum, assessment and educational standards developed, designed and approved by the Authority. Its required thematic areas include civic responsibility, morality and discipline, and cultures, customs and history of indigenous people and local communities. These are broad statutory curriculum themes, not a substitute for the approved Year 3 Social Studies syllabus or its indicators. Source: https://www.parliament.gov.fj/wp-content/uploads/2026/06/Act-5-Education-Act-2026.pdf#page=20.
+
+### Change-history caution and non-official leads
+
+- A 2022 Fiji Times report quoted the then-Minister saying the Ministry was reviewing primary subjects and focusing Years 1–3 on literacy, numeracy and civics/moral education. This is secondary reporting of a policy announcement, not a current controlled syllabus or confirmation of the final implementation. It raises a material subject-status question: confirm whether and how standalone Year 3 Social Studies is currently delivered, retained, integrated or renamed before assigning it a 115-day pack. Reference: https://www.fijitimes.com.fj/no-need-to-test-knowledge-minister-exams-to-be-scrapped/.
+- A 2022 Fiji Times report also said the Ministry was revising Social Science and History curricula. This is secondary reporting and does not identify the completed revisions, primary-year scope or current Year 3 subject status. Reference: https://www.fijitimes.com.fj/fijis-education-ministry-works-on-curriculum-revisions/.
+- A third-party Studocu summary describes an older cyclic Social Studies approach beginning with the individual and family in Year 3. It is not Ministry-controlled and must not be used as official outcome evidence. Reference: https://www.studocu.com/row/document/fulton-college-fiji/business-mathematics-stats/socialstudies-week-9-ethical-and-governance/20163618.
+
+### PacEdu mapping and release decision
+
+- Retain the parliamentary Years 3–4 module and its codes only as **HISTORICAL_MINISTRY_CURRICULUM_REFERENCE_ONLY** until the current approved Year 3 subject and syllabus status are confirmed.
+- Do not borrow MCE guide outcomes and relabel them Social Studies. MCE is a distinct 2022 curriculum/resource set; any integration or replacement relationship must be established from controlled Ministry documentation.
+- Request from Curriculum Advisory Services the current approved primary curriculum framework, Year 3 Social Studies (or successor/integrated subject) syllabus/prescription, scope-and-sequence, teacher guide, pupil resource, assessment guidance, amendments/errata, and written confirmation of Year 3 subject status. Record exact edition, page/section and official outcome wording.
+- Any interim PacEdu learning objective must be labelled **PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL** and **PENDING_TEACHER_REVIEW**. Do not invent or reuse historical indicator codes as current.
+- Ensure Fiji communities and cultures are represented accurately and respectfully; use age-appropriate local examples and accessible, low-cost activities. Avoid requiring children to disclose family circumstances, political/religious beliefs or sensitive identity information.
+
+### Updated gate
+
+`CLASS_3_SOCIAL_STUDIES_SOURCE_GATE=SOURCE_VERIFICATION_PENDING` — Ministry resource inventory and historical Parliament module located, but current approved Year 3 subject status, controlled syllabus, scope-and-sequence, current outcomes/indicators and amendment status remain unverified. **No 115-day pack is approved for release.** No worksheet files, subject-box links, runtime, Firebase, workflows, APK or production deployment changed in this checkpoint.
