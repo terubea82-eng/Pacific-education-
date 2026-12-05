@@ -1936,3 +1936,83 @@ Request the current Ministry-controlled ECE–Year 13 Digital Education curricul
 - `CLASS_3_TECHNOLOGY_DIGITAL_LITERACY_115_DAY_PACK: BLOCKED_FROM_RELEASE`
 
 No Technology/Digital Literacy worksheet content, downloads, subject-box insertion, runtime, Firebase, APK, production deployment or PR #341 changes were made by this source audit.
+
+
+## Class 3 consolidated curriculum-source register and production gate — 5 December 2026
+
+### Consolidated subject audit outcome
+
+The Class 3 subject investigations recorded in this audit now cover the original 13-area working register:
+
+1. Mathematics
+2. Elementary Science
+3. Healthy Living
+4. Social Studies
+5. English Communication
+6. Vosa Vakaviti
+7. Fiji Hindi
+8. Urdu
+9. Rotuman
+10. Music / Performing Arts
+11. Visual Arts
+12. Physical Education
+13. Technology / Digital Literacy
+
+The Ministry's Year Three resource inventory provides evidence for a number of named Year 3 resource areas, including Mathematics, Elementary Science, Healthy Living, Social Studies, language resources, Music/Performing Arts and Visual Arts. It is an inventory, not the current detailed syllabus or achievement-indicator register. The audit has separately documented stronger historical Ministry-origin textbook leads for some subjects, but third-party-hosted copies, old editions and trial-version documents do not satisfy the current-source gate.
+
+The following subject-level release gates remain blocked because the current approved Year 3 syllabus/prescription, term scope-and-sequence and exact outcome/achievement-indicator wording have not been verified from a current Ministry-controlled source:
+- Mathematics
+- Elementary Science
+- Healthy Living
+- Social Studies
+- English Communication
+- Vosa Vakaviti
+- Fiji Hindi
+- Urdu
+- Rotuman
+- Music / Performing Arts
+- Visual Arts
+- Physical Education
+- Technology / Digital Literacy
+
+For Technology / Digital Literacy, even the status as a standalone subject versus cross-curricular/integrated learning remains unconfirmed. For PE, the Ministry policy supports treating it as a distinct monitored subject, but does not provide current Year 3 outcomes. Keep PE separate from Healthy Living. Keep Music separate from Visual Arts. Do not treat the resource inventory as proof that every listed language is offered by every school; confirm each school's programme and learner enrolment.
+
+### Additional candidate subject to investigate — Moral Values and Civic Education
+
+A third-party-hosted copy of a Year 3 Moral Values and Civic Education Teacher's Guide describes itself as a 2022 Ministry copyright resource based on Years 1–3 Moral Values and Civic Education syllabi (2022), issued free to schools. This is a credible discovery lead that the existing 13-area working register may omit a potentially relevant curriculum area. It is not a Ministry-controlled copy and does not, by itself, establish current Year 3 subject/timetable status or exact approved indicators.
+
+Discovery lead: https://fliphtml5.com/gjgbb/klix/Year_3_Moral_Values_and_Civic_Education_Teacher_s_Guide/
+
+The Education Act 2026 also lists civic responsibility, morality and discipline among curriculum thematic areas. This is a legal curriculum theme, not proof that Moral Values and Civic Education must be a separate subject box in every Year 3 school programme. Before adding it as a confirmed subject, obtain the Ministry-controlled Years 1–3 syllabus and teacher guide, current approval/effective date, scope-and-sequence, school timetable guidance and exact outcomes/indicators. Until then record it as `CANDIDATE_SUBJECT_PENDING_MINISTRY_CONFIRMATION`; do not silently omit it from the source request or silently add duplicate content.
+
+### Current national curriculum review — do not assume replacement syllabuses
+
+A Fiji Parliament Hansard ministerial statement dated 25 May 2026 reports that the Ministry officially launched a comprehensive review of the 2013 National Curriculum Framework, held an inception workshop on 13 May 2026, and intended to submit the final findings and reviewed framework for Cabinet endorsement in the near future. This is evidence that the review process was underway at that date; it is not evidence that replacement Year 3 syllabuses or indicators have since been approved or implemented.
+
+Official parliamentary source: https://www.parliament.gov.fj/wp-content/uploads/2026/06/Daily-Hansard-Monday-25th-May-2026.pdf#page=21
+
+### Single consolidated Ministry source request
+
+Send one coordinated request to the current Ministry Curriculum Advisory Services / responsible curriculum officers asking for the current approved and Ministry-controlled documents for every Year 3 subject and candidate area above:
+- syllabus/prescription, issuing unit, edition/revision, approval and effective dates, and amendments;
+- term-by-term Year 3 scope-and-sequence and time allocation;
+- exact strand/sub-strand, learning outcome and achievement-indicator wording, with page/section references;
+- current student textbook/workbook and teacher guide, including controlled PDF or official access route;
+- assessment guidance and any official baseline/diagnostic expectations;
+- school-level subject-status guidance, including language availability and whether Technology/Digital Literacy and Moral Values/Civic Education are standalone, integrated or cross-curricular;
+- written confirmation of which 2013 NCF-derived prescriptions remain in force during the NCF review and any newly approved curriculum changes.
+
+Ask the Ministry to identify the current responsible subject officers and the authoritative repository/version. A response containing only a resource inventory or a list of book titles does not close the outcome-mapping gate.
+
+### Production decision — Class 3
+
+- `CLASS_3_WORKING_SUBJECT_AREAS_AUDITED: 13`
+- `MORAL_VALUES_AND_CIVIC_EDUCATION: CANDIDATE_SUBJECT_PENDING_MINISTRY_CONFIRMATION`
+- `CURRENT_YEAR_3_SYLLABUS_AND_INDICATOR_MAPS: NOT_COMPLETE`
+- `MINISTRY_SOURCE_ACQUISITION: REQUIRED_BEFORE_OFFICIAL_ALIGNMENT`
+- `CLASS_3_COMPLETE_115_DAY_SUBJECT_PACKS: NONE_VERIFIED_READY_FOR_RELEASE`
+- `CLASS_3_SUBJECT_BOX_DOWNLOAD_INSERTION: NOT_AUTHORIZED_UNTIL_PACK_GATES_PASS`
+
+The user has already reviewed draft worksheet examples, but that does not constitute current source verification, complete 115-day content validation, four independent ability papers for every day, teacher-key QA, export-integrity testing or final teacher approval. Do not re-display drafts. Do not claim autonomous background work. Continue safe source verification and staged pack preparation only.
+
+No worksheet files, downloads, subject-box links, app runtime, Firebase, APK, production deployment or PR #341 changes were made by this consolidation note.
