@@ -1715,3 +1715,69 @@ Rotuman learner worksheets must use Rotuman consistently and follow Ministry-con
 - `CLASS_3_ROTUMAN_115_DAY_PACK: BLOCKED_FROM_RELEASE`
 
 No Rotuman worksheet content, downloads, subject-box insertion, runtime, Firebase, APK, production deployment or PR #341 changes were made by this source audit.
+
+
+## Class 3 Music / Performing Arts — official-source and curriculum-evidence check — 5 December 2026
+
+### Ministry resource inventory
+
+The Ministry of Education's *Policy on Free Educational Resources*, Year Three inventory (PDF page 10), lists under Performing Arts:
+- *Music is Fun Year 3* (Student Workbook);
+- *Performing Arts Teacher's Guide for Primary School Year 3–8*.
+
+The same Year 3 inventory lists *Art IS Fun 3* separately under Visual Arts. This confirms that Music/Performing Arts and Visual Arts are distinct resource areas in the Ministry inventory and supports keeping them separate in PacEdu's subject structure. The inventory does not by itself establish the current complete syllabus, edition or detailed achievement indicators.
+
+Official source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=10
+
+### Ministry-origin Year 3 Performing Arts workbook — 2016 edition
+
+A publicly accessible copy of the Year 3 Performing Arts student workbook states:
+- Ministry of Education owns the copyright;
+- issued free to schools;
+- © Ministry of Education, Fiji, 2016;
+- published by the Ministry's Curriculum Development Unit;
+- its contents include Arts Ideas / Musical Languages and Arts Skills and Process / Singing and Dancing;
+- learner activities include showing and describing cultural attire, researching traditional songs/dances, and performing cultural songs and dances in school or community;
+- references include the 2005 Ministry *Music – Prescription*, the 2013 PEMAC IDEA Book and the 2016 Arts Syllabi Years 3–8.
+
+Publicly accessible copy (third-party host): https://fliphtml5.com/gjgbb/qhxx/Year_3_Performing_Arts/
+
+This is a strong Ministry-origin resource lead for Year 3 Performing Arts. The workbook is dated 2016 and references earlier curriculum materials. Its current prescribed status, later amendments and alignment to any post-2016 approved syllabus must be confirmed from a Ministry-controlled copy and current curriculum officer. Do not treat the workbook alone as a complete current syllabus or indicator map.
+
+### Arts Syllabi Years 3–8 — trial-version discovery lead
+
+A third-party university study-resource page reproduces text from a document titled *Arts Syllabi Years 3–8*, identifying it as a Ministry of Education / Curriculum Development Unit Fiji 2015 trial version. Its table of contents separates Performing Arts Year 3 and Visual Arts Year 3 and includes course-content detail, time allocation, resources, teacher notes, assessment and planning documents.
+
+Third-party text discovery source: https://www.collegesidekick.com/study-docs/4637039
+
+This is not a Ministry-hosted controlled copy, and the document is explicitly described as a trial version. It is not sufficient to certify the current approved Year 3 syllabus or indicators. Obtain the controlled Ministry copy and confirmation of approval, amendments and effective date before using its course content as SOURCE_VERIFIED.
+
+### Current source request before SOURCE_VERIFIED
+
+Request from Curriculum Advisory Services / the responsible Performing Arts or Music curriculum officer:
+- current approved Year 3 Performing Arts/Music syllabus or prescription, version, revision and effective date;
+- current Year 3 term-by-term scope-and-sequence, strands and sub-strands;
+- exact current learning outcomes and achievement-indicator wording with page/section references;
+- current Ministry-controlled *Music is Fun Year 3* student workbook and Year 3–8 Performing Arts Teacher's Guide, including copyright/edition and amendment pages;
+- confirmation whether the 2015 Arts Syllabi Years 3–8 trial version was approved, superseded or amended, and which version is in force;
+- confirmation of the current status of the 2005 *Music – Prescription* and 2013 PEMAC IDEA Book references in the 2016 workbook;
+- any Gazette commencement notice, Authority-approved curriculum standards, circulars or amendments relevant to Year 3 Performing Arts.
+
+### PacEdu subject and inclusion gates
+
+Keep Music/Performing Arts separate from Visual Arts. Do not merge Music into Arts and Crafts. Learner activities involving cultural songs, dances, attire or traditions must be respectful, locally accurate and appropriate to the learner's community; provide non-performance alternatives where a learner's access needs or family/community circumstances require them. Do not invent cultural practices or require disclosure of sensitive personal/community information. Apply accessible listening, movement, visual and voice-response alternatives as appropriate.
+
+### Updated status
+
+- `YEAR_3_PERFORMING_ARTS_RESOURCE_INVENTORY: MINISTRY_LISTED`
+- `MUSIC_IS_FUN_YEAR_3_STUDENT_WORKBOOK: MINISTRY_ORIGIN_2016_EDITION_DISCOVERY_LEAD`
+- `PERFORMING_ARTS_TEACHER_GUIDE_YEARS_3_8: MINISTRY_INVENTORY_LISTED`
+- `ARTS_SYLLABI_YEARS_3_8_2015: TRIAL_VERSION_THIRD_PARTY_COPY_ONLY`
+- `CURRENT_APPROVED_YEAR_3_PERFORMING_ARTS_SYLLABUS_AND_PRESCRIPTION: NOT_CONFIRMED`
+- `CURRENT_YEAR_3_PERFORMING_ARTS_SCOPE_AND_SEQUENCE: NOT_VERIFIED`
+- `CURRENT_OFFICIAL_YEAR_3_PERFORMING_ARTS_OUTCOMES_AND_INDICATORS: NOT_VERIFIED`
+- `CURRENT_MINISTRY_CONTROLLED_MUSIC_IS_FUN_EDITION_AND_TEACHER_GUIDE: NOT_RETRIEVED`
+- `MUSIC_AND_VISUAL_ARTS_SUBJECT_SEPARATION: MINISTRY_INVENTORY_CONFIRMED`
+- `CLASS_3_MUSIC_PERFORMING_ARTS_115_DAY_PACK: BLOCKED_FROM_RELEASE`
+
+No Music/Performing Arts worksheet content, downloads, subject-box insertion, runtime, Firebase, APK, production deployment or PR #341 changes were made by this source audit.
