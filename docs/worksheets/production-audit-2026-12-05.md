@@ -3058,3 +3058,54 @@ Next source retrieval must request the current Ministry-controlled Year 3 Elemen
 Until then, provisional objectives must be labelled `PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL` and each worksheet `PENDING_TEACHER_REVIEW`. Release requires 115 distinct days (Day 1 baseline plus 114 teaching days), four genuinely differentiated Copper/Bronze/Silver/Gold learner papers per day, separate teacher-only marking guides, accessibility QA and verified export manifest. Do not claim a complete download or insert one into the subject box.
 
 No worksheet content, download, subject-box link, runtime, Firebase, workflow, APK or production deployment changed in this audit update. PR #341 remains untouched.
+
+## Class 3 Healthy Living — current-source and generator re-check — 6 December 2026
+
+### Ministry source and version findings
+
+The Ministry's *Policy on Free Educational Resources*, Year Three inventory (PDF page 9), lists **Healthy Living Year 3** as supplied by the Curriculum Development Unit. This confirms a Ministry-listed Year 3 resource, not the contents of the current syllabus or its achievement indicators.
+
+A Fiji Ministry statement published in *The Fiji Times* on 15 June 2017 said that Healthy Living textbooks had been revised in 2015, printed in December 2015 and distributed to primary schools from January 2016 to replace older copies. Schools were advised to shelve the older versions. This is a useful historical version-control warning, but the newspaper is secondary publication of a Ministry statement; it does not establish the currently authorised edition in 2026. Do not rely on an old scan or reposted textbook without checking its edition and status with the Ministry.
+
+The Ministry's 2022–2023 Annual Report states that curriculum documents such as syllabuses are uploaded to FEMIS/Moodle. The report's described revised curriculum rollout concerns Literacy and Numeracy for Years 1–4; it does not identify a current Year 3 Healthy Living syllabus, outcome set or revised Healthy Living edition. FEMIS/Moodle is the Ministry-reported access route, not evidence that the exact Healthy Living files have been retrieved.
+
+Sources:
+- Ministry *Policy on Free Educational Resources*, Year Three inventory, PDF page 9: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf#page=9
+- Ministry statement on revised Healthy Living textbooks, *The Fiji Times*, 15 June 2017: https://www.fijitimes.com.fj/sex-education-clarification/
+- Ministry of Education Annual Report 2022–2023, printed pages 108–109 / PDF pages 110–111: https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-Education-Annual-Report-2022%E2%80%932023.pdf
+
+### School-hosted Year 3 package — discovery only
+
+A Nasinu Sangam School Year 3 Healthy Living home-study package is titled **Weekly Home Study Package 1** and covers Safety, including people/services that help keep the community safe. It is a school-hosted learning package, not the current Ministry-issued syllabus or official achievement-indicator register. It may guide a search for the relevant Ministry topic, but it must not be treated as official scope-and-sequence or copied into PacEdu.
+
+Discovery source: https://sangamedu.ac.fj/wp-content/uploads/2021/07/Home-Study-Package-Year-3-7.pdf#page=4
+
+### PacEdu generator re-check — main branch
+
+The latest main-branch `src/js/paceduDailyWorksheetContent.js` contains **two Healthy Living seed lessons**:
+1. Handwashing routine
+2. Choosing a balanced snack
+
+The file header describes its banks as original PacEdu pilot questions, not a verified import of Ministry achievement indicators. The daily selector calculates a repeating seed index from the scheduled day modulo the subject bank length. With only two Healthy Living seeds, the two lessons repeat across the scheduled days; the generator does not contain 115 distinct Healthy Living daily lessons.
+
+The class-pack resolver in `src/js/paceduDownloadableClassPacks.js` maps the user-facing **Health** subject to the **Healthy Living** content bank and has a subject-specific suggested marking rubric. This confirms the resolver path exists, but not that the syllabus mapping, content coverage or assessment papers are complete. The pack generator calls the daily content API for each weekday and marks the curriculum status `DRAFT_REQUIRES_OFFICIAL_OUTCOME_MAPPING` / `NOT_YET_MAPPED`. The term pack builder generates 45, 45 and 25 scheduled slots across T1, T2 and T3 respectively; this is a schedule count, not evidence of 115 unique lessons. The API comments reserve the baseline assessment separately from subsequent teaching worksheets, so the overall 115-day calendar must be reconciled explicitly to avoid counting an extra baseline or omitting a teaching day.
+
+The four ability labels (Copper/Bronze/Silver/Gold) are selected by the same generator interface. That does not prove four independently authored and validated daily papers; the underlying two-seed bank is reused. Separate learner outputs and marking guidance are not evidence of independently differentiated content.
+
+### Status and release decision
+
+- `MINISTRY_YEAR_3_HEALTHY_LIVING_RESOURCE: LISTED_IN_FREE_EDUCATIONAL_RESOURCES_INVENTORY`
+- `HISTORICAL_MINISTRY_REVISED_TEXTBOOK_STATEMENT: 2015_REVISION_AND_2016_DISTRIBUTION_REPORTED_IN_2017`
+- `CURRENT_AUTHORISED_YEAR_3_HEALTHY_LIVING_TEXTBOOK_EDITION: NOT_VERIFIED`
+- `CURRENT_MINISTRY_YEAR_3_HEALTHY_LIVING_SYLLABUS_AND_SCOPE_SEQUENCE: NOT_RETRIEVED`
+- `CURRENT_OFFICIAL_YEAR_3_HEALTHY_LIVING_OUTCOMES_AND_ACHIEVEMENT_INDICATORS: NOT_VERIFIED`
+- `FEMIS_MOODLE_CURRICULUM_ACCESS_PATHWAY: REPORTED_BY_MINISTRY; EXACT_HEALTHY_LIVING_FILES_NOT_RETRIEVED`
+- `SANGAM_YEAR_3_HEALTHY_LIVING_SAFETY_PACKAGE: SCHOOL_DISCOVERY_ONLY`
+- `PACEDU_CLASS_3_HEALTHY_LIVING_SEED_LESSONS: TWO`
+- `CLASS_3_HEALTHY_LIVING_115_DISTINCT_DAY_PACK: BLOCKED_FROM_RELEASE`
+
+Next source retrieval must obtain the current Ministry-controlled Year 3 Healthy Living syllabus/prescription, scope-and-sequence, teacher guide, textbook title and edition, achievement indicators, any amendments and effective/version date through Curriculum Advisory Services or FEMIS/Moodle. Confirm which revised textbook edition is authorised for use now and obtain the teacher guidance for age-appropriate coverage before developing any sensitive or age-dependent content.
+
+Until that evidence is retrieved, do not mark Class 3 Healthy Living `SOURCE_VERIFIED`. Any provisional objective must be labelled `PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL`; every worksheet remains `PENDING_TEACHER_REVIEW`. Release still requires a reconciled 115-day calendar (Day 1 baseline plus 114 teaching days), 115 distinct daily lesson plans, four genuinely differentiated Copper/Bronze/Silver/Gold papers for each day, separate teacher-only marking guides, accessibility QA and verified file manifests. Do not claim a complete downloadable pack or subject-box insertion.
+
+No worksheet content, download, subject-box link, runtime, Firebase, workflow, APK or production deployment changed in this audit update. PR #341 remains untouched.
