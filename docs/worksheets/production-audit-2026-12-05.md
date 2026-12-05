@@ -2519,3 +2519,24 @@ Request the following through the school's Ministry Moodle/Textbook Drive access
 - `YEARS_1_TO_3_ERRATA=CONFIRMED_EXISTENCE; CONTENT_NOT_RETRIEVED`.
 - `YEAR_3_CONTROLLED_GUIDE=NOT_RETRIEVED`; `OFFICIAL_CODED_INDICATORS=NOT_VERIFIED`.
 - `CLASS_3_MCE_RELEASE_GATE=BLOCKED`. No worksheet pack generation/release or subject-box insertion in this checkpoint.
+
+
+## MCE curriculum scope clarification — primary Years 1–8 (5 December 2026)
+
+### New Ministry record changes the scope assumption
+- The Ministry of Education 2021–2022 Annual Report, Part II, page 56, states that Moral and Civic Education begins in Year 1 and continues to Year 8 at the primary level. It describes the 2022 Years 1–3 programme as a new curriculum and notes the Years 4–8 development/rollout pathway. Official report: https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-EducationHeritage-and-Arts-Annual-Report-2021%E2%80%932022.pdf.
+- The 2022 Hansard record also states the Ministry intended MCE from ECE to Year 11, with life skills in Years 12–13, and says Years 1–3 were being trialled while Years 4–6 were under development. This is a contemporaneous statement of planned scope, not proof every planned level was implemented. Source: https://www.parliament.gov.fj/wp-content/uploads/2022/05/Daily-Hansard-Monday-9th-May-2022.pdf.
+- The 2022–2023 Ministry Annual Report confirms Years 4–6 MCE implementation in 2023 and teacher access to electronic guides through Ministry Moodle/Textbook Drive (Part II, p.101). This is implementation evidence for Years 4–6, but not a controlled copy of the Years 1–3 errata.
+- A public copy of the Year 1 2022 MCE Teacher's Guide is now also discoverable, identifying itself as based on Years 1–3 MCE syllabi (2022). This confirms a parallel Year 1 guide exists; it is third-party-hosted and not a substitute for controlled Ministry access. Source: https://fliphtml5.com/gjgbb/pcux/Year_1_Moral_Values_And_Civic_Education_Teacher_s_Guide/.
+
+### PacEdu implications
+- Do not assume MCE ends at Class 3. Treat MCE as a curriculum strand/subject to be verified across Years 1–8. For Classes 4–6, Ministry report evidence supports implementation in 2023; obtain the official controlled syllabus and guide from Ministry Moodle/Textbook Drive. For Classes 7–8, implementation/source status remains unverified despite the 2021–2022 report's stated primary-level scope.
+- Do not extend the Year 3 guide's lesson sequence or outcomes to other classes. Build separate year-level source maps only from the corresponding official syllabus/guide and adopted amendments.
+- Keep ECE and Forms 3–7 MCE status unverified; the 2022 Hansard described a wider intended pathway, but no current approved ECE or secondary MCE syllabus was retrieved here.
+
+### Updated curriculum coverage register
+- MCE_Y1_TO_Y3: 2022 guide series identified; Year 3 partial lesson extraction complete; Years 1–3 errata content and controlled copies not retrieved.
+- MCE_Y4_TO_Y6: 2023 implementation confirmed by Ministry annual report; corresponding controlled guides/syllabi still need retrieval and mapping.
+- MCE_Y7_TO_Y8: included in Ministry's stated primary-level scope in 2021–2022 report; current implementation and controlled source not yet verified.
+- MCE_ECE_AND_FORMS_3_TO_7: not verified; do not generate or label official curriculum content.
+- MCE_CLASS3_RELEASE_GATE remains BLOCKED pending controlled Year 3 guide/errata, complete page-level extraction, outcome/indicator mapping and teacher review.
