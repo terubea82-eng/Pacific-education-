@@ -203,3 +203,49 @@ The current offline queue duplicate check compares only `lessonId`, `dayNumber`,
 6. Run full automated regression and browser viewport suites; then separately require physical Android offline/resume testing before any release decision.
 
 Do not run destructive owner test pages or prototype reset functions against a real learner profile. All future data-preservation tests should use synthetic isolated storage fixtures.
+
+
+## Third-pass source verification and correction
+
+### Firebase boundary correction
+
+The earlier inventory wording that described prototype Firebase progress IDs as an active Firebase writer needs qualification. The current `src/js/pacificEducationFirebase.js` is a 16-line disabled integration boundary. It explicitly states that the Firebase Web SDK is not loaded and exports only `productionIntegrationEnabled: false`, `prototypeOnly: true`, and status `PRODUCTION_BACKEND_NOT_ACTIVATED`. The inspected Firestore rules contain a `/progress/{progressId}` match, but that rule alone does not prove a live client writer or an active backend. The daily recorder and assessment code may attempt to call `PacificEducationFirebase.saveProgress`, but the current exported boundary does not provide that method. Therefore:
+- Treat these as dormant/prototype call sites, not verified live Firebase writes.
+- Do not change Firestore rules or attempt backend migrations as part of this client-side audit.
+- Before backend activation, separately design and authorize a real server-side schema, identity, validation and security review.
+
+### Exact Core duplicate identity
+
+Inspection of `js/pacificEducationCore.js` confirms `recordLessonCompletion` validates day 1–365 and requires a class ID. Its duplicate predicate compares completed status, numeric day, student ID only when supplied, and class ID. It does not compare lesson ID, subject, term, academic year or calendar version. This confirms the Core collision risk and shows that missing student ID broadens the duplicate match.
+
+### Exact offline queue identity
+
+Inspection of `src/js/pacificEducationOfflineRuntime.js` confirms:
+- Stored queue item fields are only `type`, `lessonId`, `dayNumber`, `completed`, and `queuedAt`.
+- Duplicate suppression compares only `lessonId`, `dayNumber`, and `completed`.
+- Conflict candidates use `type`, `lessonId`, and `dayNumber`, and only flag a conflict when completion state differs.
+- `clearQueue()` replaces the queue with an empty array; it is destructive and must never be used during migration.
+- Queue status explicitly labels the integration prototype-only and says real-device testing is required.
+
+## Concrete synthetic regression fixture plan
+
+The future test implementation should use an in-memory storage shim or isolated temporary browser profile only. Never point these tests at a real learner's localStorage.
+
+| Fixture | Setup | Required assertion |
+|---|---|---|
+| Legacy history | Seed Core state with mixed old history rows, including absent optional fields | Upgrade/resume leaves every legacy row deep-equal and in original order |
+| Legacy day ambiguity | Seed old day 17 with no calendar/year identity | No automatic conversion to new instructional day 17; row remains legacy/unknown |
+| Cross-class Core events | Same learner and day, two class IDs | Distinct completions do not collide after approved identity model |
+| Cross-subject events | Same learner/class/day, two subjects | Distinct subject activities are retained |
+| Cross-year events | Same learner/class/subject/day, two academic-year IDs | Records remain distinct |
+| Missing learner identity | Completion event lacks student ID | Reject or quarantine as ambiguous; do not silently match a different learner |
+| Queue learner isolation | Two queue entries identical except learner ID | Both retained by the future full-identity queue |
+| Queue backward compatibility | Seed old five-field queue entries | Entries remain readable/retry-safe; no forced destructive rewrite |
+| Queue conflicting outcomes | Same full event identity, completed true versus false | Manual review conflict is surfaced; neither entry silently discarded |
+| Queue migration idempotence | Run migration twice over mixed legacy/new queue | Second run makes no further changes |
+| Interrupted migration | Simulate interruption between staged writes | Restart resumes safely; no source store is deleted or truncated |
+| Evidence retention | Seed activity responses, camera evidence, teacher reviews and role evidence | All source payloads and IDs remain unchanged |
+| Offline resume | Seed pending queue, reload with network disabled, then reconnect in synthetic harness | Pending items persist and retry only under their approved identity |
+| Reset isolation | Spy on reset/clear APIs during startup/migration/resume | No reset utility or clearQueue call occurs |
+
+These are acceptance tests for a future migration design, not tests already implemented or passed. The identity fields must be agreed before code is written; do not invent an academic-year ID or calendar version for production records.
