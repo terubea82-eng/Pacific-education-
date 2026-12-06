@@ -118,3 +118,17 @@ test("same class/day/subject activity saves remain separate for different learne
     ["synthetic-learner-A", "synthetic-learner-B"]
   );
 });
+
+
+test("daily completion progress is scoped to the learner and class", () => {
+  const h = createHarness();
+  submitForLearner(h, "synthetic-learner-A", "Response from synthetic learner A");
+  submitForLearner(h, "synthetic-learner-B", "Response from synthetic learner B");
+
+  const progress = JSON.parse(h.storage.get("pacificEducationStudentDailyActivityProgressV1") || "{}");
+  const learnerReferences = Object.values(progress)
+    .map((record) => record && record.learnerReference)
+    .filter(Boolean)
+    .sort();
+  assert.deepEqual(learnerReferences, ["synthetic-learner-A", "synthetic-learner-B"]);
+});
