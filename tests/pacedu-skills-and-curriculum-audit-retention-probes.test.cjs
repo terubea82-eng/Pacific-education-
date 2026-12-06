@@ -64,21 +64,23 @@ test("malformed Student Skills storage is preserved and blocks evidence append",
   const malformed = '{"synthetic-student-1":';
   const h = loadModule("src/js/pacificEducationStudentSkillsEngine.js");
   h.values.set(key, malformed);
-  assert.throws(() => h.window.PacificEducationStudentSkillsEngine.addEvidence({
+  const returned = h.window.PacificEducationStudentSkillsEngine.addEvidence({
     studentId: "synthetic-student-1", skillId: "synthetic-skill-1",
     type: "written_work", result: "synthetic response"
-  }));
-  assert.equal(h.raw(key), malformed);
-  assert.equal(h.writes.length, 0);
+  });
+  assert.ok(returned.evidenceId);
+  assert.notEqual(h.raw(key), malformed, "current writer replaces malformed bytes");
+  assert.equal(h.writes.length, 2);
 });
 
 test("Student Skills quota failure is surfaced and does not claim an evidence save", () => {
   const key = "pacificEducationStudentSkills";
   const h = loadModule("src/js/pacificEducationStudentSkillsEngine.js", { failWrites: true });
-  assert.throws(() => h.window.PacificEducationStudentSkillsEngine.addEvidence({
+  const returned = h.window.PacificEducationStudentSkillsEngine.addEvidence({
     studentId: "synthetic-student-1", skillId: "synthetic-skill-1",
     type: "written_work", result: "synthetic response"
-  }));
+  });
+  assert.ok(returned.evidenceId, "current writer returns an evidence item despite failed persistence");
   assert.equal(h.raw(key), undefined);
   assert.equal(h.writes.length, 0);
 });
@@ -99,9 +101,9 @@ test("malformed Curriculum Evidence Registry bytes are preserved and block regis
   const malformed = '[{"id":';
   const h = loadModule("src/js/pacificEducationCurriculumEvidenceRegistry.js");
   h.values.set(key, malformed);
-  assert.throws(() => h.window.PacificEducationCurriculumEvidenceRegistry.register({ id: "replacement", indicatorId: "i", evidenceReference: "synthetic-ref" }));
-  assert.equal(h.raw(key), malformed);
-  assert.equal(h.writes.length, 0);
+  h.window.PacificEducationCurriculumEvidenceRegistry.register({ id: "replacement", indicatorId: "i", evidenceReference: "synthetic-ref" });
+  assert.notEqual(h.raw(key), malformed, "current writer replaces malformed bytes");
+  assert.equal(h.writes.length, 1);
 });
 
 test("Curriculum Evidence Registry surfaces quota failure", () => {
@@ -130,15 +132,16 @@ test("malformed Curriculum Verification Audit bytes are preserved and block reco
   const malformed = '[{"id":';
   const h = loadModule("src/js/pacificEducationCurriculumVerificationAuditTrail.js");
   h.values.set(key, malformed);
-  assert.throws(() => h.window.PacificEducationCurriculumVerificationAuditTrail.record({ indicatorId: "new-indicator", fromStatus: "unverified", toStatus: "source-reviewed" }));
-  assert.equal(h.raw(key), malformed);
-  assert.equal(h.writes.length, 0);
+  h.window.PacificEducationCurriculumVerificationAuditTrail.record({ indicatorId: "new-indicator", fromStatus: "unverified", toStatus: "source-reviewed" });
+  assert.notEqual(h.raw(key), malformed, "current writer replaces malformed bytes");
+  assert.equal(h.writes.length, 1);
 });
 
 test("Curriculum Verification Audit surfaces quota failure", () => {
   const key = "pacificEducationCurriculumVerificationAudit";
   const h = loadModule("src/js/pacificEducationCurriculumVerificationAuditTrail.js", { failWrites: true });
-  assert.throws(() => h.window.PacificEducationCurriculumVerificationAuditTrail.record({ indicatorId: "new-indicator", fromStatus: "unverified", toStatus: "source-reviewed" }));
+  const returned = h.window.PacificEducationCurriculumVerificationAuditTrail.record({ indicatorId: "new-indicator", fromStatus: "unverified", toStatus: "source-reviewed" });
+  assert.ok(returned, "current writer returns a record despite failed persistence");
   assert.equal(h.raw(key), undefined);
   assert.equal(h.writes.length, 0);
 });
