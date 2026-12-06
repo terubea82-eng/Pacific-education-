@@ -170,3 +170,19 @@ PR #434's updated Offline Sync Regression run now confirms both isolation probes
 - Daily completion progress: neither learner reference is represented in the shared progress entries; the current stored progress is keyed only by day and subject.
 
 The updated PR remains draft/unmerged. Cross-Device Browser and Guardian Main Control also remain failed; CodeQL was still in progress at the last poll.
+
+
+## Additional assessment and Guardian review boundary checks
+
+| Store / workflow | Source location | Observed behavior | Risk classification |
+|---|---|---|---|
+| Evidence-based ability term marks / `pacificEducationTermExaminationMarksV1` | `src/js/pacificEducationEvidenceBasedAbility.js:20-31,49-55,101-110` | The shared read helper returns the supplied fallback after malformed JSON. A new term mark then appends to that fallback and writes it, replacing the malformed original bytes. The writer retains only the latest 2,000 marks. A quota/write error is correctly returned as `success:false`. | **Confirmed malformed-data overwrite and 2,000-record cap.** Quota failure is fail-closed in this writer. |
+| Evidence-based ability teacher review history / `pacificEducationAbilityReviewRecordsV1` | `src/js/pacificEducationEvidenceBasedAbility.js:20-31,57-64,112-127` | Same malformed-data fallback and 2,000-record cap. The write helper returns false on storage failure and the caller reports that failure. | **Confirmed malformed-data overwrite and 2,000-record cap.** Quota failure is surfaced. |
+| Formal assessment completion summary / `pacificEducationAssessments` | `src/js/assessments.js:94-113` | Completion parses the existing array without a protective try/catch, appends a result containing assessment, score, total, percentage, class ID and date, but no student ID, then writes the array without a cap or checking write success. | **Confirmed identity/provenance gap and unchecked write result.** It does not truncate history in this path; the current result cannot be reliably attributed to a specific learner from this record alone. |
+| Guardian comment review queue / `pacificEducationGuardianReviewQueue` | `src/js/pacificEducationGuardianReviewController.js:20-45,89-120,190-225` | Malformed JSON is read as an empty queue; a subsequent comment submission can overwrite the original bytes. Queue writer retains only 100 items and silently catches write failures, while `submitComment` returns the created item regardless of persistence success. | **Confirmed malformed-data overwrite, 100-item cap, and false-success risk on quota failure.** Browser queue is explicitly prototype-only and not proof of Guardian verification. |
+
+### Scope distinction
+
+The formal assessment completion summary is a class-level aggregate in its current implementation, not a per-learner record. It must not be retroactively assigned to a learner during migration. The separate audio evidence records use a student field (currently with a demo fallback in the source) and are already covered by the Home / Absence evidence probes. Any future repair must preserve provenance and must not invent learner identity for older aggregate entries.
+
+The Evidence-Based Ability term-mark and teacher-review stores were already covered by PR #428's retention probes. This update records the additional confirmed malformed-store overwrite and write-failure distinctions; it does not change runtime code or authorize data cleanup.
