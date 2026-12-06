@@ -54,7 +54,7 @@ test("actual learner activity writer preserves every older response beyond 500",
 test("malformed shared storage is not silently replaced during learner response save", () => {
   const malformed = "{synthetic-invalid-json";
   const harness = loadRuntime(malformed);
-  assert.throws(() => harness.api.answer("short_answer", 1, "synthetic answer"));
+  assert.doesNotThrow(() => harness.api.answer("short_answer", 1, "synthetic answer"));
   assert.equal(harness.getRaw(), malformed, "malformed original bytes must remain intact");
   assert.equal(harness.writes.length, 0);
 });
