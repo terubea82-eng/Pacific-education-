@@ -552,3 +552,64 @@ Exact source ranges were inspected in the camera evidence module, teacher review
 - Whether review records should remain embedded in the response store or be stored separately with stable response IDs.
 - How teacher review should behave when raw storage is malformed or quota is exceeded; it must not report success or overwrite the original evidence.
 - Approved calendar policy for revision/exam days, and whether those are inside or outside the 115 instructional-day total.
+## Thirteenth-pass learner evidence identity and consolidated migration-readiness checklist
+
+### Role activity evidence and response linkage
+
+- `pacificEducationRoleActivityPacks.js` stores the learner's detailed response in `pacificEducationRoleActivityEvidenceV1` as an object keyed by role plus activity/country/class-reference/level/subject/term. It stores day in the record, but the composite key does not explicitly include day, learner ID, academic year or calendar version. Whether the activity ID embeds a day is activity-generator-dependent and must not be assumed to provide stable identity.
+- The same save operation separately appends a reduced copy to `pacificEducationActivityResponses`, using a generated response ID. It slices this review array to the last 500 rows on every append. If the first write succeeds and the review append fails, the detailed local role evidence exists without a linked review row; the UI correctly warns that the teacher queue may not have been updated.
+- The role evidence store and response queue therefore need independent snapshots and explicit cross-reference checks. They are not a single transaction, and the two records do not share a demonstrated stable event ID.
+- `pacificEducationStudentDailyActivityProgressV1` is updated separately under `day:subject` and contains no learner/class identity. The sequential workspace uses this shared key to unlock Next. It is a navigation-completion signal, not sufficient evidence that the selected learner completed the task.
+
+### Dashboard, recorder, and teacher approval identity boundaries
+
+- The student dashboard checks that a selected student belongs to the selected prototype class roster before showing learner progress. This is a local prototype context, not a production identity/authorization service.
+- The daily recorder requires both class ID and student ID and records indicator evidence with class, student, subject, term and day. It creates a fallback activity ID from day and subject when none is supplied. Academic year, calendar version and stable retry/event identity are absent from the inspected record envelope.
+- The teacher daily activity approval key is class + subject + term + day. It does not include academic year or calendar version, so the same key can be reused across different school years/calendars unless another layer scopes it.
+- The teacher daily activity request and approval data are separate local stores. Their write helpers swallow storage exceptions; UI continuity does not prove persistence.
+
+## Consolidated migration-readiness checklist — no implementation authorized by this audit
+
+### A. Evidence preservation gates
+
+- [ ] Inventory all persistent stores and dynamic aliases, including Core history, coverage/indicator evidence, role activity evidence, shared response/photo evidence, teacher review, home/audio evidence, daily progress, offline queue, adaptive/ability state, teacher approvals/requests and registration context.
+- [ ] Capture raw before/after values in isolated synthetic storage; preserve malformed raw strings, unknown fields, array order, duplicate rows, timestamps, payloads and cross-references.
+- [ ] Prove teacher review and new submissions cannot silently truncate learner evidence. Include more than 500 rows and photo/audio payloads; separate UI pagination from retention.
+- [ ] Prove localStorage quota/write failures do not report success, replace unreadable stores with empty data, or leave unlinked evidence without a visible recovery state.
+- [ ] Test partial writes independently across role evidence, shared response queue, daily progress and review state. Use stable shared event/response IDs in any future design.
+- [ ] Never run prototype reset utilities, queue-clearing functions, migration code or write-enabled tests against a real browser profile or production learner data.
+
+### B. Identity and calendar gates
+
+- [ ] Owner approves authoritative academic-year ID source, calendar version, term IDs, class IDs, learner IDs, subject IDs and activity/revision identity.
+- [ ] Define the canonical 115-day mapping: Term 1 days 1–45, Term 2 days 46–90, Term 3 days 91–115. Actual school dates remain pending until supported by an approved school calendar.
+- [ ] Define revision/exam day policy and whether those days are inside or outside the 115 instructional days.
+- [ ] Preserve legacy 1–365 values as historical provenance; never infer a new 115-day position or overwrite old day fields automatically.
+- [ ] Replace under-keyed day/subject progress and approval keys with owner-approved learner/class/year/calendar-scoped identity, while retaining backward-compatible read-only access to old records.
+- [ ] Define retry/idempotency identity so offline replay cannot duplicate, merge or overwrite another learner's evidence.
+
+### C. Coordinated application and regression gates
+
+- [ ] Migrate every day reader/writer, alias, dashboard, worksheet/lesson generator, role workspace, teacher plan, assessment, remaining-achievement scheduler, revision/exam scheduler, reporting view and browser test together.
+- [ ] Keep the 115-day calendar contract strict: invalid values reject; no clamping, wrapping or silently defaulting to a different day.
+- [ ] Preserve registration, protected voice navigation, manual Hear This Page, Stop Speech, accessibility, offline queue behavior, class/learner selection and teacher review boundaries.
+- [ ] Add synthetic tests for deep preservation, malformed storage, 500+ evidence rows, camera payload retention, audio payload retention, cross-learner collisions, cross-subject separation, partial writes, retry replay, interrupted migration and legacy-history coexistence.
+- [ ] Run all automated gates on a new isolated branch; then require physical Android offline/force-stop/resume/accessibility verification before any release decision.
+
+### D. Curriculum and release gates
+
+- [ ] Verify each released subject/level/day against current authoritative Fiji curriculum source and exact achievement indicator; otherwise keep it `NOT_YET_MAPPED` / `PENDING_TEACHER_REVIEW`.
+- [ ] Verify 115 complete daily slots, five distinct lessons per subject/week, and four independently authored Copper/Bronze/Silver/Gold worksheets per day with aligned objective and assessment evidence.
+- [ ] Keep Firebase/backend inactive and unchanged until separately authorized identity, security, retention, migration and recovery design is approved.
+- [ ] No merge, production deployment, Pages publication, learner-data migration, Firebase write, or APK replacement without explicit owner approval and physical Android verification.
+
+### E. Owner decisions still required before implementation
+
+1. Authoritative school-year and approved calendar-version source.
+2. Canonical identity registries and handling of learner transfers/multiple class enrolments.
+3. Evidence retention, archive/export, backup and recovery policy, including photos/audio.
+4. Whether review state remains embedded in response rows or becomes a separate linked store.
+5. Revision/exam scheduling relationship to the 115 instructional-day count.
+6. Approved policy for missing learner identity, legacy duplicates, conflicting completion records and malformed storage.
+
+**Audit disposition:** migration is not ready for runtime changes. This checklist records prerequisites only; it does not approve a migration, authorize data mutation, or certify curriculum/worksheet completion.
