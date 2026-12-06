@@ -613,3 +613,28 @@ Exact source ranges were inspected in the camera evidence module, teacher review
 6. Approved policy for missing learner identity, legacy duplicates, conflicting completion records and malformed storage.
 
 **Audit disposition:** migration is not ready for runtime changes. This checklist records prerequisites only; it does not approve a migration, authorize data mutation, or certify curriculum/worksheet completion.
+## Fourteenth-pass repository-wide retention-cap inventory
+
+A default-branch code search for `slice(-500)` found additional bounded stores beyond the shared learner response/photo queue. These are separate stores and must not be conflated; each requires an owner-approved retention classification and its own preservation test:
+
+- `src/js/pacificEducationTeacherReviewQueue.js`: shared learner response/photo evidence is rewritten through a 500-row slice during teacher review. This is the previously confirmed critical learner-evidence risk.
+- `src/js/pacificEducationRoleActivityPacks.js`: the learner role-activity save path also truncates the shared response/photo review queue to 500 rows.
+- `src/js/pacificEducationLearnerActivityRuntime.js`: appends learner activity responses and stores only `items.slice(-500)` in the same shared response/photo queue.
+- `src/js/pacificEducationTeacherQuickManualAnswer.js`: writes `responses.slice(-500)` to the same shared response key; teacher answer entry can therefore also discard older learner evidence.
+- `src/js/pacificEducationTermBaselineAssessment.js`: keeps only the last 500 baseline assessment records. This is a distinct assessment store, not the shared response queue.
+- `src/js/pacificEducationBlindAttemptProtocol.js`: keeps only the last 500 audit records. This is a distinct audit store; its retention purpose and evidentiary requirements need review.
+- `src/js/pacificEducationProductionReleaseReviewDecision.js` and `src/js/pacificEducationProductionIndependentReviewRequest.js`: each bounds its own governance/release review history to 500.
+- `src/js/pacificEducationExternalSpecialistReviewCompletionRecord.js`: bounds its own specialist-review completion history to 500.
+- `src/js/pacificEducationFinalReleaseControlIntegrityAudit.js` and `src/js/pacificEducationExternalAuthorizationCheckRequest.js`: use separate bounded stores (maximum 200 in the inspected search excerpts).
+- `js/pacificEducationSecureCommunication.js`: bounds its own secure-communication audit log to 500.
+
+**Required classification before changing any cap:** distinguish disposable UI cache, operational audit log, learner evidence, formal assessment, governance decision and external specialist review. A generic last-N policy is not acceptable for records whose retention or audit value has not been approved. Do not simply remove every cap: unbounded browser storage can exhaust device quota, and any archive/export/retention design needs explicit owner policy.
+
+### Test inventory expansion
+
+- [ ] Shared response/photo queue: exercise every writer independently (camera, learner activity runtime, role activity packs, teacher quick-answer entry, teacher review) with more than 500 rows and verify the oldest evidence survives a one-record update.
+- [ ] Baseline assessment store: test its 500-row cap and confirm whether records are historical assessment evidence or replaceable snapshots.
+- [ ] Blind-attempt, secure-communication, production-release and external-review logs: classify each store before testing retention semantics; test bounded retention only against its approved policy.
+- [ ] Distinguish the 500-row response display limit from storage retention and verify no renderer silently changes the underlying record set.
+
+**Test authorization boundary:** synthetic tests may use isolated in-memory storage and VM/browser mocks only. No real browser profile, Firebase, learner account, device storage or existing learner record may be used. Because the shared response store has several independent writers and no approved archival policy, this pass records the additional writer inventory and does not alter runtime caps or introduce a migration.
