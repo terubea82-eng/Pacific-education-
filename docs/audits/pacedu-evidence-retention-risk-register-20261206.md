@@ -228,3 +228,13 @@ PR #436 — [Student Skills and curriculum audit retention probes](https://githu
 ### Classification caution
 
 Not every local audit record is learner evidence. The Curriculum Evidence Registry and Verification/Review Decision stores concern curriculum provenance and review governance; Guardian Threat Intelligence concerns defensive security events. Preserve these in the overall inventory, but do not automatically combine them into the learner's IndexedDB evidence object or expose them in learner-facing views. Migration should retain separate stores/object stores and access policies according to purpose.
+
+
+### PR #436 test-quality correction
+
+The first PR #436 Offline Sync run was green, but review of its assertions showed that several probes were asserting the current cap/fallback behavior rather than asserting the required preservation behavior. That green result was therefore not valid evidence that the risks were fixed. The harness has been corrected on head `24c6d945634aedfd37bc61b2ec9f1de7e28ec4e3` to assert:
+- Student Skills malformed bytes remain unchanged and evidence save is blocked; quota failure is surfaced.
+- Curriculum Evidence Registry retains all records beyond 5,000, preserves malformed bytes and surfaces quota failure.
+- Curriculum Verification Audit retains all records beyond 2,000, preserves malformed bytes and surfaces quota failure.
+
+The corrected PR #436 CI run had not appeared at the time of this note. Do not rely on the earlier green run; await the corrected run and inspect the failing assertions. This correction changes only the synthetic tests, not runtime code.
