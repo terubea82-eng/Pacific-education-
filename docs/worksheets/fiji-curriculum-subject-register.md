@@ -96,3 +96,22 @@ The Ministry's Policy on Free Educational Resources (approved 1 December 2015; A
 **Limitations:** the policy inventory does not publish the Mathematics syllabus, scope-and-sequence, achievement indicators, lesson sequence, or confirmation that the listed editions remain current. It must not be used to infer objectives or certify any of the 115-day Mathematics content. Obtain the actual Ministry/CDU textbooks and current syllabus/indicator documents, verify edition and effective status, and check reproduction permissions before using protected content. The policy also states that Ministry free resources remain Ministry property and reproduction requires Permanent Secretary approval for teaching and learning (sections 4.2 and 4.12–4.13).
 
 **Audit result:** official Year 1–8 Mathematics resource titles are now identified as retrieval targets; detailed current primary Mathematics outcomes remain NOT_YET_MAPPED.
+
+
+### Appendix A/B subject inventory extraction — 6 December 2026
+
+A direct review of the Ministry-hosted *Policy on Free Educational Resources*, Appendix A (2016 Textbook List) and Appendix B (Secondary School Prescribed Textbook List 2016), adds these source-retrieval targets:
+
+**Primary Years 1–8**
+- Mathematics Year 1–8 are individually listed as Ministry/CDU-supplied titles.
+- Year 1–6 inventory includes Healthy Living, Elementary Science and Social Studies entries, alongside English and language resources; availability varies by year in the table.
+- Year 7 and Year 8 list Mathematics, Healthy Living, Basic Science, Social Science, English and language resources.
+- Year 3 specifically lists Mathematics Year 3, Healthy Living Year 3, Elementary Science Y3 and Social Studies Year 3.
+- Performing Arts Teacher's Guide for Primary School Years 3–8 is also listed.
+
+**Secondary Year 9 / Form 3**
+- Appendix B explicitly lists a “Form 3 Mathematics Textbook” under Mathematics.
+- It also lists Basic Science resources, including “Little Pieces”, “Substances Around Us”, “Rays That Reach Us”, “Making Things Move” and “Plants”; and separate Basic Science titles including “The Marine Environment and Us” and “Lower Science Secondary Book 1”.
+- The Year 9 list includes Social Science, Commercial Studies, Vosa Vakaviti, Hindi, Rotuman, Urdu, Music, Physical Education and Art/Craft resources. The list is an inventory of prescribed/supplementary textbooks, not proof that every item is an approved offering at every school.
+
+**Scope and caution:** Appendix A/B is explicitly a 2016 textbook list attached to a 2015 policy. It identifies resource titles and historical supply classifications, not current syllabus versions, achievement indicators, school-level subject offerings, or complete lesson scope-and-sequence. Use it only to guide retrieval and cross-checking. In particular, do not treat the absence of an Agriculture title in this inventory as proof that Agriculture is not taught; nor treat a textbook listing as sufficient proof of a curriculum indicator. All content mapping remains pending current CDU verification and reproduction permission.
