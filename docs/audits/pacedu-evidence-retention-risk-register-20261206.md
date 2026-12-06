@@ -149,3 +149,10 @@ All three pull requests are draft/test-only and remain unmerged. These failures 
 - The Core state has multiple independent arrays in one serialized localStorage value. The next repair design must account for transaction consistency across history, activities, assessments, marks, audit, and events rather than migrating only one array.
 - Role Activity writes the shared review queue separately from its own evidence record and then writes daily completion separately. These are non-atomic writes; a successful primary save can coexist with a failed review-queue or progress update. Test and report each result independently.
 - The curriculum quality register stores curriculum review metadata and optional learner-evidence descriptions. It is not automatically equivalent to a learner's formal work record; keep its governance classification distinct.
+
+
+### PR #434 result update
+
+PR #434's Offline Sync Regression run completed and the new learner-isolation probe failed as expected: after two distinct synthetic learner references saved the same class/day/subject activity, the primary Role Activity evidence store contained one matching learner record rather than two. The run also reports failures in Cross-Device Browser and Guardian Main Control; those gates remain failures and must be diagnosed independently. Feature Preservation, Protected Voice Lock, Voice Feature Regression, Prototype Validation, and dependency audit passed; CodeQL was still running at the last poll.
+
+PR #434 remains draft and unmerged. The failed probe confirms the same-context learner-key collision described above; it does not authorize a runtime key change or data migration.
