@@ -43,6 +43,19 @@ Do not change runtime code in this proposal. When separately authorized for impl
 
 The exact field names for the new invalid/unavailable API result must be checked against all consumers before implementation. Preserve backwards compatibility where it does not conceal corruption; update dependent UI/tests together rather than silently changing a public return shape.
 
+## Public API and renderer compatibility audit
+
+The current module publishes a frozen-by-convention object at `window.PacificEducationFiveMinutePractice` with these existing method names: `getPractice`, `getStatus`, `getProgress`, `getStage`, `start`, `complete`, `resetDay`, `resetAll`, and `render`. Preserve these names and their established valid-state behaviour. Add invalid/unavailable fields without renaming the API or silently removing existing fields relied on by consumers.
+
+- `getStatus` maps to `getFiveMinutePracticeStatus`; preserve the valid absent-key result and clearly mark corrupt history invalid.
+- `getProgress` maps to `getFiveMinutePracticeProgress`; preserve `totalDays` and add explicit validity/error fields. For invalid history, completed/remaining/percentage must be unavailable rather than fabricated zero-progress values.
+- `complete` and `resetDay` must fail closed on malformed or wrong-shape history.
+- `resetAll` is a distinct destructive whole-history operation, currently implemented with `localStorage.removeItem`. It is not equivalent to resetting one day. This proposal does not authorize changing, invoking, or broadening `resetAll`; retain its existing explicit-call boundary and test it separately only if a separately scoped audit is approved.
+- `render` must keep its existing container/day call signature and provide an accessible unavailable message without a completion action when history is invalid. Keep valid absent-key rendering unchanged.
+- The module emits `pacificEducationFiveMinutePracticeLoaded` and `pacificEducationFiveMinutePracticeCompleted`. Preserve event names and payload compatibility. A completion event must only be emitted after a successful valid-history write; invalid history and failed writes emit none.
+
+Repository-wide text searches found no additional direct references to these API method names or lifecycle event names outside `js/fiveMinutePractice.js` and the known `dailyLessons.js` renderer invocation. Search results are not a formal proof against dynamic property access or external integrations, so retain backwards-compatible names and verify the full test suite before implementation.
+
 ## Required synthetic tests
 
 Run only against the in-memory localStorage harness with synthetic records:
