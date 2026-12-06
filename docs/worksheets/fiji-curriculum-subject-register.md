@@ -139,3 +139,20 @@ This independently corroborates the Annual Report's identification of CAS as the
 Source: Fiji Ministry of Education, *Role Description: Director – Curriculum Advisory Services*, March 2025: https://www.education.gov.fj/wp-content/uploads/2025/03/RD-Director-CAS_JT.pdf
 
 **Request package to CAS (not sent):** ask for the currently effective Y1–Y8 Mathematics syllabus and year-level scope-and-sequence, current Form 3 Mathematics syllabus and scope-and-sequence, current textbook/teacher-guide edition register, revision/effective dates, indicator pages, and written permission conditions for any proposed reproduction/adaptation. No Ministry email address or direct submission has been verified in this audit; do not assume one.
+
+
+### Additional Ministry CAS evidence — 2019–2020 Annual Report (6 December 2026)
+
+The Ministry's 2019–2020 Annual Report, Curriculum Advisory Services section (printed page 50), explicitly identifies CAS functions as:
+- design, develop and review curriculum;
+- scope and sequence primary and secondary curriculum;
+- provide professional advice and assistance to teachers;
+- develop learning and teaching resources;
+- prepare Standard Annual Examination papers for Years 7, 9 and 11;
+- prepare Fiji external examination papers for Years 6, 8, 10, 12 and 13, and coordinate related marking/reporting work.
+
+This is stronger operational corroboration for the CAS route and confirms why subject-level scope-and-sequence and exam-year source documents must be requested separately. It remains an annual report describing the 2019–2020 period, not proof of current syllabi or current exam policy.
+
+Source: Fiji Ministry of Education, *Annual Report 2019–2020*, Curriculum Advisory Services, printed p. 50: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2019%E2%80%932020.pdf
+
+**Audit consequence:** keep subject and level mapping blocked until the currently effective official syllabus/scope-and-sequence and the school's approved offering are verified. The older annual report and 2016 textbook list are discovery aids only.
