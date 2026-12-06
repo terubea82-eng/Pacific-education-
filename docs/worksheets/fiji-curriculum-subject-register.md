@@ -187,3 +187,20 @@ The guide includes Year 3–4 reading-stage descriptions, suggested teaching app
 The Ministry's Free Educational Resources policy inventory separately lists Year 3 Mathematics, Healthy Living, Elementary Science and Social Studies textbooks, and Year 3–8 Performing Arts Teacher Guide. This is a textbook/resource inventory only; it does not supply detailed learning outcomes or prove current school offerings. Source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf (Appendix A, printed pp. 9–10).
 
 **Audit status:** Literacy guide is a usable Ministry teaching-resource lead for Years 3–4; Mathematics, Science and other subject-level outcomes remain NOT_YET_MAPPED pending current syllabus/indicator verification.
+
+
+### Senior-secondary Mathematics pathway and national policy framework leads — 6 December 2026
+
+The Ministry's Annual Report 2020–2021, printed p. 52, records a pilot of **Life Skills Mathematics for Year 11** in 21 schools. The report distinguishes this pilot from the then-current secondary Mathematics curriculum, which it describes as Applied Mathematics. It also lists subject options for senior secondary including Agriculture Science, Computer Science, Office Technology, Industrial Arts, Applied Technology and language subjects.
+
+**Audit use and limits:** this is evidence that senior-secondary Mathematics pathways were not necessarily uniform and that Year 11 Life Skills Mathematics was piloted. It does not establish the present-day status, national adoption, current Year 11 syllabus, or the subjects offered at an individual school. Do not assign a Life Skills or Applied Mathematics pack without verifying the learner's current approved subject pathway and obtaining the currently effective syllabus and scope-and-sequence from Curriculum Advisory Services. The historical subject list is not proof that every listed subject is currently offered or compulsory.
+
+Source: Fiji Ministry of Education, *Annual Report 2020–2021*, printed p. 52: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2020%E2%80%932021.pdf
+
+The Ministry's *Fiji National Education Policy Framework 2024–2033* (2023 Denarau Declaration) identifies curriculum and sustainable development, alongside quality assurance and assessment, as national policy themes. Its assessment section calls for review of formative assessment frameworks and alignment of national assessment procedures with curriculum reform; it also discusses literacy and numeracy foundations in Years 1–3 and proposed LANA administration at Years 3, 5 and 7.
+
+**Audit use and limits:** this is high-level policy direction, not a subject syllabus, achievement-indicator register, or proof that proposed assessment changes have been implemented. It must not be used to invent learning outcomes or claim that a proposed LANA arrangement is already in force.
+
+Source: Fiji Ministry of Education, *Fiji National Education Policy Framework 2024–2033* (2023 Denarau Declaration), especially pp. 7 and 16: https://www.education.gov.fj/wp-content/uploads/2024/02/2023-Denarau-Declration.pdf
+
+**Audit status:** current senior-secondary Mathematics pathway and detailed Year 11 Life Skills/Applied Mathematics outcomes remain NOT_YET_MAPPED pending current Ministry confirmation. National policy framework recorded as policy context only.
