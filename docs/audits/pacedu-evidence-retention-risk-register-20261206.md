@@ -163,3 +163,10 @@ PR #434 remains draft and unmerged. The failed probe confirms the same-context l
 A second writer of `pacificEducationStudentDailyActivityProgressV1` is present in `src/js/pacificEducationSequentialRoleWorkspaces.js:864-880`. Its fallback student activity panel also writes a `day:subject` key and stores the response without learner/class identity. The same module's reader at lines 673-680 checks only that shared key before allowing the learner to continue. Therefore the under-keying is not confined to Role Activity Packs: both the primary role activity flow and fallback sequential workspace can set the same unscoped completion flag.
 
 PR #434 has been extended with a second synthetic test that requires separate daily completion entries for two synthetic learner references in the same class/day/subject context. The updated head is `1bafb7e22932946d0b26aa6e6aec57fc1e62fc58`; its new CI run had not appeared at the time of this update. The earlier head's first probe already failed with one retained learner record instead of two.
+
+
+PR #434's updated Offline Sync Regression run now confirms both isolation probes fail:
+- Primary Role Activity evidence: one matching record remains after two synthetic learners save.
+- Daily completion progress: neither learner reference is represented in the shared progress entries; the current stored progress is keyed only by day and subject.
+
+The updated PR remains draft/unmerged. Cross-Device Browser and Guardian Main Control also remain failed; CodeQL was still in progress at the last poll.
