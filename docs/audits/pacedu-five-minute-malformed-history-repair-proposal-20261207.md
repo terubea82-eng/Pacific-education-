@@ -14,12 +14,12 @@ The status and progress readers do not write to storage, but the same empty-obje
 
 ## Latest CI evidence for PR #437
 
-Commit `5841c42a52767466b1988c2bbd5384fa38a64ff4` added synthetic assertions for invalid status/progress, wrong-shape values, completion-event suppression, and valid absent history.
+Commit `224652a87d583d86fb0c94c64f267fc1abb8c9c3` is the latest PR #437 head. It includes the invalid status/progress and wrong-shape probes plus two renderer checks: corrupt history must display unavailable and disable completion; a valid absent key must retain the normal not-completed state and enabled completion action. The earlier commit `5841c42a52767466b1988c2bbd5384fa38a64ff4` introduced the first group of probes.
 
 - Passed: completion preserves existing valid days; quota failure is surfaced; status/progress reads do not write; protected voice lock; voice regression; feature preservation; dependency audit; prototype validation.
-- Failed as expected against current runtime: malformed completion is accepted; malformed status is not marked invalid; malformed progress is not marked unavailable; malformed/wrong-shape completion and reset-day do not fail closed.
-- The absent-history test found a contract gap: status identifies valid absence, but progress has no `valid` marker. The test currently treats this as a failure because the proposal requires both APIs to distinguish valid empty state from unavailable/corrupt state.
-- Guardian Main Control, Offline Sync Regression and Cross-Device Browser Tests fail because the full regression suite includes these five-minute practice assertions. Browser-specific checks are blocked after the shared regression failure. CodeQL was still running at the last status check; do not infer its result.
+- Failed as expected against current runtime: malformed completion is accepted; malformed status is not marked invalid; malformed progress is not marked unavailable; malformed/wrong-shape completion and reset-day do not fail closed; the renderer still says “Status: Not completed” and leaves completion enabled for corrupt history.
+- The absent-history API test found a contract gap: status identifies valid absence, but progress has no `valid` marker. The new renderer control test for a valid absent key passes; the corrupt-history renderer test fails with “Status: Not completed.”
+- Guardian Main Control, Offline Sync Regression and Cross-Device Browser Tests fail because the full regression suite includes these five-minute practice assertions. Browser-specific checks are blocked after the shared regression failure. At the latest check, CodeQL was still analyzing; do not infer its result. Prototype Validation passed. Cross-Device Browser Tests stopped at the shared regression suite, so desktop/phone viewport checks did not run.
 
 These are defect-finding test failures, not permission to weaken assertions or bypass gates. The PR remains draft and unmerged.
 
