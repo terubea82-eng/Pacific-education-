@@ -238,3 +238,19 @@ The first PR #436 Offline Sync run was green, but review of its assertions showe
 - Curriculum Verification Audit retains all records beyond 2,000, preserves malformed bytes and surfaces quota failure.
 
 The corrected PR #436 CI run had not appeared at the time of this note. Do not rely on the earlier green run; await the corrected run and inspect the failing assertions. This correction changes only the synthetic tests, not runtime code.
+
+
+## Further inventory: five-minute practice completion history
+
+- **Store:** `pacificEducationFiveMinutePractice`
+- **Source:** `js/fiveMinutePractice.js` — `getFiveMinutePracticeHistory()`, `saveFiveMinutePracticeHistory()`, and `completeFiveMinutePractice()` (approximately lines 1270–1520 in the audited main snapshot).
+- **Behavior:** malformed JSON or a wrong-shape value is converted to an empty object by the reader. Completing a practice day then writes a new object, replacing the original malformed bytes. Unlike several other stores, the save helper returns a boolean and `completeFiveMinutePractice()` checks it; a quota/write failure returns `false` and does not dispatch the completion event. No last-N cap was observed in the day-keyed history.
+- **Classification:** learner practice-completion progress, distinct from the actual response/work evidence. Retain as a separate progress record and do not infer a learner identity where the stored structure does not contain one.
+
+### PR #437 Phase A probe
+
+PR #437 — [five-minute practice history retention probes](https://github.com/terubea82-eng/Pacific-education-/pull/437) — adds synthetic tests for preserving prior completed days, malformed storage behavior, and quota failure. It is draft/test-only; CI was queued at the time of this note.
+
+### PR #436 corrected test results
+
+The corrected PR #436 head is `8be10b20ff48ee4ca2f4b96196f37822c77f5d3e`. Its Offline Sync Regression still fails on the expected retention assertions: Student Skills malformed data is silently replaced and quota failure returns an evidence item; Curriculum Evidence Registry truncates at 5,000, replaces malformed bytes, and returns a record despite quota failure; Curriculum Verification Audit truncates at 2,000, replaces malformed bytes, and returns a record despite quota failure. The broader Cross-Device Browser and Guardian Main Control workflows also failed; diagnose those separately rather than bypassing them. CodeQL was still running when checked. No runtime fix or merge is authorized by these probes.
