@@ -111,14 +111,21 @@ test("retains legacy day provenance without converting it", () => {
   assert.equal(inspected.legacyDayNumber, 365);
 });
 
-test("preserves legacy ability identifiers without automatic band mapping", () => {
+test("preserves each legacy ability identifier without automatic band mapping", () => {
   const labels = ["foundation", "developing", "expected", "advanced"];
-  const record = syntheticRecord({ legacyAbilityLabels: labels });
-  assert.deepEqual(record.legacyAbilityLabels, labels);
-  assert.equal(Object.hasOwn(record, "copper"), false);
-  assert.equal(Object.hasOwn(record, "bronze"), false);
-  assert.equal(Object.hasOwn(record, "silver"), false);
-  assert.equal(Object.hasOwn(record, "gold"), false);
+  const ledger = createSyntheticLedger();
+  for (const [index, abilityId] of labels.entries()) {
+    const record = syntheticRecord({
+      eventId: `evt-legacy-ability-${index}`,
+      abilityId
+    });
+    assert.equal(ledger.submit(record), "accepted");
+    assert.equal(ledger.get(record.eventId).abilityId, abilityId);
+    for (const band of ["copper", "bronze", "silver", "gold"]) {
+      assert.equal(Object.hasOwn(ledger.get(record.eventId), band), false);
+    }
+  }
+  assert.equal(ledger.size(), labels.length);
 });
 
 test("same event retry is idempotent and retains one accepted event", () => {
