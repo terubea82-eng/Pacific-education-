@@ -19,13 +19,26 @@ function harness(failWrites) {
     },
     removeItem(key) { values.delete(key); }
   };
-  const document = { dispatchEvent(event) { events.push(event); } };
+  const makeElement = (tagName) => ({
+    tagName,
+    children: [],
+    attributes: {},
+    disabled: false,
+    textContent: "",
+    setAttribute(name, value) { this.attributes[name] = String(value); },
+    appendChild(child) { this.children.push(child); return child; },
+    addEventListener(type, callback) { this["on" + type] = callback; }
+  });
+  const document = {
+    dispatchEvent(event) { events.push(event); },
+    createElement: makeElement
+  };
   const CustomEvent = function(type, init) { this.type = type; this.detail = init && init.detail; };
   const window = { localStorage, document };
   const context = { window, localStorage, document, CustomEvent, console, Date, Math, JSON, Object, Array, String, Number, parseInt, isNaN };
   const source = fs.readFileSync(path.join(__dirname, "..", "js/fiveMinutePractice.js"), "utf8");
   vm.runInNewContext(source, context, { filename: "js/fiveMinutePractice.js" });
-  return { context, values, writes, events, raw(key) { return values.get(key); } };
+  return { context, values, writes, events, makeElement, raw(key) { return values.get(key); } };
 }
 
 test("Five-minute practice completion preserves existing days", () => {
@@ -149,4 +162,30 @@ test("Five-minute practice absent history remains a valid empty state", () => {
   assert.equal(progress.completedDays, 0);
   assert.equal(progress.remainingDays, 365);
   assert.equal(progress.percentage, 0);
+});
+
+
+test("Five-minute practice renderer exposes unavailable history and disables completion", () => {
+  const key = "pacificEducationFiveMinutePractice";
+  const malformed = '{"1":';
+  const h = harness(false);
+  h.values.set(key, malformed);
+  const container = h.makeElement("section");
+  h.context.window.PacificEducationFiveMinutePractice.render(container, 1);
+  const statusText = container.children[5];
+  const completeButton = container.children[6];
+  assert.match(statusText.textContent, /unavailable/i,
+    "renderer must not label corrupt history as an ordinary incomplete day");
+  assert.equal(completeButton.disabled, true,
+    "completion must be disabled while history validity is unknown");
+  assert.equal(h.raw(key), malformed);
+  assert.equal(h.writes.length, 0);
+});
+
+test("Five-minute practice renderer keeps completion available for valid absent history", () => {
+  const h = harness(false);
+  const container = h.makeElement("section");
+  h.context.window.PacificEducationFiveMinutePractice.render(container, 1);
+  assert.match(container.children[5].textContent, /not completed/i);
+  assert.equal(container.children[6].disabled, false);
 });
