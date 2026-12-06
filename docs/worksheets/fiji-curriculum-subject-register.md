@@ -13,8 +13,8 @@ Status: **curriculum verification register — not a claim that every subject be
 
 ## Levels PacEdu must support
 
-- ECE / Kindergarten: play-based learning and development across the six Foundation Areas of Learning and Development in Na Noda Mataniciva. Do not force a secondary-style subject worksheet structure onto ECE.
-- Primary: Class/Year 1 to 8. Build each year's subject list from the currently approved primary syllabuses and the school's offered programme.
+- ECE: play-based learning and development across the six Foundation Areas of Learning and Development in Na Noda Mataniciva. Use the label **ECE**, not Kindergarten. Do not force a secondary-style subject worksheet structure onto ECE.
+- Classes 1–8: build each class's subject list from the currently approved primary syllabuses and the school's offered programme.
 - Secondary: Forms 3 and 4 (also referred to as Years 9 and 10 in the year-based structure): use the actual approved subject syllabus. The project's requested science label is **Basic Science** for Forms 3–4; verify this name against the school's current syllabus before publishing.
 - Senior secondary: Forms 5–7 (Years 11–13): create separate packs only for the subjects the student is actually enrolled in. Chemistry, Physics, and Biology must be separate packs when those subjects are offered/selected; do not assume every student takes all three.
 
@@ -22,22 +22,23 @@ Status: **curriculum verification register — not a claim that every subject be
 
 The following are candidate subject families to check against official syllabuses and each school's programme:
 
-- Language and literacy: English and approved language subjects (for example iTaukei, Hindi, Rotuman or other language offerings where prescribed).
+- Language and literacy: English and approved language subjects (for example Vosa Vakaviti/iTaukei, Fiji Hindi, Rotuman or other language offerings where prescribed).
 - Mathematics.
 - Science: primary/general Science; Basic Science for Forms 3–4 as requested, pending exact syllabus-name verification; senior Chemistry, Physics and Biology as separate subjects where offered.
 - Social studies and citizenship-related learning.
 - Health, physical education, and wellbeing.
 - Arts, crafts, and music where included in the relevant syllabus.
 - Technology, digital/computer studies, and applied learning where included.
-- Secondary elective, commerce, agriculture, technical, vocational, and other specialist subjects only where the current syllabus and school programme confirm them.
+- Secondary elective, commerce, agriculture, technical, vocational, and other specialist subjects only where the current syllabus and school programme confirm them. Agriculture must not be assigned to Classes 1–8 without an authoritative level-specific source; its proposed start at Form 3 remains **PENDING_SOURCE_VERIFICATION**.
 
 This catalogue is deliberately not presented as an official class-by-class subject list. The Fiji National Curriculum Framework identifies six Foundation Areas for ECE and seven Key Learning Areas for primary and secondary schooling, while the specific subjects and prescriptions must be checked at the appropriate level. Fiji announced a review of the National Curriculum Framework in 2025, so the register must be refreshed when the Ministry issues updated requirements.
 
 ## Worksheet production standard
 
 Each pack should include:
-- Class/year/form, subject, date, term/week/day, curriculum source and verified outcome (or clearly marked **PENDING VERIFICATION**).
-- Four distinct ability versions for school-age learners: Support 0–49%, Developing 50–64%, Expected 65–79%, Advanced 80–100%. These are flexible instructional bands, not permanent labels; placement is subject-specific and updated from evidence.
+- Class/form, subject, date, term/week/day, curriculum source and verified outcome (or clearly marked **PENDING_VERIFICATION**).
+- Four separate ability-group versions for school-age learners: **Copper, Bronze, Silver and Gold**. All four versions must share the same approved learning objective, while scaffolding, task complexity and challenge are differentiated. The question sets must be independently authored; changing only the group label or instruction is insufficient.
+- Do not assign fixed percentage bands or permanently classify learners by ability. Use current, subject-specific learning evidence, teacher judgement and review; missing work is not evidence of low ability.
 - A short instruction, worked example, real questions, and a progression check.
 - Teacher-only answers, mark allocation, acceptable alternatives, and a simple reteach/extend suggestion.
 - Inclusive alternatives: screen-reader-friendly text and tactile/Braille-ready materials where appropriate; captions, written instructions, clear visuals and non-audio response options where appropriate. Never make color, sound, or internet access the only way to complete a task.
