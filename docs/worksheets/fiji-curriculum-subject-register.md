@@ -39,6 +39,8 @@ Each pack should include:
 - Class/form, subject, date, term/week/day, curriculum source and verified outcome (or clearly marked **PENDING_VERIFICATION**).
 - Four separate ability-group versions for school-age learners: **Copper, Bronze, Silver and Gold**. All four versions must share the same approved learning objective, while scaffolding, task complexity and challenge are differentiated. The question sets must be independently authored; changing only the group label or instruction is insufficient.
 - Do not assign fixed percentage bands or permanently classify learners by ability. Use current, subject-specific learning evidence, teacher judgement and review; missing work is not evidence of low ability.
+- Treat Copper/Bronze/Silver/Gold as private, flexible instructional supports—not public ranks, grades, selection streams, or permanent learner identities. Never display a learner's group as a public comparison or use it alone to decide access, promotion, or opportunity.
+- Follow the Ministry's National Curriculum Assessment and Reporting Policy: assessment from Preschool to Class 2 is to improve learning and development, not select or rank children; assessment in Classes 3–8 and Forms 3–4 is to support learning and development, not selection or ranking. Any senior examination grading or selection must follow the applicable current Ministry policy and approved assessment rules, not PacEdu ability-group labels.
 - A short instruction, worked example, real questions, and a progression check.
 - Teacher-only answers, mark allocation, acceptable alternatives, and a simple reteach/extend suggestion.
 - Inclusive alternatives: screen-reader-friendly text and tactile/Braille-ready materials where appropriate; captions, written instructions, clear visuals and non-audio response options where appropriate. Never make color, sound, or internet access the only way to complete a task.
@@ -50,6 +52,7 @@ Each pack should include:
 - Fiji Ministry of Education ECE Policy: https://www.education.gov.fj/wp-content/uploads/2022/06/ECE_Policy_.pdf
 - Fiji National Curriculum Framework (Ministry of Education document hosted by UNESCO-NEQMAP): https://neqmap.bangkok.unesco.org/wp-content/uploads/2019/08/The-Fiji-Islands-National-Curriculum-Framework.pdf
 - Fiji Ministry of Education policy document noting Na Noda Mataniciva for ages 3–6 and the National Curriculum Framework spanning ECE to Year 13: https://www.education.gov.fj/wp-content/uploads/2025/04/PPE_Policy_WEB.pdf
+- Fiji Ministry of Education, Policy in National Curriculum Assessment and Reporting (2022), especially sections 2.8, 6.8 and 6.9: https://www.education.gov.fj/wp-content/uploads/2022/11/POLICY-IN-NATIONAL-CURRICULUM-ASSESSMENT-AND-REPORTING.pdf
 - Fiji Government, 7 October 2025 Cabinet decisions, including review of the Fiji National Curriculum Framework: https://www.fiji.gov.fj/14th-cabinet-meeting-decisions-7-october-2025/
 
-**Important:** These references establish the framework and need for verification; they do not replace the current syllabus for a particular subject and year.
+**Important:** These references establish the framework and assessment safeguards; they do not replace the current syllabus for a particular subject and year.
