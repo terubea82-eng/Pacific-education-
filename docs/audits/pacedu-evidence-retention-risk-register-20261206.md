@@ -209,3 +209,22 @@ PR #435's Offline Sync Regression run completed and all three synthetic runtime 
 - A simulated quota failure returned `success:true` even though no write occurred and the original bytes remained unchanged.
 
 These failures confirm the three risks listed above. PR #435 remains draft/unmerged. Other CI gates were still in progress at the last poll; no gate bypass or runtime repair was attempted.
+
+
+## Further inventory: Student Skills and curriculum evidence/audit registers
+
+| Store / workflow | Source location | Observed behavior | Risk classification |
+|---|---|---|---|
+| Student Skills / `pacificEducationStudentSkills` | `src/js/pacificEducationStudentSkillsEngine.js:80-110,130-190,210-270` | Per-student object contains skills, evidence, recommendations and audit arrays. `safeRead()` converts malformed JSON to an empty object. `getStudentRecord()` can immediately write a new blank record over the malformed source; `addEvidence()` also reads the fallback and writes it. No last-N cap was found in the inspected append paths. `safeWrite()` returns false, but callers ignore it and `addEvidence()` returns an evidence item regardless. | **Confirmed malformed-data overwrite and false-success-on-quota risk; no explicit append cap found in inspected paths.** This is direct per-student evidence and a key IndexedDB migration candidate. |
+| Curriculum Evidence Registry / `pacificEducationCurriculumEvidenceRegistry` | `src/js/pacificEducationCurriculumEvidenceRegistry.js:12-35,40-70` | Malformed JSON or wrong shape is treated as an empty list; registration then replaces the source. Writer retains only latest 5,000 references. It swallows write errors and `register()` returns the item regardless of persistence. | **Confirmed malformed-data overwrite, 5,000-record cap and false-success-on-quota risk.** These are curriculum-source evidence references, not necessarily learner work; keep their governance classification distinct. |
+| Curriculum Verification Audit / `pacificEducationCurriculumVerificationAudit` | `src/js/pacificEducationCurriculumVerificationAuditTrail.js:14-35,40-70` | Malformed JSON or wrong shape is treated as empty array; next record replaces it. Writer retains latest 2,000 status transitions and swallows write errors; record returns the new item. | **Confirmed malformed-data overwrite, 2,000-record cap and false-success-on-quota risk.** Audit provenance should not be silently truncated. |
+| Curriculum Alignment Review Decisions / `pacificEducationCurriculumReviewDecisions` | `src/js/pacificEducationCurriculumAlignmentReviewDecisionController.js:14-24,25-35` | Malformed JSON/wrong shape becomes empty array; decision writer keeps latest 2,000. It swallows storage failure while `record()` returns `ok:true`. | **Confirmed malformed-data overwrite, 2,000-record cap and false-success-on-quota risk.** Reviewer decisions are separate from source verification and must remain separately traceable. |
+| Guardian Threat Intelligence / `pacificEducationGuardianThreatIntelligence` | `js/pacificEducationGuardianThreatIntelligence.js:10-42` | Defensive security event history is stored locally, malformed data falls back to empty array, latest 500 events retained, and storage failures are swallowed while record methods return events. | **Confirmed malformed-data overwrite, 500-event cap and false-success-on-quota risk.** This is a security incident/audit store rather than learner curriculum evidence; keep it in the wider retention inventory, not the learner evidence migration set by default. |
+
+### PR #436 Phase A probes
+
+PR #436 — [Student Skills and curriculum audit retention probes](https://github.com/terubea82-eng/Pacific-education-/pull/436) — adds synthetic tests against Student Skills, Curriculum Evidence Registry, and Curriculum Verification Audit. It is draft/test-only. CI was queued when this register update was made; no test result is claimed yet.
+
+### Classification caution
+
+Not every local audit record is learner evidence. The Curriculum Evidence Registry and Verification/Review Decision stores concern curriculum provenance and review governance; Guardian Threat Intelligence concerns defensive security events. Preserve these in the overall inventory, but do not automatically combine them into the learner's IndexedDB evidence object or expose them in learner-facing views. Migration should retain separate stores/object stores and access policies according to purpose.
