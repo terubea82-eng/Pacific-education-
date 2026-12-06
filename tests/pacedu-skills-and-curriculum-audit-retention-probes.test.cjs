@@ -37,7 +37,7 @@ function loadModule(relativePath, setup) {
   return { window, values, writes, events, raw(key) { return values.get(key); } };
 }
 
-test("Student Skills evidence append preserves history beyond 500 and reports quota failure", () => {
+test("Student Skills evidence append preserves history beyond 500", () => {
   const key = "pacificEducationStudentSkills";
   const existing = {
     "synthetic-student-1": {
@@ -52,49 +52,67 @@ test("Student Skills evidence append preserves history beyond 500 and reports qu
     studentId: "synthetic-student-1", skillId: "synthetic-skill-1",
     type: "written_work", result: "synthetic response"
   };
-  const saved = h.window.PacificEducationStudentSkillsEngine.addEvidence(evidence);
-  assert.ok(saved.evidenceId);
+  h.window.PacificEducationStudentSkillsEngine.addEvidence(evidence);
   const records = JSON.parse(h.raw(key))["synthetic-student-1"].evidence;
   assert.equal(records.length, 502);
   assert.equal(records[0].evidenceId, "old-0");
   assert.equal(records[501].studentId, "synthetic-student-1");
-
-  const q = loadModule("src/js/pacificEducationStudentSkillsEngine.js", { failWrites: true });
-  const unsaved = q.window.PacificEducationStudentSkillsEngine.addEvidence(evidence);
-  assert.ok(unsaved.evidenceId, "writer returns an evidence item despite failed persistence");
-  assert.equal(q.raw(key), undefined);
-  assert.equal(q.writes.length, 0);
 });
 
-test("Student Skills malformed storage is not replaced on evidence append", () => {
+test("malformed Student Skills storage is preserved and blocks evidence append", () => {
   const key = "pacificEducationStudentSkills";
   const malformed = '{"synthetic-student-1":';
   const h = loadModule("src/js/pacificEducationStudentSkillsEngine.js");
   h.values.set(key, malformed);
-  h.window.PacificEducationStudentSkillsEngine.addEvidence({
+  assert.throws(() => h.window.PacificEducationStudentSkillsEngine.addEvidence({
     studentId: "synthetic-student-1", skillId: "synthetic-skill-1",
     type: "written_work", result: "synthetic response"
-  });
-  assert.notEqual(h.raw(key), malformed);
+  }));
+  assert.equal(h.raw(key), malformed);
+  assert.equal(h.writes.length, 0);
 });
 
-test("Curriculum Evidence Registry exposes the 5000-record cap and malformed fallback", () => {
+test("Student Skills quota failure is surfaced and does not claim an evidence save", () => {
+  const key = "pacificEducationStudentSkills";
+  const h = loadModule("src/js/pacificEducationStudentSkillsEngine.js", { failWrites: true });
+  assert.throws(() => h.window.PacificEducationStudentSkillsEngine.addEvidence({
+    studentId: "synthetic-student-1", skillId: "synthetic-skill-1",
+    type: "written_work", result: "synthetic response"
+  }));
+  assert.equal(h.raw(key), undefined);
+  assert.equal(h.writes.length, 0);
+});
+
+test("Curriculum Evidence Registry preserves records beyond 5000", () => {
   const key = "pacificEducationCurriculumEvidenceRegistry";
   const h = loadModule("src/js/pacificEducationCurriculumEvidenceRegistry.js");
   h.values.set(key, JSON.stringify(Array.from({ length: 5000 }, (_, i) => ({ id: "old-" + i, indicatorId: "i", evidenceReference: "ref" }))));
   h.window.PacificEducationCurriculumEvidenceRegistry.register({ id: "new", indicatorId: "i-new", evidenceReference: "synthetic-ref" });
   const saved = JSON.parse(h.raw(key));
-  assert.equal(saved.length, 5000);
-  assert.equal(saved[0].id, "old-1");
-  assert.equal(saved[4999].id, "new");
-
-  const malformed = loadModule("src/js/pacificEducationCurriculumEvidenceRegistry.js");
-  malformed.values.set(key, '[{"id":');
-  malformed.window.PacificEducationCurriculumEvidenceRegistry.register({ id: "replacement", indicatorId: "i", evidenceReference: "synthetic-ref" });
-  assert.notEqual(malformed.raw(key), '[{"id":');
+  assert.equal(saved.length, 5001);
+  assert.equal(saved[0].id, "old-0");
+  assert.equal(saved[5000].id, "new");
 });
 
-test("Curriculum verification audit preserves neither history beyond 2000 nor malformed bytes", () => {
+test("malformed Curriculum Evidence Registry bytes are preserved and block registration", () => {
+  const key = "pacificEducationCurriculumEvidenceRegistry";
+  const malformed = '[{"id":';
+  const h = loadModule("src/js/pacificEducationCurriculumEvidenceRegistry.js");
+  h.values.set(key, malformed);
+  assert.throws(() => h.window.PacificEducationCurriculumEvidenceRegistry.register({ id: "replacement", indicatorId: "i", evidenceReference: "synthetic-ref" }));
+  assert.equal(h.raw(key), malformed);
+  assert.equal(h.writes.length, 0);
+});
+
+test("Curriculum Evidence Registry surfaces quota failure", () => {
+  const key = "pacificEducationCurriculumEvidenceRegistry";
+  const h = loadModule("src/js/pacificEducationCurriculumEvidenceRegistry.js", { failWrites: true });
+  assert.throws(() => h.window.PacificEducationCurriculumEvidenceRegistry.register({ id: "new", indicatorId: "i", evidenceReference: "synthetic-ref" }));
+  assert.equal(h.raw(key), undefined);
+  assert.equal(h.writes.length, 0);
+});
+
+test("Curriculum Verification Audit preserves history beyond 2000", () => {
   const key = "pacificEducationCurriculumVerificationAudit";
   const h = loadModule("src/js/pacificEducationCurriculumVerificationAuditTrail.js");
   h.values.set(key, JSON.stringify(Array.from({ length: 2000 }, (_, i) => ({
@@ -102,11 +120,25 @@ test("Curriculum verification audit preserves neither history beyond 2000 nor ma
   }))));
   h.window.PacificEducationCurriculumVerificationAuditTrail.record({ indicatorId: "new-indicator", fromStatus: "unverified", toStatus: "source-reviewed" });
   const saved = JSON.parse(h.raw(key));
-  assert.equal(saved.length, 2000);
-  assert.equal(saved[0].id, "old-1");
+  assert.equal(saved.length, 2001);
+  assert.equal(saved[0].id, "old-0");
+  assert.equal(saved[2000].indicatorId, "new-indicator");
+});
 
-  const malformed = loadModule("src/js/pacificEducationCurriculumVerificationAuditTrail.js");
-  malformed.values.set(key, '[{"id":');
-  malformed.window.PacificEducationCurriculumVerificationAuditTrail.record({ indicatorId: "new-indicator", fromStatus: "unverified", toStatus: "source-reviewed" });
-  assert.notEqual(malformed.raw(key), '[{"id":');
+test("malformed Curriculum Verification Audit bytes are preserved and block recording", () => {
+  const key = "pacificEducationCurriculumVerificationAudit";
+  const malformed = '[{"id":';
+  const h = loadModule("src/js/pacificEducationCurriculumVerificationAuditTrail.js");
+  h.values.set(key, malformed);
+  assert.throws(() => h.window.PacificEducationCurriculumVerificationAuditTrail.record({ indicatorId: "new-indicator", fromStatus: "unverified", toStatus: "source-reviewed" }));
+  assert.equal(h.raw(key), malformed);
+  assert.equal(h.writes.length, 0);
+});
+
+test("Curriculum Verification Audit surfaces quota failure", () => {
+  const key = "pacificEducationCurriculumVerificationAudit";
+  const h = loadModule("src/js/pacificEducationCurriculumVerificationAuditTrail.js", { failWrites: true });
+  assert.throws(() => h.window.PacificEducationCurriculumVerificationAuditTrail.record({ indicatorId: "new-indicator", fromStatus: "unverified", toStatus: "source-reviewed" }));
+  assert.equal(h.raw(key), undefined);
+  assert.equal(h.writes.length, 0);
 });
