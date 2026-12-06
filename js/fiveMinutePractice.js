@@ -1302,6 +1302,37 @@ function readFiveMinutePracticeHistory() {
         };
     }
 
+    // Every stored entry must be a valid completed-day record.
+    // The writer stores only completed records; reset-day removes an entry.
+    // Optional metadata remains optional for compatibility with older records.
+    const dayKeys = Object.keys(history);
+    for (const dayKey of dayKeys) {
+        const day = Number(dayKey);
+        const record = history[dayKey];
+
+        if (
+            !/^(?:[1-9]|[1-9][0-9]|[1-3][0-9]{2})$/.test(dayKey) ||
+            !Number.isInteger(day) ||
+            day < 1 ||
+            day > PACIFIC_EDUCATION_FIVE_MINUTE_MAX_DAY ||
+            String(day) !== dayKey ||
+            !record ||
+            typeof record !== "object" ||
+            Array.isArray(record) ||
+            record.completed !== true ||
+            (Object.prototype.hasOwnProperty.call(record, "completedAt") &&
+                typeof record.completedAt !== "string") ||
+            (Object.prototype.hasOwnProperty.call(record, "version") &&
+                typeof record.version !== "string")
+        ) {
+            return {
+                valid: false,
+                history: null,
+                error: "invalid-history"
+            };
+        }
+    }
+
     return { valid: true, history: history, error: null };
 
 }
