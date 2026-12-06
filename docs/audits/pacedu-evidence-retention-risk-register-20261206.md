@@ -110,3 +110,17 @@ The following stores are separate from the two main shared arrays and require th
 The baseline assessment's same-learner/level/term replacement is not automatically classified as a defect: it may be a deliberate "current baseline" upsert. Before implementation, decide whether the product requires a complete immutable attempt history, and test that policy explicitly. The 500-record global cap and malformed-data fallback remain confirmed technical risks either way.
 
 The expanded scan is still not an exhaustive audit of every browser storage key or every localStorage writer in all 407 JavaScript modules. It adds these named paths to the inventory; do not claim audit closure until the remaining modules and indirect helper calls are checked.
+
+
+## Additional independent stores from the continued module scan
+
+| Store / workflow | Source location | Observed behavior | Risk classification |
+|---|---|---|---|
+| Adaptive Activity history / `pacificEducationAdaptiveActivities` | `src/js/pacificEducationAdaptiveActivityEngine.js:29-30,91-111,355-390,570-630,665-728,760-817` | `safeRead()` converts malformed JSON to an empty object; mutation paths then call `safeWrite()` with the changed object. Student records contain `activities`, `recommendations`, and `audit` arrays. The inspected mutation paths append audit entries and do not apply a last-N cap. | **Confirmed malformed-data overwrite risk; no storage cap found in inspected mutation paths.** Add synthetic malformed-storage, append, update, and quota-failure probes. |
+| Skills & Earn draft workspace / `pacedu.skillsEarn.draft.v1` | `src/js/paceduSkillsEarnWorkspace.js:8,39-43,81-95` | Stores learner skill plans and portfolio notes in a separate local draft object; malformed data returns an empty object, then save may overwrite the key. | **Separate personal draft data, not formal school evidence.** Keep outside the learner-evidence retention repair unless product governance explicitly brings portfolio records into the evidence policy. |
+
+The adaptive activity store is not one of the previously identified shared arrays, but it contains student-linked recommendations and audit history. Its malformed fallback is therefore included in the Phase A preservation test scope. The Skills & Earn draft store is recorded as adjacent user-generated data, not silently reclassified as formal assessment evidence.
+
+## Scope of this scan
+
+This pass inspected additional assessment, activity, learner, teacher, guardian, and evidence-oriented modules from the 407 JavaScript files under `src/js/`. It was a targeted source scan, not a byte-level static analysis of all 407 files or every dynamically constructed storage key. The register remains open; findings are not a declaration that all localStorage writes have been inventoried.
