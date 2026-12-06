@@ -1257,43 +1257,52 @@ function getFiveMinutePractice(dayNumber) {
 
 function readFiveMinutePracticeHistory() {
 
-    try {
+    let saved;
 
-        const saved = localStorage.getItem(
+    try {
+        saved = localStorage.getItem(
             "pacificEducationFiveMinutePractice"
         );
-
-        if (saved === null) {
-            return { valid: true, history: {}, error: null };
-        }
-
-        const history = JSON.parse(saved);
-
-        if (
-            !history ||
-            typeof history !== "object" ||
-            Array.isArray(history)
-        ) {
-            return { valid: false, history: null, error: "invalid-history" };
-        }
-
-        return { valid: true, history: history, error: null };
-
     } catch (error) {
-
         console.warn(
             "Pacific Education: practice history could not be loaded."
         );
-
         return {
             valid: false,
             history: null,
-            error: error instanceof SyntaxError
-                ? "invalid-history"
-                : "storage-read-failed"
+            error: "storage-read-failed"
         };
-
     }
+
+    if (saved === null) {
+        return { valid: true, history: {}, error: null };
+    }
+
+    let history;
+
+    try {
+        history = JSON.parse(saved);
+    } catch (error) {
+        return {
+            valid: false,
+            history: null,
+            error: "invalid-history"
+        };
+    }
+
+    if (
+        !history ||
+        typeof history !== "object" ||
+        Array.isArray(history)
+    ) {
+        return {
+            valid: false,
+            history: null,
+            error: "invalid-history"
+        };
+    }
+
+    return { valid: true, history: history, error: null };
 
 }
 
