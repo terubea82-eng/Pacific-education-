@@ -41,6 +41,25 @@ These are presentation limits in the inspected lines, not proof that the underly
 - Camera Evidence has a separate pending-photo workflow limit. It is not currently classified as deletion of previously stored evidence; verify the exact gating behavior and ensure a full queue blocks new submissions visibly rather than replacing older items.
 - Audit is not yet exhaustive across every localStorage key or every browser writer. Search remaining modules and test shared-key writer interactions before claiming closure.
 
+## Shared-key caller interaction findings
+
+The source review confirms that `pacificEducationActivityResponses` is a shared collection, not an isolated module-owned store. Multiple independent workflows append or review records in the same key:
+
+| Writer / workflow | Source lines | Shared-key operation | Cross-workflow consequence |
+|---|---:|---|---|
+| Learner Activity runtime | `pacificEducationLearnerActivityRuntime.js:113-133` | Reads the whole array, appends a learner response, writes only the latest 500. A JSON parse error is swallowed and the new array is still written. | A learner response save can truncate older teacher, camera, or role-activity evidence; malformed bytes can be replaced. |
+| Camera Evidence | `pacificEducationCameraEvidence.js:14-18,173` | Reads the whole array, appends a photo record, writes the full array. Parse errors and wrong-shape data become an empty array. | A photo submission can replace malformed or wrong-shape content; a valid array is not capped by this writer. |
+| Teacher Quick Manual Answer | `pacificEducationTeacherQuickManualAnswer.js:9-16,199` | Reads the shared key using a fallback reader, appends a teacher-entered response, writes only the latest 500. | A teacher manual answer can truncate earlier learner, camera, or role-activity evidence; malformed-data behavior depends on the caller using the fallback. |
+| Role Activity Packs | `pacificEducationRoleActivityPacks.js:758-778` | Reads the shared array, resets a valid non-array value to `[]`, appends a response, writes only the latest 500. The parse/write block catches errors. | A role-activity save can truncate older records or replace a valid but unexpected shape; malformed JSON throws before its write and is caught without overwriting in this specific path. |
+| Teacher Review Queue | `pacificEducationTeacherReviewQueue.js:6-8` | Reads the shared array and updates a reviewed record through a writer that keeps only the latest 500. Reader maps malformed or wrong-shape data to `[]`. | A review update can truncate older records or overwrite malformed/wrong-shape content when it proceeds to write. |
+
+The same pattern exists for `pacificEducationHomeSubmissions`:
+- Learner Activity runtime appends audio submissions and writes only the latest 100; parse errors are swallowed before the write (`pacificEducationLearnerActivityRuntime.js:155-175`).
+- Home / Absence submission workflow appends submissions and updates review status through a reader that returns `[]` on parse failure and a writer capped at 100 (`pacificEducationHomeSubmission.js:6-8,13,22`).
+- Teacher Review Queue also reads and updates this key using the shared 500-record writer (`pacificEducationTeacherReviewQueue.js:6-8`).
+
+**Conclusion:** Fixing only one module will not protect either shared collection. A later write from another workflow can still truncate or replace the same evidence. The repair must centralize validated read/append/update/write behavior or ensure every writer follows the same preservation contract. Do not implement that repair as part of this audit-only change.
+
 ## Repair priority (proposal only)
 
 1. **Stop destructive writes first:** no writer may serialize a truncated list or use an empty fallback as the basis for overwriting an unreadable evidence key.
