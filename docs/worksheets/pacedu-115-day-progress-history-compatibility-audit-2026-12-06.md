@@ -419,3 +419,41 @@ The current validator accepts day numbers 1–365. The duplicate check compares 
 ### Conclusion
 
 The existing queue cannot safely distinguish multiple learners or subjects when their legacy lesson/day/completion fields match. The sync controller also drops additional fields during batch construction and uses under-specified conflict keys. Do not hotfix this by simply appending fields to queue records: the deduplication, event ID, conflict key, review-state key, batch serializer, and malformed-storage behavior must be designed together, with old queue entries preserved. No runtime migration is authorized until identity governance is approved and synthetic backward-compatibility tests pass.
+## Ninth-pass Core-history and queue preservation audit
+
+Inspected `js/pacificEducationCore.js` alongside the offline queue runtime and sync controller. This remains a read-only source audit.
+
+### Core history writes and duplicate detection
+
+- Core state is stored under `pacificEducationCoreState`; `learningHistory` is an array in the persisted state object.
+- `recordLearningHistory()` requires the prototype authorization gate and a class reference, then appends a history row. Its learner ID can fall back to null; it records day, subject, concept, status and evidence.
+- `recordLessonCompletion()` accepts days 1–365, resolves learner ID from the request or current Core student, and requires a class reference.
+- Completion duplicate detection checks only completed status, numeric day, student condition and class. It does not include subject, lesson/activity ID, term, academic year or calendar version.
+- Important edge case: if `studentId` resolves to null, the duplicate predicate treats any completed row with the same day and class as a duplicate, regardless of which learner that row belongs to. This is a verified fail-closed/overblocking behavior in the current prototype, not a measured learner-record loss.
+- Because subject and lesson ID are not part of the duplicate predicate, two distinct subjects or activities for the same learner/class/day can also be blocked as duplicates.
+- Core generates history/completion IDs using timestamp plus `Math.random`; the completion function creates a new ID only after duplicate checking. These IDs are not a stable offline retry key supplied by the caller.
+
+### Core load/save corruption boundary
+
+`loadState()` catches any storage read/JSON parse/merge exception and returns a fresh clone of `DEFAULT_STATE`. It does not preserve or quarantine the original raw `pacificEducationCoreState` value. A later successful Core action calls `saveState()` and writes that default-derived state back to the same key, which could overwrite malformed/unreadable historical state. This requires a separate, carefully isolated corruption-preservation test before any migration or automatic recovery behavior is changed.
+
+### Combined preservation implications
+
+1. Core history and offline queue are separate stores with different record shapes and duplicate rules; do not merge them into one store or assume one is a complete backup of the other.
+2. A migration must snapshot and compare the exact raw source values for both stores before and after any proposed transformation. Include malformed raw values as preservation fixtures.
+3. No test should call `recordLessonCompletion`, `recordLearningHistory`, reset functions, `clearQueue`, or any browser-profile storage. Test pure cloned fixtures and source readers in fresh Map-backed storage only.
+4. Before implementation, resolve the null-learner duplicate semantics and subject/activity duplicate identity. Do not loosen authorization or protected progression to work around these conditions.
+5. Keep legacy 1–365 history rows and legacy queue entries unchanged. Any new calendar identity must be additive and separately reviewable; no implicit remapping.
+
+### Additional required synthetic tests (not yet implemented)
+
+- Core malformed JSON: preserve the original raw string; verify audit/recovery inspection does not replace it with `DEFAULT_STATE`.
+- Core deep preservation: compare full nested `learningHistory` entries including evidence, unknown fields, order and duplicate rows.
+- Null learner: seed a completed history row for learner A and attempt a synthetic learner-less duplicate check; explicitly assert the agreed policy rather than inheriting current accidental behavior.
+- Subject/activity separation: same learner/class/day with different synthetic subject/activity values must not be silently conflated under the approved policy.
+- Core/queue independence: prove that reading or validating one store does not rewrite, truncate or clear the other.
+- Retry preservation: repeated inspection must not mint IDs, update timestamps, or change source values.
+
+### Conclusion
+
+The Core history audit adds two high-priority compatibility hazards: duplicate detection can overblock when learner identity is missing and across subjects/activities, and malformed Core JSON can be replaced by default state on a later save. These are audit findings only. Do not make a quick duplicate-key patch or auto-repair corrupted storage until owner-approved identity semantics and a raw-value preservation design exist.
