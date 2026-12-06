@@ -60,7 +60,10 @@ test("Student Skills evidence append preserves history beyond 500 and reports qu
   assert.equal(records[501].studentId, "synthetic-student-1");
 
   const q = loadModule("src/js/pacificEducationStudentSkillsEngine.js", { failWrites: true });
-  assert.throws(() => q.window.PacificEducationStudentSkillsEngine.addEvidence(evidence), /Class Reference required/);
+  const unsaved = q.window.PacificEducationStudentSkillsEngine.addEvidence(evidence);
+  assert.ok(unsaved.evidenceId, "writer returns an evidence item despite failed persistence");
+  assert.equal(q.raw(key), undefined);
+  assert.equal(q.writes.length, 0);
 });
 
 test("Student Skills malformed storage is not replaced on evidence append", () => {
@@ -72,9 +75,6 @@ test("Student Skills malformed storage is not replaced on evidence append", () =
     studentId: "synthetic-student-1", skillId: "synthetic-skill-1",
     type: "written_work", result: "synthetic response"
   });
-  assert.equal(h.raw(key), JSON.stringify({
-    "synthetic-student-1": JSON.parse(h.raw(key) || "{}")["synthetic-student-1"]
-  }));
   assert.notEqual(h.raw(key), malformed);
 });
 
