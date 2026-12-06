@@ -128,3 +128,14 @@ The Ministry's Annual Report 2020–2021 (printed pp. 47–50) provides a useful
 **Required next verification:** request from Curriculum Advisory Services / the Ministry Education Resource Centre the currently effective Y1–Y8 Mathematics syllabus, year-level scope-and-sequence, teacher guides and current textbook edition register, plus current Form 3 Mathematics syllabus and scope-and-sequence. Record issue/revision date, approval/effective status, exact page/section and permission conditions. Until supplied and reviewed, all related PacEdu daily outcomes remain NOT_YET_MAPPED or PENDING_TEACHER_REVIEW.
 
 Source: Fiji Ministry of Education, Heritage and Arts, *Annual Report 2020–2021*, Curriculum Advisory Services and Review of the Literacy and Numeracy Curriculum at Y1–Y8 Levels, printed pp. 47–50: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2020%E2%80%932021.pdf
+
+
+### Current Ministry role-description corroboration — Curriculum Advisory Services (6 December 2026)
+
+A Ministry-hosted Director – Curriculum Advisory Services role description, published in the Ministry's March 2025 recruitment document set, confirms that CAS is responsible for coordinating responsive national curricula and teaching/learning resources at ECE, Primary and Secondary levels. Its stated duties include coordinating curriculum development, production and distribution of subject resources, and facilitating the Education Resource Centre and School Broadcast Unit.
+
+This independently corroborates the Annual Report's identification of CAS as the correct Ministry pathway for requesting authoritative syllabus and resource records. It is a role description, not a curriculum document, and supplies no Mathematics achievement indicators.
+
+Source: Fiji Ministry of Education, *Role Description: Director – Curriculum Advisory Services*, March 2025: https://www.education.gov.fj/wp-content/uploads/2025/03/RD-Director-CAS_JT.pdf
+
+**Request package to CAS (not sent):** ask for the currently effective Y1–Y8 Mathematics syllabus and year-level scope-and-sequence, current Form 3 Mathematics syllabus and scope-and-sequence, current textbook/teacher-guide edition register, revision/effective dates, indicator pages, and written permission conditions for any proposed reproduction/adaptation. No Ministry email address or direct submission has been verified in this audit; do not assume one.
