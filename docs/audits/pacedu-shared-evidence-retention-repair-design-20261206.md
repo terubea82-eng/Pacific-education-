@@ -67,3 +67,19 @@ Only after the owner chooses and approves the architecture and retention policy:
 ## Current decision
 
 Keep PR #420 as a draft test-only gate. Its failures correctly expose existing retention hazards. Do not merge it as a passing implementation, and do not modify runtime writers until the owner approves a concrete retention and recovery policy.
+
+## Owner decision — 2026-12-06
+
+**Approved target architecture:** transactional IndexedDB evidence repository.
+
+The approval is limited to the architecture and the safeguards below; it does not authorize an immediate runtime migration, production deployment, or deletion of any existing store.
+
+1. Keep the existing localStorage source values byte-for-byte unchanged until the IndexedDB copy has completed, been read back, and passed record-count plus per-record integrity verification.
+2. Migration must be idempotent and interruption-safe. A retry must not duplicate records or overwrite a verified newer copy.
+3. Do not remove, clear, compact, archive, expire, or purge the original localStorage values as part of migration. Any later source cleanup requires separate explicit approval.
+4. No automatic retention expiry or fixed last-N cap. If IndexedDB quota or transaction errors occur, stop the write, preserve the pre-write state, and show a clear unsaved/error result.
+5. Keep all evidence on-device. This approval does not authorize Firebase, cloud sync, uploads, APK replacement, Pages deployment, or production release.
+6. Continue with Phase A synthetic tests against the actual writer/read/review boundaries before implementation. Tests must use an isolated in-memory storage/browser harness and synthetic records only.
+7. Retention duration, export permissions, and any eventual archive/purge process remain unapproved and must be decided separately. Until then, preserve evidence and do not automate deletion.
+
+**Current gate:** Phase A testing only. Runtime source remains unchanged.
