@@ -58,3 +58,19 @@ Each pack should include:
 - Fiji Government, 7 October 2025 Cabinet decisions, including review of the Fiji National Curriculum Framework: https://www.fiji.gov.fj/14th-cabinet-meeting-decisions-7-october-2025/
 
 **Important:** These references establish the framework and assessment safeguards; they do not replace the current syllabus for a particular subject and year.
+
+
+## Additional Ministry source located — limited Year 6/Year 8 Term 3 guide
+
+**Source:** Fiji Ministry of Education, Curriculum Development Unit, *Teachers Guide for Y6 & Y8 Teachers — Term 3*, first edition 2015. Official Ministry-hosted PDF: https://www.education.gov.fj/wp-content/uploads/2022/07/Y6_Y8_Guideline_2-Teachers_Guide.pdf
+
+**What this source can support (subject to checking the full syllabus and current validity):**
+- The guide explicitly labels its course-content tables with content learning outcomes, achievement indicators, scope/content and lesson pointers.
+- Its Physical Education section includes Year 6 indicators PE 6.1.1.1a and PE 6.1.2.2a–d, and Year 8 indicators PE 8.1.1.1a and PE 8.1.2.2a–d. The listed content concerns fitness/training/safety for Year 6 and fitness, skills learning and participation for Year 8.
+- It also contains selected Term 3 material for Year 6 and Year 8 English, citizenship/constitutional learning and other listed learning areas. These entries are confined to the scope of this particular guide.
+
+**Limits and release status:**
+- This is a 2015 Term 3 teacher guide for Years 6 and 8 only. It is not evidence for Classes 1–5, Class 7, Forms 3–7, ECE, the whole school year, or all 115 PacEdu teaching days.
+- Do not extrapolate its indicators to another year level, term, subject or current syllabus edition. Mark every use **SOURCE_LOCATED — CURRENT_VALIDITY_AND_TEACHER_REVIEW_PENDING** until Curriculum Advisory Services or an authorized curriculum specialist confirms that it remains applicable.
+- The guide's copyright notice says schools may reproduce it for classroom purposes with CDU acknowledgement; other uses of the syllabi must be referred to the Permanent Secretary for Education through the Director of Curriculum Advisory Services. PacEdu must obtain written permission before reproducing protected guide text or adapting it for commercial distribution. Record permission status before publication.
+- This guide is a source lead and limited evidence, not a curriculum-wide verification or approval of generated worksheets.
