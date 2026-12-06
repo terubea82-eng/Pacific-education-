@@ -47,6 +47,8 @@ test("Five-minute practice malformed history is not silently replaced", () => {
   assert.equal(result, false, "malformed history must block completion rather than report a saved result");
   assert.equal(h.raw(key), malformed, "malformed source bytes must remain unchanged");
   assert.equal(h.writes.length, 0, "no write may occur when the stored history cannot be parsed");
+  assert.equal(h.events.filter(event => event.type === "pacificEducationFiveMinutePracticeCompleted").length, 0,
+    "a failed completion must not dispatch a completion event");
 });
 
 test("Five-minute practice quota failure is surfaced to caller", () => {
@@ -57,6 +59,7 @@ test("Five-minute practice quota failure is surfaced to caller", () => {
   assert.equal(h.context.completeFiveMinutePractice(2), false);
   assert.equal(h.raw(key), before);
   assert.equal(h.writes.length, 0);
+  assert.equal(h.events.filter(event => event.type === "pacificEducationFiveMinutePracticeCompleted").length, 0);
 });
 
 test("Five-minute practice status and progress reads never rewrite malformed source bytes", () => {
@@ -68,6 +71,50 @@ test("Five-minute practice status and progress reads never rewrite malformed sou
   h.context.getFiveMinutePracticeProgress();
   assert.equal(h.raw(key), malformed);
   assert.equal(h.writes.length, 0);
+});
+
+test("Five-minute practice status reports invalid history instead of not-completed", () => {
+  const key = "pacificEducationFiveMinutePractice";
+  const malformed = '{"1":';
+  const h = harness(false);
+  h.values.set(key, malformed);
+  const status = h.context.getFiveMinutePracticeStatus(1);
+  assert.equal(status.valid, false, "corrupt history must be distinguishable from a valid incomplete day");
+  assert.equal(status.historyError, "invalid-history");
+  assert.notEqual(status.completed, false, "corrupt history must not be presented as an ordinary incomplete result");
+  assert.equal(h.raw(key), malformed);
+  assert.equal(h.writes.length, 0);
+});
+
+test("Five-minute practice progress reports unavailable for malformed history", () => {
+  const key = "pacificEducationFiveMinutePractice";
+  const malformed = '{"1":';
+  const h = harness(false);
+  h.values.set(key, malformed);
+  const progress = h.context.getFiveMinutePracticeProgress();
+  assert.equal(progress.valid, false);
+  assert.equal(progress.historyError, "invalid-history");
+  assert.equal(progress.completedDays, null, "unverified progress must not appear as zero");
+  assert.equal(progress.remainingDays, null);
+  assert.equal(progress.percentage, null);
+  assert.equal(h.raw(key), malformed);
+  assert.equal(h.writes.length, 0);
+});
+
+test("Five-minute practice completion and reset fail closed for malformed and wrong-shape history", () => {
+  const key = "pacificEducationFiveMinutePractice";
+  const invalidValues = ['{"1":', '["synthetic-record"]', "null", "7", '"text"'];
+  for (const original of invalidValues) {
+    const h = harness(false);
+    h.values.set(key, original);
+    assert.equal(h.context.completeFiveMinutePractice(2), false, "completion must reject invalid source: " + original);
+    assert.equal(h.raw(key), original, "completion must preserve exact source: " + original);
+    assert.equal(h.context.resetFiveMinutePracticeDay(1), false, "reset must reject invalid source: " + original);
+    assert.equal(h.raw(key), original, "reset must preserve exact source: " + original);
+    assert.equal(h.writes.length, 0, "invalid history must cause zero writes: " + original);
+    assert.equal(h.events.filter(event => event.type === "pacificEducationFiveMinutePracticeCompleted").length, 0,
+      "invalid history must cause zero completion events: " + original);
+  }
 });
 
 test("Five-minute practice reset-day must not replace malformed history", () => {
@@ -90,4 +137,16 @@ test("Five-minute practice reset-day must not replace wrong-shape history", () =
     "reset-day must fail closed when the stored top-level shape is invalid");
   assert.equal(h.raw(key), wrongShape, "reset-day must preserve original wrong-shape bytes");
   assert.equal(h.writes.length, 0, "reset-day must not write a replacement history");
+});
+
+test("Five-minute practice absent history remains a valid empty state", () => {
+  const h = harness(false);
+  const status = h.context.getFiveMinutePracticeStatus(1);
+  const progress = h.context.getFiveMinutePracticeProgress();
+  assert.equal(status.valid, true);
+  assert.equal(status.completed, false);
+  assert.equal(progress.valid, true);
+  assert.equal(progress.completedDays, 0);
+  assert.equal(progress.remainingDays, 365);
+  assert.equal(progress.percentage, 0);
 });
