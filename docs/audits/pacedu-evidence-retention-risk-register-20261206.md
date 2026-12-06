@@ -199,3 +199,13 @@ The Daily Progress Recorder (`src/js/pacificEducationDailyProgressRecorder.js`) 
 ### Phase A probe
 
 PR #435 — [Curriculum Coverage evidence retention probes](https://github.com/terubea82-eng/Pacific-education-/pull/435) — exercises the actual engine with synthetic in-memory storage. It checks preservation beyond 5,000 stage records, malformed bytes remaining unchanged, and quota failures being reported rather than returned as success. Draft/test-only; CI results pending at the time of this register update.
+
+
+### PR #435 Phase A result
+
+PR #435's Offline Sync Regression run completed and all three synthetic runtime probes failed on the actual writer:
+- 5,001 stage records expected, 5,000 persisted (the oldest record is discarded by the cap).
+- Malformed original JSON bytes were replaced by a newly serialized one-record array.
+- A simulated quota failure returned `success:true` even though no write occurred and the original bytes remained unchanged.
+
+These failures confirm the three risks listed above. PR #435 remains draft/unmerged. Other CI gates were still in progress at the last poll; no gate bypass or runtime repair was attempted.
