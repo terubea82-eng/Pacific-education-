@@ -204,3 +204,12 @@ The Ministry's *Fiji National Education Policy Framework 2024–2033* (2023 Dena
 Source: Fiji Ministry of Education, *Fiji National Education Policy Framework 2024–2033* (2023 Denarau Declaration), especially pp. 7 and 16: https://www.education.gov.fj/wp-content/uploads/2024/02/2023-Denarau-Declration.pdf
 
 **Audit status:** current senior-secondary Mathematics pathway and detailed Year 11 Life Skills/Applied Mathematics outcomes remain NOT_YET_MAPPED pending current Ministry confirmation. National policy framework recorded as policy context only.
+
+
+### Year 11 Mathematics pilot participation data — 6 December 2026
+
+The Ministry's 2020–2021 Annual Report (printed p. 53, Table 19) provides a further quantitative record of the Year 11 Mathematics pilot. Across the 21 listed pilot schools, the table reports 2,237 Year 11 students: 1,125 taking Applied Mathematics and 1,112 taking Life Mathematics. The report states that 49.7% were taking Life Skills Mathematics and 50.3% Applied Mathematics in the pilot schools.
+
+**Audit use and limits:** this supports the need to keep Life Skills Mathematics and Applied Mathematics as distinct historical pathway records rather than generate a single assumed Year 11 Mathematics pack. The report describes a 2020–2021 pilot and its participating schools; these figures are not current national enrolment statistics, do not establish the present approved subject pathways, and do not provide the detailed learning outcomes or indicators. PacEdu must verify each learner's current enrolled Mathematics course and obtain the currently effective syllabus/scope-and-sequence before mapping or generating the relevant senior-secondary pack.
+
+Source: Fiji Ministry of Education, *Annual Report 2020–2021*, Table 19, printed p. 53: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2020%E2%80%932021.pdf
