@@ -249,3 +249,24 @@ The future test implementation should use an in-memory storage shim or isolated 
 | Reset isolation | Spy on reset/clear APIs during startup/migration/resume | No reset utility or clearQueue call occurs |
 
 These are acceptance tests for a future migration design, not tests already implemented or passed. The identity fields must be agreed before code is written; do not invent an academic-year ID or calendar version for production records.
+
+
+## Fourth-pass test-harness safety review
+
+The existing Node regression tests inspected for this audit already use isolated in-memory test doubles:
+- `tests/offline-sync-regression.test.js` creates a fresh `Map`-backed fake localStorage and executes the offline runtime in a Node VM context.
+- `tests/pacedu-role-activity-attempts.test.cjs` uses a fake DOM and a fresh `Map`-backed storage harness.
+- `tests/pacedu-teacher-review-isolation.test.cjs` seeds an in-memory Map with synthetic response and adaptive-state fixtures.
+- `tests/pacedu-evidence-based-ability.test.cjs` uses an in-memory Map for localStorage/sessionStorage and a Node VM context.
+
+These are suitable patterns for adding synthetic-only migration contract tests. They do not require opening a learner's browser profile or calling Firebase. The package test script invokes Node's test runner over named test files; although Firebase is listed as a project dependency, the inspected tests do not import or initialize Firebase.
+
+Safety condition for any new tests:
+1. Keep storage as a fresh per-test Map; never use browser automation against the signed-in user profile.
+2. Stub time/ID generation where deterministic snapshots are needed.
+3. Do not import `pacificEducationFirebase.js` as evidence of a backend; it is currently a disabled boundary.
+4. Do not invoke `clearQueue`, prototype reset pages, Firebase SDK, network requests or service-worker registration from the test harness.
+5. Assert exact preservation of source values and ordering; test only pure transformations over cloned synthetic fixtures.
+6. Keep tests out of production startup and do not change learner-facing runtime behavior in this audit PR.
+
+This review establishes that a safe isolated test approach is technically feasible. It does not mean the proposed migration exists, has been implemented, or has passed tests.
