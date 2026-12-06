@@ -363,3 +363,15 @@ Safe next implementation boundary:
 - Make it require explicitly supplied authoritative identifiers and reject prototype/local-only values unless the test explicitly opts into a prototype fixture.
 - Do not add an academic-year default, generate a calendar ID, promote a display subject label to a canonical ID, or infer school year from device date.
 - Do not write new fields into learner localStorage or Firebase until the identity authority is agreed.
+
+
+## Seventh-pass synthetic identity contract harness
+
+Added `tests/pacedu-progress-identity-contract.test.cjs` as a standalone Node test file. It:
+- Uses only synthetic IDs and in-memory objects; it imports no PacEdu runtime module and touches no storage, network, Firebase, or learner records.
+- Exercises fail-closed checks for required identity fields, prototype/local-only markers, term/day consistency across the 45/45/25 contract, legacy day provenance bounds, and distinct synthetic learner/class/subject contexts.
+- Does not generate IDs, infer school year from device time, or define production authentication/authorization.
+- Is intentionally not added to the current `npm test` script: it is a proposal/contract harness, not an integration test of production code. Run directly with `node --test tests/pacedu-progress-identity-contract.test.cjs` in a repository checkout if review is desired.
+- Must not be treated as proof that current PacEdu runtime emits, validates, or safely persists this envelope. The test duplicates a proposed contract locally and must be reconciled with owner-approved identity governance before any runtime implementation.
+
+No runtime, test runner configuration, package manifest, workflow, Firebase/backend, learner data, APK, or deployment behavior was changed.
