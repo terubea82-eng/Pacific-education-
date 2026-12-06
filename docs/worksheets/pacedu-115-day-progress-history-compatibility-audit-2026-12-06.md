@@ -270,3 +270,61 @@ Safety condition for any new tests:
 6. Keep tests out of production startup and do not change learner-facing runtime behavior in this audit PR.
 
 This review establishes that a safe isolated test approach is technically feasible. It does not mean the proposed migration exists, has been implemented, or has passed tests.
+
+
+## Fifth-pass identity contract proposal (design only; not approved or implemented)
+
+### Current producer identity findings
+
+A fresh source inspection found three more important details:
+- `src/js/pacificEducationDailyProgressRecorder.js` requires class and student context for its normal record path, derives a fallback activity ID as `daily-{dayNumber}-{subjectId}`, and dispatches a completion event carrying class, student, day, activity, subject and term.
+- Its optional Firebase call uses `progressId = {studentId}-day-{dayNumber}` and a separate generic activity ID `daily-lesson-day-{dayNumber}`. The currently loaded Firebase integration boundary is disabled and has no `saveProgress` method, so this is a dormant call site, not an active write.
+- `src/js/pacificEducationOfflineSyncController.js` derives its event hash from type, lesson ID, day number and completion flag; its conflict key uses type, lesson ID and day number. It cannot distinguish learners/classes/subjects/terms/years.
+- `src/js/pacificEducationTermSelector.js` dispatches class, level, selected subject and term, but no academic-year ID or calendar version. A selected term string is not proof of a verified school calendar.
+
+### Proposed identity envelope for future new events
+
+This is a proposal for owner and curriculum-administration review. It must not be wired into live records until all required identifiers have an authoritative source.
+
+| Field | Proposed meaning | Rule |
+|---|---|---|
+| `eventId` | Stable opaque identifier for one learner event | Generated once at event creation; preserved through offline retry; never recomputed from day alone |
+| `schemaVersion` | Event envelope version | Required for new events; legacy records remain explicitly legacy |
+| `calendarVersion` | Approved instructional calendar definition | Required for new calendar-bound events; no default invented |
+| `academicYearId` | Authoritative school year identity | Required; do not infer from device date |
+| `termId` | Canonical term identifier | Required; must match approved calendar |
+| `dayOfTerm` | Day position within the term | Integer within that term's approved length |
+| `instructionalDayNumber` | 1–115 sequence position | Derived and cross-validated against term/day; never used to rewrite historical `day` |
+| `classId` | Canonical class reference | Required and roster-verified |
+| `studentId` | Canonical learner reference | Required and roster-verified |
+| `subjectId` | Canonical approved subject identifier | Required; no display-name-only substitution |
+| `activityId` | Stable curriculum activity identity | Required; unique within approved content/version context |
+| `legacyDayNumber` | Original legacy day value, if applicable | Read-only provenance; never silently interpreted as new 115-day position |
+| `occurredAt` | Original event time | Captured once; not used to infer academic year |
+
+The event identity tuple for uniqueness should be based on `academicYearId + calendarVersion + termId + dayOfTerm + classId + studentId + subjectId + activityId`, with `eventId` as the stable transport/idempotency key. The tuple is a logical uniqueness contract, not a recommendation to expose personal identifiers in a document key. Any backend must use opaque IDs and server-side authorization.
+
+### Compatibility and validation rules
+
+1. Old history rows without the new envelope remain readable and byte/value-equivalent; they are not auto-migrated to the new calendar.
+2. Existing 1–365 day values remain legacy day values unless an authorised, documented mapping exists. In particular, legacy day 17 is not automatically new instructional day 17.
+3. New events require all authoritative identity fields. Missing learner, class, subject, academic year or calendar version means reject/quarantine for review, not guess.
+4. Offline retries reuse the exact original `eventId` and envelope. A retry must not mint a new event or overwrite a different learner's work.
+5. Same full identity + same outcome is idempotent. Same full identity + contradictory outcome is retained for explicit review; never silently discard either record.
+6. Different learner, class, subject, term, academic year, calendar version or activity must not collide.
+7. Legacy queue items remain preserved. A future migration may add a separately stored normalized envelope only after a tested, reversible design; it must not rewrite or clear the original queue in place.
+8. No client-supplied identity field grants access. Server-side authorization must independently verify authenticated user, roster membership and permitted class/learner relationship before any future backend activation.
+9. Calendar dates remain unset until an approved school calendar is supplied. Device date and the current term selector are not authoritative year/calendar sources.
+10. The proposed envelope must not change the existing protected voice, navigation, assessment, teacher-review or accessibility flows.
+
+### Unresolved owner decisions before implementation
+
+- Which authority supplies the canonical academic-year ID and when it becomes available?
+- Who approves and versions the calendar definition?
+- What canonical subject IDs and class IDs are authoritative across institutions?
+- Can a learner legitimately be enrolled in multiple classes for the same subject/term, and how is that represented?
+- What is the approved policy for a learner transfer or class change during a term?
+- Which source is authoritative for activity identity when lesson content is revised?
+- What retention and privacy policy governs opaque event IDs and audit provenance?
+
+Until these are answered, this contract remains a review proposal. No migration code, tests asserting this proposal as final policy, Firebase rules, or live progress writers have been changed.
