@@ -63,3 +63,19 @@ test("contract and term definitions are immutable", () => {
   assert.equal(Object.isFrozen(calendar.terms), true);
   assert.equal(calendar.terms.every(Object.isFrozen), true);
 });
+
+test("returned positions are immutable snapshots", () => {
+  const position = calendar.getPosition(46);
+  assert.equal(Object.isFrozen(position), true);
+  assert.throws(() => {
+    position.dayNumber = 1;
+  }, TypeError);
+  assert.equal(calendar.getPosition(46).term, "Term 2");
+  assert.equal(calendar.getPosition(46).dayOfTerm, 1);
+});
+
+test("does not coerce string or fractional term-day inputs", () => {
+  for (const day of ["1", "45", 1.5, NaN, Infinity, null]) {
+    assert.equal(calendar.getDayNumber("Term 1", day), null);
+  }
+});
