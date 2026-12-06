@@ -74,3 +74,16 @@ Each pack should include:
 - Do not extrapolate its indicators to another year level, term, subject or current syllabus edition. Mark every use **SOURCE_LOCATED — CURRENT_VALIDITY_AND_TEACHER_REVIEW_PENDING** until Curriculum Advisory Services or an authorized curriculum specialist confirms that it remains applicable.
 - The guide's copyright notice says schools may reproduce it for classroom purposes with CDU acknowledgement; other uses of the syllabi must be referred to the Permanent Secretary for Education through the Director of Curriculum Advisory Services. PacEdu must obtain written permission before reproducing protected guide text or adapting it for commercial distribution. Record permission status before publication.
 - This guide is a source lead and limited evidence, not a curriculum-wide verification or approval of generated worksheets.
+
+
+### Audit note from direct guide inspection (6 December 2026)
+
+The full Ministry-hosted PDF was inspected, not just its search snippet:
+- The guide introduction says it assists Year 6 and Year 8 teachers with lessons **after the external examination**. Its PE section is headed for suggested activities in Term 3, Weeks 5–9, and specifies practical delivery and ten 45-minute periods. Treat it as a bounded post-examination/Term 3 guide, not a complete annual scheme.
+- The guide provides PE outcome/indicator detail for Year 6 and Year 8, including the codes listed above. It also contains selected other subject material, such as Year 6 English and road-safety content.
+- A full-text search of this PDF found no Mathematics section. Do not cite this document as a Mathematics syllabus or use it to map Mathematics worksheets.
+- The separate Ministry Annual Report 2020–2021 records changes to Y1–Y8 Literacy and Numeracy syllabi and refers to scope-and-sequence overviews and teacher guides. That annual-report statement is a discovery lead only; it does not itself supply the detailed current Mathematics outcomes or indicators.
+
+**Assessment-policy precision:** Ministry Policy in National Curriculum Assessment and Reporting, section 2.8, explicitly says Preschool–Class 2, Classes 3–8 and Forms 3–4 assessment is to support learning and development, not selection or ranking. It places formal selection/ranking in the Form 5 and Form 6 Fiji School Leaving Certificate examinations and Form 7 Fiji Seventh Form Certificate examinations. Keep PacEdu's Copper/Bronze/Silver/Gold supports private and flexible, and do not confuse those supports with the Ministry's formal assessment/reporting arrangements.
+
+**Status:** Year 6/Year 8 PE = source located; current validity, exact class/year equivalence, school applicability and teacher/curriculum-specialist approval pending. Primary Mathematics detailed current indicators = still not located in this audit.
