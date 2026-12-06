@@ -21,7 +21,7 @@ The approved IndexedDB architecture remains the target design, but this document
 | Role Activity evidence store | `src/js/pacificEducationRoleActivityPacks.js:49-52` | Read fallback returns an empty object after parse failure; write helper serializes the supplied value. | **Confirmed unsafe fallback path:** a subsequent write based on the fallback can replace an unreadable evidence object. Verify every caller before changing behavior. |
 | Teacher Quick Manual responses / `pacificEducationActivityResponses` | `src/js/pacificEducationTeacherQuickManualAnswer.js:16,199` | Generic reader returns its fallback on parse failure; save writes only `responses.slice(-500)`. | **Confirmed destructive cap; malformed-data overwrite is caller-dependent:** inspect caller path and test before repair. |
 | Camera Evidence / shared response key | `src/js/pacificEducationCameraEvidence.js:18,173` | Reader returns an empty array on parse failure; photo append writes the array returned by that reader. | **Confirmed destructive fallback path:** malformed shared evidence can be replaced during a subsequent photo append. The camera writer itself has no last-N cap at this write. |
-| Home / Absence submissions / `pacificEducationHomeSubmissions` | `src/js/pacificEducationHomeSubmission.js:7-8,22` | Reader returns an empty array on parse failure; primary write and approved-progress update both retain only the latest 100. | **Confirmed destructive fallback and cap:** new submissions/review updates can discard older records or replace malformed content. |
+| Home / Absence submissions / `pacificEducationHomeSubmissions` | `src/js/pacificEducationHomeSubmission.js:7-8,22`; `src/js/assessments.js:39-45` | Home workflow reader returns an empty array on parse failure; primary write and approved-progress update retain only the latest 100. Formal assessment audio writer also resets to an empty array on parse failure and writes only the latest 100. | **Confirmed destructive fallback and cap:** new submissions, assessment-audio saves, or review updates can discard older records or replace malformed content. |
 | Ability examination marks / `pacificEducationTermExaminationMarksV1` | `src/js/pacificEducationEvidenceBasedAbility.js:108` | Saves only the latest 2,000 records. | **Confirmed destructive storage cap.** |
 | Ability review history / `pacificEducationAbilityReviewRecordsV1` | `src/js/pacificEducationEvidenceBasedAbility.js:125` | Saves only the latest 2,000 records. | **Confirmed destructive storage cap.** |
 | Ability evidence readers | `src/js/pacificEducationEvidenceBasedAbility.js:25-26` | Returns a fallback value after JSON parse failure. | **Confirmed unsafe fallback:** downstream behavior may treat unreadable evidence as absent; overwrite risk depends on caller. |
@@ -56,9 +56,16 @@ The source review confirms that `pacificEducationActivityResponses` is a shared 
 The same pattern exists for `pacificEducationHomeSubmissions`:
 - Learner Activity runtime appends audio submissions and writes only the latest 100; parse errors are swallowed before the write (`pacificEducationLearnerActivityRuntime.js:155-175`).
 - Home / Absence submission workflow appends submissions and updates review status through a reader that returns `[]` on parse failure and a writer capped at 100 (`pacificEducationHomeSubmission.js:6-8,13,22`).
+- Formal assessment audio also appends to this same key, silently resets malformed JSON to `[]`, and writes only the latest 100 (`src/js/assessments.js:35-47`).
 - Teacher Review Queue also reads and updates this key using the shared 500-record writer (`pacificEducationTeacherReviewQueue.js:6-8`).
 
 **Conclusion:** Fixing only one module will not protect either shared collection. A later write from another workflow can still truncate or replace the same evidence. The repair must centralize validated read/append/update/write behavior or ensure every writer follows the same preservation contract. Do not implement that repair as part of this audit-only change.
+
+
+Additional readers of the shared activity key are read-only in the inspected paths:
+- `src/js/paceduTeacherTwoResourceWorkspace.js:21-25` returns an empty list for malformed or wrong-shape data. This can hide previously reviewed evidence from teacher planning, but the inspected function does not itself write the key.
+- `js/dashboards.js:572-575` reads the collection for the Special Education dashboard; parse errors are swallowed and the display falls back to an empty queue. The nearby `slice(-10)` is a display limit, not a storage cap.
+- `src/js/pacificEducationDashboardRepair.js:162-170` listens for storage changes and refreshes dashboards; it does not write learner evidence.
 
 ## Repair priority (proposal only)
 
