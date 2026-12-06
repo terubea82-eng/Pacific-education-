@@ -44,9 +44,9 @@ test("Five-minute practice malformed history is not silently replaced", () => {
   const h = harness(false);
   h.values.set(key, malformed);
   const result = h.context.completeFiveMinutePractice(2);
-  assert.equal(result, true);
-  assert.notEqual(h.raw(key), malformed, "current completion replaces malformed source with a new history object");
-  assert.equal(JSON.parse(h.raw(key))["2"].completed, true);
+  assert.equal(result, false, "malformed history must block completion rather than report a saved result");
+  assert.equal(h.raw(key), malformed, "malformed source bytes must remain unchanged");
+  assert.equal(h.writes.length, 0, "no write may occur when the stored history cannot be parsed");
 });
 
 test("Five-minute practice quota failure is surfaced to caller", () => {
