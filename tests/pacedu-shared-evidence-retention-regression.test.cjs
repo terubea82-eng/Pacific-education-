@@ -45,3 +45,30 @@ test("synthetic 501-record fixture demonstrates display pagination without mutat
   assert.equal(rows[0].photoDataUrl, "data:image/jpeg;base64,SYNTHETIC_EVIDENCE");
   assert.equal(JSON.stringify(rows), before, "render pagination must not mutate the evidence store");
 });
+
+
+// These are source-level tripwires, not substitutes for runtime storage tests.
+// They keep malformed evidence from being silently treated as an empty queue.
+const malformedFallbackGuards = [
+  ["learner activity runtime", "src/js/pacificEducationLearnerActivityRuntime.js",
+    /try\s*\{\s*items\s*=\s*JSON\.parse\(localStorage\.getItem\(key\)\s*\|\|\s*"\[\]"\);\s*\}\s*catch\s*\(e\)\s*\{\s*\}/],
+  ["role activity pack", "src/js/pacificEducationRoleActivityPacks.js",
+    /if\s*\(!Array\.isArray\(reviewRows\)\)\s*reviewRows\s*=\s*\[\]/],
+  ["teacher manual answer", "src/js/pacificEducationTeacherQuickManualAnswer.js",
+    /catch\s*\(_\)\s*\{\s*return\s+fallback;\s*\}/],
+  ["teacher review queue", "src/js/pacificEducationTeacherReviewQueue.js",
+    /catch\s*\(e\)\s*\{\s*return\s*\[\];\s*\}/],
+  ["camera evidence", "src/js/pacificEducationCameraEvidence.js",
+    /catch\s*\(e\)\s*\{\s*return\s*\[\];\s*\}/]
+];
+
+for (const [label, relativePath, malformedFallback] of malformedFallbackGuards) {
+  test("shared learner evidence retention: " + label + " must fail closed on malformed stored evidence", () => {
+    const source = fs.readFileSync(path.join(root, relativePath), "utf8");
+    assert.doesNotMatch(
+      source,
+      malformedFallback,
+      "malformed or wrongly shaped stored evidence must not be silently replaced with an empty collection"
+    );
+  });
+}
