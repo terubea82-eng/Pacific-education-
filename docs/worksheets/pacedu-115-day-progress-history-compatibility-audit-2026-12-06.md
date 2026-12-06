@@ -328,3 +328,38 @@ The event identity tuple for uniqueness should be based on `academicYearId + cal
 - What retention and privacy policy governs opaque event IDs and audit provenance?
 
 Until these are answered, this contract remains a review proposal. No migration code, tests asserting this proposal as final policy, Firebase rules, or live progress writers have been changed.
+
+
+## Sixth-pass authoritative identity-source audit
+
+### Class identity
+
+`src/js/pacificEducationTeacherClassRosterContext.js` uses:
+- `pacificEducationSelectedClassId` as the selected class reference.
+- `pacificEducationPrototypeClassRosters` as the locally stored class/roster object.
+- Class objects contain `classId`, `level`, `section`, `teacherRef`, and `studentRefs`.
+- The module marks its roster data `prototype: true` and `productionEligible: false`.
+
+This is a prototype class reference and roster, not proof of a production-authoritative school/class identity. New progress events may carry it as a prototype reference only; do not treat it as a verified production class ID.
+
+### Learner identity
+
+`src/js/pacificEducationStudentCoverageContext.js` stores the selected learner under `pacificEducationSelectedStudentId`, but validates it against the selected class's `studentRefs`. The class roster context also selects a student only if that reference exists in the selected class roster. This is useful local consistency validation, but it is still prototype/localStorage data. It does not establish a production identity provider or authenticated learner account.
+
+### Subject identity
+
+The current selector and recorder use a selected subject string from `pacificEducationSubject` (and fallback display text such as `English`). The term selector dispatches this as `subjectId`, but the inspected path does not resolve it through a canonical, versioned subject-ID registry. Treat it as a selected subject label/prototype value, not a production canonical subject ID.
+
+### Term and academic year
+
+`src/js/pacificEducationTermSelector.js` defaults to the labels `Term 1`, `Term 2`, `Term 3`, stores the chosen label under `pacificEducationTerm`, and dispatches the label with `prototype: true`. It does not provide an academic-year identifier, calendar version, or approved school dates. No `academicYearId` or `schoolYearId` property was found in the inspected main-branch source searches.
+
+### Consequence for the proposed event contract
+
+At present, the repository has no verified production-authoritative source for academic year, calendar version, canonical class ID, canonical learner ID, or canonical subject ID. Existing values are prototype context references and labels. The contract therefore cannot yet be implemented as a production progress identity envelope without an owner-approved identity authority and school-year/calendar governance.
+
+Safe next implementation boundary:
+- Unit-test a pure identity validator against synthetic input only.
+- Make it require explicitly supplied authoritative identifiers and reject prototype/local-only values unless the test explicitly opts into a prototype fixture.
+- Do not add an academic-year default, generate a calendar ID, promote a display subject label to a canonical ID, or infer school year from device date.
+- Do not write new fields into learner localStorage or Firebase until the identity authority is agreed.
