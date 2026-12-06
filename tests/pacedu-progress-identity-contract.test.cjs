@@ -17,7 +17,7 @@ function validateSyntheticEnvelope(value) {
   if (value.prototype === true || value.productionEligible === false) return false;
 
   const required = [
-    "eventId", "schemaVersion", "calendarVersion", "academicYearId",
+    "eventId", "calendarVersion", "academicYearId",
     "termId", "classId", "studentId", "subjectId", "activityId"
   ];
   for (const key of required) {
@@ -66,6 +66,13 @@ test("accepts the last day of each synthetic term and correct 1–115 positions"
 test("rejects missing or blank authoritative identity fields", () => {
   for (const field of ["eventId", "calendarVersion", "academicYearId", "classId", "studentId", "subjectId", "activityId"]) {
     assert.equal(validateSyntheticEnvelope(envelope({ [field]: " " })), false, field);
+  }
+});
+
+test("requires schemaVersion to be a positive integer, not a non-empty string", () => {
+  assert.equal(validateSyntheticEnvelope(envelope({ schemaVersion: 1 })), true);
+  for (const value of [undefined, null, "", "1", 0, -1, 1.5]) {
+    assert.equal(validateSyntheticEnvelope(envelope({ schemaVersion: value })), false, String(value));
   }
 });
 
