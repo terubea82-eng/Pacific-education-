@@ -375,3 +375,47 @@ Added `tests/pacedu-progress-identity-contract.test.cjs` as a standalone Node te
 - Must not be treated as proof that current PacEdu runtime emits, validates, or safely persists this envelope. The test duplicates a proposed contract locally and must be reconciled with owner-approved identity governance before any runtime implementation.
 
 No runtime, test runner configuration, package manifest, workflow, Firebase/backend, learner data, APK, or deployment behavior was changed.
+
+## Eighth-pass offline queue compatibility audit
+
+Inspected the current branch's offline runtime, sync controller, and existing isolated regression harness. This is a source audit only; no queue code or learner storage was changed.
+
+### Exact legacy queue contract
+
+`src/js/pacificEducationOfflineRuntime.js` uses localStorage key `pacificEducationOfflineProgressQueue`. Each newly queued item is reduced to five fields: `type`, `lessonId`, `dayNumber`, `completed`, and `queuedAt`.
+
+The current validator accepts day numbers 1–365. The duplicate check compares only `lessonId`, `dayNumber`, and `completed`, omitting `type`, learner, class, subject, term, academic year, calendar version, activity identity, and any stable event ID. Therefore two otherwise identical queue requests from different learner/class/subject contexts can be collapsed into one entry. This is a verified defect candidate in the prototype queue contract, not a production data-loss measurement.
+
+### Sync-controller identity and conflict behavior
+
+`src/js/pacificEducationOfflineSyncController.js` currently:
+
+- Computes `eventId` as a 32-bit FNV-style hash of type, lesson ID, day number and completion state. It is deterministic but does not identify the full learner/calendar event, and opposite completion states produce different hashes.
+- Uses only type + lesson ID + day number as the conflict key. Different learners, classes, subjects, terms or years can be grouped into the same conflict.
+- Builds outbound batch items by explicitly copying only the legacy five queue fields (plus generated event hash/retry/review flags). If future identity fields are simply added to stored queue items, this mapper will omit them unless separately designed and tested.
+- Keeps manual-review flags in a separate localStorage key, keyed by that incomplete conflict key.
+- Has no configured server endpoint and labels itself prototype-only; `attemptSync` returns `SERVER_SYNC_NOT_CONFIGURED`. No live server sync is established by this code.
+
+### Preservation and failure-mode observations
+
+- `getQueue()` parses the stored JSON and returns an empty array if parsing fails. A later successful `queueProgress()` call would then save a new array, replacing the malformed raw value. A future migration must not treat parse failure as proof that the queue is empty; preserve the original bytes/value and quarantine for review.
+- `clearQueue()` explicitly replaces the queue with an empty array. It must not be called by migration, startup, retry preparation, or compatibility tests.
+- A failed `localStorage.setItem` returns `success:false`; callers must not assume the queue was persisted.
+- The existing `tests/offline-sync-regression.test.js` uses a fresh Map-backed fake localStorage and Node VM, so queue identity tests can be added safely without using a signed-in browser profile. Existing tests cover invalid days, same-context duplicate suppression, contradictory outcomes, review gating and offline retry blocking; they do not cover cross-learner/class/subject collisions, type collisions, malformed raw queue preservation, or retention of future fields through batch construction.
+
+### Required future compatibility tests (not yet implemented)
+
+1. Seed a legacy five-field queue item and assert exact value/order preservation.
+2. Seed two events identical by legacy fields but different synthetic learner/class/subject IDs; ensure a future versioned queue does not collapse them.
+3. Verify different event types do not collide.
+4. Verify identical full event IDs are idempotent while contradictory outcomes for the same full identity remain visible for manual review.
+5. Verify distinct full identities do not share conflict-review state.
+6. Verify batch construction preserves every approved identity field and the original stable event ID.
+7. Seed malformed queue JSON; assert audit/migration paths preserve the raw value and quarantine it rather than replacing it with an empty queue.
+8. Simulate storage quota/write failure; assert source queue remains unchanged and the operation reports failure.
+9. Run compatibility checks twice and verify no second-pass changes.
+10. Assert migration/startup/resume paths never call `clearQueue()` or prototype reset utilities.
+
+### Conclusion
+
+The existing queue cannot safely distinguish multiple learners or subjects when their legacy lesson/day/completion fields match. The sync controller also drops additional fields during batch construction and uses under-specified conflict keys. Do not hotfix this by simply appending fields to queue records: the deduplication, event ID, conflict key, review-state key, batch serializer, and malformed-storage behavior must be designed together, with old queue entries preserved. No runtime migration is authorized until identity governance is approved and synthetic backward-compatibility tests pass.
