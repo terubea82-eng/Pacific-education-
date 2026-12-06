@@ -10,7 +10,18 @@ The current `getFiveMinutePracticeHistory()` catches JSON parse errors and retur
 
 The synthetic probes demonstrate that completion returns `true` where the required result is `false`, and that reset-day returns `true` while replacing malformed or wrong-shape history.
 
-The status and progress readers do not write to storage, but the same empty-object fallback makes corrupt or unsupported history look like a valid record with no completed days. That is a misleading learner/teacher display, not a valid zero-progress result.
+The status and progress readers do not write to storage, but the same empty-object fallback makes corrupt or unsupported history look like a valid record with no completed days. The absent-key status currently includes `valid: true`, but the progress result has no corresponding validity field. This is a misleading learner/teacher display, not a valid zero-progress result.
+
+## Latest CI evidence for PR #437
+
+Commit `5841c42a52767466b1988c2bbd5384fa38a64ff4` added synthetic assertions for invalid status/progress, wrong-shape values, completion-event suppression, and valid absent history.
+
+- Passed: completion preserves existing valid days; quota failure is surfaced; status/progress reads do not write; protected voice lock; voice regression; feature preservation; dependency audit; prototype validation.
+- Failed as expected against current runtime: malformed completion is accepted; malformed status is not marked invalid; malformed progress is not marked unavailable; malformed/wrong-shape completion and reset-day do not fail closed.
+- The absent-history test found a contract gap: status identifies valid absence, but progress has no `valid` marker. The test currently treats this as a failure because the proposal requires both APIs to distinguish valid empty state from unavailable/corrupt state.
+- Guardian Main Control, Offline Sync Regression and Cross-Device Browser Tests fail because the full regression suite includes these five-minute practice assertions. Browser-specific checks are blocked after the shared regression failure. CodeQL was still running at the last status check; do not infer its result.
+
+These are defect-finding test failures, not permission to weaken assertions or bypass gates. The PR remains draft and unmerged.
 
 ## Proposed narrow repair
 
@@ -26,7 +37,7 @@ Do not change runtime code in this proposal. When separately authorized for impl
 5. Keep valid existing history intact when adding or removing one day. A successful write must return `true` only after `setItem` succeeds.
 6. On quota or storage exceptions, return `false`, preserve the pre-write value, and dispatch no completion event.
 7. Make `getFiveMinutePracticeStatus(day)` explicitly distinguish valid absence from invalid history. For an invalid history read, return an invalid/unavailable status (for example, `valid: false` and a stable `historyError: "invalid-history"` marker); do not present the day as an ordinary `completed: false` result.
-8. Make `getFiveMinutePracticeProgress()` explicitly report that progress is unavailable when history is invalid. Do not return `completedDays: 0`, `remainingDays: 365`, or `percentage: 0` as though those values were verified. Use a stable validity/error marker and null unavailable counters, while retaining `totalDays: 365` if useful.
+8. Make `getFiveMinutePracticeProgress()` explicitly report that progress is unavailable when history is invalid. Do not return `completedDays: 0`, `remainingDays: 365`, or `percentage: 0` as though those values were verified. Use a stable validity/error marker and null unavailable counters, while retaining `totalDays: 365` if useful. Also return an explicit valid marker for an absent key so valid zero progress is distinguishable from unavailable progress.
 9. Update the renderer to show a clear, accessible “Practice history unavailable — saved progress has not been changed” message for invalid history. Do not enable the completion action or imply that the learner has lost or completed work. Keep valid absent-key behaviour unchanged.
 10. Do not add expiry, last-N caps, automatic cleanup, export, cloud sync, IndexedDB migration, or learner-data changes in this repair.
 
@@ -36,7 +47,7 @@ The exact field names for the new invalid/unavailable API result must be checked
 
 Run only against the in-memory localStorage harness with synthetic records:
 
-- Absent key: status is valid/not completed; progress is valid with zero completed days; completing a valid day creates one completion and returns true.
+- Absent key: status and progress explicitly report valid state; status is not completed; progress is valid with zero completed days; completing a valid day creates one completion and returns true.
 - Valid existing history: completing another day preserves every prior record and adds the new one.
 - Malformed JSON: completion and reset-day return false, original bytes unchanged, zero writes, zero completion events.
 - Valid JSON with wrong top-level shape (array, null, scalar): completion and reset-day return false, original bytes unchanged, zero writes, zero completion events.
