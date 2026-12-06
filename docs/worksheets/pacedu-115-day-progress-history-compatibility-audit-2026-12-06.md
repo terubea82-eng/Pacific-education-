@@ -457,3 +457,39 @@ Inspected `js/pacificEducationCore.js` alongside the offline queue runtime and s
 ### Conclusion
 
 The Core history audit adds two high-priority compatibility hazards: duplicate detection can overblock when learner identity is missing and across subjects/activities, and malformed Core JSON can be replaced by default state on a later save. These are audit findings only. Do not make a quick duplicate-key patch or auto-repair corrupted storage until owner-approved identity semantics and a raw-value preservation design exist.
+## Tenth-pass progress consumer and secondary-store inventory
+
+Read-only inspection of the daily progress flow, student dashboard, individual alignment profile, role activity pack writer, and prototype reset utility.
+
+### Progress day aliases and readers
+
+- `src/js/pacificEducationDailyProgressFlow.js` reads Core day first and falls back to `currentDayNumber`; it accepts the legacy range 1–365. Its `setDay()` clamps inputs into that range, calls Core `setLesson()`, then writes three compatibility aliases: `currentDayNumber`, `currentDay`, and `dailyLessonDay`.
+- `src/js/pacificEducationStudentProgressDashboardUI.js` reads a different key, `pacificEducationCurrentDay`, defaulting to 1. It reads selected subject and term from localStorage, obtains learner/class from the selected prototype roster context, and passes day, subject, term, learner, and activity ID `daily-{day}-{subject}` to the daily recorder.
+- The student dashboard's current-day key is not one of the three aliases written by `DailyProgressFlow`. This is a potential split-brain day display unless another writer synchronizes `pacificEducationCurrentDay`; that must be traced before any migration.
+- `src/js/pacificEducationIndividualUserAlignment.js` clamps `currentDayNumber` to 1–365, then persists a derived profile containing PacEdu user ID, role, class, level, subject, term, capability and day. It labels the display `Day n of 365`. Its profile write includes `updatedAt`, so calling it during a preservation test would mutate data.
+- `src/js/pacificEducationTeacherDailyActivityCoordinator.js` reads `currentDayNumber`, subject and term and stores approval/review data. Its storage writes are swallowed on failure, so callers cannot assume persistence merely because the UI continued.
+
+### Role activity progress and evidence stores
+
+- `src/js/pacificEducationRoleActivityPacks.js` writes learner attempts to `pacificEducationActivityResponses` and teacher review rows to a separate review queue. The review queue retains only the last 500 rows.
+- It also writes `pacificEducationStudentDailyActivityProgressV1` as an object keyed only by `day + ':' + subject`. The value contains completed, day, subject, activityId and reviewStatus, but no learner ID, class ID, term, academic year or calendar version. Different learners/classes sharing this local store can overwrite the same key.
+- The activity response/review and daily progress writes are separate operations. A response can be saved even if linking the teacher review queue fails; the UI explicitly warns that the teacher review may not have been updated. These stores must not be treated as transactionally consistent.
+
+### Prototype reset boundary
+
+`src/js/pacificEducationPrototypeTestSessionReset.js` is explicitly labelled prototype-only. After Core's `resetPrototypeProgress()` succeeds, it removes compatibility day/learner/class keys, test evidence keys, and `pacificEducationOfflineProgressQueue`, and calls `offline.clearQueue()` when available. It also clears prototype caches/service worker state. This is intentionally destructive for prototype test-session data; it must never be invoked by a migration, normal resume/startup, or preservation test. The reset utility is a documented hazard, not a production reset recommendation.
+
+### Tenth-pass preservation conclusions
+
+1. Progress day is duplicated across Core state and several localStorage aliases; at least one dashboard reads a separate key. Inventory every writer of `pacificEducationCurrentDay` and every consumer of the three compatibility aliases before choosing a single authority.
+2. `pacificEducationStudentDailyActivityProgressV1` is under-keyed by day and subject and can collide across learner/class contexts.
+3. Role activity response, review queue, and daily progress are not an atomic transaction; tests must preserve each independently and represent partial-write states.
+4. The review queue's 500-row cap is a retention policy and must not be confused with full evidence preservation. Check whether camera/scanner payloads or references are held in the response store before any truncation or cleanup.
+5. Any future preservation harness must use fresh synthetic Map-backed storage, snapshot raw strings for every store, avoid profile-generating functions that write timestamps, and never invoke the prototype reset utility.
+
+### Remaining inventory gaps
+
+- Search all producers/consumers of `pacificEducationCurrentDay`, `currentDayNumber`, `currentDay`, `dailyLessonDay`, and `pacificEducationStudentDailyActivityProgressV1` (including inline HTML and dynamic key builders).
+- Trace all writes to `pacificEducationActivityResponses`, teacher review queue keys, role evidence, and camera evidence to establish whether records cross-reference one another.
+- Inspect the student dashboard recorder and class-roster providers together to document the exact identity validation boundary; current UI itself labels roster references as prototype-only.
+- No implementation or automated tests were added in this pass.
