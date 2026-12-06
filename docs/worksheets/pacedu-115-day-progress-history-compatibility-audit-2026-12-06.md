@@ -84,3 +84,44 @@ This envelope is a proposal, not a production schema or approval to write data.
 - Physical Android verification and owner approval before activation.
 
 **Conclusion:** the 115-day calendar contract must not be wired into runtime by changing numeric limits alone. Preserve existing 365-day prototype history as legacy, introduce explicit calendar identity for new events, and test old/new coexistence before any migration.
+
+
+## Expanded reader/writer inventory (main at 2a00028d03ec6d6815e8453f18d2f993f480c5b4)
+
+A broader repository search found that the initial list was incomplete. These additional modules participate in the same progress context and must be included in any migration review:
+
+### Learner responses, teacher review and evidence
+- `src/js/pacificEducationLearnerActivityRuntime.js`: appends learner activity responses to `pacificEducationActivityResponses`; response/activity IDs incorporate the current day; caps retained response rows at 500.
+- `src/js/pacificEducationTeacherReviewQueue.js`: reads and rewrites the same response key, retains the last 500, and can call the daily progress recorder after teacher review.
+- `src/js/pacificEducationCameraEvidence.js`: stores photo-evidence response rows in `pacificEducationActivityResponses`; also reads the active learner context from session storage.
+- `src/js/paceduTeacherTwoResourceWorkspace.js`: reads response rows and term context to show reviewed work and prepare downloads.
+- `src/js/pacificEducationEvidenceBasedAbility.js`: evaluates learner evidence from the shared response key and uses term/subject context; its evidence interpretation must not be recalculated by a calendar-only migration.
+- `src/js/pacificEducationRoleActivityPacks.js`: stores role evidence in `pacificEducationRoleActivityEvidenceV1`, links work to teacher review responses, and writes daily progress to `pacificEducationStudentDailyActivityProgressV1`.
+- `src/js/pacificEducationPrototypeTestSessionReset.js`: contains explicit reset/clear behavior for prototype test sessions, including the offline queue. This reset utility must never be invoked as part of a normal migration or learner resume.
+
+### Additional day-context consumers
+- `src/js/pacificEducationTermSelector.js`: reads the legacy global day to resolve the selected term/day.
+- `src/js/pacificEducationCurriculumLessonRenderer.js`: reads and writes global day keys and currently clamps navigation to 1–365.
+- `js/dailyLessons.js`: reads the global day and clamps generated lesson selection to 1–365.
+- `src/js/pacificEducationPilotRuntimeRepair.js`: clamps its fallback day to 1–365.
+- `src/js/pacificEducationIndividualUserAlignment.js`: writes a cached learner profile with day context and displays “of 365”.
+- `src/js/pacificEducation856BoxActivation.js`: previous/next controls update both `pacificEducationPilotTermDay` and `currentDayNumber`.
+- `src/js/pacificEducationInteractionRepair.js`: creates demo activity/evidence records from the global day and selected subject/term.
+- `src/js/pacificEducationLinkedTeacherPlans.js`: loads and displays teacher plans using a day clamped to 1–365.
+- `src/js/pacificEducationEnglishWorksheetLibrary.js`: exposes a 1–365 teaching-day input and uses the global day as its default.
+- `js/assessments.js`: reads and writes legacy day context during assessment workflows.
+- `src/js/dashboards.js`: separate dashboard adapter reads Core learning history and exposes progress summaries.
+
+### Backend contract boundary
+- `firestore.rules` defines `/progress/{progressId}` create authorization tied to the authenticated UID; update and delete are denied in the inspected rule section.
+- Two prototype callers invoke `PacificEducationFirebase.saveProgress`: daily lesson recording and assessment recording. The daily recorder's progress ID is learner + day; assessment IDs are timestamp-derived. This audit does not inspect or authorize Firebase service implementation changes, rules changes, or any backend writes.
+
+## Expanded migration blockers
+
+- A single `currentDayNumber` key is consumed by lesson generation, assessment, teacher plans, worksheet UI, user alignment, and navigation. A 115-day change therefore requires a coordinated reader/writer migration, not a Core-only patch.
+- The shared `pacificEducationActivityResponses` key contains learner work and review state. Some writers truncate to the most recent 500 rows. Migration tests must prove the migration itself adds no truncation or loss and must preserve existing application retention behavior unless separately reviewed.
+- Camera evidence includes image payloads in learner response storage; do not copy those payloads into a new calendar index or offline queue.
+- The role-activity progress stores are separate from Core history and need their own identity/retention tests.
+- Prototype test reset utilities are destructive by design. Normal startup, migration and resume paths must never call them.
+- Search-based inventory is not a proof that every consumer has been found. Before runtime edits, perform a complete repository-wide search for every legacy day key, progress store, event name, recorder API, and Firebase progress call, then classify each as read, write, display, test-only, or reset-only.
+
