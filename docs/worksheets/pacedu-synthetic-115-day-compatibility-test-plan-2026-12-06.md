@@ -8,20 +8,22 @@ Define a test-only plan for validating the proposed 115-day calendar identity ag
 All fixtures must be fabricated in memory with clearly synthetic IDs. Never load a learner export, browser profile, IndexedDB/localStorage data, Firebase record, production backup, or real school/student identifier.
 
 ## Existing contracts to test against
-- Calendar contract in `src/js/paceduInstructionalCalendar.js`: exactly 115 instructional days, split 45 + 45 + 25; strict invalid-value rejection.
-- Calendar boundary tests in `tests/pacedu-instructional-calendar.test.cjs`.
-- Proposed identity-envelope validator in `tests/pacedu-progress-identity-contract.test.cjs`: explicitly synthetic contract tests, not an application validator.
+- Proposed calendar contract in draft PR #418: src/js/paceduInstructionalCalendar.js defines exactly 115 instructional days, split 45 + 45 + 25, with strict invalid-value rejection. PR #418 is open and unmerged; its implementation is not present in this PR's current main base branch.
+- Proposed calendar boundary tests in draft PR #418: tests/pacedu-instructional-calendar.test.cjs. These tests are likewise not present in this PR's current main base branch.
+- Proposed identity-envelope validator in tests/pacedu-progress-identity-contract.test.cjs: explicitly synthetic contract tests, not an application validator.
 - Runtime audit in PR #417 identifies legacy 365-day consumers and historic ability IDs. The test plan must not imply those consumers have been migrated.
 
+This plan describes intended test coverage against the proposed PR #418 contract. Any executable test implementation that imports the calendar module must be based on a branch containing PR #418's files (or a later owner-approved integration commit). Do not add a hidden cross-PR dependency or assume the module exists on main before that change is approved and integrated.
+
 ## Synthetic fixture design
-Use reserved values only, e.g. `student-synthetic-A`, `class-synthetic-A`, `subject-synthetic-math`, `activity-synthetic-001`, `year-synthetic-2027`, and `evt-synthetic-001`.
+Use reserved values only, e.g. student-synthetic-A, class-synthetic-A, subject-synthetic-math, activity-synthetic-001, year-synthetic-2027, and evt-synthetic-001.
 Fixtures should cover:
 1. Valid positions: day 1, 45, 46, 90, 91, 115 and every day 1–115.
 2. Invalid positions: 0, -1, 116, 365, fractions, numeric strings, null, NaN and infinity.
 3. Term-local boundaries: T1 1–45, T2 1–45, T3 1–25; reject T3 day 26 and all unknown terms.
 4. Missing or blank academic year, calendar version, event ID, class, student, subject or activity identity.
 5. Legacy records carrying a legacy day number from 1–365, with original identifier and payload preserved byte-for-byte in the fixture.
-6. Legacy ability labels `foundation`, `developing`, `expected`, `advanced` retained unchanged; no automatic Copper/Bronze/Silver/Gold assignment.
+6. Legacy ability labels foundation, developing, expected, advanced retained unchanged; no automatic Copper/Bronze/Silver/Gold assignment.
 7. Duplicate delivery of the same eventId; expected result is one logical event, not two.
 8. Retry after a simulated interrupted write; retry reuses the same eventId and must not overwrite an earlier accepted event.
 9. Two distinct synthetic events with same learner/day but different subject/activity; they must not collapse into one event.
@@ -41,7 +43,7 @@ Fixtures should cover:
 
 ## Test layers and acceptance gates
 ### Layer A — pure contract tests
-Exercise the calendar API and envelope validator using only in-memory objects. No app runtime imports beyond the pure calendar contract.
+Exercise the proposed calendar API from PR #418 and the envelope validator using only in-memory objects. This layer can run only on a test branch that includes the PR #418 calendar module (or an owner-approved integrated equivalent). No app runtime imports beyond the pure calendar contract.
 
 ### Layer B — synthetic compatibility fixtures
 Use hand-authored legacy-shaped objects with fabricated values. Compare serialized before/after values and assert exact equality for read-only paths.
