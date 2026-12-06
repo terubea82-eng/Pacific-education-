@@ -58,3 +58,36 @@ test("Five-minute practice quota failure is surfaced to caller", () => {
   assert.equal(h.raw(key), before);
   assert.equal(h.writes.length, 0);
 });
+
+test("Five-minute practice status and progress reads never rewrite malformed source bytes", () => {
+  const key = "pacificEducationFiveMinutePractice";
+  const malformed = '{"1":';
+  const h = harness(false);
+  h.values.set(key, malformed);
+  h.context.getFiveMinutePracticeStatus(1);
+  h.context.getFiveMinutePracticeProgress();
+  assert.equal(h.raw(key), malformed);
+  assert.equal(h.writes.length, 0);
+});
+
+test("Five-minute practice reset-day must not replace malformed history", () => {
+  const key = "pacificEducationFiveMinutePractice";
+  const malformed = '{"1":';
+  const h = harness(false);
+  h.values.set(key, malformed);
+  assert.equal(h.context.resetFiveMinutePracticeDay(1), false,
+    "reset-day must fail closed when history cannot be parsed");
+  assert.equal(h.raw(key), malformed, "reset-day must preserve original malformed bytes");
+  assert.equal(h.writes.length, 0, "reset-day must not write a replacement history");
+});
+
+test("Five-minute practice reset-day must not replace wrong-shape history", () => {
+  const key = "pacificEducationFiveMinutePractice";
+  const wrongShape = '["synthetic-record"]';
+  const h = harness(false);
+  h.values.set(key, wrongShape);
+  assert.equal(h.context.resetFiveMinutePracticeDay(1), false,
+    "reset-day must fail closed when the stored top-level shape is invalid");
+  assert.equal(h.raw(key), wrongShape, "reset-day must preserve original wrong-shape bytes");
+  assert.equal(h.writes.length, 0, "reset-day must not write a replacement history");
+});
