@@ -254,3 +254,8 @@ PR #437 — [five-minute practice history retention probes](https://github.com/t
 ### PR #436 corrected test results
 
 The corrected PR #436 head is `8be10b20ff48ee4ca2f4b96196f37822c77f5d3e`. Its Offline Sync Regression still fails on the expected retention assertions: Student Skills malformed data is silently replaced and quota failure returns an evidence item; Curriculum Evidence Registry truncates at 5,000, replaces malformed bytes, and returns a record despite quota failure; Curriculum Verification Audit truncates at 2,000, replaces malformed bytes, and returns a record despite quota failure. The broader Cross-Device Browser and Guardian Main Control workflows also failed; diagnose those separately rather than bypassing them. CodeQL was still running when checked. No runtime fix or merge is authorized by these probes.
+
+
+### PR #437 harness setup correction
+
+The first PR #437 Offline Sync run did not reach the storage assertions: all three tests failed during harness initialization because the VM context omitted the `window` global. The harness now supplies `window` and `localStorage` in its synthetic context at head `6b8095604819b670b8ed5b4b755efffca5a54a46`. Await the rerun before drawing conclusions about this store. This was a test-harness-only correction.
