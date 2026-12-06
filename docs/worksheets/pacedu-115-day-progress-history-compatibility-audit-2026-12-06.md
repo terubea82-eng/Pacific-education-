@@ -493,3 +493,29 @@ Read-only inspection of the daily progress flow, student dashboard, individual a
 - Trace all writes to `pacificEducationActivityResponses`, teacher review queue keys, role evidence, and camera evidence to establish whether records cross-reference one another.
 - Inspect the student dashboard recorder and class-roster providers together to document the exact identity validation boundary; current UI itself labels roster references as prototype-only.
 - No implementation or automated tests were added in this pass.
+## Eleventh-pass repository-wide key and evidence cross-reference
+
+GitHub code search on the default branch was used to locate exact-key references. Search results are discovery evidence, not proof that every dynamically constructed key has been found.
+
+### Day-key writer/reader map
+
+- `pacificEducationCurrentDay` is read by `pacificEducationStudentProgressDashboardUI.js`, `pacificEducationDailyProgressRecorder.js`, `pacificEducationRemainingAchievementSchedulerUI.js`, `pacificEducationRevisionExamRedistributionUI.js`, and `pacificEducationSequentialRoleWorkspaces.js`. The sequential workspace also writes it alongside `currentDayNumber` during its navigation flow.
+- `currentDayNumber` is read/written by `pacificEducationDailyProgressFlow.js`, `pacificEducationTeacherDailyActivityCoordinator.js`, `pacificEducationSequentialRoleWorkspaces.js`, `pacificEducationCurriculumLessonRenderer.js`, `pacificEducationInteractionRepair.js`, `js/dailyLessons.js`, and the individual alignment profile. These readers/writers do not all share one adapter.
+- `currentDay`, `dailyLessonDay`, and `pacificEducationPilotTermDay` are additional compatibility/display keys written or read by the daily flow, curriculum renderer and lesson UI.
+- The device browser regression test explicitly expects `pacificEducationCurrentDay` to advance and the UI to display `Day 2 of 365`. This test expectation will need a coordinated update with the 115-day migration; do not change it in isolation.
+- `pacificEducationRemainingAchievementSchedulerUI.js` and `pacificEducationRevisionExamRedistributionUI.js` read `pacificEducationCurrentDay`; the latter returns a range ending at 365. These are additional migration consumers beyond the previously inspected dashboard.
+
+### Daily progress record and evidence links
+
+- `pacificEducationStudentDailyActivityProgressV1` is written by `pacificEducationRoleActivityPacks.js` under key `day:subject`; `pacificEducationSequentialRoleWorkspaces.js` reads the same key to render daily status. This confirms the under-keyed write/read contract is shared across those modules.
+- `pacificEducationActivityResponses` is referenced by `pacificEducationRoleActivityPacks.js`, `pacificEducationTeacherReviewQueue.js`, and `pacificEducationCameraEvidence.js`. The camera module says photos remain on the device and are not sent to the teacher/another device; its source-size limit is 8 MiB. Do not assume these photos are cloud-backed or recoverable elsewhere.
+- `pacificEducationRoleActivityEvidenceV1` is asserted by the role-attempt regression test as a separate store from formal assessment submissions and shared activity responses. Preserve role evidence independently.
+- `pacificEducationActivityResponses` and camera evidence share a key, so a preservation audit must inspect row-level payload shape and references before considering any truncation or cleanup. The 500-row review queue cap must not be interpreted as a safe cap for photo-bearing evidence.
+
+### Required next verification
+
+1. Inspect the exact `pacificEducationCurrentDay` setter in `pacificEducationSequentialRoleWorkspaces.js` and confirm whether every day change synchronizes all legacy aliases or only two of them.
+2. Inspect `pacificEducationCameraEvidence.js` and `pacificEducationTeacherReviewQueue.js` read/write behavior and payload retention, including how camera payloads are attached to response rows.
+3. Inspect `pacificEducationRemainingAchievementSchedulerUI.js` and `pacificEducationRevisionExamRedistributionUI.js` for all day-range assumptions and saved state.
+4. Keep the 365-day browser test as an explicit migration blocker until the complete 115-day user journey and legacy-history coexistence tests replace its expectations.
+5. Do not alter keys, reset stores, or change the browser regression expectation in this audit PR.
