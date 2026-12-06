@@ -186,3 +186,16 @@ The updated PR remains draft/unmerged. Cross-Device Browser and Guardian Main Co
 The formal assessment completion summary is a class-level aggregate in its current implementation, not a per-learner record. It must not be retroactively assigned to a learner during migration. The separate audio evidence records use a student field (currently with a demo fallback in the source) and are already covered by the Home / Absence evidence probes. Any future repair must preserve provenance and must not invent learner identity for older aggregate entries.
 
 The Evidence-Based Ability term-mark and teacher-review stores were already covered by PR #428's retention probes. This update records the additional confirmed malformed-store overwrite and write-failure distinctions; it does not change runtime code or authorize data cleanup.
+
+
+## Newly identified: curriculum coverage evidence store
+
+| Store / workflow | Source location | Observed behavior | Risk classification |
+|---|---|---|---|
+| Curriculum coverage / `pacificEducationCurriculumCoverage` | `src/js/pacificEducationCurriculumCoverageEngine.js:22-40,47-110,120-160` | Stores class- and optional student-linked indicator coverage and indicator-stage evidence in one array. Malformed JSON or wrong shape is treated as an empty list. Every save slices the global array to the latest 5,000 records. The save helper swallows quota/write errors, while both stage and ordinary record paths return `success:true` without checking persistence. | **Confirmed malformed-data overwrite, global 5,000-record cap, and false-success-on-quota risk.** This store includes individual learner/indicator evidence and must be included in the eventual retention/migration design. |
+
+The Daily Progress Recorder (`src/js/pacificEducationDailyProgressRecorder.js`) delegates persistent indicator evidence to this Coverage Engine; it does not have a separate localStorage evidence array in the inspected writer path. Its return value currently counts the delegated record results but does not independently verify each persisted write. Avoid treating the recorder's successful return as proof that every coverage write reached storage until the underlying engine is repaired and tested.
+
+### Phase A probe
+
+PR #435 — [Curriculum Coverage evidence retention probes](https://github.com/terubea82-eng/Pacific-education-/pull/435) — exercises the actual engine with synthetic in-memory storage. It checks preservation beyond 5,000 stage records, malformed bytes remaining unchanged, and quota failures being reported rather than returned as success. Draft/test-only; CI results pending at the time of this register update.
