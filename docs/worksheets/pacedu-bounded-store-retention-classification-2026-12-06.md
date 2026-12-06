@@ -55,3 +55,27 @@ A bounded array is not automatically a defect. The relevant questions are whethe
 5. Only then propose targeted runtime repairs with owner-approved retention settings and tests proving no record loss.
 
 **Status:** source audit and classification only. No retention policy approved; no runtime fix authorized by this document; no data was altered.
+
+## Concrete malformed-storage recovery findings — second pass
+
+Inspected these source files on main at 2a00028d03ec6d6815e8453f18d2f993f480c5b4. Several read helpers convert malformed JSON into an empty array, and normal write paths can then replace the original raw value.
+
+| Module / store | Malformed read behavior | Subsequent write path and consequence |
+|---|---|---|
+| src/js/pacificEducationTeacherReviewQueue.js / pacificEducationActivityResponses | read(k) catches parse errors and returns []. | review(index,status) reads the empty list and cannot find the requested row; other writes through the helper serialize v.slice(-500). The UI can appear empty while raw evidence remains unreadable. |
+| src/js/pacificEducationTermBaselineAssessment.js / pacificEducationTermBaselineAssessments | records() catches parse errors and returns []. | save(x) filters that empty array, adds the new record and writes it, replacing the malformed original value. |
+| src/js/pacificEducationBlindAttemptProtocol.js / pacificEducationBlindAttemptAuditV1 | readAudit() catches parse errors and returns []. | writeAudit(item) appends to that empty array and stores it, replacing the malformed original value. |
+| src/js/pacificEducationOfflineRuntime.js / pacificEducationOfflineProgressQueue | q() catches parse errors and returns []; it also returns [] for a non-array parsed value. | queueProgress(item) reads q() and then save(list); a new valid queue item can replace the malformed or wrong-shaped original queue. clearQueue() is explicitly destructive and must not be used as recovery. |
+| src/js/assessments.js / pacificEducationHomeSubmissions | saveFormalAssessmentEvidence catches parse errors and initializes items=[]. | It appends a new audio submission and writes items.slice(-100), replacing malformed raw content. |
+| js/pacificEducationAIWorkflow.js / pacificEducationAIWorkflowAudit | readAudit() returns [] on parse error or non-array content. | A later audit() appends to that empty array and calls writeAudit(), which serializes the replacement array. This is an operational audit trail, separate from learner evidence. |
+
+### Recovery requirements (design only)
+
+1. Before parsing, retain the exact raw string and distinguish missing key, valid empty array, valid non-array JSON, malformed JSON, and storage read exception.
+2. On malformed or wrong-shaped data, fail closed for writes to that key. Do not append, review, clear, or replace it as if it were empty.
+3. Provide an explicit, access-controlled recovery/export path that preserves the raw value exactly, records a recovery event separately, and lets a human decide whether a validated copy can be restored. Do not silently rewrite the original key.
+4. Do not put raw evidence, photos, audio, or potentially sensitive payloads into logs or telemetry. Any quarantine design needs a quota-aware location and documented privacy/retention policy; copying the same large payload into another localStorage key may worsen quota exhaustion.
+5. Test with synthetic in-memory storage only: malformed JSON, valid non-array JSON, missing key, empty array, quota failure, and an interrupted/failed write. Assert the original raw value remains unchanged after attempted append/review.
+6. Do not invoke any reset, clear-queue, or delete API during recovery tests.
+
+**Scope limitation:** this is a source-level audit, not a behavioral test of actual browser storage. It does not establish how often malformed values occur, whether a remote copy exists, or whether every store has a safe recovery location. No runtime code or real browser profile was changed or inspected.
