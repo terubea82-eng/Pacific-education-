@@ -296,8 +296,8 @@ test("Five-minute practice accepts valid legacy and current completed-day record
     "2": { completed: true, completedAt: "synthetic-date", version: "2.0.0" }
   }));
 
-  assert.equal(h.context.getFiveMinutePracticeStatus(1).valid, true);
-  assert.equal(h.context.getFiveMinutePracticeStatus(2).valid, true);
+  assert.equal(h.context.getFiveMinutePracticeStatus(1).completed, true);
+  assert.equal(h.context.getFiveMinutePracticeStatus(2).completed, true);
   assert.equal(h.context.getFiveMinutePracticeProgress().valid, true);
   assert.equal(h.context.getFiveMinutePracticeProgress().completedDays, 2);
 });
