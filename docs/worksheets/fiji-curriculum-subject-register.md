@@ -87,3 +87,12 @@ The full Ministry-hosted PDF was inspected, not just its search snippet:
 **Assessment-policy precision:** Ministry Policy in National Curriculum Assessment and Reporting, section 2.8, explicitly says Preschool–Class 2, Classes 3–8 and Forms 3–4 assessment is to support learning and development, not selection or ranking. It places formal selection/ranking in the Form 5 and Form 6 Fiji School Leaving Certificate examinations and Form 7 Fiji Seventh Form Certificate examinations. Keep PacEdu's Copper/Bronze/Silver/Gold supports private and flexible, and do not confuse those supports with the Ministry's formal assessment/reporting arrangements.
 
 **Status:** Year 6/Year 8 PE = source located; current validity, exact class/year equivalence, school applicability and teacher/curriculum-specialist approval pending. Primary Mathematics detailed current indicators = still not located in this audit.
+
+
+### Ministry textbook inventory lead — primary Mathematics (6 December 2026)
+
+The Ministry's Policy on Free Educational Resources (approved 1 December 2015; Appendix A explicitly labelled 2016 Textbook List) identifies Ministry/CDU-supplied Mathematics textbooks for Years 1–8. The listed titles are Mathematics Year 1, Year 2, Year 3, Year 4, Year 5, Year 6, Year 7 and Year 8 (Appendix A, printed pages 7–13; PDF pages 8–14). This is a useful official inventory lead for locating the underlying books and curriculum materials.
+
+**Limitations:** the policy inventory does not publish the Mathematics syllabus, scope-and-sequence, achievement indicators, lesson sequence, or confirmation that the listed editions remain current. It must not be used to infer objectives or certify any of the 115-day Mathematics content. Obtain the actual Ministry/CDU textbooks and current syllabus/indicator documents, verify edition and effective status, and check reproduction permissions before using protected content. The policy also states that Ministry free resources remain Ministry property and reproduction requires Permanent Secretary approval for teaching and learning (sections 4.2 and 4.12–4.13).
+
+**Audit result:** official Year 1–8 Mathematics resource titles are now identified as retrieval targets; detailed current primary Mathematics outcomes remain NOT_YET_MAPPED.
