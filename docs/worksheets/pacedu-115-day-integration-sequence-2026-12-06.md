@@ -134,8 +134,8 @@ This plan does not authorize:
 - Treating candidate curriculum indicators as officially verified
 
 ## Current status
-- The 115-day pure calendar contract exists in draft PR #418 but is not wired to workflows.
+- The 115-day pure calendar contract is proposed in draft PR #418 and is not yet part of the main branch or wired to workflows.
 - The runtime compatibility audit exists in draft PR #417.
 - Shared evidence retention risks are separately documented in draft PR #420; do not remove existing caps without an approved archive/retention design.
-- Dependency repair exists in draft PR #416; it remains subject to owner review.
+- The dependency security repair was merged in PR #416 (merge commit 8840f5ee4d673a4d53c87f6cb5ae944a3add8df7). This document is a sequencing proposal only; the merge does not authorize any calendar integration or production activation.
 - This document is a sequencing proposal only. Every gate requires the named human approval before proceeding.
