@@ -124,3 +124,28 @@ The adaptive activity store is not one of the previously identified shared array
 ## Scope of this scan
 
 This pass inspected additional assessment, activity, learner, teacher, guardian, and evidence-oriented modules from the 407 JavaScript files under `src/js/`. It was a targeted source scan, not a byte-level static analysis of all 407 files or every dynamically constructed storage key. The register remains open; findings are not a declaration that all localStorage writes have been inventoried.
+
+
+## Continued audit: blind-attempt and central Core evidence stores
+
+| Store / workflow | Source location | Observed behavior | Risk classification |
+|---|---|---|---|
+| Blind learner voice-attempt audit / `pacificEducationBlindAttemptAuditV1` | `src/js/pacificEducationBlindAttemptProtocol.js:29-35,125-135` | `readAudit()` returns an empty array after malformed JSON; `writeAudit()` appends then truncates to the latest 500 records. Storage write errors are swallowed. | **Confirmed malformed-data overwrite and 500-record cap.** Quota failure leaves raw storage unchanged in the synthetic probe, but the audit writer does not surface a save failure to its caller. |
+| Central Core state / `pacificEducationCoreState` | `js/pacificEducationCore.js:134-170,177-216,700-850,1230-1360` | Malformed JSON loads as default state; module initialization emits/saves Core state, replacing the malformed bytes. Core history, activity attempts, assessments, marks, audit, and events append without a last-N cap in inspected paths. `saveState()` catches quota errors but callers can still return a successful record. | **Confirmed malformed-state overwrite and false-success-on-quota risk; no storage cap found in inspected append paths.** Central store may accumulate multiple classes of evidence and eventually approach browser quota. |
+| Role Activity learner evidence / `pacificEducationRoleActivityEvidenceV1` | `src/js/pacificEducationRoleActivityPacks.js:47-53,732-758` | The primary record key includes role, activity, country, class, level, subject, and term, but not learner reference. A second learner saving the same activity in the same context overwrites the first learner's local role-activity record. | **Confirmed learner-record collision risk.** A synthetic two-learner probe has been added; CI result is pending. |
+| Role Activity daily completion / `pacificEducationStudentDailyActivityProgressV1` | `src/js/pacificEducationRoleActivityPacks.js:783-788`; reader in `src/js/pacificEducationSequentialRoleWorkspaces.js:673-680` | Progress map key is only `day:subject`, not learner or class. A later learner can overwrite the same day/subject entry, and the reader may treat that entry as the current learner's completion. | **Confirmed under-keyed progress state / cross-learner collision risk.** Include in identity-scoped progress design and synthetic tests before any repair. |
+| Curriculum Quality Register / `paceduCurriculumQualityRegisterV1` | `src/js/pacificEducationCurriculumQualityRegister.js:36-46` | Malformed JSON returns an empty record list; a subsequent save writes a new envelope. No last-N cap was found in the inspected writer. Records can include curriculum source, coverage, and teacher-entered learner-evidence notes. | **Adjacent educator audit register with malformed-data overwrite risk.** Keep separate from formal learner assessment history, but preserve it under the same no-destructive-fallback rule. |
+
+### Phase A probes added for these paths
+
+- PR #432 — blind voice-attempt audit. Offline Sync Regression confirmed two failures: the append probe observed 500 records instead of 502, and malformed bytes were replaced. The synthetic quota-preservation probe passed.
+- PR #433 — central Core state. Offline Sync Regression confirmed malformed Core state was replaced with default state and a quota failure still returned a record as if saved. The synthetic 501-record learning-history append probe passed.
+- PR #434 — Role Activity learner isolation. Draft synthetic test only; CI had not started at the time of this update.
+
+All three pull requests are draft/test-only and remain unmerged. These failures are evidence of defects, not permission to change runtime behavior. Do not weaken Offline Sync, Cross-Device Browser, Guardian Main Control, or other gates to make these probes pass.
+
+### Additional audit boundaries
+
+- The Core state has multiple independent arrays in one serialized localStorage value. The next repair design must account for transaction consistency across history, activities, assessments, marks, audit, and events rather than migrating only one array.
+- Role Activity writes the shared review queue separately from its own evidence record and then writes daily completion separately. These are non-atomic writes; a successful primary save can coexist with a failed review-queue or progress update. Test and report each result independently.
+- The curriculum quality register stores curriculum review metadata and optional learner-evidence descriptions. It is not automatically equivalent to a learner's formal work record; keep its governance classification distinct.
