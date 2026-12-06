@@ -173,3 +173,17 @@ The Ministry-hosted *A Teacher's Guide to Disability-Inclusive Education in Fiji
 Source: Fiji Ministry of Education, *A Teacher's Guide to Disability-Inclusive Education in Fiji* (2024), section 6.2: https://www.education.gov.fj/wp-content/uploads/2024/09/SIE-guide-high-res-web-version-1.pdf
 
 **Audit status:** current Mathematics and Science outcomes remain NOT_YET_MAPPED. Historical broadcast materials and inclusion guidance do not clear curriculum approval blockers.
+
+
+### Ministry lower-primary Literacy teaching guide — Years 3–4 (6 December 2026)
+
+A Ministry-hosted *Literacy Guide for Years 3 & 4* is available at:
+https://www.education.gov.fj/wp-content/uploads/2022/06/Literacy_Guide_-for_years_34.pdf
+
+The guide includes Year 3–4 reading-stage descriptions, suggested teaching approaches, student activities and progress-check guidance. It can support a Literacy/English resource review and differentiated reading activities, while preserving the distinction between reading-stage assessment and official syllabus achievement indicators.
+
+**Limits:** the guide is a literacy teaching resource, not a complete English syllabus or full 115-day scope-and-sequence. Reading-stage descriptions must not be relabelled as official achievement-indicator codes. Check edition/effective status with Curriculum Advisory Services before treating it as current prescribed guidance.
+
+The Ministry's Free Educational Resources policy inventory separately lists Year 3 Mathematics, Healthy Living, Elementary Science and Social Studies textbooks, and Year 3–8 Performing Arts Teacher Guide. This is a textbook/resource inventory only; it does not supply detailed learning outcomes or prove current school offerings. Source: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf (Appendix A, printed pp. 9–10).
+
+**Audit status:** Literacy guide is a usable Ministry teaching-resource lead for Years 3–4; Mathematics, Science and other subject-level outcomes remain NOT_YET_MAPPED pending current syllabus/indicator verification.
