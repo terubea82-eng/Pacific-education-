@@ -94,3 +94,19 @@ CI failures in these test-only PRs are expected where probes expose current defe
 - Tests prove no record is lost and no original localStorage bytes are changed on failed migration or invalid input.
 - Display pagination is verified independently from storage retention.
 - A separate, narrowly scoped runtime repair proposal is reviewed before implementation.
+
+
+## Further writer paths identified in the expanded source scan
+
+The following stores are separate from the two main shared arrays and require their own retention contract and synthetic tests:
+
+| Store / workflow | Source location | Observed behavior | Risk |
+|---|---|---|---|
+| Term baseline assessments / `pacificEducationTermBaselineAssessments` | `src/js/pacificEducationTermBaselineAssessment.js:4,8-9` | Reader catches malformed JSON and returns an empty array; save replaces the same learner/level/term record, appends the new record, then writes only `a.slice(-500)`. | **Confirmed fallback and 500-record cap.** Same-scope baseline replacement may be intended update behavior, but it must preserve prior versions/history if baseline attempts are audit evidence; that retention requirement needs an explicit product decision. |
+| Guardian review queue / `pacificEducationGuardianReviewQueue` | `src/js/pacificEducationGuardianReviewController.js:22-45` | Reader returns an empty array for malformed or wrong-shape data; writer serializes only the latest 100 queue entries. | **Confirmed fallback and 100-record cap** for user-comment review queue. |
+| Guardian pilot evidence / `pacificEducationGuardianPilotEvidence` | `src/js/pacificEducationGuardianReviewController.js:267-278` | Fallback local queue appends payloads and writes only the latest 100; parse/write errors return a not-recorded result. | **Confirmed 100-record cap.** The function reports failure on parse errors rather than writing an empty fallback, but successful writes still discard older entries beyond the cap. |
+| Teacher Two-Resource Workspace reader | `src/js/paceduTeacherTwoResourceWorkspace.js:9,21-25` | Reads `pacificEducationActivityResponses`; malformed JSON and non-array data are returned as an empty list. The inspected path is read-only. | **Evidence visibility risk, not a writer:** teacher planning may show no prior evidence when the shared store is unreadable. It does not itself overwrite the key in the inspected code. |
+
+The baseline assessment's same-learner/level/term replacement is not automatically classified as a defect: it may be a deliberate "current baseline" upsert. Before implementation, decide whether the product requires a complete immutable attempt history, and test that policy explicitly. The 500-record global cap and malformed-data fallback remain confirmed technical risks either way.
+
+The expanded scan is still not an exhaustive audit of every browser storage key or every localStorage writer in all 407 JavaScript modules. It adds these named paths to the inventory; do not claim audit closure until the remaining modules and indirect helper calls are checked.
