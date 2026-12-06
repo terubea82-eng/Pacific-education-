@@ -161,3 +161,45 @@ Searches for the exact progress keys and legacy day context found additional con
 ## Remaining limits of this audit
 
 This is a broad key-based search, not a formal proof of every read/write path. Dynamic key construction, aliases, event-driven persistence, embedded HTML, service worker caches, and connector/backend wrappers may evade literal-key searches. A future implementation must use an AST-aware or otherwise reproducible repository-wide scan and manually inspect every writer, including any `PacificEducationFirebase` wrapper implementation. Do not treat this inventory as permission to alter Firebase rules, backend contracts, test reset tools, or learner records.
+
+
+## Existing regression coverage versus migration requirements
+
+Inspected test sources on main. The current suite protects useful behaviors, but it does not yet prove safe 115-day migration.
+
+### Existing protections found
+
+- `tests/offline-sync-regression.test.js` checks invalid day rejection, exact duplicate suppression, conflicting completion states requiring manual review, preservation of queued items when a review flag is cleared, and retry blocking while offline.
+- `tests/pacedu-role-activity-attempts.test.cjs` checks role activity evidence is stored separately from formal assessment submissions and that learner attempts remain in the role evidence/progress stores.
+- `tests/pacedu-teacher-review-isolation.test.cjs` checks teacher review does not overwrite shared adaptive state, that ordinary review does not assign a shared ability level, and that manual answers require an exact selected-class roster match.
+- `tests/pacedu-evidence-based-ability.test.cjs` checks evidence is filtered by learner, class, term and subject; unmarked work and repeat attempts do not count as separate evidence; teacher adjustment requires a reason.
+- `tests/pacedu-role-activity-packs.test.cjs` explicitly tests a 365-day structured cycle and unique day IDs. This is an existing 365-day expectation that must be deliberately replaced only after the approved 115-day migration contract is wired throughout the app.
+- `tests/controller-navigation-wiring.test.js` protects navigation/voice wiring, but is not a progress-history migration test.
+
+### Material gaps
+
+No inspected test currently demonstrates all of the following:
+1. Existing Core `learningHistory` survives a calendar upgrade byte-for-byte/deep-equal, including old events with missing or legacy fields.
+2. A legacy numeric day 1–115 is not silently reinterpreted as a new calendar position without an explicit academic-year/calendar identity.
+3. Same student/day across different class, subject, term, or academic year does not collide; repeat attempts for the same complete activity identity are handled intentionally.
+4. Queue duplicate identity includes all required context, and old queue entries lacking new fields remain readable/retry-safe without destructive rewriting.
+5. Every existing response, camera evidence, teacher review, role evidence, adaptive and assessment record remains intact through upgrade and app resume.
+6. Migration is idempotent across refresh, force-stop/reopen, offline startup, and interrupted upgrade.
+7. The 115-day boundaries are enforced across every reader/writer, assessment, teacher plan, worksheet UI, dashboard and workspace; no consumer still clamps to 365 or truncates values.
+8. Historical 365-day records and the new 115-day instructional calendar can coexist without changing prior reporting.
+9. Firebase progress IDs and server-side authorization/validation have a separately reviewed, approved compatibility plan. Existing Firestore rule validation still permits day up to 365; this is not permission to change rules.
+
+### High-priority defect candidate for a future isolated test
+
+The current offline queue duplicate check compares only `lessonId`, `dayNumber`, and `completed`; the queued record stores `type`, `lessonId`, `dayNumber`, `completed`, and `queuedAt`. It does not store student, class, subject, term, academic year, or calendar version. Thus two learners or subjects with the same lesson/day/completion could be treated as duplicates if they share the queue. This is a confirmed limitation of the current queue shape, not a proposed hotfix. Any correction must be additive/backward-compatible and must not clear or rewrite existing queued events.
+
+### Proposed test-only sequence before runtime migration
+
+1. Capture and deep-compare all legacy stores before/after a no-op migration harness.
+2. Add pure calendar identity tests for term/day mapping and invalid inputs (the separate calendar-contract draft tests cover this pure mapping, but are not present on main).
+3. Add queue identity compatibility tests using two learners, two classes, two subjects and two academic years with otherwise identical lesson/day/completion values.
+4. Add reader/writer contract tests for each store and ensure teacher review/adaptive evidence isolation remains intact.
+5. Add idempotence and interrupted-upgrade tests using cloned synthetic browser storage only.
+6. Run full automated regression and browser viewport suites; then separately require physical Android offline/resume testing before any release decision.
+
+Do not run destructive owner test pages or prototype reset functions against a real learner profile. All future data-preservation tests should use synthetic isolated storage fixtures.
