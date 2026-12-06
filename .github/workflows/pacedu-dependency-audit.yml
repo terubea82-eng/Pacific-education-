@@ -37,5 +37,7 @@ jobs:
           cache: npm
       - name: Install exactly from lockfile
         run: npm ci
+      - name: Verify installed websocket dependency tree
+        run: npm ls websocket-driver websocket-extensions --all
       - name: Audit all installed dependencies
         run: npm audit --audit-level=high
