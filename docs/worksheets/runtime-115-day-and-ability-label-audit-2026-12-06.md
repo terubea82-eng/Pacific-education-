@@ -55,3 +55,29 @@ This audit does **not** implement those changes. The affected code spans several
 ## Tracking
 
 Parent work item: [Issue #346 — Complete PacEdu daily activities against the approved Fiji curriculum and 115-day plan](https://github.com/terubea82-eng/Pacific-education-/issues/346).
+
+
+## Additional cross-repository references found during follow-up inspection
+
+The initial file list above was not exhaustive. A broader source search found further 365-day assumptions that must be included in any coordinated repair:
+
+| File | Lines | Finding |
+|---|---:|---|
+| `src/js/pacificEducationInteractionRepair.js` | 203, 346, 349, 509, 528 | A diagnostic explicitly expects the 365 range; runtime validation and visible progress also enforce/display 365. |
+| `src/js/pacificEducationCurriculumLessonRenderer.js` | 20, 141, 213, 369, 520 | Day validation, heading, navigation, and a loop that generates coverage all use 365. |
+| `src/js/pacificEducationSequentialRoleWorkspaces.js` | 656, 840, 930, 1458 | Saved-day acceptance, learner panel labels and cycle-completion behavior use 365. |
+| `src/js/pacificEducationDailyProgressFlow.js` | 18, 136 | The core daily progression constant is `MAX_DAY = 365`, with a Day 365 completion message. |
+| `src/js/pacificEducation856BoxActivation.js` | 221 | The Next Day handler caps navigation at 365. |
+| `src/js/pacificEducationAdaptiveLearningController.js` | 44–47 | Adaptive-learning display names still include Developing, Expected-level and Advanced / Extension. |
+| `.github/workflows/pilot-user-readiness-gate.yml` | 61 | A readiness workflow explicitly requires a 365-day coverage generator. |
+| `js/dailyLessons.js` | day validation | Daily lesson lookup clamps requested days to 365. |
+| `src/js/pacificEducationLinkedTeacherPlans.js` | day context and input | Teacher plan context clamps days to 365 and the day input advertises a maximum of 365. |
+| `src/js/pacificEducationEnglishWorksheetLibrary.js` | day clamp and input | English worksheet library clamps days and exposes a maximum of 365. |
+| `src/js/pacificEducationTeacherQuickManualAnswer.js` | day context | Teacher quick-answer records clamp the day to 365. |
+| `src/js/pacificEducationRoleActivityPacks.js` | day normalization and title | Role activity packs cap generated day numbers at 365 and label activities accordingly. |
+
+Existing automated browser tests also assert “Day 1 of 365” / “Day 2 of 365” in `tests/pacedu-device-browser.test.cjs` and `tests/student-registration-workspace-handoff.test.cjs`; `tests/pacedu-role-activity-packs.test.cjs` expects generated titles to say “of 365”. These tests and the readiness gate must be updated as part of the coordinated 115-day migration, not bypassed.
+
+### Updated scope assessment
+
+The 115-day change touches runtime progression, saved-day validation, role workspaces, teacher plans, worksheets, activity pack generation, readiness workflow assertions and browser tests. This confirms that a single-file or display-only patch would be incomplete. A separate implementation should first add a shared calendar contract and regression tests, then migrate every listed consumer together.
