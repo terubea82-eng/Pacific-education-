@@ -254,3 +254,50 @@ test("Five-minute practice emits completion only after a successful write", () =
   assert.equal(h.events.filter(event => event.type === "pacificEducationFiveMinutePracticeCompleted").length, 1);
   assert.equal(JSON.parse(h.raw(key))["1"].completed, true);
 });
+
+test("Five-minute practice rejects invalid individual day records without changing source bytes", () => {
+  const key = "pacificEducationFiveMinutePractice";
+  const invalidHistories = [
+    '{"1":"invalid"}',
+    '{"1":{}}',
+    '{"1":{"completed":false}}',
+    '{"1":{"completed":true,"completedAt":7}}',
+    '{"1":{"completed":true,"version":null}}',
+    '{"0":{"completed":true}}',
+    '{"01":{"completed":true}}',
+    '{"366":{"completed":true}}'
+  ];
+
+  for (const original of invalidHistories) {
+    const h = harness(false);
+    h.values.set(key, original);
+
+    const status = h.context.getFiveMinutePracticeStatus(1);
+    const progress = h.context.getFiveMinutePracticeProgress();
+
+    assert.equal(status.valid, false, "invalid day record must invalidate status: " + original);
+    assert.equal(status.historyError, "invalid-history");
+    assert.equal(progress.valid, false, "invalid day record must invalidate progress: " + original);
+    assert.equal(progress.historyError, "invalid-history");
+    assert.equal(progress.completedDays, null);
+    assert.equal(h.context.completeFiveMinutePractice(2), false);
+    assert.equal(h.context.resetFiveMinutePracticeDay(1), false);
+    assert.equal(h.raw(key), original, "original history bytes must remain unchanged: " + original);
+    assert.equal(h.writes.length, 0, "invalid record must cause zero writes: " + original);
+    assert.equal(h.events.filter(event => event.type === "pacificEducationFiveMinutePracticeCompleted").length, 0);
+  }
+});
+
+test("Five-minute practice accepts valid legacy and current completed-day records", () => {
+  const key = "pacificEducationFiveMinutePractice";
+  const h = harness(false);
+  h.values.set(key, JSON.stringify({
+    "1": { completed: true },
+    "2": { completed: true, completedAt: "synthetic-date", version: "2.0.0" }
+  }));
+
+  assert.equal(h.context.getFiveMinutePracticeStatus(1).valid, true);
+  assert.equal(h.context.getFiveMinutePracticeStatus(2).valid, true);
+  assert.equal(h.context.getFiveMinutePracticeProgress().valid, true);
+  assert.equal(h.context.getFiveMinutePracticeProgress().completedDays, 2);
+});
