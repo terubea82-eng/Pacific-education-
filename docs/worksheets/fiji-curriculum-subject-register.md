@@ -156,3 +156,20 @@ This is stronger operational corroboration for the CAS route and confirms why su
 Source: Fiji Ministry of Education, *Annual Report 2019–2020*, Curriculum Advisory Services, printed p. 50: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2019%E2%80%932020.pdf
 
 **Audit consequence:** keep subject and level mapping blocked until the currently effective official syllabus/scope-and-sequence and the school's approved offering are verified. The older annual report and 2016 textbook list are discovery aids only.
+
+
+### Historical Ministry learning-resource leads — Elementary/Basic Science and Mathematics (6 December 2026)
+
+The Ministry's 2018–2019 Annual Report, printed page 67, records that the School Broadcast Unit developed 20 video resources for Basic Science Years 7–8 during that year. Its broadcast table also records 34 episodes across Elementary and Basic Science and 30 Mathematics broadcasts. These are historical resource-production leads that may help locate Ministry/SBU teaching materials.
+
+**Limits:** the report does not name the individual episodes/videos, publish subject achievement indicators, or provide current syllabus editions or a complete scope-and-sequence. It cannot certify any worksheet objective or replace current CDU syllabus documents. Record any recovered broadcast material as supplementary teaching aid only until mapped against the currently approved syllabus.
+
+Source: Fiji Ministry of Education, *Annual Report 2018–2019*, School Broadcast Unit, printed p. 67: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2018%E2%80%932019.pdf
+
+### Accessibility reference for future worksheet review
+
+The Ministry-hosted *A Teacher's Guide to Disability-Inclusive Education in Fiji* (2024) gives practical guidance for supporting students with disabilities in STEM and science/vocational subjects, including consultation with the learner and family, assistive devices, supportive teaching methods, additional time, and access/safety considerations for laboratories and workshops. Use this as an accessibility design reference, not as a subject syllabus or source of learning indicators.
+
+Source: Fiji Ministry of Education, *A Teacher's Guide to Disability-Inclusive Education in Fiji* (2024), section 6.2: https://www.education.gov.fj/wp-content/uploads/2024/09/SIE-guide-high-res-web-version-1.pdf
+
+**Audit status:** current Mathematics and Science outcomes remain NOT_YET_MAPPED. Historical broadcast materials and inclusion guidance do not clear curriculum approval blockers.
