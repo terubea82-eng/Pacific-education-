@@ -115,3 +115,16 @@ A direct review of the Ministry-hosted *Policy on Free Educational Resources*, A
 - The Year 9 list includes Social Science, Commercial Studies, Vosa Vakaviti, Hindi, Rotuman, Urdu, Music, Physical Education and Art/Craft resources. The list is an inventory of prescribed/supplementary textbooks, not proof that every item is an approved offering at every school.
 
 **Scope and caution:** Appendix A/B is explicitly a 2016 textbook list attached to a 2015 policy. It identifies resource titles and historical supply classifications, not current syllabus versions, achievement indicators, school-level subject offerings, or complete lesson scope-and-sequence. Use it only to guide retrieval and cross-checking. In particular, do not treat the absence of an Agriculture title in this inventory as proof that Agriculture is not taught; nor treat a textbook listing as sufficient proof of a curriculum indicator. All content mapping remains pending current CDU verification and reproduction permission.
+
+
+### Curriculum Advisory Services and Y1–Y8 Numeracy source trail — 6 December 2026
+
+The Ministry's Annual Report 2020–2021 (printed pp. 47–50) provides a useful route for formal source verification:
+- Curriculum Advisory Services is responsible for reviewing/developing ECE, primary and secondary curricula and syllabi; developing school teaching/learning resources; advising school heads and teachers; developing assessment materials; procuring/dispatching textbooks, syllabi and supplementary resources; and monitoring implementation.
+- The report records that the Education Resource Centre procured, printed, packed and dispatched free textbooks for the 2021 school year to 696 primary and 175 secondary schools that requested them.
+- The report separately records a review/change to the Year 1–8 Literacy and Numeracy syllabus in collaboration with English and Mathematics primary subject curriculum staff. Its diagram presents a hierarchy: Fiji National Curriculum Framework → curriculum/syllabus → scope-and-sequence overviews → year-level scope and sequence → teacher guides.
+- The report's page 50 text does not publish the revised Mathematics learning outcomes, indicator codes, detailed scope-and-sequence or current document editions. It is historical evidence that Y1–Y8 syllabus changes and supporting curriculum tools existed, not proof that a particular 2016 textbook list or older guide is the current approved edition.
+
+**Required next verification:** request from Curriculum Advisory Services / the Ministry Education Resource Centre the currently effective Y1–Y8 Mathematics syllabus, year-level scope-and-sequence, teacher guides and current textbook edition register, plus current Form 3 Mathematics syllabus and scope-and-sequence. Record issue/revision date, approval/effective status, exact page/section and permission conditions. Until supplied and reviewed, all related PacEdu daily outcomes remain NOT_YET_MAPPED or PENDING_TEACHER_REVIEW.
+
+Source: Fiji Ministry of Education, Heritage and Arts, *Annual Report 2020–2021*, Curriculum Advisory Services and Review of the Literacy and Numeracy Curriculum at Y1–Y8 Levels, printed pp. 47–50: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2020%E2%80%932021.pdf
