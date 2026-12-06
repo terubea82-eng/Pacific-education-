@@ -519,3 +519,36 @@ GitHub code search on the default branch was used to locate exact-key references
 3. Inspect `pacificEducationRemainingAchievementSchedulerUI.js` and `pacificEducationRevisionExamRedistributionUI.js` for all day-range assumptions and saved state.
 4. Keep the 365-day browser test as an explicit migration blocker until the complete 115-day user journey and legacy-history coexistence tests replace its expectations.
 5. Do not alter keys, reset stores, or change the browser regression expectation in this audit PR.
+## Twelfth-pass camera evidence, teacher review retention, and scheduler boundaries
+
+Exact source ranges were inspected in the camera evidence module, teacher review queue, sequential student workspace, and the two scheduler UIs.
+
+### Critical shared-store retention finding
+
+- `pacificEducationCameraEvidence.js` appends photo-bearing response objects to `pacificEducationActivityResponses`. Each includes a `photoDataUrl`, student/class identifiers, subject, term, day, activity ID, review status, and timestamp. Source file limit is 8 MiB; compressed data URL limit is 850,000 characters; at most five pending photos per learner/class are allowed on the device.
+- `pacificEducationTeacherReviewQueue.js` reads the same `pacificEducationActivityResponses` array. Its shared `write()` helper persists `v.slice(-500)` for every write, including teacher review status/guidance updates. Therefore, when this array exceeds 500 rows, reviewing one item can silently discard all earlier rows outside the last 500, including older photo evidence. This is a confirmed data-retention hazard, not merely a queue display limit.
+- The review UI displays only the last 25 pending rows, but that display limit is separate from the 500-row persistence truncation. Neither limit establishes an approved retention policy for learner evidence.
+- Malformed JSON in the shared response key is read as an empty array by both camera/review readers. A subsequent append or review write could replace the unreadable original value. Preservation tests must snapshot and retain malformed raw values rather than invoke these writers.
+
+### Day progression and scheduler findings
+
+- The sequential workspace reads `pacificEducationCurrentDay` first and falls back to `currentDayNumber`, accepting only 1–365. Its `persistDailyDay()` writes those two keys only; it does not synchronize `currentDay`, `dailyLessonDay`, or `pacificEducationPilotTermDay`.
+- Completing the student daily cycle increments the day while `dailyDay < 365`. The same workspace renders `Day n of 365`. This is an active 365-day progression path and must be migrated together with its storage aliases and browser tests.
+- `pacificEducationRemainingAchievementSchedulerUI.js` supplies `startDay` from `pacificEducationCurrentDay` and hardcodes `endDay: 365`.
+- `pacificEducationRevisionExamRedistributionUI.js` iterates from the selected current day through 365, and its revision/exam inputs allow values up to 365. Any migration must define how approved revision/exam scheduling interacts with the 115 instructional-day calendar; do not simply replace the numeric maximum.
+
+### Preservation and owner-review consequences
+
+1. The shared activity-response array is both evidence storage and teacher-review state. A review update must not truncate historical learner responses or camera payloads. Do not repair this in the audit PR; first define the owner-approved retention and archival policy.
+2. Before any migration, synthetic tests must include more than 500 response rows with a photo-bearing row at the beginning, a review update to a later row, and byte/value-equivalence checks for every preserved record.
+3. Add malformed-response-store preservation tests and verify camera photo references/payloads survive review updates and offline resume.
+4. Separate display pagination from storage retention. A 25-row UI window is acceptable only if it does not mutate the underlying record array.
+5. Day progression, remaining-achievement scheduling, revision and exam scheduling must share the approved 115-day contract while preserving legacy 365-day evidence as historical data.
+6. No production learner data should be opened, copied, rewritten or used in test harnesses. Use synthetic localStorage only.
+
+### Remaining open questions
+
+- Owner-approved retention/archival duration and export/recovery path for photo-bearing learner evidence.
+- Whether review records should remain embedded in the response store or be stored separately with stable response IDs.
+- How teacher review should behave when raw storage is malformed or quota is exceeded; it must not report success or overwrite the original evidence.
+- Approved calendar policy for revision/exam days, and whether those are inside or outside the 115 instructional-day total.
