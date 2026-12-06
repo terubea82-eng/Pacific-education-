@@ -125,3 +125,39 @@ A broader repository search found that the initial list was incomplete. These ad
 - Prototype test reset utilities are destructive by design. Normal startup, migration and resume paths must never call them.
 - Search-based inventory is not a proof that every consumer has been found. Before runtime edits, perform a complete repository-wide search for every legacy day key, progress store, event name, recorder API, and Firebase progress call, then classify each as read, write, display, test-only, or reset-only.
 
+
+
+## Second-pass repository-wide search findings
+
+Searches for the exact progress keys and legacy day context found additional consumers not included in the first expanded inventory:
+
+### Additional response readers/writers
+- `src/js/pacificEducationTeacherQuickManualAnswer.js`: teacher manual answers append to `pacificEducationActivityResponses`, with a UI and validation range of 1–365.
+- `src/js/pacificEducationDashboardRepair.js`: listens for changes to `pacificEducationActivityResponses` and `currentDayNumber`; it is a display refresh consumer.
+- `src/js/pacificEducationStudentProgressDashboardUI.js`: reads approved home assessments, adaptive status and current day, then delegates saving to the daily progress recorder APIs.
+- `src/js/pacificEducationSequentialRoleWorkspaces.js`: reads/writes `pacificEducationStudentDailyActivityProgressV1`; stores current day in both `pacificEducationCurrentDay` and `currentDayNumber`; its UI and completion cycle are still bounded to 365.
+- `src/js/pacificEducationTeacherDailyActivityCoordinator.js`: reads current day/term context and stores teacher activity approval metadata.
+- `js/pacificEducationAssessmentIntegration.js`: clamps assessment day values above 365 and writes compatibility day keys.
+- `js/pacificEducationLessonAssessmentConnection.js`: consumes current-day context and has explicit 365 bounds in assessment/lesson connection logic.
+- `src/js/pacificEducationAdaptiveLearningController.js`: reads day, subject and term context and writes learner/class capability, score, next-activity and last-review metadata. These adaptive records must not be re-derived or reset by a calendar-only migration.
+- `src/js/paceduClass1GuidedStudentWorkspace.js`: passes learner/class/term and current-day context to the daily progress recorder.
+- `src/js/pacificEducationPilotUserWorkspaces.js`: exposes “Daily Activities Days 1–365” in student/teacher workspace text and separates supplementary weekend/holiday activities from the daily sequence.
+
+### Test and owner-only utilities
+- `owner/lesson-progress-test.html` and `owner/assessment-gate-test.html` snapshot, clear and restore selected localStorage keys for isolated owner tests. They are test utilities, not migration code. Their snapshot/restore behavior must be verified before using them against any real learner browser profile.
+- Existing regression tests cover selected response, role-progress and teacher-review behaviors, but the search does not establish complete 115-day cross-module coverage.
+
+### Updated dependency classification
+- **Core event store:** `pacificEducationCoreState.learningHistory`.
+- **Shared learner response/evidence store:** `pacificEducationActivityResponses`.
+- **Role activity evidence:** `pacificEducationRoleActivityEvidenceV1`.
+- **Role daily activity progress:** `pacificEducationStudentDailyActivityProgressV1`.
+- **Offline pending events:** `pacificEducationOfflineProgressQueue`.
+- **Current-day compatibility context:** `currentDayNumber`, `pacificEducationCurrentDay`, `pacificEducationPilotTermDay`, plus term/subject/level keys.
+- **Adaptive/assessment context:** class/student capability, last score, next activity, adaptive review, assessment and approved-home-assessment stores.
+- **Display-only consumers:** dashboard repair, progress dashboard, workspace labels and learner profile display.
+- **Reset/test-only consumers:** prototype reset utility and owner test pages; must be excluded from ordinary migration/resume paths.
+
+## Remaining limits of this audit
+
+This is a broad key-based search, not a formal proof of every read/write path. Dynamic key construction, aliases, event-driven persistence, embedded HTML, service worker caches, and connector/backend wrappers may evade literal-key searches. A future implementation must use an AST-aware or otherwise reproducible repository-wide scan and manually inspect every writer, including any `PacificEducationFirebase` wrapper implementation. Do not treat this inventory as permission to alter Firebase rules, backend contracts, test reset tools, or learner records.
