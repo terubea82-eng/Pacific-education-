@@ -21,7 +21,8 @@ function harness(failWrites) {
   };
   const document = { dispatchEvent(event) { events.push(event); } };
   const CustomEvent = function(type, init) { this.type = type; this.detail = init && init.detail; };
-  const context = { localStorage, document, CustomEvent, console, Date, Math, JSON, Object, Array, String, Number, parseInt, isNaN };
+  const window = { localStorage, document };
+  const context = { window, localStorage, document, CustomEvent, console, Date, Math, JSON, Object, Array, String, Number, parseInt, isNaN };
   const source = fs.readFileSync(path.join(__dirname, "..", "js/fiveMinutePractice.js"), "utf8");
   vm.runInNewContext(source, context, { filename: "js/fiveMinutePractice.js" });
   return { context, values, writes, events, raw(key) { return values.get(key); } };
