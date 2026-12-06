@@ -6,12 +6,15 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 
-function harness(failWrites) {
+function harness(failWrites, failReads) {
   const values = new Map();
   const writes = [];
   const events = [];
   const localStorage = {
-    getItem(key) { return values.has(key) ? values.get(key) : null; },
+    getItem(key) {
+      if (failReads) throw new Error("synthetic storage read failure");
+      return values.has(key) ? values.get(key) : null;
+    },
     setItem(key, value) {
       if (failWrites) throw new Error("synthetic quota exceeded");
       writes.push([key, String(value)]);
@@ -188,4 +191,47 @@ test("Five-minute practice renderer keeps completion available for valid absent 
   h.context.window.PacificEducationFiveMinutePractice.render(container, 1);
   assert.match(container.children[5].textContent, /not completed/i);
   assert.equal(container.children[6].disabled, false);
+});
+
+
+test("Five-minute practice treats an existing empty string as malformed, not absent", () => {
+  const key = "pacificEducationFiveMinutePractice";
+  const h = harness(false);
+  h.values.set(key, "");
+  const status = h.context.getFiveMinutePracticeStatus(1);
+  const progress = h.context.getFiveMinutePracticeProgress();
+  assert.equal(status.valid, false);
+  assert.equal(status.historyError, "invalid-history");
+  assert.equal(progress.valid, false);
+  assert.equal(progress.historyError, "invalid-history");
+  assert.equal(h.raw(key), "");
+  assert.equal(h.writes.length, 0);
+  assert.equal(h.context.completeFiveMinutePractice(2), false);
+  assert.equal(h.context.resetFiveMinutePracticeDay(1), false);
+  assert.equal(h.raw(key), "");
+  assert.equal(h.writes.length, 0);
+  assert.equal(h.events.filter(event => event.type === "pacificEducationFiveMinutePracticeCompleted").length, 0);
+});
+
+test("Five-minute practice storage-read failure is unavailable and blocks writes", () => {
+  const h = harness(false, true);
+  const status = h.context.getFiveMinutePracticeStatus(1);
+  const progress = h.context.getFiveMinutePracticeProgress();
+  assert.equal(status.valid, false);
+  assert.equal(status.historyError, "storage-read-failed");
+  assert.equal(progress.valid, false);
+  assert.equal(progress.historyError, "storage-read-failed");
+  assert.equal(h.context.completeFiveMinutePractice(2), false);
+  assert.equal(h.context.resetFiveMinutePracticeDay(1), false);
+  assert.equal(h.writes.length, 0);
+  assert.equal(h.events.filter(event => event.type === "pacificEducationFiveMinutePracticeCompleted").length, 0);
+});
+
+test("Five-minute practice renderer disables completion when storage cannot be read", () => {
+  const h = harness(false, true);
+  const container = h.makeElement("section");
+  h.context.window.PacificEducationFiveMinutePractice.render(container, 1);
+  assert.match(container.children[5].textContent, /unavailable/i);
+  assert.equal(container.children[6].disabled, true);
+  assert.equal(h.writes.length, 0);
 });
