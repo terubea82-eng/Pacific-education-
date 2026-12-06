@@ -1,0 +1,70 @@
+# PacEdu shared learner-evidence retention risk register
+
+**Date:** 2026-12-06  
+**Baseline:** `main` at `91385f707b7c7dd5d4413e461021c6f395a4e252`  
+**Status:** Audit-only; no runtime repair or migration authorized by this register.
+
+## Purpose and safety boundary
+
+This register consolidates source-level evidence-retention risks found during Phase A synthetic testing and read-only source review. It distinguishes persistent-storage truncation and destructive malformed-data fallback from display pagination. Findings are based on the named source files at the baseline commit and should be rechecked against the current branch before any repair.
+
+The approved IndexedDB architecture remains the target design, but this document does not authorize runtime changes, migration, deletion, expiry, export, cloud sync, Firebase writes, APK replacement, Pages deployment, or production release. Existing localStorage values must remain untouched until any future migration has been copied, read back, and verified per the approved design.
+
+## Confirmed persistent-storage risks
+
+| Area / key | Source location | Observed behavior | Risk classification |
+|---|---|---|---|
+| Learner Activity responses / `pacificEducationActivityResponses` | `src/js/pacificEducationLearnerActivityRuntime.js:133` | Writes only `items.slice(-500)` after a learner response save. | **Confirmed destructive storage cap:** older response/photo evidence can be dropped on a later save. |
+| Learner Activity home submissions / `pacificEducationHomeSubmissions` | `src/js/pacificEducationLearnerActivityRuntime.js:175` | Writes only `home.slice(-100)`. | **Confirmed destructive storage cap:** older home submissions can be dropped. |
+| Teacher Review Queue / shared evidence key | `src/js/pacificEducationTeacherReviewQueue.js:7-8` | Reader converts malformed JSON or a non-array value to an empty array; writer serializes only the latest 500 records. | **Confirmed destructive fallback and cap:** reviewing/saving can overwrite malformed evidence or discard older records. |
+| Role Activity review queue | `src/js/pacificEducationRoleActivityPacks.js:776` | Writes only `reviewRows.slice(-500)`. | **Confirmed destructive storage cap:** older review rows can be dropped. |
+| Role Activity evidence store | `src/js/pacificEducationRoleActivityPacks.js:49-52` | Read fallback returns an empty object after parse failure; write helper serializes the supplied value. | **Confirmed unsafe fallback path:** a subsequent write based on the fallback can replace an unreadable evidence object. Verify every caller before changing behavior. |
+| Teacher Quick Manual responses / `pacificEducationActivityResponses` | `src/js/pacificEducationTeacherQuickManualAnswer.js:16,199` | Generic reader returns its fallback on parse failure; save writes only `responses.slice(-500)`. | **Confirmed destructive cap; malformed-data overwrite is caller-dependent:** inspect caller path and test before repair. |
+| Camera Evidence / shared response key | `src/js/pacificEducationCameraEvidence.js:18,173` | Reader returns an empty array on parse failure; photo append writes the array returned by that reader. | **Confirmed destructive fallback path:** malformed shared evidence can be replaced during a subsequent photo append. The camera writer itself has no last-N cap at this write. |
+| Home / Absence submissions / `pacificEducationHomeSubmissions` | `src/js/pacificEducationHomeSubmission.js:7-8,22` | Reader returns an empty array on parse failure; primary write and approved-progress update both retain only the latest 100. | **Confirmed destructive fallback and cap:** new submissions/review updates can discard older records or replace malformed content. |
+| Ability examination marks / `pacificEducationTermExaminationMarksV1` | `src/js/pacificEducationEvidenceBasedAbility.js:108` | Saves only the latest 2,000 records. | **Confirmed destructive storage cap.** |
+| Ability review history / `pacificEducationAbilityReviewRecordsV1` | `src/js/pacificEducationEvidenceBasedAbility.js:125` | Saves only the latest 2,000 records. | **Confirmed destructive storage cap.** |
+| Ability evidence readers | `src/js/pacificEducationEvidenceBasedAbility.js:25-26` | Returns a fallback value after JSON parse failure. | **Confirmed unsafe fallback:** downstream behavior may treat unreadable evidence as absent; overwrite risk depends on caller. |
+
+## Display-only limits (not evidence deletion findings)
+
+- Teacher Review Queue renders at most 25 pending rows at a time (`pacificEducationTeacherReviewQueue.js:21`).
+- Teacher Quick Manual queue display selects at most 25 rows (`pacificEducationTeacherQuickManualAnswer.js:241`).
+- Role Activity computes a three-item recent display slice (`pacificEducationRoleActivityPacks.js:295`).
+
+These are presentation limits in the inspected lines, not proof that the underlying stored records are deleted. Do not remove display pagination solely on the basis of this retention audit.
+
+## Additional observations requiring caller-level review
+
+- Role Activity also writes a progress key at `pacificEducationRoleActivityPacks.js:787`; its full lifecycle and any retention behavior have not yet been established.
+- `pacificEducationTeacherDailyActivityCoordinator.js` trims an in-memory request list to 200 (`line 179`); confirm whether this is transient workflow state or persistent learner evidence before classifying it.
+- Camera Evidence has a separate pending-photo workflow limit. It is not currently classified as deletion of previously stored evidence; verify the exact gating behavior and ensure a full queue blocks new submissions visibly rather than replacing older items.
+- Audit is not yet exhaustive across every localStorage key or every browser writer. Search remaining modules and test shared-key writer interactions before claiming closure.
+
+## Repair priority (proposal only)
+
+1. **Stop destructive writes first:** no writer may serialize a truncated list or use an empty fallback as the basis for overwriting an unreadable evidence key.
+2. **Make read/write outcomes explicit:** distinguish missing key, valid empty collection, malformed content, wrong shape, quota failure, and transaction failure. Preserve original bytes on malformed content.
+3. **Test shared-key interactions:** exercise learner, camera, teacher-review, quick-manual, and role-activity writers against the same synthetic evidence key; verify full record identity and content after every operation.
+4. **Implement the already-approved IndexedDB migration only after tests:** idempotent and interruption-safe; preserve localStorage bytes until read-back, record-count, and per-record integrity checks pass.
+5. **No automatic expiry or last-N retention policy:** no deletion, archive, compaction, or source cleanup without separate explicit approval.
+
+## Phase A test evidence
+
+The following draft pull requests contain isolated synthetic test probes; none is a runtime repair and none is approved for merge by this register:
+
+- PR #424 — Teacher Review Queue writer harness.
+- PR #425 — Learner Activity writer harness.
+- PR #426 — Role Activity and Teacher Quick Manual probes.
+- PR #427 — Camera Evidence and Teacher Review malformed-storage probes.
+- PR #428 — Home / Absence and ability evidence probes.
+
+CI failures in these test-only PRs are expected where probes expose current defects. Other unrelated gate failures must be diagnosed independently; do not bypass or weaken gates.
+
+## Exit criteria before runtime repair
+
+- Every writer of each shared learner-evidence key is inventoried.
+- Tests cover append, update/review, malformed JSON, wrong-shape values, quota errors, retries, and interruption.
+- Tests prove no record is lost and no original localStorage bytes are changed on failed migration or invalid input.
+- Display pagination is verified independently from storage retention.
+- A separate, narrowly scoped runtime repair proposal is reviewed before implementation.
