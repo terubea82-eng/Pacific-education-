@@ -83,7 +83,7 @@ test("adaptive activity writer appends a recommendation without dropping existin
 test("malformed adaptive activity storage is not overwritten by a later save", () => {
   const malformed = '{"synthetic-student-1":';
   const h = makeHarness(malformed);
-  assert.throws(() => h.api.saveRecommendation(recommendation()), /Unable to save|/);
+  assert.doesNotThrow(() => h.api.saveRecommendation(recommendation()));
   assert.equal(h.raw(), malformed);
   assert.equal(h.writes.length, 0);
 });
