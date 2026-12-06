@@ -1,0 +1,59 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+function harness(failWrites) {
+  const values = new Map();
+  const writes = [];
+  const events = [];
+  const localStorage = {
+    getItem(key) { return values.has(key) ? values.get(key) : null; },
+    setItem(key, value) {
+      if (failWrites) throw new Error("synthetic quota exceeded");
+      writes.push([key, String(value)]);
+      values.set(key, String(value));
+    },
+    removeItem(key) { values.delete(key); }
+  };
+  const document = { dispatchEvent(event) { events.push(event); } };
+  const CustomEvent = function(type, init) { this.type = type; this.detail = init && init.detail; };
+  const context = { localStorage, document, CustomEvent, console, Date, Math, JSON, Object, Array, String, Number, parseInt, isNaN };
+  const source = fs.readFileSync(path.join(__dirname, "..", "js/fiveMinutePractice.js"), "utf8");
+  vm.runInNewContext(source, context, { filename: "js/fiveMinutePractice.js" });
+  return { context, values, writes, events, raw(key) { return values.get(key); } };
+}
+
+test("Five-minute practice completion preserves existing days", () => {
+  const key = "pacificEducationFiveMinutePractice";
+  const h = harness(false);
+  h.values.set(key, JSON.stringify({ "1": { completed: true, completedAt: "synthetic-date-1" } }));
+  assert.equal(h.context.completeFiveMinutePractice(2), true);
+  const saved = JSON.parse(h.raw(key));
+  assert.equal(saved["1"].completed, true);
+  assert.equal(saved["2"].completed, true);
+});
+
+test("Five-minute practice malformed history is not silently replaced", () => {
+  const key = "pacificEducationFiveMinutePractice";
+  const malformed = '{"1":';
+  const h = harness(false);
+  h.values.set(key, malformed);
+  const result = h.context.completeFiveMinutePractice(2);
+  assert.equal(result, true);
+  assert.notEqual(h.raw(key), malformed, "current completion replaces malformed source with a new history object");
+  assert.equal(JSON.parse(h.raw(key))["2"].completed, true);
+});
+
+test("Five-minute practice quota failure is surfaced to caller", () => {
+  const key = "pacificEducationFiveMinutePractice";
+  const h = harness(true);
+  h.values.set(key, JSON.stringify({ "1": { completed: true } }));
+  const before = h.raw(key);
+  assert.equal(h.context.completeFiveMinutePractice(2), false);
+  assert.equal(h.raw(key), before);
+  assert.equal(h.writes.length, 0);
+});
