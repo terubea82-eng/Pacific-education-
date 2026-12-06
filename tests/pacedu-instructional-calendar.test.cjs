@@ -67,9 +67,7 @@ test("contract and term definitions are immutable", () => {
 test("returned positions are immutable snapshots", () => {
   const position = calendar.getPosition(46);
   assert.equal(Object.isFrozen(position), true);
-  assert.throws(() => {
-    position.dayNumber = 1;
-  }, TypeError);
+  assert.equal(Reflect.set(position, "dayNumber", 1), false);
   assert.equal(calendar.getPosition(46).term, "Term 2");
   assert.equal(calendar.getPosition(46).dayOfTerm, 1);
 });
