@@ -1255,41 +1255,85 @@ function getFiveMinutePractice(dayNumber) {
    PRACTICE STORAGE
 ========================================= */
 
-function getFiveMinutePracticeHistory() {
+function readFiveMinutePracticeHistory() {
+
+    let saved;
 
     try {
-
-        const saved =
-            localStorage.getItem(
-                "pacificEducationFiveMinutePractice"
-            );
-
-        if (!saved) {
-            return {};
-        }
-
-        const history =
-            JSON.parse(saved);
-
-        if (
-            !history ||
-            typeof history !== "object" ||
-            Array.isArray(history)
-        ) {
-            return {};
-        }
-
-        return history;
-
+        saved = localStorage.getItem(
+            "pacificEducationFiveMinutePractice"
+        );
     } catch (error) {
-
         console.warn(
             "Pacific Education: practice history could not be loaded."
         );
-
-        return {};
-
+        return {
+            valid: false,
+            history: null,
+            error: "storage-read-failed"
+        };
     }
+
+    if (saved === null) {
+        return { valid: true, history: {}, error: null };
+    }
+
+    let history;
+
+    try {
+        history = JSON.parse(saved);
+    } catch (error) {
+        return {
+            valid: false,
+            history: null,
+            error: "invalid-history"
+        };
+    }
+
+    if (
+        !history ||
+        typeof history !== "object" ||
+        Array.isArray(history)
+    ) {
+        return {
+            valid: false,
+            history: null,
+            error: "invalid-history"
+        };
+    }
+
+    // Every stored entry must be a valid completed-day record.
+    // The writer stores only completed records; reset-day removes an entry.
+    // Optional metadata remains optional for compatibility with older records.
+    const dayKeys = Object.keys(history);
+    for (const dayKey of dayKeys) {
+        const day = Number(dayKey);
+        const record = history[dayKey];
+
+        if (
+            !/^(?:[1-9]|[1-9][0-9]|[1-3][0-9]{2})$/.test(dayKey) ||
+            !Number.isInteger(day) ||
+            day < 1 ||
+            day > PACIFIC_EDUCATION_FIVE_MINUTE_MAX_DAY ||
+            String(day) !== dayKey ||
+            !record ||
+            typeof record !== "object" ||
+            Array.isArray(record) ||
+            record.completed !== true ||
+            (Object.prototype.hasOwnProperty.call(record, "completedAt") &&
+                typeof record.completedAt !== "string") ||
+            (Object.prototype.hasOwnProperty.call(record, "version") &&
+                typeof record.version !== "string")
+        ) {
+            return {
+                valid: false,
+                history: null,
+                error: "invalid-history"
+            };
+        }
+    }
+
+    return { valid: true, history: history, error: null };
 
 }
 
@@ -1324,29 +1368,30 @@ function saveFiveMinutePracticeHistory(history) {
 
 function getFiveMinutePracticeStatus(dayNumber) {
 
-    const day =
-        normaliseFiveMinuteDay(dayNumber);
+    const day = normaliseFiveMinuteDay(dayNumber);
 
     if (day === null) {
-
         return {
-
             completed: false,
-            valid: false
-
+            valid: false,
+            historyError: "invalid-day"
         };
-
     }
 
-    const history =
-        getFiveMinutePracticeHistory();
+    const result = readFiveMinutePracticeHistory();
 
-    return history[String(day)] || {
+    if (!result.valid) {
+        return {
+            valid: false,
+            historyError: result.error,
+            day: day
+        };
+    }
 
+    return result.history[String(day)] || {
         completed: false,
         valid: true,
         day: day
-
     };
 
 }
@@ -1358,8 +1403,18 @@ function getFiveMinutePracticeStatus(dayNumber) {
 
 function getFiveMinutePracticeProgress() {
 
-    const history =
-        getFiveMinutePracticeHistory();
+    const result = readFiveMinutePracticeHistory();
+
+    if (!result.valid) {
+        return {
+            valid: false,
+            historyError: result.error,
+            completedDays: null,
+            totalDays: PACIFIC_EDUCATION_FIVE_MINUTE_MAX_DAY,
+            remainingDays: null,
+            percentage: null
+        };
+    }
 
     let completedDays = 0;
 
@@ -1368,38 +1423,22 @@ function getFiveMinutePracticeProgress() {
         day <= PACIFIC_EDUCATION_FIVE_MINUTE_MAX_DAY;
         day++
     ) {
+        const record = result.history[String(day)];
 
-        const record =
-            history[String(day)];
-
-        if (
-            record &&
-            record.completed === true
-        ) {
+        if (record && record.completed === true) {
             completedDays++;
         }
-
     }
 
     return {
-
+        valid: true,
         completedDays: completedDays,
-
-        totalDays:
-            PACIFIC_EDUCATION_FIVE_MINUTE_MAX_DAY,
-
+        totalDays: PACIFIC_EDUCATION_FIVE_MINUTE_MAX_DAY,
         remainingDays:
-            PACIFIC_EDUCATION_FIVE_MINUTE_MAX_DAY -
-            completedDays,
-
-        percentage:
-            Math.round(
-                (
-                    completedDays /
-                    PACIFIC_EDUCATION_FIVE_MINUTE_MAX_DAY
-                ) * 100
-            )
-
+            PACIFIC_EDUCATION_FIVE_MINUTE_MAX_DAY - completedDays,
+        percentage: Math.round(
+            (completedDays / PACIFIC_EDUCATION_FIVE_MINUTE_MAX_DAY) * 100
+        )
     };
 
 }
@@ -1465,56 +1504,44 @@ function startFiveMinutePractice(dayNumber) {
 
 function completeFiveMinutePractice(dayNumber) {
 
-    const day =
-        normaliseFiveMinuteDay(dayNumber);
+    const day = normaliseFiveMinuteDay(dayNumber);
 
     if (day === null) {
         return false;
     }
 
-    const history =
-        getFiveMinutePracticeHistory();
+    const result = readFiveMinutePracticeHistory();
+
+    if (!result.valid) {
+        return false;
+    }
+
+    const history = result.history;
 
     history[String(day)] = {
-
         completed: true,
-
-        completedAt:
-            new Date().toISOString(),
-
-        version:
-            PACIFIC_EDUCATION_FIVE_MINUTE_VERSION
-
+        completedAt: new Date().toISOString(),
+        version: PACIFIC_EDUCATION_FIVE_MINUTE_VERSION
     };
 
-    const saved =
-        saveFiveMinutePracticeHistory(history);
+    const saved = saveFiveMinutePracticeHistory(history);
 
     if (!saved) {
         return false;
     }
 
     document.dispatchEvent(
-
         new CustomEvent(
             "pacificEducationFiveMinutePracticeCompleted",
             {
                 detail: {
-
                     day: day,
-
                     completed: true,
-
-                    progress:
-                        getFiveMinutePracticeProgress(),
-
-                    version:
-                        PACIFIC_EDUCATION_FIVE_MINUTE_VERSION
-
+                    progress: getFiveMinutePracticeProgress(),
+                    version: PACIFIC_EDUCATION_FIVE_MINUTE_VERSION
                 }
             }
         )
-
     );
 
     return true;
@@ -1528,16 +1555,19 @@ function completeFiveMinutePractice(dayNumber) {
 
 function resetFiveMinutePracticeDay(dayNumber) {
 
-    const day =
-        normaliseFiveMinuteDay(dayNumber);
+    const day = normaliseFiveMinuteDay(dayNumber);
 
     if (day === null) {
         return false;
     }
 
-    const history =
-        getFiveMinutePracticeHistory();
+    const result = readFiveMinutePracticeHistory();
 
+    if (!result.valid) {
+        return false;
+    }
+
+    const history = result.history;
     delete history[String(day)];
 
     return saveFiveMinutePracticeHistory(history);
@@ -1696,8 +1726,12 @@ function renderFiveMinutePractice(
         "polite"
     );
 
-    statusText.textContent =
-        status.completed
+    const historyUnavailable = status.valid === false &&
+        status.historyError !== "invalid-day";
+
+    statusText.textContent = historyUnavailable
+        ? "Practice history unavailable — saved progress has not been changed."
+        : status.completed
             ? "Status: Completed"
             : "Status: Not completed";
 
@@ -1720,7 +1754,11 @@ function renderFiveMinutePractice(
             : "Complete 5-Minute Practice";
 
     button.disabled =
-        status.completed;
+        status.completed || historyUnavailable;
+
+    if (historyUnavailable) {
+        button.textContent = "Completion unavailable";
+    }
 
 
     button.addEventListener(
