@@ -57,9 +57,7 @@ function recorderHarness(options = {}) {
         return { success: true, lesson: { learningAreas: [{ indicator: { id: "synthetic-indicator" } }] } };
       }
     },
-    PacificEducationFirebase: {
-      saveProgress(payload) { firebaseCalls.push(payload); return Promise.resolve(); }
-    }
+    PacificEducationFirebase: {}
   };
   const context = {
     window, document, localStorage: h.storage, CustomEvent: FakeCustomEvent,
