@@ -41,7 +41,11 @@ function recorderHarness(options = {}) {
   const h = storageHarness(options);
   const events = [];
   const firebaseCalls = [];
-  const document = {\n    readyState: "loading",\n    addEventListener() {},\n    dispatchEvent(event) { events.push(event); }\n  };
+  const document = {
+    readyState: "loading",
+    addEventListener() {},
+    dispatchEvent(event) { events.push(event); }
+  };
   class FakeCustomEvent {
     constructor(type, init) { this.type = type; this.detail = init && init.detail; }
   }
