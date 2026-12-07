@@ -156,3 +156,69 @@ test("assessment result remains separately represented when evidence persistence
   assert.equal(h.events.some(e => e.type === "pacificEducationDailyProgressRecorded"), false);
   assert.equal(h.firebaseCalls.length, 0);
 });
+
+
+test("archive succeeds but active write fails: retry does not duplicate archived evidence", () => {
+  const h = engineHarness({ failAt: [2] });
+  const original = Array.from({ length: 5000 }, (_, i) => ({
+    indicatorId: "old-" + i, classId: "synthetic-class", studentId: "synthetic-student",
+    status: "taught", prototype: true, productionEligible: false
+  }));
+  h.values.set(STORAGE_KEY, JSON.stringify(original));
+
+  const first = h.api.record({
+    indicatorId: "new-indicator", classId: "synthetic-class",
+    studentId: "synthetic-student", status: "taught"
+  });
+  assert.equal(first.success, false, "failed active write must not claim success");
+  assert.equal(JSON.parse(h.values.get(STORAGE_KEY)).length, 5000,
+    "original active history must remain intact after the failed write");
+  assert.equal(JSON.parse(h.values.get(ARCHIVE_KEY)).length, 1,
+    "verified archive write may remain available for retry");
+
+  const retry = h.api.record({
+    indicatorId: "new-indicator", classId: "synthetic-class",
+    studentId: "synthetic-student", status: "taught"
+  });
+  assert.equal(retry.success, true);
+  const active = JSON.parse(h.values.get(STORAGE_KEY));
+  const archive = JSON.parse(h.values.get(ARCHIVE_KEY));
+  assert.equal(active.length + archive.length, 5001,
+    "retry must not create duplicate archived evidence");
+  assert.equal(archive.filter(x => x.indicatorId === "old-0").length, 1);
+  assert.equal(active.some(x => x.indicatorId === "new-indicator"), true);
+});
+
+test("malformed archive is preserved and blocks overflow recording", () => {
+  const malformedArchive = '{"archive-broken":';
+  const h = engineHarness();
+  const original = Array.from({ length: 5000 }, (_, i) => ({
+    indicatorId: "old-" + i, classId: "synthetic-class", studentId: "synthetic-student",
+    status: "taught", prototype: true, productionEligible: false
+  }));
+  const originalActive = JSON.stringify(original);
+  h.values.set(STORAGE_KEY, originalActive);
+  h.values.set(ARCHIVE_KEY, malformedArchive);
+
+  const result = h.api.record({
+    indicatorId: "new-indicator", classId: "synthetic-class",
+    studentId: "synthetic-student", status: "taught"
+  });
+  assert.equal(result.success, false);
+  assert.equal(h.values.get(STORAGE_KEY), originalActive);
+  assert.equal(h.values.get(ARCHIVE_KEY), malformedArchive);
+  assert.equal(h.writes.length, 0);
+});
+
+test("wrong-shaped active coverage data is preserved and blocks recording", () => {
+  const wrongShape = '{"records":[]}';
+  const h = engineHarness();
+  h.values.set(STORAGE_KEY, wrongShape);
+  const result = h.api.record({
+    indicatorId: "new-indicator", classId: "synthetic-class",
+    studentId: "synthetic-student", status: "taught"
+  });
+  assert.equal(result.success, false);
+  assert.equal(h.values.get(STORAGE_KEY), wrongShape);
+  assert.equal(h.writes.length, 0);
+});
