@@ -1,7 +1,7 @@
 # Form 5 / Year 11 biology — Day 002
 
-**Status:** PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL; PENDING_TEACHER_REVIEW
-**Official alignment:** Exact current Fiji Ministry syllabus, strand, outcome and achievement indicator have not yet been verified. This is a provisional planning focus, not a Ministry-approved worksheet.
+**Status:** PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL; PENDING_TEACHER_REVIEW  
+**Official alignment:** Exact current Fiji Ministry syllabus, strand, outcome and achievement indicator have not yet been verified. This is a provisional planning focus, not a Ministry-approved worksheet.  
 **Day:** 002 | **Date:** PENDING_SCHOOL_CALENDAR | **Learner:** __________________
 
 **Provisional focus:** cell structure and function.
@@ -10,13 +10,17 @@
 
 **Status:** PENDING_TEACHER_REVIEW. Verify the current official syllabus outcome before classroom use as an aligned assessment.
 
-**Evidence to assess:**
+**Evidence to assess**
 - Accuracy of concepts and subject vocabulary for cell structure and function.
 - Correct method, reasoning and interpretation.
 - Relevant evidence rather than unsupported assertion.
 - Ability to identify uncertainty, error or a next learning step.
 
-**Flexible feedback:** Copper — recognise key ideas with scaffolding and give a worked example; Bronze — correct one misconception and retry; Silver — assess independent application and evidence; Gold — assess transfer, evaluation and justification.
+**Flexible feedback**
+- Copper: recognise key ideas with scaffolding and give a worked example.
+- Bronze: correct one misconception and provide a guided retry.
+- Silver: assess independent application and evidence.
+- Gold: assess transfer, evaluation and justification.
 
 **Record:** Concept accuracy __________ | Method/evidence __________ | Reasoning __________ | Communication __________ | Next step __________
 

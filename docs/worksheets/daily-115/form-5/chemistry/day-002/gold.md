@@ -1,7 +1,7 @@
 # Form 5 / Year 11 chemistry — Day 002
 
-**Status:** PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL; PENDING_TEACHER_REVIEW
-**Official alignment:** Exact current Fiji Ministry syllabus, strand, outcome and achievement indicator have not yet been verified. This is a provisional planning focus, not a Ministry-approved worksheet.
+**Status:** PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL; PENDING_TEACHER_REVIEW  
+**Official alignment:** Exact current Fiji Ministry syllabus, strand, outcome and achievement indicator have not yet been verified. This is a provisional planning focus, not a Ministry-approved worksheet.  
 **Day:** 002 | **Date:** PENDING_SCHOOL_CALENDAR | **Learner:** __________________
 
 **Provisional focus:** particle model and classification of matter.
