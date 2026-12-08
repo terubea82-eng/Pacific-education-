@@ -138,6 +138,34 @@
           mappingNotice.textContent=mapping?mapping.note:"Subject mapping status is unavailable. Ask the curriculum reviewer before using generated content.";
         }
         var packResolver=window.PacEduDownloadableClassPacks&&typeof window.PacEduDownloadableClassPacks.resolveSubject==="function"?window.PacEduDownloadableClassPacks.resolveSubject(subject,item.level):null;
+        /* Surface authored Day 001 learner files inside their exact subject/class box.
+           Only publish links for files that exist; missing class/subject packs remain explicit. */
+        var stagedDayOne={
+          "Class 1|Mathematics":"mathematics",
+          "Class 1|Science":"science"
+        };
+        var stagedFolder=stagedDayOne[item.level+"|"+subject];
+        var oldWorksheetCard=document.getElementById("paceduStagedWorksheetDayOne");
+        if(oldWorksheetCard)oldWorksheetCard.remove();
+        if(stagedFolder){
+          var worksheetCard=node("section");
+          worksheetCard.id="paceduStagedWorksheetDayOne";
+          worksheetCard.style.cssText="margin:12px 0;padding:12px;border:2px solid #477b57;border-radius:9px;background:#f5fbf6;";
+          worksheetCard.appendChild(node("h4",displaySubject+" — "+item.level+" — Day 001"));
+          worksheetCard.appendChild(node("p","Four standalone ability worksheets and a separate teacher marking guide. Staging only; PENDING_TEACHER_REVIEW and official curriculum verification."));
+          var worksheetFiles=[
+            ["Copper","copper.md"],["Bronze","bronze.md"],["Silver","silver.md"],
+            ["Gold","gold.md"],["Teacher marking guide","teacher-marking-guide.md"]
+          ];
+          worksheetFiles.forEach(function(entry){
+            var a=node("a", "Open "+entry[0]);
+            a.href="https://github.com/terubea82-eng/Pacific-education-/blob/pacedu/worksheet-subject-box-rollout-20261209/docs/worksheets/daily-115/class-1/"+stagedFolder+"/day-001/"+entry[1];
+            a.target="_blank";a.rel="noopener noreferrer";
+            a.style.cssText="display:inline-block;margin:4px 8px 4px 0;padding:8px 10px;border:1px solid #527b5a;border-radius:6px;";
+            worksheetCard.appendChild(a);
+          });
+          list.appendChild(worksheetCard);
+        }
         var contentUnavailable=!!(mapping&&(mapping.status==="missing"||mapping.status==="level-gap"||mapping.contentStatus==="CONTENT_NOT_AVAILABLE"))||!!(packResolver&&!packResolver.available);
         if(contentUnavailable){
           if(panel){panel.hidden=true;panel.setAttribute("aria-hidden","true");}
