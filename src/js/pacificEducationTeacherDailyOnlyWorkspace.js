@@ -162,6 +162,8 @@
           "Class 5|Health":"health",
           "Class 6|Mathematics":"mathematics",
           "Class 6|Science":"science",
+          "Class 6|Social Science":"social-studies",
+          "Class 6|Health":"health",
           "Class 5|Social Science":"social-studies"
         };
         var stagedFolder=stagedDayOne[item.level+"|"+subject];
@@ -179,7 +181,8 @@
           ];
           worksheetFiles.forEach(function(entry){
             var a=node("a", "Open "+entry[0]);
-            a.href="https://github.com/terubea82-eng/Pacific-education-/blob/pacedu/worksheet-subject-box-rollout-20261209/docs/worksheets/daily-115/class-1/"+stagedFolder+"/day-001/"+entry[1];
+            var levelSlug=item.level.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+            a.href="https://github.com/terubea82-eng/Pacific-education-/blob/pacedu/worksheet-subject-box-rollout-20261209/docs/worksheets/daily-115/"+levelSlug+"/"+stagedFolder+"/day-001/"+entry[1];
             a.target="_blank";a.rel="noopener noreferrer";
             a.style.cssText="display:inline-block;margin:4px 8px 4px 0;padding:8px 10px;border:1px solid #527b5a;border-radius:6px;";
             worksheetCard.appendChild(a);
