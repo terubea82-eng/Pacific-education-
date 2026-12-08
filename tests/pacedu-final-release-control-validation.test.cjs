@@ -70,3 +70,31 @@ test("blocked release-control modules never grant production or deployment autho
     assert.notEqual(gate.deploymentAuthorized, true, moduleName);
   }
 });
+
+test("handoff packet rejects a blocked latest integrity snapshot", () => {
+  const window = {
+    PacificEducationFinalReleaseControlIntegrityAudit: {
+      latest: () => ({
+        auditId: "synthetic-blocked-audit",
+        status: "BLOCKED",
+        blockers: ["synthetic-blocker"],
+        failClosed: true,
+        productionApproved: false,
+        productionEligible: false,
+        deploymentAuthorized: false
+      })
+    },
+    PacificEducationFinalReleaseControlAuditExport: {
+      exportJSON: () => ({ ok: true, auditRecords: [], failClosed: true,
+        productionApproved: false, productionEligible: false,
+        deploymentAuthorized: false })
+    },
+    PacificEducationFinalReleaseControlHandoffGate: {
+      build: () => ({ status: "HANDED-OFF-TO-FINAL-RELEASE-CONTROL", blockers: [] })
+    }
+  };
+  loadModule("src/js/pacificEducationFinalReleaseControlHandoffPacket.js", window);
+  const packet = window.PacificEducationFinalReleaseControlHandoffPacket.build();
+  assert.equal(packet.status, "BLOCKED",
+    "a packet must not be ready when its latest integrity snapshot is blocked");
+});
