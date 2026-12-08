@@ -160,6 +160,7 @@
           "Class 5|Mathematics":"mathematics",
           "Class 5|Science":"science",
           "Class 5|Health":"health",
+          "Class 6|Mathematics":"mathematics",
           "Class 5|Social Science":"social-studies"
         };
         var stagedFolder=stagedDayOne[item.level+"|"+subject];
