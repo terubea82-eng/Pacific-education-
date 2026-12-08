@@ -1,0 +1,3 @@
+# Day 57 — Science (CLASS-2)
+
+Four learner tiers and teacher guide. **PENDING_TEACHER_REVIEW**; exact Fiji curriculum indicator not verified; PacEdu draft only.
