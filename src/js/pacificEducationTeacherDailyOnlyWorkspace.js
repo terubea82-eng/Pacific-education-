@@ -170,6 +170,10 @@
           "Class 7|Health":"health",
           "Class 8|Mathematics":"mathematics",
           "Class 8|Science":"science",
+          "Form 3|Mathematics":"mathematics",
+          "Form 3|Basic Science":"basic-science",
+          "Form 4|Mathematics":"mathematics",
+          "Form 4|Basic Science":"basic-science",
           "Class 5|Social Science":"social-studies"
         };
         var stagedFolder=stagedDayOne[item.level+"|"+subject];
