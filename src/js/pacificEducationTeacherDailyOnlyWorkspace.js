@@ -164,6 +164,8 @@
           "Class 6|Science":"science",
           "Class 6|Social Science":"social-studies",
           "Class 6|Health":"health",
+          "Class 7|Mathematics":"mathematics",
+          "Class 7|Science":"science",
           "Class 5|Social Science":"social-studies"
         };
         var stagedFolder=stagedDayOne[item.level+"|"+subject];
