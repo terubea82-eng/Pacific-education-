@@ -8,7 +8,7 @@ Term: ____ Week: ____ Date: PENDING_SCHOOL_CALENDAR
 1. Represent 307 in hundreds, tens and ones.
 2. Represent 370 in hundreds, tens and ones.
 3. Compare 307 and 370. Explain why the zero has a place in each representation.
-4. Order 307, 370,  Mong? [write the third number yourself] and justify your order.
+4. Order 307, 370 and 337 from smallest to largest. Explain your order.
 5. A library shelf has 248 books and another has 284. Which has more? How many more? Show a strategy.
 6. Create a comparison problem for a classmate, including the answer and reasoning.
 
