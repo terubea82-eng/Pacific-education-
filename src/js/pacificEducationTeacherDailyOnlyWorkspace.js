@@ -142,7 +142,8 @@
            Only publish links for files that exist; missing class/subject packs remain explicit. */
         var stagedDayOne={
           "Class 1|Mathematics":"mathematics",
-          "Class 1|Science":"science"
+          "Class 1|Science":"science",
+          "Class 1|Social Science":"social-studies"
         };
         var stagedFolder=stagedDayOne[item.level+"|"+subject];
         var oldWorksheetCard=document.getElementById("paceduStagedWorksheetDayOne");
