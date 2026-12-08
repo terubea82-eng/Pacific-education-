@@ -191,6 +191,22 @@
           "Form 5|Geography":"geography",
           "Form 6|Mathematics":"mathematics",
           "Form 7|Mathematics":"mathematics",
+          "Form 6|Biology":"biology",
+          "Form 7|Biology":"biology",
+          "Form 6|Chemistry":"chemistry",
+          "Form 7|Chemistry":"chemistry",
+          "Form 6|Physics":"physics",
+          "Form 7|Physics":"physics",
+          "Form 6|Accounting":"accounting",
+          "Form 7|Accounting":"accounting",
+          "Form 6|Economics":"economics",
+          "Form 7|Economics":"economics",
+          "Form 6|History":"history",
+          "Form 7|History":"history",
+          "Form 6|Agricultural Science":"agricultural-science",
+          "Form 7|Agricultural Science":"agricultural-science",
+          "Form 6|Geography":"geography",
+          "Form 7|Geography":"geography",
           "Class 5|Social Science":"social-studies"
         };
         var stagedFolder=stagedDayOne[item.level+"|"+subject];
