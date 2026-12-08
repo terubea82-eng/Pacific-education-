@@ -98,3 +98,36 @@ test("handoff packet rejects a blocked latest integrity snapshot", () => {
   assert.equal(packet.status, "BLOCKED",
     "a packet must not be ready when its latest integrity snapshot is blocked");
 });
+
+
+test("integrity audit rejects an empty snapshot history", () => {
+  const window = {};
+  const localStorage = { getItem: () => "[]" };
+  const source = fs.readFileSync(
+    "src/js/pacificEducationFinalReleaseControlIntegrityAudit.js", "utf8"
+  );
+  vm.runInNewContext(source, { window, Date, localStorage });
+  assert.equal(window.PacificEducationFinalReleaseControlIntegrityAudit.validate().valid, false,
+    "an empty history must not pass validation through Array.every vacuity");
+});
+
+test("integrity audit does not treat a structurally valid BLOCKED snapshot as a successful audit", () => {
+  const blocked = [{
+    auditId: "synthetic-blocked-audit",
+    createdAt: "2026-12-08T00:00:00.000Z",
+    status: "BLOCKED",
+    blockers: ["synthetic-blocker"],
+    failClosed: true,
+    productionApproved: false,
+    productionEligible: false,
+    deploymentAuthorized: false
+  }];
+  const window = {};
+  const localStorage = { getItem: () => JSON.stringify(blocked) };
+  const source = fs.readFileSync(
+    "src/js/pacificEducationFinalReleaseControlIntegrityAudit.js", "utf8"
+  );
+  vm.runInNewContext(source, { window, Date, localStorage });
+  assert.equal(window.PacificEducationFinalReleaseControlIntegrityAudit.validate().valid, false,
+    "a BLOCKED snapshot must not be classified as a valid successful audit");
+});
