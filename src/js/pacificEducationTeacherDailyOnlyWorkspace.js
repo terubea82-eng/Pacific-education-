@@ -166,6 +166,10 @@
           "Class 6|Health":"health",
           "Class 7|Mathematics":"mathematics",
           "Class 7|Science":"science",
+          "Class 7|Social Science":"social-studies",
+          "Class 7|Health":"health",
+          "Class 8|Mathematics":"mathematics",
+          "Class 8|Science":"science",
           "Class 5|Social Science":"social-studies"
         };
         var stagedFolder=stagedDayOne[item.level+"|"+subject];
