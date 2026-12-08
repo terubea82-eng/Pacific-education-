@@ -1,0 +1,3 @@
+# Form 7 / Year 13 agricultural science — Day 007
+
+Four separate learner versions (Copper, Bronze, Silver, Gold), one teacher marking guide and this index. Provisional focus: plant growth and nutrition. PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL; PENDING_TEACHER_REVIEW. Confirm exact current Ministry syllabus references before marking SOURCE_VERIFIED.
