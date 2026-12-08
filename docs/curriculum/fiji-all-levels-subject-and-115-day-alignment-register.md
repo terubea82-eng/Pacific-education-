@@ -131,3 +131,37 @@ The existing repository includes Day 001 packs and subject-box links for selecte
 4. Ministry of Education, Fiji, *Policy on Free Educational Resources*: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf
 5. Fiji, *Education Act 2026*, section 23: https://www.parliament.gov.fj/wp-content/uploads/2026/06/Act-5-Education-Act-2026.pdf
 6. National Financial Inclusion Taskforce, *Fiji Financial Education Project*: https://www.nfitfiji.com/fin-edu-for-schools/fiji-financial-education-project/
+
+
+## 11. More detailed NCF progression cross-check (important)
+
+The NCF's Table 1 groups subjects under seven Key Learning Areas. It is a progression map, not a substitute for each current year-specific syllabus. The following subject families must be considered when building the per-year register:
+
+| KLA | Earlier levels / primary progression | Junior secondary (from Form 3 / Year 9) | Senior progression |
+|---|---|---|---|
+| Expressive and Creative Arts | The Arts | Art, Craft, Music, Dance, Drama | Subject offerings/pathways depend on the relevant year and approved school programme |
+| Healthy Living and Physical Education | Healthy Living and Physical Education | Family Life, PE, Sport, Health | Continue applicable health/PE requirements as prescribed |
+| Language | English and prescribed language pathways (including iTaukei, Hindi, Rotuman, Urdu and others as applicable) | Language subjects continue by prescribed pathway | Language continuation depends on current prescriptions and learner pathway |
+| Mathematics | Mathematics | Mathematics | Mathematics |
+| Science | Integrated/primary Science | Science at junior levels | Biology, Chemistry and Physics as separate subjects from senior secondary |
+| Studies of Society and Economic Development | Social Studies | Commercial Studies and Social Science | History, Geography, Accounting and Economics |
+| Technology | Technology | Agricultural Science, Graphic Arts/Technical Drawing, Woodwork, Metal Work, Home Economics, Office Technology and Vocational Education as applicable | Agricultural Science, Advanced Home Economics, Wood Technology, Engineering Technology, Technical Drawing, Computer Studies, Office Technology and Vocational Education; later Form 7 options include Textiles Technology, Food Science & Technology, Introduction to Technology, Technical Drawing & Design, Information Technology and Business Administration |
+
+**Important correction to subject-box assumptions:** The earlier short-form register did not enumerate all of the NCF's arts, health/PE, language and technology progression. Do not treat the small set of existing worksheet folders (for example Mathematics, Science, Social Studies and Health) as the complete national subject catalogue. The precise year and current offering must be verified against current prescriptions and the school's approved programme.
+
+## 12. Newer policy / review context
+
+- The Ministry's 2025 Pre-Primary Education Policy states that Na Noda Mataniciva provides national curriculum guidelines for children aged 3–6 and that the NCF structures curriculum from early childhood through Year 13. Use this newer policy context when validating ECE, rather than relying only on older ECE policy documents: https://www.education.gov.fj/wp-content/uploads/2025/04/PPE_Policy_WEB.pdf
+- Fiji Cabinet's 7 October 2025 decision endorsed review of the 2013 Fiji National Curriculum Framework and established a taskforce for initial planning. This is evidence of a review process, not proof that a replacement framework had already taken effect. Check for an approved replacement before each final syllabus mapping: https://www.fiji.gov.fj/14th-cabinet-meeting-decisions-7-october-2025/
+- The Education Act 2026, section 23, requires registered and recognised schools to meet curriculum, assessment and educational standards approved by the Authority, and lists cross-cutting thematic areas. These thematic areas must be cross-mapped into prescribed subjects; they are not automatically standalone subject boxes at every year: https://www.parliament.gov.fj/wp-content/uploads/2026/06/Act-5-Education-Act-2026.pdf
+
+## 13. Repository production reality check — 9 December 2026
+
+A direct directory inspection on the active staging branch found only `day-001` under the sampled folders:
+- `class-1/mathematics`
+- `form-5/chemistry`
+- `form-7/biology`
+
+This is a spot-check, not a full recursive count of every subject folder. It confirms that these sampled subjects do **not** yet contain Days 002–115. Do not report the complete 115-day programme as finished. Before claiming completion, recursively audit every approved level/subject folder and verify all day numbers, four learner tiers, teacher guide, README, source citation and review status.
+
+The user-requested production target remains 115 teaching-day worksheet sets per applicable subject and level. The repository currently has only partial Day 001 coverage in the audited collections. No background process can continue after a chat turn; further file creation must be executed in active work sessions and committed to this staging branch in verifiable batches.
