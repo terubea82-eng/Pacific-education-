@@ -21,6 +21,7 @@ on:
       - "tests/accessibility-runtime-regression.test.js"
       - "tests/accessibility-ui-regression.test.js"
       - "tests/universal-button-voice-regression.test.js"
+      - "tests/pacedu-final-release-control-validation.test.cjs"
       - "docs/LOW-CONNECTIVITY-TESTING.md"
       - "package.json"
       - ".github/workflows/offline-sync-regression.yml"
