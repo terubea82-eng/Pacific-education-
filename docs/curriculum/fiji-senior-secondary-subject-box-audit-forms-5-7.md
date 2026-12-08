@@ -70,3 +70,14 @@ Do not infer syllabus outcomes from textbook chapter titles. Do not copy school 
 2. Fiji Ministry of Education, *Policy on Free Educational Resources*, Appendix B, Year 11–13 resource lists: https://www.education.gov.fj/wp-content/uploads/2022/11/Policy_on_Free_Educational_Resources_FINAL.pdf
 
 **Important source limitation:** The NCF is dated 2007 and the Ministry resource policy is a resource list, not a current subject-by-subject syllabus. Both are useful for cross-checking subject areas, but neither establishes the exact current learning indicators required for worksheet production.
+
+## Additional senior pathways requiring school-offering confirmation
+
+Ministry annual reports also document curriculum development/review in technical and applied subject areas. These include Home Economics, Industrial Arts / Applied Technology and Technical Drawing, Computer Education/Studies, Office Technology and Agricultural Science. The annual reports show that syllabus review and implementation dates differed by year level; they do not prove that every school offers each subject at every form.
+
+These must be treated as **conditional school-offering boxes**, not automatically activated for every learner. Before adding them to a school's active subject list, verify the school's current approved subject offering and the applicable current Ministry syllabus for that form.
+
+Additional Ministry evidence:
+- Ministry Annual Report 2016–2017, TEST curriculum review table and Year 13 syllabus-development list: https://www.education.gov.fj/wp-content/uploads/2022/06/MEHA-Annual-Report-2016-2017.pdf
+- Ministry Annual Report 2019–2020, TEST Curriculum Review and Textbooks table: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2019%E2%80%932020.pdf
+- Ministry Annual Report 2020–2021, syllabus review and alignment update: https://www.education.gov.fj/wp-content/uploads/2024/06/Ministry-of-Education-Heritage-and-Arts-Annual-Report-2020%E2%80%932021.pdf
