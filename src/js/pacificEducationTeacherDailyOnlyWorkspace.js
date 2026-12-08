@@ -181,11 +181,16 @@
           "Form 4|Social Science":"social-studies",
           "Form 4|Health":"health",
           "Form 5|Mathematics":"mathematics",
-          "Form 5|Basic Science":"basic-science",
+          "Form 5|Biology":"biology",
+          "Form 5|Chemistry":"chemistry",
+          "Form 5|Physics":"physics",
+          "Form 5|Accounting":"accounting",
+          "Form 5|Economics":"economics",
+          "Form 5|History":"history",
+          "Form 5|Agricultural Science":"agricultural-science",
+          "Form 5|Geography":"geography",
           "Form 6|Mathematics":"mathematics",
-          "Form 6|Basic Science":"basic-science",
           "Form 7|Mathematics":"mathematics",
-          "Form 7|Basic Science":"basic-science",
           "Class 5|Social Science":"social-studies"
         };
         var stagedFolder=stagedDayOne[item.level+"|"+subject];
