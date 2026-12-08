@@ -1,0 +1,3 @@
+# Day 101 — Chemistry (FORM-7)
+
+Four learner worksheets and teacher guide. **PENDING_TEACHER_REVIEW**; source indicator unverified; PacEdu draft only.
