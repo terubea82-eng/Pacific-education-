@@ -1,0 +1,3 @@
+# Day 76 — History (FORM-6)
+
+Four differentiated learner worksheets and a teacher guide. **PENDING_TEACHER_REVIEW**; source indicator unverified; PacEdu draft only.
