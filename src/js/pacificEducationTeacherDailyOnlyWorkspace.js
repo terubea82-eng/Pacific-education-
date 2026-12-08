@@ -144,7 +144,8 @@
           "Class 1|Mathematics":"mathematics",
           "Class 1|Science":"science",
           "Class 1|Social Science":"social-studies",
-          "Class 1|Health":"health"
+          "Class 1|Health":"health",
+          "Class 2|Mathematics":"mathematics"
         };
         var stagedFolder=stagedDayOne[item.level+"|"+subject];
         var oldWorksheetCard=document.getElementById("paceduStagedWorksheetDayOne");
