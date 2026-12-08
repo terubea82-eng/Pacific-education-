@@ -174,6 +174,12 @@
           "Form 3|Basic Science":"basic-science",
           "Form 4|Mathematics":"mathematics",
           "Form 4|Basic Science":"basic-science",
+          "Form 5|Mathematics":"mathematics",
+          "Form 5|Basic Science":"basic-science",
+          "Form 6|Mathematics":"mathematics",
+          "Form 6|Basic Science":"basic-science",
+          "Form 7|Mathematics":"mathematics",
+          "Form 7|Basic Science":"basic-science",
           "Class 5|Social Science":"social-studies"
         };
         var stagedFolder=stagedDayOne[item.level+"|"+subject];
