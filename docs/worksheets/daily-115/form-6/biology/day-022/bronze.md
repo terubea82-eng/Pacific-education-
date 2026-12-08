@@ -1,0 +1,52 @@
+# Biology — FORM 6 — Day 022 (BRONZE)
+
+**Learner:** ____________________  **Class/Form:** __________  
+**Subject:** Biology  **Term:** ______  **Week:** ______  **Date:** __________
+
+**Status:** PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL; PENDING_TEACHER_REVIEW  
+**Focus:** connect biological structures or processes with their functions and evidence.
+
+## What I am learning
+I am learning to connect biological structures or processes with their functions and evidence.
+
+## Instructions
+Use the guided steps and one worked example. Show the method used. Read or listen to each instruction. Show your thinking in the spaces provided. You may explain orally or use an accessible response method agreed with your teacher.
+
+## Activity 1 — Notice and recall
+Write, draw or describe one thing you already know about today's focus.
+
+________________________________________________________________
+
+________________________________________________________________
+
+## Activity 2 — Explore
+Use a familiar example, source, model or classroom material. Record two observations or pieces of information.
+
+1. ____________________________________________________________
+
+2. ____________________________________________________________
+
+## Activity 3 — Apply
+Complete a task that uses today's learning. Explain the steps you used and include units, labels, evidence or working where relevant.
+
+________________________________________________________________
+
+________________________________________________________________
+
+________________________________________________________________
+
+## Activity 4 — Explain and check
+What is your conclusion? What evidence supports it? Check your work for accuracy.
+
+________________________________________________________________
+
+________________________________________________________________
+
+## Reflection
+One thing I understand better: __________________________________
+
+One question I still have: ______________________________________
+
+**Teacher evidence / feedback:** __________________________________
+
+*PacEdu draft worksheet. The exact Fiji syllabus indicator has not yet been verified; teacher review is required before instructional use.*

@@ -1,0 +1,52 @@
+# Agricultural Science — FORM 5 — Day 021 (GOLD)
+
+**Learner:** ____________________  **Class/Form:** __________  
+**Subject:** Agricultural Science  **Term:** ______  **Week:** ______  **Date:** __________
+
+**Status:** PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL; PENDING_TEACHER_REVIEW  
+**Focus:** apply an agricultural concept to production, resources and sustainability.
+
+## What I am learning
+I am learning to apply an agricultural concept to production, resources and sustainability.
+
+## Instructions
+Extend the task: compare approaches, justify a conclusion and create a new example. Read or listen to each instruction. Show your thinking in the spaces provided. You may explain orally or use an accessible response method agreed with your teacher.
+
+## Activity 1 — Notice and recall
+Write, draw or describe one thing you already know about today's focus.
+
+________________________________________________________________
+
+________________________________________________________________
+
+## Activity 2 — Explore
+Use a familiar example, source, model or classroom material. Record two observations or pieces of information.
+
+1. ____________________________________________________________
+
+2. ____________________________________________________________
+
+## Activity 3 — Apply
+Complete a task that uses today's learning. Explain the steps you used and include units, labels, evidence or working where relevant.
+
+________________________________________________________________
+
+________________________________________________________________
+
+________________________________________________________________
+
+## Activity 4 — Explain and check
+What is your conclusion? What evidence supports it? Check your work for accuracy.
+
+________________________________________________________________
+
+________________________________________________________________
+
+## Reflection
+One thing I understand better: __________________________________
+
+One question I still have: ______________________________________
+
+**Teacher evidence / feedback:** __________________________________
+
+*PacEdu draft worksheet. The exact Fiji syllabus indicator has not yet been verified; teacher review is required before instructional use.*
