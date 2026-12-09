@@ -1,0 +1,36 @@
+# ECE Day 091 — Healthy Living: Asking Before Touching or Using
+
+**Status:** PENDING_TEACHER_REVIEW  
+**Curriculum status:** PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL. No Ministry indicator number is claimed.  
+**Framework context:** Fiji Kindergarten Curriculum Guidelines (2009), Healthy Living strand, broad context only. Daily objective is a PacEdu suggestion requiring source/teacher verification. Textbooks are supplementary only.  
+**Focus:** Respecting others' belongings and asking permission.  
+**Learning intention:** Communicate a simple request before using a shared item.  
+**Materials:** Picture cards, crayons, paper and optional visual symbols.  
+**Preparation:** Prepare familiar, inclusive examples and safe classroom scenarios.  
+**Sequence:** Welcome; introduce the familiar scenario; model the target action; complete the pathway task; invite the learner to communicate a response.  
+**Access:** Accept home language, gaze, pointing, gesture, drawing, AAC and adult scribing. Allow processing time and sensory breaks.  
+**Safety:** Adults supervise equipment use. Do not use sharp, broken, heavy or hazardous objects in the activity. Respect personal boundaries and consent.  
+**Assessment:** Record observable evidence and support without grading or ranking.  
+**Continuity:** Revisit safe and respectful choices during classroom routines.  
+**Suggested time:** PACEDU_SUGGESTED_TIME — teacher adjusts.
+
+## Learner details
+Name: ____________________  Class/Level: ECE  Subject: Healthy Living  
+Term: ______  Week: ______  Date: __________  Ability: BRONZE
+
+## My activity
+**Instructions:** Practise or indicate a simple request using speech, gesture or AAC.
+
+____________________________________________________________
+
+____________________________________________________________
+
+____________________________________________________________
+
+I can respond by drawing / pointing / speaking / gesture / AAC / adult scribing.
+
+## Teacher observation
+Evidence: __________________________  Support/access: __________________________  
+Next step: _________________________________________________________________
+
+**Teacher review:** PENDING_TEACHER_REVIEW
