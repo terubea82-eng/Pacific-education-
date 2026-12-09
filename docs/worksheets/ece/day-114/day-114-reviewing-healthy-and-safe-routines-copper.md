@@ -1,0 +1,36 @@
+# ECE Day 114 — Healthy Living: Reviewing Healthy and Safe Routines
+
+**Status:** PENDING_TEACHER_REVIEW  
+**Curriculum status:** PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL. No Ministry indicator number is claimed.  
+**Framework context:** Fiji Kindergarten Curriculum Guidelines (2009), Healthy Living strand, broad context only. Daily objective is a PacEdu suggestion requiring source/teacher verification. Textbooks are supplementary only.  
+**Focus:** Revisiting familiar healthy-living routines and safe choices.  
+**Learning intention:** Recall or communicate familiar routines that support wellbeing and safety.  
+**Materials:** Picture cards from familiar healthy-living routines, crayons, paper and optional visual symbols.  
+**Preparation:** Select inclusive, culturally respectful examples and accessible response options.  
+**Sequence:** Welcome; revisit familiar routines; model one example; complete the pathway task; invite the learner to communicate a choice or reflection.  
+**Access:** Accept home language, gaze, pointing, gesture, drawing, AAC and adult scribing. Allow processing time and sensory breaks.  
+**Safety:** Respect individual needs, privacy and family differences. Follow school hygiene, supervision, health and safeguarding procedures.  
+**Assessment:** Record observable evidence and support without grading or ranking.  
+**Continuity:** Use learner-selected routines as reminders in familiar daily activities.  
+**Suggested time:** PACEDU_SUGGESTED_TIME — teacher adjusts.
+
+## Learner details
+Name: ____________________  Class/Level: ECE  Subject: Healthy Living  
+Term: ______  Week: ______  Date: __________  Ability: COPPER
+
+## My activity
+**Instructions:** Choose a picture showing one familiar healthy or safe routine.
+
+____________________________________________________________
+
+____________________________________________________________
+
+____________________________________________________________
+
+I can respond by drawing / pointing / speaking / gesture / AAC / adult scribing.
+
+## Teacher observation
+Evidence: __________________________  Support/access: __________________________  
+Next step: _________________________________________________________________
+
+**Teacher review:** PENDING_TEACHER_REVIEW
