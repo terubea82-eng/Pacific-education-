@@ -1,0 +1,36 @@
+# ECE Day 081 — Healthy Living: Kind Ways to Share Snack Time
+
+**Status:** PENDING_TEACHER_REVIEW  
+**Curriculum status:** PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL. No Ministry indicator number is claimed.  
+**Framework context:** Fiji Kindergarten Curriculum Guidelines (2009), Healthy Living strand, broad context only. This daily objective is a PacEdu suggestion and requires source/teacher verification. Textbooks are supplementary only.  
+**Focus:** Practising respectful, inclusive routines around shared eating spaces.  
+**Learning intention:** Communicate one kind and safe action during a shared snack-time routine.  
+**Materials:** Picture cards, crayons, paper and optional visual symbols.  
+**Preparation:** Prepare familiar, inclusive scenarios and accessible response options.  
+**Sequence:** Welcome children; introduce the familiar routine; model the target action; complete the pathway task; invite the learner to communicate a response.  
+**Access:** Accept home language, gaze, pointing, gesture, drawing, AAC and adult scribing. Allow processing time and sensory breaks.  
+**Safety:** Follow school hygiene, allergy, dietary and safeguarding procedures. Never require tasting or disclosure of private family practices.  
+**Assessment:** Record observable evidence and support, without grading or ranking.  
+**Continuity:** Revisit this respectful healthy-living routine in a later session.  
+**Suggested time:** PACEDU_SUGGESTED_TIME — teacher adjusts.
+
+## Learner details
+Name: ____________________  Class/Level: ECE  Subject: Healthy Living  
+Term: ______  Week: ______  Date: __________  Ability: GOLD
+
+## My activity
+**Instructions:** Create a snack-time kindness reminder that respects personal food choices and hygiene.
+
+____________________________________________________________
+
+____________________________________________________________
+
+____________________________________________________________
+
+I can respond by drawing / pointing / speaking / gesture / AAC / adult scribing.
+
+## Teacher observation
+Evidence: __________________________  Support/access: __________________________  
+Next step: _________________________________________________________________
+
+**Teacher review:** PENDING_TEACHER_REVIEW
