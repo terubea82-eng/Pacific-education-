@@ -1,0 +1,36 @@
+# ECE Day 108 — Healthy Living: Recognising Safe and Unsafe Actions
+
+**Status:** PENDING_TEACHER_REVIEW  
+**Curriculum status:** PACEDU_SUGGESTED_INDICATOR — NOT OFFICIAL. No Ministry indicator number is claimed.  
+**Framework context:** Fiji Kindergarten Curriculum Guidelines (2009), Healthy Living strand, broad context only. Daily objective is a PacEdu suggestion requiring source/teacher verification. Textbooks are supplementary only.  
+**Focus:** Distinguishing safe choices from choices that need adult help.  
+**Learning intention:** Identify a safe action and a situation where adult support is needed.  
+**Materials:** Safe scenario cards, crayons, paper and optional communication symbols.  
+**Preparation:** Use fictional, familiar scenarios and make communication supports available.  
+**Sequence:** Welcome; introduce the scenario; model a safe choice or help request; complete the pathway task; allow each learner to communicate in their preferred way.  
+**Access:** Accept home language, gaze, pointing, gesture, drawing, AAC and adult scribing. Allow processing time and a private response option.  
+**Safety:** Do not stage unsafe situations or solicit personal disclosures. Follow child-protection and safeguarding procedures if a concern is raised.  
+**Assessment:** Record observable communication and support without grading or ranking.  
+**Continuity:** Keep accessible help-seeking symbols or methods available in familiar routines.  
+**Suggested time:** PACEDU_SUGGESTED_TIME — teacher adjusts.
+
+## Learner details
+Name: ____________________  Class/Level: ECE  Subject: Healthy Living  
+Term: ______  Week: ______  Date: __________  Ability: BRONZE
+
+## My activity
+**Instructions:** Sort two familiar action pictures into safe choice and ask-an-adult groups.
+
+____________________________________________________________
+
+____________________________________________________________
+
+____________________________________________________________
+
+I can respond by drawing / pointing / speaking / gesture / AAC / adult scribing.
+
+## Teacher observation
+Evidence: __________________________  Support/access: __________________________  
+Next step: _________________________________________________________________
+
+**Teacher review:** PENDING_TEACHER_REVIEW
