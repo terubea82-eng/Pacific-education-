@@ -10,6 +10,7 @@
 
     var VERSION = "1.1.0";
     var STORAGE_KEY = "pacificEducationCurriculumCoverage";
+    var ARCHIVE_KEY = "pacificEducationCurriculumCoverageArchive";
     var MAX_RECORDS = 5000;
     var STATES = ["not-started", "taught", "practised", "assessed", "covered"];
     var STAGE_TYPES = ["teach", "guided-practice", "independent-practice", "application", "check-assessment", "remedial-extension"];
@@ -28,17 +29,60 @@
         try {
             var raw = window.localStorage.getItem(STORAGE_KEY);
             var data = raw ? JSON.parse(raw) : [];
-            return Array.isArray(data) ? data : [];
+            if (!Array.isArray(data)) {
+                return { success: false, records: [], error: "Stored curriculum coverage has an invalid shape" };
+            }
+            return { success: true, records: data };
         } catch (e) {
-            return [];
+            return { success: false, records: [], error: "Unable to read valid curriculum coverage: " + String(e && e.message || e) };
         }
     }
 
-    function save(records) {
+    function readArchive() {
         try {
-            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(records.slice(-MAX_RECORDS)));
+            var raw = window.localStorage.getItem(ARCHIVE_KEY);
+            var data = raw ? JSON.parse(raw) : [];
+            if (!Array.isArray(data)) {
+                return { success: false, records: [], error: "Stored curriculum coverage archive has an invalid shape" };
+            }
+            return { success: true, records: data };
         } catch (e) {
-            /* Prototype fallback: memory is not a security boundary. */
+            return { success: false, records: [], error: "Unable to read curriculum coverage archive: " + String(e && e.message || e) };
+        }
+    }
+
+    function sameRecord(a, b) {
+        try { return JSON.stringify(a) === JSON.stringify(b); }
+        catch (e) { return false; }
+    }
+
+    function save(records) {
+        var active = records.slice();
+        var overflow = active.length > MAX_RECORDS ? active.splice(0, active.length - MAX_RECORDS) : [];
+        try {
+            if (overflow.length) {
+                var archive = readArchive();
+                if (!archive.success) return archive;
+                overflow.forEach(function(item) {
+                    if (!archive.records.some(function(existing) { return sameRecord(existing, item); })) {
+                        archive.records.push(item);
+                    }
+                });
+                var archiveValue = JSON.stringify(archive.records);
+                window.localStorage.setItem(ARCHIVE_KEY, archiveValue);
+                if (window.localStorage.getItem(ARCHIVE_KEY) !== archiveValue) {
+                    return { success: false, error: "Curriculum coverage archive verification failed" };
+                }
+            }
+
+            var activeValue = JSON.stringify(active);
+            window.localStorage.setItem(STORAGE_KEY, activeValue);
+            if (window.localStorage.getItem(STORAGE_KEY) !== activeValue) {
+                return { success: false, error: "Curriculum coverage storage verification failed" };
+            }
+            return { success: true };
+        } catch (e) {
+            return { success: false, error: "Unable to save curriculum coverage: " + String(e && e.message || e) };
         }
     }
 
@@ -60,7 +104,9 @@
         var state = STATES.indexOf(input.status) >= 0 ?
             input.status : "taught";
 
-        var records = load();
+        var loaded = load();
+        if (!loaded.success) return { success: false, error: loaded.error };
+        var records = loaded.records;
         var existing = find(records, input.indicatorId, input.studentId, classId);
         var isStage = input.evidenceType === "indicator-stage";
         var stageType = input.stageType || input.activityType || null;
@@ -98,7 +144,8 @@
                 updatedAt: now
             };
             records.push(stageRecord);
-            save(records);
+            var stageSave = save(records);
+            if (!stageSave.success) return { success: false, error: stageSave.error, record: copy(stageRecord) };
             return { success: true, record: copy(stageRecord), prototype: true };
         }
 
@@ -131,20 +178,25 @@
         }
 
         if (!existing) records.push(item);
-        save(records);
+        var saved = save(records);
+        if (!saved.success) return { success: false, error: saved.error, record: copy(item) };
 
         return { success: true, record: copy(item), prototype: true };
     }
 
     function get(indicatorId, studentId, classId) {
-        var item = find(load(), indicatorId, studentId, arguments[2]);
+        var loaded = load();
+        if (!loaded.success) return null;
+        var item = find(loaded.records, indicatorId, studentId, arguments[2]);
         return item ? copy(item) : null;
     }
 
     function list(filters) {
         filters = filters || {};
         var classId = getClassId(filters);
-        return load().filter(function(r) {
+        var loaded = load();
+        if (!loaded.success) return [];
+        return loaded.records.filter(function(r) {
             return classId && r.classId === String(classId) &&
                 (!filters.indicatorId || r.indicatorId === filters.indicatorId) &&
                 (!filters.studentId || r.studentId === filters.studentId) &&
@@ -209,7 +261,17 @@
 
     function validate() {
         var errors = [];
-        load().forEach(function(r) {
+        var loaded = load();
+        if (!loaded.success) {
+            errors.push(loaded.error);
+            return {
+                valid: false,
+                errors: errors,
+                recordCount: 0,
+                prototype: true
+            };
+        }
+        loaded.records.forEach(function(r) {
             if (!r.classId) errors.push(r.indicatorId + ": Coverage record missing Class Reference");
             if (!r.indicatorId) errors.push("Coverage record missing indicatorId");
             if (STATES.indexOf(r.status) < 0) {
@@ -226,7 +288,7 @@
         return {
             valid: errors.length === 0,
             errors: errors,
-            recordCount: load().length,
+            recordCount: loaded.records.length,
             prototype: true
         };
     }
