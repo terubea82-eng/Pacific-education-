@@ -125,6 +125,7 @@
   // deliberately read-only: it never enumerates, rewrites, repairs, or clears.
   var STORAGE_COLLECTIONS = Object.freeze([
     "pacificEducationActivityResponses",
+    "pacificEducationHomeSubmissions",
     "pacificEducationOfflineProgressQueue",
     "pacificEducationRoleActivityEvidenceV1"
   ]);
