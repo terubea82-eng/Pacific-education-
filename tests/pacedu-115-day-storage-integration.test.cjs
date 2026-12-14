@@ -70,6 +70,19 @@ test("inspects learner response rows using their observed day and dayNumber fiel
   assert.equal(storage.writes.length, 0);
 });
 
+
+test("inspects actual home audio submission rows without altering evidence", () => {
+  const submissions = [
+    { submissionId: "audio-fixture-1", classId: "class-fixture", studentId: "student-fixture", subject: "English", term: "Term 1", day: 115, type: "daily-activity-audio", status: "pending-special-education-review", submittedAt: "2026-12-15T00:00:00.000Z" }
+  ];
+  const raw = JSON.stringify(submissions);
+  const storage = fixtureStorage({ pacificEducationHomeSubmissions: raw });
+  const result = compatibility.inspectStorageSnapshot(storage);
+  assert.deepEqual(result.stores.pacificEducationHomeSubmissions.counts, { legacy: 1, current: 0, review: 0 });
+  assert.equal(storage.writes.length, 0);
+  assert.equal(storage.getItem("pacificEducationHomeSubmissions"), raw);
+});
+
 test("classifies explicitly versioned 115-day events and rejects incomplete new markers", () => {
   const storage = fixtureStorage({
     pacificEducationActivityResponses: JSON.stringify([
@@ -121,6 +134,7 @@ test("inspection reads only the known keys and never writes, clears, or migrates
   assert.deepEqual(new Set(storage.reads), new Set([
     "pacificEducationCoreState",
     "pacificEducationActivityResponses",
+    "pacificEducationHomeSubmissions",
     "pacificEducationOfflineProgressQueue",
     "pacificEducationRoleActivityEvidenceV1",
     "pacificEducationStudentDailyActivityProgressV1"
