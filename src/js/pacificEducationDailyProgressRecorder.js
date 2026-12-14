@@ -149,6 +149,45 @@
             }
         });
 
+        var assessmentResult = input.evidenceType === "daily-assessment" ? {
+            score: Number.isFinite(assessmentScore) ? assessmentScore : null,
+            passingScore: passingScore,
+            passed: Number.isFinite(assessmentScore) ? assessmentPassed : null,
+            remedialTriggered: Number.isFinite(assessmentScore) ? !assessmentPassed : false
+        } : null;
+
+        var failedRecord = records.find(function(result) {
+            return !result || result.success !== true;
+        });
+        if (failedRecord) {
+            return {
+                success: false,
+                status: "not-recorded",
+                error: failedRecord.error || "One or more curriculum evidence records could not be saved",
+                studentId: config.studentId,
+                dayNumber: config.dayNumber,
+                indicatorCount: records.length,
+                records: records,
+                assessment: assessmentResult,
+                productionEligible: false,
+                prototype: true
+            };
+        }
+        if (!records.length) {
+            return {
+                success: false,
+                status: "not-recorded",
+                error: "No valid curriculum indicator evidence could be recorded",
+                studentId: config.studentId,
+                dayNumber: config.dayNumber,
+                indicatorCount: 0,
+                records: [],
+                assessment: assessmentResult,
+                productionEligible: false,
+                prototype: true
+            };
+        }
+
         document.dispatchEvent(new CustomEvent("pacificEducationDailyProgressRecorded", { detail: { classId: config.classId, studentId: config.studentId, dayNumber: config.dayNumber, activityId: activityId, subjectId: config.subjectId, term: config.term } }));
         document.dispatchEvent(new CustomEvent("pacificEducationCoverageRefresh"));
         try {
@@ -174,12 +213,7 @@
             dayNumber: config.dayNumber,
             indicatorCount: records.length,
             records: records,
-            assessment: input.evidenceType === "daily-assessment" ? {
-                score: Number.isFinite(assessmentScore) ? assessmentScore : null,
-                passingScore: passingScore,
-                passed: Number.isFinite(assessmentScore) ? assessmentPassed : null,
-                remedialTriggered: Number.isFinite(assessmentScore) ? !assessmentPassed : false
-            } : null,
+            assessment: assessmentResult,
             productionEligible: false,
             prototype: true
         };
