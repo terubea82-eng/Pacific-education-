@@ -120,11 +120,119 @@
     return { validCollection: true, records: inspected, counts: counts };
   }
 
+
+  // Inspect only the repository's observed localStorage containers. This is
+  // deliberately read-only: it never enumerates, rewrites, repairs, or clears.
+  var STORAGE_COLLECTIONS = Object.freeze([
+    "pacificEducationActivityResponses",
+    "pacificEducationOfflineProgressQueue",
+    "pacificEducationRoleActivityEvidenceV1"
+  ]);
+
+  function inspectStorageSnapshot(storage) {
+    if (!storage || typeof storage.getItem !== "function") {
+      return { validStorage: false, stores: {}, counts: { legacy: 0, current: 0, review: 1 } };
+    }
+
+    var stores = {};
+    var totals = { legacy: 0, current: 0, review: 0 };
+
+    function addCollection(key, raw) {
+      if (raw === null || raw === undefined) {
+        stores[key] = { status: "absent", counts: { legacy: 0, current: 0, review: 0 }, records: [] };
+        return;
+      }
+      var parsed;
+      try { parsed = JSON.parse(raw); }
+      catch (error) {
+        stores[key] = { status: "unreadable", reason: "INVALID_JSON", counts: { legacy: 0, current: 0, review: 1 }, records: [] };
+        totals.review += 1;
+        return;
+      }
+      if (!Array.isArray(parsed)) {
+        stores[key] = { status: "manual-review", reason: "EXPECTED_ARRAY_CONTAINER", counts: { legacy: 0, current: 0, review: 1 }, records: [] };
+        totals.review += 1;
+        return;
+      }
+      var result = inspectCollection(parsed);
+      stores[key] = { status: "read", counts: result.counts, records: result.records };
+      totals.legacy += result.counts.legacy;
+      totals.current += result.counts.current;
+      totals.review += result.counts.review;
+    }
+
+    var coreRaw;
+    try { coreRaw = storage.getItem("pacificEducationCoreState"); }
+    catch (error) {
+      stores.pacificEducationCoreState = { status: "unreadable", reason: "STORAGE_READ_FAILED", counts: { legacy: 0, current: 0, review: 1 }, records: [] };
+      totals.review += 1;
+      coreRaw = undefined;
+    }
+    if (coreRaw !== undefined) {
+      if (coreRaw === null) {
+        stores.pacificEducationCoreState = { status: "absent", counts: { legacy: 0, current: 0, review: 0 }, records: [] };
+      } else {
+        try {
+          var core = JSON.parse(coreRaw);
+          if (!isObject(core) || !Array.isArray(core.learningHistory)) {
+            stores.pacificEducationCoreState = { status: "manual-review", reason: "CORE_STATE_OR_HISTORY_SHAPE", counts: { legacy: 0, current: 0, review: 1 }, records: [] };
+            totals.review += 1;
+          } else {
+            var history = inspectCollection(core.learningHistory);
+            stores.pacificEducationCoreState = { status: "read", field: "learningHistory", counts: history.counts, records: history.records };
+            totals.legacy += history.counts.legacy;
+            totals.current += history.counts.current;
+            totals.review += history.counts.review;
+          }
+        } catch (error) {
+          stores.pacificEducationCoreState = { status: "unreadable", reason: "INVALID_JSON", counts: { legacy: 0, current: 0, review: 1 }, records: [] };
+          totals.review += 1;
+        }
+      }
+    }
+
+    STORAGE_COLLECTIONS.forEach(function (key) {
+      var raw;
+      try { raw = storage.getItem(key); }
+      catch (error) {
+        stores[key] = { status: "unreadable", reason: "STORAGE_READ_FAILED", counts: { legacy: 0, current: 0, review: 1 }, records: [] };
+        totals.review += 1;
+        return;
+      }
+      addCollection(key, raw);
+    });
+
+    // The role daily progress key is an object map in the inspected code, not
+    // an event array. Do not reinterpret its keyed entries as calendar events.
+    var roleDailyKey = "pacificEducationStudentDailyActivityProgressV1";
+    try {
+      var roleDailyRaw = storage.getItem(roleDailyKey);
+      if (roleDailyRaw === null) {
+        stores[roleDailyKey] = { status: "absent", counts: { legacy: 0, current: 0, review: 0 }, records: [] };
+      } else {
+        var roleDaily = JSON.parse(roleDailyRaw);
+        stores[roleDailyKey] = {
+          status: isObject(roleDaily) ? "manual-review" : "unreadable",
+          reason: isObject(roleDaily) ? "KEYED_PROGRESS_MAP_NOT_EVENT_ARRAY" : "EXPECTED_OBJECT_MAP",
+          counts: { legacy: 0, current: 0, review: 1 },
+          records: []
+        };
+        totals.review += 1;
+      }
+    } catch (error) {
+      stores[roleDailyKey] = { status: "unreadable", reason: "INVALID_JSON_OR_STORAGE_READ", counts: { legacy: 0, current: 0, review: 1 }, records: [] };
+      totals.review += 1;
+    }
+
+    return { validStorage: true, stores: stores, counts: totals, readOnly: true };
+  }
+
   return Object.freeze({
     version: "1.0.0",
     calendarVersion: CALENDAR_VERSION,
     classifyRecord: classifyRecord,
     validateNewEvent: validateNewEvent,
-    inspectCollection: inspectCollection
+    inspectCollection: inspectCollection,
+    inspectStorageSnapshot: inspectStorageSnapshot
   });
 });
