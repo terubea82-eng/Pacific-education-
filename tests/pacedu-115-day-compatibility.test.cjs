@@ -97,3 +97,10 @@ test("exposes no storage or migration methods", () => {
   assert.equal(Object.hasOwn(compatibility, "clear"), false);
   assert.equal(Object.isFrozen(compatibility), true);
 });
+
+test("does not mistake unrelated schema-versioned legacy entries for new calendar events", () => {
+  const legacy = { schemaVersion: 1, day: 46, status: "completed", note: "older record format" };
+  const result = compatibility.classifyRecord(legacy);
+  assert.equal(result.classification, "legacy-365-history");
+  assert.deepEqual(result.record, legacy);
+});
