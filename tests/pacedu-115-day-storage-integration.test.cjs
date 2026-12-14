@@ -96,6 +96,24 @@ test("classifies explicitly versioned 115-day events and rejects incomplete new 
   assert.equal(storage.writes.length, 0);
 });
 
+
+test("preserves keyed role evidence maps for manual review instead of treating them as event arrays", () => {
+  const roleEvidence = {
+    "student:activity-fixture:Term 1": {
+      role: "student", completed: true, day: 46, subject: "Mathematics",
+      activityId: "activity-fixture", response: "synthetic response",
+      savedAt: "2026-12-15T00:00:00.000Z"
+    }
+  };
+  const raw = JSON.stringify(roleEvidence);
+  const storage = fixtureStorage({ pacificEducationRoleActivityEvidenceV1: raw });
+  const result = compatibility.inspectStorageSnapshot(storage);
+  assert.equal(result.stores.pacificEducationRoleActivityEvidenceV1.status, "manual-review");
+  assert.equal(result.stores.pacificEducationRoleActivityEvidenceV1.reason, "EXPECTED_ARRAY_CONTAINER");
+  assert.equal(storage.writes.length, 0);
+  assert.equal(storage.getItem("pacificEducationRoleActivityEvidenceV1"), raw);
+});
+
 test("does not reinterpret role daily progress keyed map as an event array", () => {
   const map = { "12:Mathematics": { completed: true, day: 12, subject: "Mathematics", activityId: "activity-fixture" } };
   const storage = fixtureStorage({ pacificEducationStudentDailyActivityProgressV1: JSON.stringify(map) });
