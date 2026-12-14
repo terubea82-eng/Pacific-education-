@@ -80,7 +80,10 @@
     }
 
     // Only explicit, fully identified new events belong to the 115-day calendar.
-    if (snapshot.calendarVersion === CALENDAR_VERSION || snapshot.schemaVersion === 1) {
+    var hasNewCalendarMarkers = Object.prototype.hasOwnProperty.call(snapshot, "calendarVersion") ||
+      Object.prototype.hasOwnProperty.call(snapshot, "instructionalDayNumber") ||
+      (snapshot.schemaVersion === 1 && Object.prototype.hasOwnProperty.call(snapshot, "eventId"));
+    if (hasNewCalendarMarkers) {
       var validation = validateNewEvent(snapshot);
       return {
         classification: validation.valid ? "new-115-day-event" : "manual-review",
