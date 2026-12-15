@@ -39,5 +39,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Run marking, evidence-linked feedback and authorization-boundary tests
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Run the complete PacEdu regression suite
+        run: npm test
+      - name: Run focused marking and evidence-linked feedback security tests
         run: node --test tests/pacedu-teacher-confirmed-marking-result.test.cjs tests/pacedu-evidence-linked-report-feedback.test.cjs tests/pacedu-examination-feedback-adapter.test.cjs
