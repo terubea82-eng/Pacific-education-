@@ -246,3 +246,20 @@ test("teacher manual answer verifies persisted response before clearing fields o
   assert.match(manual, /item\.teacherEnteredAnswer === true/);
   assert.match(manual, /could not verify the saved answer/);
 });
+
+
+test("teacher review is read-back verified before adaptive or completion events", () => {
+  const writeAt = source.indexOf("if(!write(KEY,a))return;");
+  const verifyAt = source.indexOf("var verifiedRows=read(KEY)", writeAt);
+  const eventAt = source.indexOf("applyAdaptiveReview(a[index],status)", writeAt);
+  const progressAt = source.indexOf("PacificEducationDailyProgressRecorder.recordPractised", writeAt);
+  const completeAt = source.indexOf("pacificEducationTeacherReviewCompleted", writeAt);
+  assert.ok(writeAt >= 0);
+  assert.ok(verifyAt > writeAt);
+  assert.ok(source.indexOf("verifiedItem.responseId!==a[index].responseId", verifyAt) > verifyAt);
+  assert.ok(source.indexOf("verifiedItem.reviewStatus!==a[index].reviewStatus", verifyAt) > verifyAt);
+  assert.ok(eventAt > verifyAt);
+  assert.ok(progressAt > eventAt);
+  assert.ok(completeAt > verifyAt);
+  assert.match(source, /window\.localStorage\.getItem\(k\)===serialized/);
+});
