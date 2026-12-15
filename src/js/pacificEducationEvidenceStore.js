@@ -1,0 +1,192 @@
+/* PacEdu IndexedDB evidence-store foundation.
+ * Prototype-only storage primitive. This module does not migrate automatically,
+ * delete legacy localStorage, authorize learners, or enable production sync.
+ */
+(function (window) {
+  "use strict";
+
+  var DB_VERSION = 1;
+  var EVIDENCE = "evidence";
+  var META = "metadata";
+  var QUARANTINE = "quarantine";
+  var MAX_RECORD_BYTES = 131072;
+
+  function makeError(reason, extra) {
+    var result = { success: false, reason: reason, prototype: true };
+    if (extra) Object.keys(extra).forEach(function (key) { result[key] = extra[key]; });
+    return result;
+  }
+
+  function hashText(value) {
+    var hash = 2166136261;
+    for (var i = 0; i < value.length; i++) {
+      hash ^= value.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+    return (hash >>> 0).toString(16);
+  }
+
+  function create(options) {
+    options = options || {};
+    var factory = options.indexedDB || window.indexedDB;
+    var databaseName = options.databaseName || "PacEduEvidenceStore";
+    var databasePromise = null;
+
+    function open() {
+      if (!factory) return Promise.reject(new Error("INDEXEDDB_UNAVAILABLE"));
+      if (databasePromise) return databasePromise;
+      databasePromise = new Promise(function (resolve, reject) {
+        var request;
+        try { request = factory.open(databaseName, DB_VERSION); }
+        catch (error) { reject(error); return; }
+        request.onupgradeneeded = function () {
+          var db = request.result;
+          if (!db.objectStoreNames.contains(EVIDENCE)) db.createObjectStore(EVIDENCE, { keyPath: "eventId" });
+          if (!db.objectStoreNames.contains(META)) db.createObjectStore(META, { keyPath: "key" });
+          if (!db.objectStoreNames.contains(QUARANTINE)) db.createObjectStore(QUARANTINE, { keyPath: "id", autoIncrement: true });
+        };
+        request.onsuccess = function () {
+          var db = request.result;
+          db.onversionchange = function () { db.close(); databasePromise = null; };
+          resolve(db);
+        };
+        request.onerror = function () { databasePromise = null; reject(request.error || new Error("INDEXEDDB_OPEN_FAILED")); };
+        request.onblocked = function () { databasePromise = null; reject(new Error("INDEXEDDB_OPEN_BLOCKED")); };
+      });
+      return databasePromise;
+    }
+
+    function validateRecord(record) {
+      if (!record || typeof record !== "object" || Array.isArray(record)) return "INVALID_RECORD";
+      if (typeof record.eventId !== "string" || !record.eventId.trim() || record.eventId.length > 256) return "EVENT_ID_REQUIRED";
+      var serialized;
+      try { serialized = JSON.stringify(record); } catch (error) { return "RECORD_NOT_SERIALIZABLE"; }
+      if (typeof serialized !== "string" || serialized.length > MAX_RECORD_BYTES) return "RECORD_TOO_LARGE";
+      return null;
+    }
+
+    function append(record) {
+      var invalid = validateRecord(record);
+      if (invalid) return Promise.resolve(makeError(invalid));
+      return open().then(function (db) {
+        return new Promise(function (resolve) {
+          var tx;
+          var duplicate = false;
+          var failure = null;
+          try {
+            tx = db.transaction([EVIDENCE], "readwrite");
+            var store = tx.objectStore(EVIDENCE);
+            var get = store.get(record.eventId);
+            get.onsuccess = function () {
+              if (get.result) { duplicate = true; return; }
+              store.add(record);
+            };
+            get.onerror = function () { failure = "INDEXEDDB_READ_FAILED"; };
+            tx.oncomplete = function () {
+              resolve(duplicate ? { success: true, duplicate: true, eventId: record.eventId, prototype: true } :
+                { success: true, duplicate: false, eventId: record.eventId, prototype: true });
+            };
+            tx.onerror = tx.onabort = function () {
+              resolve(makeError(failure || "INDEXEDDB_TRANSACTION_FAILED"));
+            };
+          } catch (error) { resolve(makeError("INDEXEDDB_TRANSACTION_FAILED")); }
+        });
+      }).catch(function () { return makeError("INDEXEDDB_OPEN_FAILED"); });
+    }
+
+    function list() {
+      return open().then(function (db) {
+        return new Promise(function (resolve) {
+          var tx = db.transaction([EVIDENCE], "readonly");
+          var request = tx.objectStore(EVIDENCE).getAll();
+          request.onsuccess = function () { resolve({ success: true, items: request.result || [], prototype: true }); };
+          request.onerror = function () { resolve(makeError("INDEXEDDB_READ_FAILED")); };
+          tx.onabort = function () { resolve(makeError("INDEXEDDB_TRANSACTION_FAILED")); };
+        });
+      }).catch(function () { return makeError("INDEXEDDB_OPEN_FAILED"); });
+    }
+
+    function migrateLegacy(localStorage, key) {
+      if (!localStorage || typeof key !== "string" || !key) return Promise.resolve(makeError("INVALID_MIGRATION_SOURCE"));
+      var raw;
+      try { raw = localStorage.getItem(key); }
+      catch (error) { return Promise.resolve(makeError("LEGACY_READ_FAILED")); }
+      if (raw === null) return Promise.resolve({ success: true, status: "NO_LEGACY_DATA", migrated: 0, prototype: true });
+
+      var parsed = null;
+      var parseError = false;
+      try { parsed = JSON.parse(raw); } catch (error) { parseError = true; }
+      var validArray = !parseError && Array.isArray(parsed);
+      return open().then(function (db) {
+        return new Promise(function (resolve) {
+          var tx;
+          var result = null;
+          try {
+            tx = db.transaction([EVIDENCE, META, QUARANTINE], "readwrite");
+            var meta = tx.objectStore(META);
+            var markerKey = "legacy-migration:" + key;
+            var markerRequest = meta.get(markerKey);
+            markerRequest.onsuccess = function () {
+              if (markerRequest.result) {
+                result = { success: true, status: "ALREADY_MIGRATED", migrated: markerRequest.result.migrated || 0, prototype: true };
+                return;
+              }
+              if (!validArray) {
+                tx.objectStore(QUARANTINE).add({
+                  sourceKey: key,
+                  rawValue: raw,
+                  reason: parseError ? "MALFORMED_JSON" : "WRONG_SHAPE",
+                  capturedAt: new Date().toISOString()
+                });
+                result = { success: true, status: "QUARANTINED", migrated: 0, prototype: true };
+              } else {
+                var evidence = tx.objectStore(EVIDENCE);
+                var rawHash = hashText(raw);
+                parsed.forEach(function (item, index) {
+                  evidence.put({
+                    eventId: "legacy:" + hashText(key) + ":" + rawHash + ":" + index,
+                    legacySourceKey: key,
+                    legacyIndex: index,
+                    payload: item
+                  });
+                });
+                result = { success: true, status: "MIGRATED", migrated: parsed.length, prototype: true };
+              }
+              meta.put({
+                key: markerKey,
+                status: result.status,
+                migrated: result.migrated,
+                rawHash: hashText(raw),
+                completedAt: new Date().toISOString()
+              });
+            };
+            markerRequest.onerror = function () { tx.abort(); };
+            tx.oncomplete = function () { resolve(result || makeError("MIGRATION_RESULT_MISSING")); };
+            tx.onerror = tx.onabort = function () { resolve(makeError("MIGRATION_TRANSACTION_FAILED")); };
+          } catch (error) { resolve(makeError("MIGRATION_TRANSACTION_FAILED")); }
+        });
+      }).catch(function () { return makeError("INDEXEDDB_OPEN_FAILED"); });
+    }
+
+    function close() {
+      if (!databasePromise) return Promise.resolve();
+      return databasePromise.then(function (db) { db.close(); databasePromise = null; }).catch(function () { databasePromise = null; });
+    }
+
+    return Object.freeze({
+      open: open,
+      append: append,
+      list: list,
+      migrateLegacy: migrateLegacy,
+      close: close,
+      databaseName: databaseName,
+      productionApproved: false
+    });
+  }
+
+  window.PacificEducationEvidenceStore = Object.freeze({
+    create: create,
+    productionApproved: false,
+    maxRecordBytes: MAX_RECORD_BYTES
+  });
+})(window);
