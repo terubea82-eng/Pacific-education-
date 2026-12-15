@@ -40,7 +40,7 @@ test("returns only records passing source, curriculum, teacher approval and exac
 });
 test("rejects a valid record returned for a different learner or query scope",async()=>{
   const record=event();record.studentId="STUDENT-OTHER";
-  const result=await providerApi.loadApprovedEvents(readOnlyProvider([record]),scope());
+  const result=await providerApi.loadApprovedEvents(readOnlyProvider([record]),scope(),trusted());
   assert.equal(result.success,false);
   assert.equal(result.reason,"SOURCE_SCOPE_MISMATCH");
 });
