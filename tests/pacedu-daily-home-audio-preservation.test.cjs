@@ -3,9 +3,10 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 
-function loadHome(raw) {
+function loadHome(raw, rawResponses) {
   const values = new Map();
   if (raw !== undefined) values.set("pacificEducationHomeSubmissions", raw);
+  if (rawResponses !== undefined) values.set("pacificEducationActivityResponses", rawResponses);
   let homeWrites = 0;
   const localStorage = {
     getItem(key) { return values.has(key) ? values.get(key) : null; },
@@ -49,4 +50,24 @@ test("daily audio append retains all existing shared home submissions", () => {
   assert.equal(saved[124].submissionId, "prior-124");
   assert.equal(saved[125].type, "daily-activity-audio");
   assert.equal(loaded.homeWrites, 1);
+});
+
+
+test("daily audio submission refuses malformed shared response history before writing either store", () => {
+  const rawHome = JSON.stringify([{ submissionId: "keep-home" }]);
+  const rawResponses = "{broken";
+  const loaded = loadHome(rawHome, rawResponses);
+  assert.equal(loaded.values.get("pacificEducationHomeSubmissions"), rawHome);
+  assert.equal(loaded.values.get("pacificEducationActivityResponses"), rawResponses);
+  assert.equal(loaded.homeWrites, 0);
+});
+
+test("daily activity response append retains all prior records beyond the former 500-row cap", () => {
+  const prior = Array.from({ length: 620 }, (_, i) => ({ responseId: "prior-" + i }));
+  const loaded = loadHome(null, JSON.stringify(prior));
+  const saved = JSON.parse(loaded.values.get("pacificEducationActivityResponses"));
+  assert.equal(saved.length, 621);
+  assert.equal(saved[0].responseId, "prior-0");
+  assert.equal(saved[619].responseId, "prior-619");
+  assert.equal(saved[620].type, "short_answer");
 });
