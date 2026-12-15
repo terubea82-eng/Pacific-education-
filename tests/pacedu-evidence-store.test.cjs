@@ -184,3 +184,33 @@ test("identical event payloads with different object-key order remain idempotent
   await store.close();
   await deleteDatabase(name);
 });
+
+
+test("legacy migration never overwrites an existing evidence event ID", { skip: !hasIndexedDB }, async () => {
+  const name = "PacEduEvidenceMigrationCollisionTest";
+  await deleteDatabase(name);
+  const store = loadStore(name);
+  const raw = JSON.stringify([{ learnerId: "legacy-learner", score: 4 }]);
+  const storage = { getItem(key) { return key === "legacy-collision" ? raw : null; } };
+  const expectedId = "legacy:" + (function hash(value) {
+    let result = 2166136261;
+    for (let i = 0; i < value.length; i++) { result ^= value.charCodeAt(i); result = Math.imul(result, 16777619); }
+    return (result >>> 0).toString(16);
+  })("legacy-collision") + ":" + (function hash(value) {
+    let result = 2166136261;
+    for (let i = 0; i < value.length; i++) { result ^= value.charCodeAt(i); result = Math.imul(result, 16777619); }
+    return (result >>> 0).toString(16);
+  })(raw) + ":0";
+  const seeded = await store.append({ eventId: expectedId, learnerId: "existing-learner", score: 99 });
+  assert.equal(seeded.success, true);
+  const migration = await store.migrateLegacy(storage, "legacy-collision");
+  assert.equal(migration.success, false);
+  assert.equal(migration.reason, "MIGRATION_TRANSACTION_FAILED");
+  assert.equal(storage.getItem("legacy-collision"), raw);
+  const saved = await store.list();
+  assert.equal(saved.items.length, 1);
+  assert.equal(saved.items[0].learnerId, "existing-learner");
+  assert.equal(saved.items[0].score, 99);
+  await store.close();
+  await deleteDatabase(name);
+});
