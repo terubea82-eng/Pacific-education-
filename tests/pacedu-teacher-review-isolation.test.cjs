@@ -185,3 +185,14 @@ test("camera evidence refuses malformed shared response history before saving", 
   assert.match(camera, /if \(!items\)/);
   assert.match(camera, /Stored learner evidence is unreadable/);
 });
+
+
+test("evidence-based ability refuses malformed learner evidence instead of treating it as empty", () => {
+  const ability = fs.readFileSync("src/js/pacificEducationEvidenceBasedAbility.js", "utf8");
+  assert.match(ability, /return Array\.isArray\(v\)\?v:null/);
+  assert.match(ability, /evidence-storage-unreadable/);
+  assert.match(ability, /Stored learner evidence is unreadable/);
+  assert.match(ability, /if\(!items\) return \{success:false,error:"Stored examination history is unreadable/);
+  assert.match(ability, /if\(!items\) return \{success:false,error:"Stored teacher review history is unreadable/);
+  assert.doesNotMatch(ability, /items\.slice\(-2000\)/);
+});
