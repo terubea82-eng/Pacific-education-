@@ -144,7 +144,7 @@ test("offline queue keeps the same lesson event separate for different learners 
   assert.equal(second.duplicate, false);
   assert.equal(runtime.getQueueStatus().count, 2);
   assert.deepEqual(
-    runtime.getQueueStatus().items.map(item => item.learnerId).sort(),
+    Array.from(runtime.getQueueStatus().items, item => item.learnerId).sort(),
     ["learner-a", "learner-b"]
   );
 });
