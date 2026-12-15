@@ -5,7 +5,7 @@
 "use strict";
 var KEY="pacificEducationActivityResponses", HOME="pacificEducationHomeSubmissions";
 function read(k){try{var raw=window.localStorage.getItem(k);if(raw===null)return[];var v=JSON.parse(raw);return Array.isArray(v)?v:null;}catch(e){return null;}}
-function write(k,v){if(!Array.isArray(v))return false;try{window.localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
+function write(k,v){if(!Array.isArray(v))return false;try{var serialized=JSON.stringify(v);window.localStorage.setItem(k,serialized);return window.localStorage.getItem(k)===serialized;}catch(e){return false;}}
 function safePhoto(v){return typeof v==="string"&&v.length<=900000&&/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v)?v:"";}
 function node(tag,text){var n=document.createElement(tag);if(text!==undefined&&text!==null)n.textContent=String(text);return n;}
 function appendText(parent,tag,label,value){var p=node(tag);p.appendChild(node("strong",label));p.appendChild(document.createTextNode(" "+String(value==null?"":value)));parent.appendChild(p);return p;}
@@ -85,6 +85,9 @@ function review(index,status){
  a[index].reviewStatus=status==="approved"?"teacher-approved":"teacher-needs-practice";
  a[index].teacherGuidance=note?note.value:"";a[index].teacherReviewedAt=new Date().toISOString();
  if(!write(KEY,a))return;
+ var verifiedRows=read(KEY);
+ var verifiedItem=verifiedRows&&verifiedRows[index];
+ if(!verifiedItem||verifiedItem.responseId!==a[index].responseId||verifiedItem.reviewStatus!==a[index].reviewStatus||verifiedItem.teacherReviewedAt!==a[index].teacherReviewedAt)return;
  applyAdaptiveReview(a[index],status);
  if(window.PacificEducationDailyProgressRecorder&&status==="approved"&&!a[index].teacherEnteredAnswer){
   try{window.PacificEducationDailyProgressRecorder.recordPractised({activityId:"reviewed-"+String(a[index].type||"activity")+"-day-"+String(a[index].day||0),dayNumber:Number(a[index].day)||1,notes:"Teacher-approved learner response: "+String(a[index].questionText||"")+" Guidance: "+String(a[index].teacherGuidance||"")});}catch(e){}
