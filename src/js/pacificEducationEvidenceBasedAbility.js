@@ -30,8 +30,12 @@
     } catch(e) { return null; }
   }
   function write(key, value) {
-    try { window.localStorage.setItem(key,JSON.stringify(value)); return true; }
-    catch(e) { return false; }
+    if(!Array.isArray(value)) return false;
+    try {
+      var serialized=JSON.stringify(value);
+      window.localStorage.setItem(key,serialized);
+      return window.localStorage.getItem(key)===serialized;
+    } catch(e) { return false; }
   }
   function text(v) { return String(v==null?"":v).trim(); }
   function same(a,b) { return text(a)!=="" && text(a)===text(b); }
