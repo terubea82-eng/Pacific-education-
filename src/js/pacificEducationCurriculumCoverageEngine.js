@@ -10,7 +10,6 @@
 
     var VERSION = "1.1.0";
     var STORAGE_KEY = "pacificEducationCurriculumCoverage";
-    var MAX_RECORDS = 5000;
     var STATES = ["not-started", "taught", "practised", "assessed", "covered"];
     var STAGE_TYPES = ["teach", "guided-practice", "independent-practice", "application", "check-assessment", "remedial-extension"];
 
@@ -27,18 +26,22 @@
     function load() {
         try {
             var raw = window.localStorage.getItem(STORAGE_KEY);
-            var data = raw ? JSON.parse(raw) : [];
-            return Array.isArray(data) ? data : [];
+            if (raw === null) return [];
+            var data = JSON.parse(raw);
+            return Array.isArray(data) ? data : null;
         } catch (e) {
-            return [];
+            return null;
         }
     }
 
     function save(records) {
+        if (!Array.isArray(records)) return false;
         try {
-            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(records.slice(-MAX_RECORDS)));
+            var serialized = JSON.stringify(records);
+            window.localStorage.setItem(STORAGE_KEY, serialized);
+            return window.localStorage.getItem(STORAGE_KEY) === serialized;
         } catch (e) {
-            /* Prototype fallback: memory is not a security boundary. */
+            return false;
         }
     }
 
@@ -61,6 +64,9 @@
             input.status : "taught";
 
         var records = load();
+        if (!records) {
+            return { success: false, error: "Stored curriculum coverage history is unreadable; no records were changed. Manual technical review is required." };
+        }
         var existing = find(records, input.indicatorId, input.studentId, classId);
         var isStage = input.evidenceType === "indicator-stage";
         var stageType = input.stageType || input.activityType || null;
@@ -98,7 +104,9 @@
                 updatedAt: now
             };
             records.push(stageRecord);
-            save(records);
+            if (!save(records)) {
+                return { success: false, error: "Curriculum coverage evidence could not be verified after saving." };
+            }
             return { success: true, record: copy(stageRecord), prototype: true };
         }
 
@@ -131,7 +139,9 @@
         }
 
         if (!existing) records.push(item);
-        save(records);
+        if (!save(records)) {
+            return { success: false, error: "Curriculum coverage evidence could not be verified after saving." };
+        }
 
         return { success: true, record: copy(item), prototype: true };
     }
