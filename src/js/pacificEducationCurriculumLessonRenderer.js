@@ -437,7 +437,7 @@ function attachTextAudioControls(targetId, text) {
         }
     }
 
-    function generateAndRender() {
+    function generateAndRender(calendarContext) {
         ensureCurriculumData();
         var e = engine();
         if (!e || typeof e.generateDailyPlan !== "function") return false;
@@ -447,14 +447,26 @@ function attachTextAudioControls(targetId, text) {
             setText("pacificEducationCurriculumLessonStatus", "Select an existing Class Reference first.");
             return false;
         }
-        var result = e.generateDailyPlan({
+        var request = {
             classId: classContext.classId,
             level: classContext.level || getLevel(),
             subjectId: getSubject(),
             term: getTerm(),
             capability: getCapability(),
             dayNumber: getDay()
-        });
+        };
+        var explicit115 = calendarContext && typeof calendarContext === "object" &&
+            Object.prototype.hasOwnProperty.call(calendarContext, "calendarVersion") &&
+            Object.prototype.hasOwnProperty.call(calendarContext, "instructionalDayNumber") &&
+            Object.prototype.hasOwnProperty.call(calendarContext, "dayOfTerm");
+        if (explicit115) {
+            request.calendarVersion = calendarContext.calendarVersion;
+            request.instructionalDayNumber = calendarContext.instructionalDayNumber;
+            request.dayOfTerm = calendarContext.dayOfTerm;
+            request.term = calendarContext.termId || calendarContext.term || request.term;
+        }
+        var result = explicit115 && typeof e.generate115DayPlan === "function" ?
+            e.generate115DayPlan(request) : e.generateDailyPlan(request);
         return render({
             success: result.success,
             evidenceStatus: result.evidenceStatus,
