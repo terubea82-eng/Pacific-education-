@@ -214,3 +214,81 @@ test("legacy migration never overwrites an existing evidence event ID", { skip: 
   await store.close();
   await deleteDatabase(name);
 });
+
+
+test("evidence backup restores all stores to an empty database without deleting the source", { skip: !hasIndexedDB }, async () => {
+  const sourceName = "PacEduEvidenceBackupSourceTest";
+  const targetName = "PacEduEvidenceBackupTargetTest";
+  await deleteDatabase(sourceName);
+  await deleteDatabase(targetName);
+  const source = loadStore(sourceName);
+  assert.equal((await source.append({ eventId: "backup-event-1", learnerId: "learner-1", result: "saved" })).success, true);
+  const malformedRaw = '{"broken":';
+  const storage = { getItem(key) { return key === "backup-legacy" ? malformedRaw : null; } };
+  assert.equal((await source.migrateLegacy(storage, "backup-legacy")).status, "QUARANTINED");
+  const backupResult = await source.backup();
+  assert.equal(backupResult.success, true);
+  assert.equal(backupResult.snapshot.evidence.length, 1);
+  assert.equal(backupResult.snapshot.quarantine.length, 1);
+  const target = loadStore(targetName);
+  const restored = await target.restoreBackup(backupResult.snapshot);
+  assert.equal(restored.success, true);
+  assert.equal(restored.restored.evidence, 1);
+  assert.equal((await target.list()).items[0].eventId, "backup-event-1");
+  const targetDb = await target.open();
+  const quarantine = await new Promise((resolve, reject) => {
+    const tx = targetDb.transaction(["quarantine"], "readonly");
+    const request = tx.objectStore("quarantine").getAll();
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+  assert.equal(quarantine.length, 1);
+  assert.equal(quarantine[0].rawValue, malformedRaw);
+  assert.equal(storage.getItem("backup-legacy"), malformedRaw);
+  await source.close();
+  await target.close();
+  await deleteDatabase(sourceName);
+  await deleteDatabase(targetName);
+});
+
+test("evidence restore rejects a non-empty target without overwriting existing records", { skip: !hasIndexedDB }, async () => {
+  const sourceName = "PacEduEvidenceBackupOccupiedSourceTest";
+  const targetName = "PacEduEvidenceBackupOccupiedTargetTest";
+  await deleteDatabase(sourceName);
+  await deleteDatabase(targetName);
+  const source = loadStore(sourceName);
+  await source.append({ eventId: "backup-source-event", learnerId: "learner-1" });
+  const backup = await source.backup();
+  const target = loadStore(targetName);
+  await target.append({ eventId: "existing-target-event", learnerId: "learner-2" });
+  const result = await target.restoreBackup(backup.snapshot);
+  assert.equal(result.success, false);
+  assert.equal(result.reason, "RESTORE_TARGET_NOT_EMPTY");
+  const saved = await target.list();
+  assert.equal(saved.items.length, 1);
+  assert.equal(saved.items[0].eventId, "existing-target-event");
+  await source.close();
+  await target.close();
+  await deleteDatabase(sourceName);
+  await deleteDatabase(targetName);
+});
+
+test("evidence restore rejects a modified backup checksum before writing", { skip: !hasIndexedDB }, async () => {
+  const sourceName = "PacEduEvidenceBackupChecksumSourceTest";
+  const targetName = "PacEduEvidenceBackupChecksumTargetTest";
+  await deleteDatabase(sourceName);
+  await deleteDatabase(targetName);
+  const source = loadStore(sourceName);
+  await source.append({ eventId: "checksum-event", learnerId: "learner-1" });
+  const backup = await source.backup();
+  backup.snapshot.evidence[0].learnerId = "tampered-learner";
+  const target = loadStore(targetName);
+  const result = await target.restoreBackup(backup.snapshot);
+  assert.equal(result.success, false);
+  assert.equal(result.reason, "BACKUP_CHECKSUM_MISMATCH");
+  assert.equal((await target.list()).items.length, 0);
+  await source.close();
+  await target.close();
+  await deleteDatabase(sourceName);
+  await deleteDatabase(targetName);
+});
