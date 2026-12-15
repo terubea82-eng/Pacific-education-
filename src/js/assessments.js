@@ -55,7 +55,15 @@ function saveFormalAssessmentEvidence(type, questionNumber, questionText, select
     var student=state&&state.student?state.student:{};
     var item={submissionId:"formal-audio-"+type+"-"+Date.now()+"-"+questionNumber,studentId:student.studentId||student.id||"pilot-student-demo",studentName:student.name||"Student",classId:classId,classLevel:(function(){var rr=window.PacificEducationTeacherClassRosterContext;var cc=rr&&typeof rr.getClass==="function"?rr.getClass(getAssessmentClassId()):null;return cc&&cc.level?String(cc.level):"";})(),subject:localStorage.getItem("pacificEducationSubject")||"",term:localStorage.getItem("pacificEducationTerm")||"",type:"formal-assessment-audio",activityType:type,day:type==="alphabet"?30:60,answers:[{questionNumber:questionNumber,question:questionText,answer:selectedAnswer||""}],audioDataUrl:audioDataUrl,imageDataUrl:"",status:"pending-special-education-review",mark:null,specialEducationMark:null,specialEducationComment:"",specialEducationReviewedAt:null,teacherGuidance:"",teacherAuthorizationComment:"",teacherAuthorizedAt:null,submittedAt:new Date().toISOString(),reviewedAt:null};
     items.push(item);
-    try { localStorage.setItem("pacificEducationHomeSubmissions",JSON.stringify(items)); }
+    var serialized=JSON.stringify(items);
+    try {
+        localStorage.setItem("pacificEducationHomeSubmissions",serialized);
+        var verifyRaw=localStorage.getItem("pacificEducationHomeSubmissions");
+        if(verifyRaw!==serialized) return {success:false,reason:"HOME_SUBMISSIONS_READBACK_MISMATCH",requiresManualReview:true};
+        var verified=JSON.parse(verifyRaw);
+        var verifiedItem=Array.isArray(verified)?verified.find(function(row){return row&&row.submissionId===item.submissionId&&row.status==="pending-special-education-review";}):null;
+        if(!verifiedItem) return {success:false,reason:"HOME_SUBMISSIONS_RECORD_UNVERIFIED",requiresManualReview:true};
+    }
     catch(e) { return {success:false,reason:"HOME_SUBMISSIONS_WRITE_FAILED",requiresManualReview:true}; }
     var firebaseService=window.PacificEducationFirebase;
     if(firebaseService&&typeof firebaseService.submitHomeSubmission==="function")firebaseService.submitHomeSubmission(item).catch(function(e){console.warn("Formal assessment audio sync deferred:",e);});
