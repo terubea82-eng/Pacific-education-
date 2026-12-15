@@ -77,6 +77,16 @@
       return {calendarVersion:lesson.calendarVersion,eventId:lesson.eventId,academicYearId:lesson.academicYearId,termId:lesson.termId,dayOfTerm:lesson.dayOfTerm,instructionalDayNumber:lesson.instructionalDayNumber,studentId:lesson.studentId,classId:lesson.classId};
     }catch(ignore){return null;}
   }
+  function canMoveAdjacent(direction,eventFactory){
+    if(direction!==-1&&direction!==1) return {available:false,reason:"INVALID_DIRECTION"};
+    var current=getCurrent();
+    if(!current) return {available:false,reason:"NO_AUTHORIZED_115_DAY_CONTEXT"};
+    var target=current.instructionalDayNumber+direction;
+    if(!calendar.isValidDay(target)) return {available:false,reason:"CALENDAR_BOUNDARY"};
+    if(typeof eventFactory!=="function") return {available:false,reason:"EVENT_FACTORY_REQUIRED"};
+    var position=calendar.getPosition(target);
+    return {available:true,targetDay:target,targetTerm:position.term,targetDayOfTerm:position.dayOfTerm};
+  }
   function moveAdjacent(direction,eventFactory){
     if(direction!==-1&&direction!==1) return {success:false,reason:"INVALID_DIRECTION"};
     if(typeof eventFactory!=="function") return {success:false,reason:"EVENT_FACTORY_REQUIRED"};
@@ -91,5 +101,5 @@
     if(String(event.studentId)!==String(current.studentId)||String(event.classId)!==String(current.classId)||String(event.academicYearId)!==String(current.academicYearId)||String(event.subjectId)!==String((function(){var s=getCore().getState();return s&&s.lesson&&s.lesson.subjectId||s&&s.lesson&&s.lesson.subject||"";})())) return {success:false,reason:"EVENT_CONTEXT_MISMATCH"};
     return setInstructionalDay(event);
   }
-  return Object.freeze({version:"1.1.0",setInstructionalDay:setInstructionalDay,getCurrent:getCurrent,moveAdjacent:moveAdjacent});
+  return Object.freeze({version:"1.2.0",setInstructionalDay:setInstructionalDay,getCurrent:getCurrent,canMoveAdjacent:canMoveAdjacent,moveAdjacent:moveAdjacent});
 });
