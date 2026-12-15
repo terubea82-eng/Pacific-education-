@@ -11,7 +11,7 @@
   function object(v){return !!v&&typeof v==="object"&&!Array.isArray(v);}
   function text(v){return typeof v==="string"&&v.trim().length>0;}
   function validISODateTime(v){
-    if(!text(v)||!/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?(?:Z|[+-]\\d{2}:\\d{2})$/.test(v)) return false;
+    if(!text(v)||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2})$/.test(v)) return false;
     var datePart=v.slice(0,10),parsed=new Date(v);
     return Number.isFinite(parsed.getTime())&&parsed.toISOString().slice(0,10)===datePart;
   }
