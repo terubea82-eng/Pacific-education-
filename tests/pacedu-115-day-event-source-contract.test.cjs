@@ -4,7 +4,7 @@ const assert=require("node:assert/strict");
 const contract=require("../src/js/pacedu115DayEventSourceContract.js");
 
 function validRecord(){
-  const scope={academicYearId:"AY-2027",calendarVersion:"pacedu-115-v1",classId:"CLASS-5A",subjectId:"MATHEMATICS",termId:"TERM-2",dayOfTerm:1,instructionalDayNumber:46,activityId:"ACTIVITY-MATH-046"};
+  const scope={academicYearId:"AY-2027",calendarVersion:"pacedu-115-v1",classId:"CLASS-5A",subjectId:"MATHEMATICS",termId:"Term 2",dayOfTerm:1,instructionalDayNumber:46,activityId:"ACTIVITY-MATH-046"};
   return {
     schemaVersion:1,calendarVersion:"pacedu-115-v1",eventId:"EVT-AY27-MATH-046-001",
     academicYearId:scope.academicYearId,classId:scope.classId,studentId:"STUDENT-001",
@@ -49,7 +49,7 @@ test("keeps source verification and user review as separate required states",()=
   assert.equal(contract.validateSourceRecord(r).reason,"USER_REVIEW_NOT_COMPLETE");
 });
 
-test("rejects approval from an old or mismatched scope",()=>{
+test("rejects a term and day that do not match the 115-day calendar",()=>{\n  const r=validRecord();r.termId="Term 1";\n  assert.equal(contract.validateSourceRecord(r).reason,"CALENDAR_POSITION_MISMATCH");\n});\n\ntest("rejects approval from an old or mismatched scope",()=>{
   const r=validRecord();r.teacherApproval.scope.academicYearId="AY-2026";
   assert.equal(contract.validateSourceRecord(r).reason,"TEACHER_APPROVAL_SCOPE_MISMATCH");
   const legacy=validRecord();legacy.teacherApproval.scope={classId:legacy.classId,subjectId:legacy.subjectId,termId:legacy.termId,dayOfTerm:legacy.dayOfTerm,instructionalDayNumber:legacy.instructionalDayNumber};
