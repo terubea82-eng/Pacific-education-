@@ -492,7 +492,11 @@
 
     function getDailyLesson(dayNumber, calendarContext) {
 
-        const explicit115 = calendarContext && typeof calendarContext === "object" &&\n            Object.prototype.hasOwnProperty.call(calendarContext, "calendarVersion") &&\n            Object.prototype.hasOwnProperty.call(calendarContext, "instructionalDayNumber") &&\n            Object.prototype.hasOwnProperty.call(calendarContext, "dayOfTerm");\n        const day = explicit115 ? calendarContext.instructionalDayNumber : Math.max(1, Math.min(365, Number(dayNumber) || 1));
+        const explicit115 = calendarContext && typeof calendarContext === "object" &&
+            Object.prototype.hasOwnProperty.call(calendarContext, "calendarVersion") &&
+            Object.prototype.hasOwnProperty.call(calendarContext, "instructionalDayNumber") &&
+            Object.prototype.hasOwnProperty.call(calendarContext, "dayOfTerm");
+        const day = explicit115 ? calendarContext.instructionalDayNumber : Math.max(1, Math.min(365, Number(dayNumber) || 1));
         const roster = window.PacificEducationTeacherClassRosterContext;
         const classId = roster && typeof roster.getClassId === "function" ? String(roster.getClassId() || "").trim() : "";
         const selectedClass = classId && roster && typeof roster.getClass === "function" ? roster.getClass(classId) : null;
