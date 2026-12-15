@@ -39,7 +39,9 @@
   function subject() { try{return text(localStorage.getItem("pacificEducationSubject"))||"English";}catch(e){return "English";} }
   function markedActivities(studentId,classId,termValue,subjectValue) {
     var unique={};
-    var rows=read(RESPONSE_KEY,[]);\n    if(!rows) return null;\n    rows.forEach(function(x) {
+    var rows=read(RESPONSE_KEY,[]);
+    if(!rows) return null;
+    rows.forEach(function(x) {
       if(!x || !same(x.studentId,studentId) || !same(x.classId,classId)) return;
       if(x.reviewStatus!=="teacher-approved" && x.reviewStatus!=="teacher-needs-practice") return;
       /* Evidence without an explicit matching term/subject cannot be safely attributed. */
@@ -52,7 +54,9 @@
     return Object.keys(unique).map(function(key){return unique[key];});
   }
   function examMarks(studentId,classId,termValue,subjectValue) {
-    var rows=read(EXAM_KEY,[]);\n    if(!rows) return null;\n    return rows.filter(function(x) {
+    var rows=read(EXAM_KEY,[]);
+    if(!rows) return null;
+    return rows.filter(function(x) {
       return x && same(x.studentId,studentId) && same(x.classId,classId) &&
         same(x.term,termValue) && same(x.subject,subjectValue) &&
         Number.isFinite(Number(x.mark)) && Number(x.maximum)>0;
