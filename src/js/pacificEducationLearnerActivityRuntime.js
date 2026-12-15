@@ -122,6 +122,26 @@
         return { success: false, reason: "HOME_SUBMISSIONS_UNREADABLE", requiresManualReview: true };
       }
     }
+    if (audio) {
+      home.push({
+        submissionId: "audio-activity-" + Date.now(),
+        classId: ctx.classId,
+        studentId: ctx.studentId || null,
+        studentName: (function(){try{var c=JSON.parse(sessionStorage.getItem("paceduActiveStudentContextV1")||"null");return c&&c.identityVerified===true?String(c.displayName||"Student"):"Student";}catch(e){return "Student";}})(),
+        classLevel: ctx.level,
+        subject: ctx.subjectId,
+        term: ctx.term,
+        type: "daily-activity-audio",
+        activityType: type,
+        day: ctx.dayNumber,
+        answers: [{ questionNumber: 1, question: ctx.questionText, answer: response || "" }],
+        audioDataUrl: audio,
+        status: "pending-special-education-review",
+        submittedAt: new Date().toISOString()
+      });
+      try { localStorage.setItem(homeKey, JSON.stringify(home)); }
+      catch (e) { return { success: false, reason: "HOME_SUBMISSIONS_WRITE_FAILED", requiresManualReview: true }; }
+    }
     var key = "pacificEducationActivityResponses";
     var items = [];
     try { items = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
@@ -164,26 +184,6 @@
       } catch (e) {}
     }
 
-    if (audio) {
-      home.push({
-        submissionId: "audio-activity-" + Date.now(),
-        classId: ctx.classId,
-        studentId: ctx.studentId || null,
-        studentName: (function(){try{var c=JSON.parse(sessionStorage.getItem("paceduActiveStudentContextV1")||"null");return c&&c.identityVerified===true?String(c.displayName||"Student"):"Student";}catch(e){return "Student";}})(),
-        classLevel: ctx.level,
-        subject: ctx.subjectId,
-        term: ctx.term,
-        type: "daily-activity-audio",
-        activityType: type,
-        day: ctx.dayNumber,
-        answers: [{ questionNumber: 1, question: ctx.questionText, answer: response || "" }],
-        audioDataUrl: audio,
-        status: "pending-special-education-review",
-        submittedAt: new Date().toISOString()
-      });
-      try { localStorage.setItem(homeKey, JSON.stringify(home)); }
-      catch (e) { return { success: false, reason: "HOME_SUBMISSIONS_WRITE_FAILED", requiresManualReview: true }; }
-    }
     return { success: true };
   }
 
