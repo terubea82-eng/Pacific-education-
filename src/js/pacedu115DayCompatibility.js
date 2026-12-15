@@ -21,9 +21,10 @@
     if(event.calendarVersion!==VERSION) return {valid:false,reason:"UNSUPPORTED_CALENDAR_VERSION"};
     for(var i=0;i<FIELDS.length;i++){
       var f=FIELDS[i];
-      if(f==="dayOfTerm"||f==="instructionalDayNumber") continue;
+      if(f==="dayOfTerm"||f==="instructionalDayNumber"||f==="provenance") continue;
       if(!text(event[f])) return {valid:false,reason:"MISSING_"+f.toUpperCase()};
     }
+    if(!object(event.provenance)) return {valid:false,reason:"INVALID_PROVENANCE"};
     if(!Number.isInteger(event.dayOfTerm)) return {valid:false,reason:"INVALID_DAY_OF_TERM"};
     if(!Number.isInteger(event.instructionalDayNumber)||!calendar.isValidDay(event.instructionalDayNumber)) return {valid:false,reason:"INVALID_INSTRUCTIONAL_DAY"};
     if(calendar.getDayNumber(event.termId,event.dayOfTerm)!==event.instructionalDayNumber) return {valid:false,reason:"CALENDAR_POSITION_MISMATCH"};
