@@ -17,6 +17,22 @@
     return result;
   }
 
+  function stableStringify(value) {
+    var json = JSON.stringify(value);
+    if (typeof json !== "string") return json;
+    var parsed = JSON.parse(json);
+    function normalize(item) {
+      if (Array.isArray(item)) return item.map(normalize);
+      if (item && typeof item === "object") {
+        var sorted = {};
+        Object.keys(item).sort().forEach(function (key) { sorted[key] = normalize(item[key]); });
+        return sorted;
+      }
+      return item;
+    }
+    return JSON.stringify(normalize(parsed));
+  }
+
   function hashText(value) {
     var hash = 2166136261;
     for (var i = 0; i < value.length; i++) {
@@ -81,7 +97,7 @@
             get.onsuccess = function () {
               if (get.result) {
                 duplicate = true;
-                if (JSON.stringify(get.result) !== JSON.stringify(record)) collision = true;
+                if (stableStringify(get.result) !== stableStringify(record)) collision = true;
                 return;
               }
               store.add(record);
