@@ -200,3 +200,77 @@ test("curriculum renderer fails closed instead of routing an explicit 115-day re
   assert.match(renderer, /No legacy day was substituted/);
   assert.match(renderer, /var result = explicit115 \?\s*e\.generate115DayPlan\(request\) : e\.generateDailyPlan\(request\)/);
 });
+
+
+test("daily progress flow refuses calendar-context requests without touching legacy Core or storage", () => {
+  const writes = [];
+  let coreWrites = 0;
+  const events = [];
+  const window = {
+    localStorage: {
+      getItem() { return "17"; },
+      setItem(key, value) { writes.push([key, value]); }
+    },
+    PacificEducationCore: {
+      getState() { return { lesson: { day: 17 } }; },
+      setLesson() { coreWrites += 1; return true; }
+    }
+  };
+  class CustomEvent {
+    constructor(type, init) { this.type = type; this.detail = init && init.detail; }
+  }
+  const document = {
+    readyState: "loading",
+    addEventListener() {},
+    dispatchEvent(event) { events.push(event); }
+  };
+  const context = { window, document, CustomEvent, console, Number, Math, Object };
+  vm.runInNewContext(fs.readFileSync("src/js/pacificEducationDailyProgressFlow.js", "utf8"), context);
+
+  const rejected = window.PacificEducationDailyProgressFlow.setDay(46, {
+    calendarVersion: "pacedu-115-v1",
+    instructionalDayNumber: 46,
+    termId: "Term 2",
+    dayOfTerm: 1
+  });
+
+  assert.equal(rejected, false);
+  assert.equal(coreWrites, 0);
+  assert.deepEqual(writes, []);
+  assert.deepEqual(events, []);
+  assert.equal(window.PacificEducationDailyProgressFlow.getDay(), 17);
+});
+
+test("daily progress flow retains its unmarked legacy 365-day setter", () => {
+  const writes = [];
+  let coreInput = null;
+  const window = {
+    localStorage: {
+      getItem() { return "17"; },
+      setItem(key, value) { writes.push([key, value]); }
+    },
+    PacificEducationCore: {
+      getState() { return { lesson: { day: 17 } }; },
+      setLesson(input) { coreInput = input; return true; }
+    }
+  };
+  class CustomEvent {
+    constructor(type, init) { this.type = type; this.detail = init && init.detail; }
+  }
+  const document = {
+    readyState: "loading",
+    addEventListener() {},
+    dispatchEvent() {}
+  };
+  const context = { window, document, CustomEvent, console, Number, Math, Object };
+  vm.runInNewContext(fs.readFileSync("src/js/pacificEducationDailyProgressFlow.js", "utf8"), context);
+
+  assert.equal(window.PacificEducationDailyProgressFlow.setDay(365), 365);
+  assert.equal(coreInput.day, 365);
+  assert.equal(coreInput.lessonId, "class1-day-365");
+  assert.deepEqual(writes, [
+    ["currentDayNumber", "365"],
+    ["currentDay", "Day 365"],
+    ["dailyLessonDay", "365"]
+  ]);
+});
