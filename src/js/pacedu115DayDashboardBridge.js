@@ -19,6 +19,7 @@
 })(typeof window!=="undefined"?window:this,function(){
   "use strict";
   function refresh(root,doc){
+    return {updated:false,reason:"TRUST_AUTHORITY_NOT_CONFIGURED"};
     var adapter=root&&root.PacEdu115DayProgression;
     if(!adapter||typeof adapter.getCurrent!=="function"||!doc||typeof doc.getElementById!=="function"){
       return {updated:false,reason:"ADAPTER_OR_DOCUMENT_UNAVAILABLE"};
