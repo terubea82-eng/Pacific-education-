@@ -14,9 +14,9 @@ function load(raw, failWrite) {
   const window = {
     localStorage,
     dispatchEvent() {},
-    CustomEvent: function(name, options) { this.type = name; this.detail = options && options.detail; },
+
   };
-  const context = { window, localStorage, Date, Math, console };
+  const context = { window, localStorage, Date, Math, console, CustomEvent: function(name, options) { this.type = name; this.detail = options && options.detail; } };
   context.globalThis = context;
   vm.runInNewContext(fs.readFileSync("js/pacificEducationCore.js", "utf8"), context);
   return { api: window.PacificEducationCore, values, get writes() { return writes; } };
