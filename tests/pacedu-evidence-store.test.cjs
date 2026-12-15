@@ -2,7 +2,9 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
-const indexedDB = require("fake-indexeddb").indexedDB;
+let indexedDB = null;
+try { indexedDB = require("fake-indexeddb").indexedDB; } catch (error) { /* dedicated offline workflow installs this test-only dependency */ }
+const hasIndexedDB = Boolean(indexedDB);
 
 function loadStore(databaseName) {
   const window = { indexedDB: indexedDB };
@@ -28,7 +30,7 @@ function deleteDatabase(name) {
   });
 }
 
-test("IndexedDB evidence store serializes concurrent appends without losing events", , async () => {
+test("IndexedDB evidence store serializes concurrent appends without losing events", { skip: !hasIndexedDB }, async () => {
   const name = "PacEduEvidenceConcurrentTest";
   await deleteDatabase(name);
   const store = loadStore(name);
@@ -47,7 +49,7 @@ test("IndexedDB evidence store serializes concurrent appends without losing even
   await deleteDatabase(name);
 });
 
-test("IndexedDB evidence store treats repeated event IDs idempotently", , async () => {
+test("IndexedDB evidence store treats repeated event IDs idempotently", { skip: !hasIndexedDB }, async () => {
   const name = "PacEduEvidenceIdempotentTest";
   await deleteDatabase(name);
   const store = loadStore(name);
@@ -63,7 +65,7 @@ test("IndexedDB evidence store treats repeated event IDs idempotently", , async 
   await deleteDatabase(name);
 });
 
-test("legacy migration is transactional, restartable and leaves the original localStorage value intact", , async () => {
+test("legacy migration is transactional, restartable and leaves the original localStorage value intact", { skip: !hasIndexedDB }, async () => {
   const name = "PacEduEvidenceMigrationTest";
   await deleteDatabase(name);
   const store = loadStore(name);
@@ -80,7 +82,7 @@ test("legacy migration is transactional, restartable and leaves the original loc
   await deleteDatabase(name);
 });
 
-test("malformed legacy data is quarantined exactly and never deleted from source storage", , async () => {
+test("malformed legacy data is quarantined exactly and never deleted from source storage", { skip: !hasIndexedDB }, async () => {
   const name = "PacEduEvidenceQuarantineTest";
   await deleteDatabase(name);
   const store = loadStore(name);
@@ -104,7 +106,7 @@ test("malformed legacy data is quarantined exactly and never deleted from source
   await deleteDatabase(name);
 });
 
-test("IndexedDB evidence store rejects missing event identity and oversized records", , async () => {
+test("IndexedDB evidence store rejects missing event identity and oversized records", { skip: !hasIndexedDB }, async () => {
   const name = "PacEduEvidenceValidationTest";
   await deleteDatabase(name);
   const store = loadStore(name);
