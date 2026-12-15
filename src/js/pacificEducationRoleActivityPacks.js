@@ -756,8 +756,10 @@
         var reviewLinked = false;
         try {
           var reviewKey = "pacificEducationActivityResponses";
-          var reviewRows = JSON.parse(global.localStorage.getItem(reviewKey) || "[]");
-          if (!Array.isArray(reviewRows)) reviewRows = [];
+          var rawReviewRows = global.localStorage.getItem(reviewKey);
+          var reviewRows = rawReviewRows === null ? [] : JSON.parse(rawReviewRows);
+          if (!Array.isArray(reviewRows)) throw new Error("Stored learner response history has an invalid shape.");
+          reviewRows = reviewRows.slice();
           reviewRows.push({
             responseId:"pe-response-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,8),
             assignmentId:assignmentId, activityId:activity.id, title:activity.title,
@@ -773,7 +775,7 @@
             reviewStatus:"pending-teacher-review", evidenceType:activity.evidence,
             source:"PacEdu learner workspace; local pilot"
           });
-          global.localStorage.setItem(reviewKey, JSON.stringify(reviewRows.slice(-500)));
+          global.localStorage.setItem(reviewKey, JSON.stringify(reviewRows));
           reviewLinked = true;
         } catch (_) {}
         live.textContent = reviewLinked
