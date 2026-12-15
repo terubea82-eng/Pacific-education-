@@ -1,4 +1,6 @@
 # Form 7 Mathematics — Day 1 Baseline Activity
+**Learner version:** Silver (provisional baseline differentiation; not a fixed ability label)  
+**Task demand:** quartic stationary-point classification, tangent and rectangle optimisation  
 **PacEdu tracking ID:** PACEDU-F7-MATH-D001-03  
 **Status:** CANDIDATE DRAFT · NOT_FOR_RELEASE  
 **Date:** PENDING_SCHOOL_CALENDAR · **Day:** Batch A / Day 1  
