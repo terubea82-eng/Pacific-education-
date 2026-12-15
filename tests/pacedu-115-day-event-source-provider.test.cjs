@@ -20,6 +20,7 @@ function event(){
   };
 }
 function readOnlyProvider(records){return {providerId:"TEST_READ_ONLY_SOURCE",readOnly:true,async getEvents(request){assert.equal(Object.isFrozen(request),true);return records;}};}
+function trusted(){return async providerId=>providerId==="TEST_READ_ONLY_SOURCE"||providerId==="EMPTY_AUTHORITY";}
 
 test("requires complete academic-year, learner, subject and 115-day query scope",()=>{
   assert.equal(providerApi.validateScope(scope()).valid,true);
