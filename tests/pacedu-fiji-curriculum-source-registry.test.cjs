@@ -66,3 +66,14 @@ test("Ministry annual report is a resource-acquisition lead, not a syllabus indi
   assert.ok(record.supports.some(item=>item.includes("FEMIS and Moodle")));
   assert.ok(record.doesNotProve.some(item=>item.includes("achievement-indicator")));
 });
+
+test("official Year 6 and Year 8 guide remains a candidate until current adoption is checked",()=>{
+  const record=registry.get("FJ-MOE-Y6-Y8-TEACHERS-GUIDE-2015");
+  assert.ok(record);
+  assert.equal(record.sourceType,"OFFICIAL_TEACHER_GUIDE_CANDIDATE");
+  assert.deepEqual(record.subjects,[]);
+  assert.deepEqual(record.applicableLevels,["Class 6","Class 8"]);
+  assert.equal(record.worksheetEligible,false);
+  assert.equal(record.status,"LOCATED_REQUIRES_APPLICABILITY_REVIEW");
+  assert.ok(record.doesNotProve.some(item=>item.includes("newer syllabus/guide")));
+});
