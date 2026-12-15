@@ -164,7 +164,7 @@
     });
   }
   return Object.freeze({
-    version:"1.0.0",
+    version:"1.1.0",
     status:STATUS,
     list:list,
     get:get,
