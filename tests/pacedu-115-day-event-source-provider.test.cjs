@@ -27,12 +27,12 @@ test("requires complete academic-year, learner, subject and 115-day query scope"
   assert.equal(providerApi.validateScope(missing).reason,"INVALID_QUERY_SCOPE");
 });
 test("fails closed when no explicitly supplied read-only provider exists",async()=>{
-  assert.equal((await providerApi.loadApprovedEvents(null,scope())).reason,"TRUSTED_READ_ONLY_PROVIDER_REQUIRED");
-  assert.equal((await providerApi.loadApprovedEvents({providerId:"x",getEvents(){return[];}},scope())).reason,"TRUSTED_READ_ONLY_PROVIDER_REQUIRED");
+  assert.equal((await providerApi.loadApprovedEvents(null,scope(),trusted())).reason,"TRUSTED_READ_ONLY_PROVIDER_REQUIRED");
+  assert.equal((await providerApi.loadApprovedEvents({providerId:"x",getEvents(){return[];}},scope(),trusted())).reason,"TRUSTED_READ_ONLY_PROVIDER_REQUIRED");
 });
 test("returns only records passing source, curriculum, teacher approval and exact learner scope checks",async()=>{
   const record=event(),before=JSON.stringify(record);
-  const result=await providerApi.loadApprovedEvents(readOnlyProvider([record]),scope());
+  const result=await providerApi.loadApprovedEvents(readOnlyProvider([record]),scope(),trusted());
   assert.equal(result.success,true);
   assert.equal(result.providerId,"TEST_READ_ONLY_SOURCE");
   assert.equal(result.records.length,1);
@@ -46,19 +46,36 @@ test("rejects a valid record returned for a different learner or query scope",as
 });
 test("rejects unverified and duplicate source records without returning partial data",async()=>{
   const bad=event();bad.curriculumEvidence.verificationStatus="NOT_YET_MAPPED";
-  const invalid=await providerApi.loadApprovedEvents(readOnlyProvider([bad]),scope());
+  const invalid=await providerApi.loadApprovedEvents(readOnlyProvider([bad]),scope(),trusted());
   assert.equal(invalid.success,false);
   assert.equal(invalid.reason,"SOURCE_RECORD_REJECTED");
   const duplicate=event();
-  const dup=await providerApi.loadApprovedEvents(readOnlyProvider([duplicate,event()]),scope());
+  const dup=await providerApi.loadApprovedEvents(readOnlyProvider([duplicate,event()]),scope(),trusted());
   assert.equal(dup.success,false);
   assert.equal(dup.reason,"SOURCE_RECORD_REJECTED");
 });
 test("does not fall back to local storage, legacy daily activity or fabricated events",async()=>{
   let called=0;
   const noData={providerId:"EMPTY_AUTHORITY",readOnly:true,async getEvents(){called++;return[];}};
-  const result=await providerApi.loadApprovedEvents(noData,scope());
+  const result=await providerApi.loadApprovedEvents(noData,scope(),trusted());
   assert.equal(called,1);
   assert.equal(result.success,true);
   assert.deepEqual(result.records,[]);
+});
+
+test("requires an independent provider trust verifier and fails closed on rejection",async()=>{
+  const provider=readOnlyProvider([event()]);
+  assert.equal((await providerApi.loadApprovedEvents(provider,scope())).reason,"TRUSTED_READ_ONLY_PROVIDER_REQUIRED");
+  assert.equal((await providerApi.loadApprovedEvents(provider,scope(),async()=>false)).reason,"PROVIDER_NOT_TRUSTED");
+  assert.equal((await providerApi.loadApprovedEvents(provider,scope(),async()=>{throw new Error("offline");})).reason,"PROVIDER_NOT_TRUSTED");
+});
+test("returns detached deeply frozen records so provider mutation cannot alter accepted results",async()=>{
+  const source=event();
+  const result=await providerApi.loadApprovedEvents(readOnlyProvider([source]),scope(),trusted());
+  assert.equal(result.success,true);
+  assert.notEqual(result.records[0],source);
+  assert.equal(Object.isFrozen(result.records),true);
+  assert.equal(Object.isFrozen(result.records[0].curriculumEvidence),true);
+  source.studentId="MUTATED-AFTER-READ";
+  assert.equal(result.records[0].studentId,"STUDENT-001");
 });
