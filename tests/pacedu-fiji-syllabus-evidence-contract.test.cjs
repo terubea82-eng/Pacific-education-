@@ -26,3 +26,12 @@ test("school applicability must match the mapping scope",()=>{const r=valid();r.
 test("missing exact indicator wording or page reference fails closed",()=>{const r=valid();r.indicator.indicatorText="";assert.equal(contract.validateMapping(r).reason,"INCOMPLETE_INDICATOR_EVIDENCE");});
 test("duplicate mapping IDs are rejected in batches",()=>{const a=valid(),b=valid();b.levelId="CLASS_7";const r=contract.validateBatch([a,b]);assert.equal(r.valid,false);assert.equal(r.reason,"DUPLICATE_MAPPING_ID");});
 test("contract does not accept a missing or non-array batch",()=>{assert.equal(contract.validateBatch(null).reason,"NOT_AN_ARRAY");});
+
+test("impossible calendar dates are rejected in verification, review and applicability records",()=>{
+  const source=valid();source.sourceVerification.verifiedAt="2026-02-31";
+  assert.equal(contract.validateMapping(source).reason,"SOURCE_VERIFICATION_INCOMPLETE");
+  const review=valid();review.educatorReview.reviewedAt="2026-02-31";
+  assert.equal(contract.validateMapping(review).reason,"EDUCATOR_REVIEW_INCOMPLETE");
+  const applicability=valid();applicability.applicability.confirmedAt="2026-02-31";
+  assert.equal(contract.validateMapping(applicability).reason,"SCHOOL_APPLICABILITY_UNCONFIRMED");
+});
