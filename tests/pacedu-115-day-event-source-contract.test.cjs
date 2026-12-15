@@ -80,3 +80,5 @@ test("does not mutate source records while validating",()=>{
   contract.validateSourceRecord(r);
   assert.equal(JSON.stringify(r),before);
 });
+
+test("rejects impossible dates and non-ISO date strings in source evidence",()=>{for(const bad of ["2027-02-31T09:00:00.000Z","May 10, 2027","2027-05-10 09:00:00"]){const r=validRecord();r.occurredAt=bad;assert.equal(contract.validateSourceRecord(r).reason,"INVALID_OCCURRED_AT");}const r=validRecord();r.curriculumEvidence.verifiedAt="2027-02-31";assert.equal(contract.validateSourceRecord(r).reason,"INCOMPLETE_CURRICULUM_EVIDENCE");});
