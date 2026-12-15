@@ -7,7 +7,7 @@
   function context(){return {studentId:studentId(),level:localStorage.getItem("pacificEducationLevel")||"Class 1",subjectId:localStorage.getItem("pacificEducationSubject")||"English",term:localStorage.getItem("pacificEducationTerm")||"Term 1"};}
   function records(){try{var raw=localStorage.getItem(KEY);if(raw===null)return[];var value=JSON.parse(raw);return Array.isArray(value)?value:null;}catch(e){return null;}}
   function save(x){var existing=records();if(!existing)return false;var a=existing.filter(function(r){return !(r.studentId===x.studentId&&r.level===x.level&&r.term===x.term);});a.push(x);try{localStorage.setItem(KEY,JSON.stringify(a.slice(-500)));return true;}catch(e){return false;}}
-  function current(){var c=context();return records().find(function(r){return r.studentId===c.studentId&&r.level===c.level&&r.term===c.term;})||null;}
+  function current(){var c=context(),list=records();if(!list)return null;return list.find(function(r){return r.studentId===c.studentId&&r.level===c.level&&r.term===c.term;})||null;}
   function questions(){return [
     {skill:"Reading / language",q:"Read or listen to this instruction and explain what you understand.",mode:"open"},
     {skill:"Communication",q:"Tell us one thing you can explain clearly about something you learned.",mode:"open"},
