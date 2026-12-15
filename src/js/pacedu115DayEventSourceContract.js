@@ -4,10 +4,10 @@
  */
 (function(root,factory){
   "use strict";
-  var api=factory();
+  var api=factory(typeof module==="object"&&module.exports?require("./paceduInstructionalCalendar.js"):root.PacEduInstructionalCalendar);
   if(typeof module==="object"&&module.exports) module.exports=api;
   if(root) root.PacEdu115DayEventSourceContract=api;
-})(typeof window!=="undefined"?window:this,function(){
+})(typeof window!=="undefined"?window:this,function(calendar){
   "use strict";
   var VERSION="pacedu-115-v1";
   var SCOPE_FIELDS=["academicYearId","calendarVersion","classId","subjectId","termId","dayOfTerm","instructionalDayNumber","activityId"];
@@ -33,6 +33,7 @@
   function validate(record){
     if(!object(record)) return {valid:false,reason:"NOT_AN_OBJECT"};
     if(record.schemaVersion!==1||record.calendarVersion!==VERSION) return {valid:false,reason:"UNSUPPORTED_EVENT_VERSION"};
+    if(!calendar||calendar.getDayNumber(record.termId,record.dayOfTerm)!==record.instructionalDayNumber) return {valid:false,reason:"CALENDAR_POSITION_MISMATCH"};
     var required=["eventId","academicYearId","classId","studentId","subjectId","termId","activityId","occurredAt"];
     for(var i=0;i<required.length;i++) if(!nonblank(record[required[i]])) return {valid:false,reason:"MISSING_"+required[i].toUpperCase()};
     if(!stableId(record.eventId)) return {valid:false,reason:"UNSTABLE_EVENT_ID"};
