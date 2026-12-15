@@ -13,7 +13,16 @@
   var SCOPE_FIELDS=["academicYearId","calendarVersion","classId","subjectId","termId","dayOfTerm","instructionalDayNumber","activityId"];
   function object(v){return !!v&&typeof v==="object"&&!Array.isArray(v);}
   function nonblank(v){return typeof v==="string"&&v.trim().length>0;}
-  function isoDate(v){return nonblank(v)&&Number.isFinite(Date.parse(v));}
+  function isoDate(v){
+    if(!nonblank(v)) return false;
+    if(/^\\d{4}-\\d{2}-\\d{2}$/.test(v)){
+      var dateOnly=new Date(v+"T00:00:00.000Z");
+      return Number.isFinite(dateOnly.getTime())&&dateOnly.toISOString().slice(0,10)===v;
+    }
+    if(!/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?(?:Z|[+-]\\d{2}:\\d{2})$/.test(v)) return false;
+    var datePart=v.slice(0,10),parsed=new Date(v);
+    return Number.isFinite(parsed.getTime())&&parsed.toISOString().slice(0,10)===datePart;
+  }
   function sameScope(scope,event){
     if(!object(scope)) return false;
     for(var i=0;i<SCOPE_FIELDS.length;i++){
@@ -69,5 +78,5 @@
     }
     return {valid:true,reason:null,results:results};
   }
-  return Object.freeze({version:"1.0.0",calendarVersion:VERSION,validateSourceRecord:validate,validateBatch:validateBatch});
+  return Object.freeze({version:"1.0.1",calendarVersion:VERSION,validateSourceRecord:validate,validateBatch:validateBatch});
 });
