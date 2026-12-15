@@ -465,7 +465,11 @@ function attachTextAudioControls(targetId, text) {
             request.dayOfTerm = calendarContext.dayOfTerm;
             request.term = calendarContext.termId || calendarContext.term || request.term;
         }
-        var result = explicit115 && typeof e.generate115DayPlan === "function" ?
+        if (explicit115 && typeof e.generate115DayPlan !== "function") {
+            setText("pacificEducationCurriculumLessonStatus", "115-day calendar request blocked: the compatible progression engine is unavailable. No legacy day was substituted.");
+            return false;
+        }
+        var result = explicit115 ?
             e.generate115DayPlan(request) : e.generateDailyPlan(request);
         return render({
             success: result.success,
