@@ -55,3 +55,14 @@ test("national assessment policy is context only and never a subject indicator s
   assert.ok(record.doesNotProve.some(item=>item.includes("subject syllabus outcomes")));
   assert.equal(record.status,"LOCATED_REQUIRES_APPLICABILITY_REVIEW");
 });
+
+test("Ministry annual report is a resource-acquisition lead, not a syllabus indicator source",()=>{
+  const record=registry.get("FJ-MOE-ANNUAL-REPORT-2022-2023");
+  assert.ok(record);
+  assert.equal(record.sourceType,"CURRICULUM_RESOURCE_DISTRIBUTION_EVIDENCE");
+  assert.deepEqual(record.subjects,[]);
+  assert.equal(record.worksheetEligible,false);
+  assert.equal(record.status,"LOCATED_REQUIRES_APPLICABILITY_REVIEW");
+  assert.ok(record.supports.some(item=>item.includes("FEMIS and Moodle")));
+  assert.ok(record.doesNotProve.some(item=>item.includes("achievement-indicator")));
+});
