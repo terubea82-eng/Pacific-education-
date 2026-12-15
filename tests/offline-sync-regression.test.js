@@ -122,3 +122,53 @@ test("offline state blocks retry even after conflicts are reviewed", () => {
   assert.equal(result.allowed, false);
   assert.equal(result.reason, "OFFLINE");
 });
+
+
+test("offline queue keeps the same lesson event separate for different learners and preserves context", () => {
+  const { window } = loadPrototype();
+  const runtime = window.PacificEducationOfflineRuntime;
+  const first = runtime.queueProgress({
+    type: "progress", lessonId: "math-1", dayNumber: 1, completed: true,
+    learnerId: "learner-a", classId: "class-5", subjectId: "mathematics",
+    term: "term-1", academicYear: "2027", calendarVersion: "fiji-2027",
+    activityId: "activity-1", eventId: "event-a"
+  });
+  const second = runtime.queueProgress({
+    type: "progress", lessonId: "math-1", dayNumber: 1, completed: true,
+    learnerId: "learner-b", classId: "class-5", subjectId: "mathematics",
+    term: "term-1", academicYear: "2027", calendarVersion: "fiji-2027",
+    activityId: "activity-1", eventId: "event-b"
+  });
+  assert.equal(first.success, true);
+  assert.equal(second.success, true);
+  assert.equal(second.duplicate, false);
+  assert.equal(runtime.getQueueStatus().count, 2);
+  assert.deepEqual(
+    runtime.getQueueStatus().items.map(item => item.learnerId).sort(),
+    ["learner-a", "learner-b"]
+  );
+});
+
+test("offline queue refuses malformed stored JSON without overwriting the original evidence", () => {
+  const { window, storage } = loadPrototype();
+  const malformed = '{"unfinished":';
+  storage.set("pacificEducationOfflineProgressQueue", malformed);
+  const result = window.PacificEducationOfflineRuntime.queueProgress({
+    type: "progress", lessonId: "math-1", dayNumber: 1, completed: true,
+    learnerId: "learner-a", eventId: "event-a"
+  });
+  assert.equal(result.success, false);
+  assert.equal(result.reason, "STORAGE_DATA_INVALID");
+  assert.equal(storage.get("pacificEducationOfflineProgressQueue"), malformed);
+});
+
+test("offline queue reports a storage write failure without claiming persistence", () => {
+  const { window } = loadPrototype();
+  window.localStorage.setItem = function() { throw new Error("quota exceeded"); };
+  const result = window.PacificEducationOfflineRuntime.queueProgress({
+    type: "progress", lessonId: "math-1", dayNumber: 1, completed: true,
+    learnerId: "learner-a", eventId: "event-a"
+  });
+  assert.equal(result.success, false);
+  assert.equal(result.reason, "STORAGE_WRITE_FAILED");
+});
