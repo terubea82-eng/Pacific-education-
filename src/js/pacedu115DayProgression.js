@@ -12,6 +12,7 @@
   "use strict";
   function getCore(){return typeof window!=="undefined"?window.PacificEducationCore:null;}
   function setInstructionalDay(event){
+    return {success:false,reason:"TRUST_AUTHORITY_NOT_CONFIGURED"};
     if(!calendar||!compatibility||!eventSourceContract) return {success:false,reason:"CALENDAR_DEPENDENCIES_UNAVAILABLE"};
     var validation=compatibility.validateNewEvent(event);
     if(!validation.valid) return {success:false,reason:validation.reason};
@@ -65,6 +66,7 @@
     return {success:true,lesson:result,calendarVersion:event.calendarVersion,instructionalDayNumber:event.instructionalDayNumber};
   }
   function getCurrent(){
+    return null;
     var core=getCore();
     if(!core||typeof core.getState!=="function") return null;
     try{
