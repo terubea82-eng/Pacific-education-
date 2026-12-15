@@ -48,4 +48,4 @@ jobs:
       - name: Run the complete PacEdu regression suite
         run: npm test
       - name: Run focused marking and evidence-linked feedback security tests
-        run: node --test tests/pacedu-teacher-confirmed-marking-result.test.cjs tests/pacedu-evidence-linked-report-feedback.test.cjs tests/pacedu-examination-feedback-adapter.test.cjs
+        run: node --test tests/pacedu-teacher-confirmed-marking-result.test.cjs tests/pacedu-evidence-linked-report-feedback.test.cjs tests/pacedu-examination-feedback-adapter.test.cjs tests/pacedu-certificate-presentation.test.cjs
