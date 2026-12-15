@@ -53,3 +53,32 @@ test("missing baseline history remains a valid empty store", () => {
   assert.equal(api.storageStatus().readable, true);
   assert.equal(api.gate(1), true);
 });
+
+
+test("baseline writes retain the full history and verify the exact completed record", () => {
+  const source = fs.readFileSync("src/js/pacificEducationTermBaselineAssessment.js", "utf8");
+  const saveStart = source.indexOf("function save(x)");
+  const saveEnd = source.indexOf("function current()", saveStart);
+  const save = source.slice(saveStart, saveEnd);
+  assert.doesNotMatch(save, /slice\(-500\)/);
+  assert.ok(save.indexOf("setItem(KEY,serialized)") >= 0);
+  assert.ok(save.indexOf("getItem(KEY)") > save.indexOf("setItem(KEY,serialized)"));
+  assert.match(save, /r\.id===x\.id/);
+  assert.match(save, /teacherReviewRequired===true/);
+});
+
+test("blind attempt audit records require exact read-back before success", () => {
+  const source = fs.readFileSync("src/js/pacificEducationBlindAttemptProtocol.js", "utf8");
+  const start = source.indexOf("function writeAudit(item)");
+  const end = source.indexOf("function esc(v)", start);
+  const writer = source.slice(start, end);
+  const writeAt = writer.indexOf("setItem(AUDIT_KEY,serialized)");
+  const readAt = writer.indexOf("getItem(AUDIT_KEY)", writeAt);
+  const matchAt = writer.indexOf("JSON.stringify(row)===itemSerialized", readAt);
+  const successAt = writer.indexOf("success:true", matchAt);
+  assert.ok(writeAt >= 0);
+  assert.ok(readAt > writeAt);
+  assert.ok(matchAt > readAt);
+  assert.ok(successAt > matchAt);
+  assert.match(writer, /BLIND_AUDIT_RECORD_UNVERIFIED/);
+});
