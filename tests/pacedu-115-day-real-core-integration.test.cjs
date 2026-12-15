@@ -17,7 +17,7 @@ function loadRuntime(initialState) {
   vm.runInNewContext(fs.readFileSync("src/js/paceduInstructionalCalendar.js", "utf8"), context);
   vm.runInNewContext(fs.readFileSync("src/js/pacedu115DayCompatibility.js", "utf8"), context);
   vm.runInNewContext(fs.readFileSync("src/js/pacedu115DayProgression.js", "utf8"), context);
-  return { core: window.PacificEducationCore, adapter: window.PacEdu115DayProgression, values, writes };
+  return { window, core: window.PacificEducationCore, adapter: window.PacEdu115DayProgression, values, writes };
 }
 
 function validEvent() {
@@ -226,11 +226,19 @@ test("adjacent 115-day movement fails closed when the protected Core state read 
 
   const originalGetState = runtime.core.getState.bind(runtime.core);
   let reads = 0;
-  runtime.core.getState = () => {
-    reads += 1;
-    if (reads === 2) throw new Error("simulated protected Core state failure");
-    return originalGetState();
-  };
+  runtime.window.PacificEducationCore = new Proxy(runtime.core, {
+    get(target, property) {
+      if (property === "getState") {
+        return () => {
+          reads += 1;
+          if (reads === 2) throw new Error("simulated protected Core state failure");
+          return originalGetState();
+        };
+      }
+      const value = Reflect.get(target, property, target);
+      return typeof value === "function" ? value.bind(target) : value;
+    }
+  });
 
   let result;
   assert.doesNotThrow(() => {
