@@ -32,7 +32,7 @@ test("maps 45+45+25 boundaries exactly",()=>{
 });
 test("rejects malformed or out-of-range new calendar events without calling Core",()=>{
   let calls=0;const r=runtime({setLesson(){calls++;return true;}});
-  for(const patch of [{instructionalDayNumber:0},{instructionalDayNumber:116},{instructionalDayNumber:365},{instructionalDayNumber:"46"},{dayOfTerm:46},{termId:"Term 1"},{occurredAt:"bad"}]){
+  for(const patch of [{instructionalDayNumber:0},{instructionalDayNumber:116},{instructionalDayNumber:365},{instructionalDayNumber:"46"},{dayOfTerm:46},{termId:"Term 1"},{occurredAt:"bad"},{occurredAt:"2026-02-31T00:00:00.000Z"},{occurredAt:"December 15, 2026"}]){
     assert.equal(r.api.setInstructionalDay(event(patch)).success,false);
   }
   assert.equal(calls,0);assert.equal(r.events.length,0);
@@ -62,3 +62,4 @@ test("adapter does not install a second completion handler or write localStorage
   assert.equal(Object.keys(r.api).includes("completeLesson"),false);
   assert.equal(Object.keys(r.api).includes("advanceToNextDay"),false);
 });
+test("rejects impossible dates and non-ISO timestamps before protected Core is called",()=>{const r=runtime({setLesson(){throw new Error("must not be called");}});for(const occurredAt of ["2026-02-31T00:00:00.000Z","December 15, 2026","2026-12-15 10:00:00"]){assert.equal(r.api.setInstructionalDay(event({occurredAt})).reason,"INVALID_OCCURRED_AT");}});
