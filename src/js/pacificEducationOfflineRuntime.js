@@ -22,6 +22,7 @@ function queueProgress(item){
 }
 function getQueueConflictCandidates(){
  var q=getQueue();
+ if(!q.readable)return {count:null,requiresManualReview:true,items:[],prototype:true};
  var seen={},duplicates=[];
  (q.items||[]).forEach(function(item){
    var key=[item&&item.type||"",item&&item.lessonId||"",item&&item.dayNumber==null?"":item.dayNumber].join("|");
