@@ -818,8 +818,17 @@
               if (!progress || typeof progress !== "object" || Array.isArray(progress)) {
                 throw new Error("Stored daily progress has an invalid shape.");
               }
-              progress[String(day)+":"+context.subject] = {completed:true,day:Number(day)||1,subject:context.subject,activityId:activity.id,reviewStatus:activity.verificationStatus};
-              global.localStorage.setItem(progressKey, JSON.stringify(progress));
+              var progressEntryKey = String(day)+":"+context.subject;
+              var progressEntry = {completed:true,day:Number(day)||1,subject:context.subject,activityId:activity.id,reviewStatus:activity.verificationStatus};
+              progress[progressEntryKey] = progressEntry;
+              var serializedProgress = JSON.stringify(progress);
+              global.localStorage.setItem(progressKey, serializedProgress);
+              var savedProgressRaw = global.localStorage.getItem(progressKey);
+              var savedProgress = savedProgressRaw === null ? null : JSON.parse(savedProgressRaw);
+              var savedEntry = savedProgress && savedProgress[progressEntryKey];
+              progressSaved = !!savedEntry && savedEntry.completed === true &&
+                savedEntry.activityId === activity.id && savedEntry.day === (Number(day)||1) &&
+                savedEntry.subject === context.subject;
             } catch (_) { progressSaved = false; }
           }
           if (progressSaved) {
