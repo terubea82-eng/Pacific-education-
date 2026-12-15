@@ -46,3 +46,27 @@ Therefore the candidate EQAP outcome codes remain cross-references only. Do not 
 ## Release decision
 
 **NOT_FOR_RELEASE.** This audit is a content-staging review, not an official curriculum approval, independent certification, device acceptance or release authorization.
+
+
+## Additional Fiji curriculum governance check (16 December 2026)
+
+### Education Act 2026 — enacted, commencement to be confirmed
+
+Fiji Education Act 2026 (Act No. 5 of 2026) received presidential assent on 2 June 2026. Section 1(2) says it commences on a date or dates appointed by the Minister by notice in the Gazette. The Act's section 175(6) provides that curriculum, assessment and educational standards/frameworks already approved for and used in schools immediately before commencement continue until new standards/frameworks are developed for use by the National Curriculum and Assessment Authority. Sections 23 and 29 describe the Authority's approval and curriculum functions. Therefore, do not assume the Act's assent alone immediately replaced existing approved syllabi; verify the commencement Gazette notice and any subsequent Authority-approved replacement standards.
+
+Official Act: https://www.parliament.gov.fj/wp-content/uploads/2026/06/Act-5-Education-Act-2026.pdf
+Parliament Act register: https://www.parliament.gov.fj/acts/
+
+### Revised Secondary Mathematics Curriculum evidence
+
+A September 2026 Fiji Program Support Platform / DFAT AusConnect assignment notice states that the Ministry had developed and rolled out the Revised Secondary Mathematics Curriculum (RSMC) for Year 9, and was seeking support to develop the Year 10 Mathematics instructional package against the RSMC. This is strong evidence that the revised Year 9 programme exists, but it does not supply the actual approved Year 9 syllabus/outcomes and does not establish that Year 10 or Year 11–13/Form 7 has been replaced by the same RSMC. Obtain the current Ministry-approved syllabus and implementation circular for each year/level before worksheet alignment.
+
+Reference: https://ausconnect.dfat.gov.au/opportunities/revised-secondary-maths-curriculum-rsmc-instructional-adviser-australia-fiji-education-fiji-program
+
+### Form 7 Mathematics pathway caution
+
+The Ministry's 2022–2023 Annual Report documents distinct Life Mathematics and Pure Mathematics programmes for Years 11–13. The EQAP SPFSC Mathematics with Calculus syllabus is a separate examination pathway reference and must not be used as a substitute for the Fiji Ministry's current Year 13 syllabus or learner subject choice. Obtain the current Year 13/Form 7 Life/Pure Mathematics syllabus and the learner's confirmed subject selection; if Pure Mathematics, confirm the official current syllabus before using the EQAP calculus outcomes as anything more than cross-reference.
+
+Reference: https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-Education-Annual-Report-2022%E2%80%932023.pdf
+
+**Status remains unchanged:** `SOURCE_VERIFIED: NO`, `NOT_FOR_RELEASE`, and `PENDING_TEACHER_REVIEW` until the primary current syllabus/indicator source and pathway are verified. No official curriculum approval is inferred from this research note.
