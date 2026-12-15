@@ -60,6 +60,7 @@
   }
   function latestReview(studentId,classId,termValue,subjectValue) {
     var items=read(REVIEW_KEY,[]);
+    if(!items) return {__storageUnreadable:true};
     for(var i=items.length-1;i>=0;i--) {
       var x=items[i];
       if(x && same(x.studentId,studentId) && same(x.classId,classId) && same(x.term,termValue) && same(x.subject,subjectValue)) return x;
@@ -97,6 +98,7 @@
       bandRule="Foundation: the term exam or teacher-approved daily activity rate is below 40%; provide targeted teaching support and gather fresh evidence.";
     }
     var review=latestReview(studentId,classId,termValue,subjectValue);
+    if(review&&review.__storageUnreadable) return {status:"evidence-storage-unreadable",message:"Stored teacher review history is unreadable. No records were changed. Manual technical review is required.",studentId:studentId,classId:classId,term:termValue,subject:subjectValue,prototype:true};
     return {status:"recommendation-ready",message:"Provisional recommendation only; teacher review is required.",studentId:studentId,classId:classId,term:termValue,subject:subjectValue,markedActivities:activities.length,minimumActivities:MIN_MARKED_ACTIVITIES,approvedActivities:approvedCount,needsPractice:practiceCount,activityApprovalRate:activityApprovalRate,examMark:Number(exam.mark),examMaximum:Number(exam.maximum),examPercentage:percentage,recommendation:recommendation,recommendationLabel:labelFor(recommendation),bandRule:bandRule,review:review,finalLevel:review&&review.finalLevel?review.finalLevel:null,reviewStatus:review?review.status:"pending-teacher-review",prototype:true};
   }
   function labelFor(id) { var x=LEVELS.concat(LEGACY_LEVELS).find(function(v){return v.id===id;}); return x?x.label:"Pending evidence"; }
