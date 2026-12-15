@@ -86,7 +86,7 @@ service cloud.firestore {
       allow update: if request.auth != null
         && resource.data.uid == request.auth.uid
         && request.resource.data.uid == request.auth.uid
-        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(["curriculumEvidence","teacherApproval","calendarVersion","academicYearId","instructionalDayNumber","dayOfTerm","sourceVerification","educatorReview","userReviewStatus","verifiedAt","approvedBy","approvedAt"]);
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(["curriculumEvidence","teacherApproval","calendarVersion","academicYearId","instructionalDayNumber","dayOfTerm","sourceVerification","educatorReview","userReviewStatus","verifiedAt","approvedBy","approvedAt","schemaVersion","eventId","termId","provenance"]);
 
       allow read: if request.auth != null
         && resource.data.uid == request.auth.uid;
