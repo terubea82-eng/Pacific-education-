@@ -124,10 +124,21 @@ function finishAssessment(type, assessmentScore, total) {
     const classId = getAssessmentClassId();
     if (!classId) { console.warn("Pacific Education: assessment completion blocked because no Class Reference is selected."); return; }
     const percentage = Math.round((assessmentScore / total) * 100);
+    var resultsRaw, results;
+    try {
+        resultsRaw=localStorage.getItem("pacificEducationAssessments");
+        results=resultsRaw===null?[]:JSON.parse(resultsRaw);
+        if(!Array.isArray(results)) { console.warn("Pacific Education: stored assessment history is unreadable; completion is blocked for manual review."); return; }
+        results=results.slice();
+        results.push({ assessment: type, score: assessmentScore, total: total, percentage: percentage, classId: classId, date: new Date().toISOString() });
+        var serializedResults=JSON.stringify(results);
+        localStorage.setItem("pacificEducationAssessments",serializedResults);
+        if(localStorage.getItem("pacificEducationAssessments")!==serializedResults) { console.warn("Pacific Education: assessment result could not be verified; completion is blocked."); return; }
+    } catch(storageError) {
+        console.warn("Pacific Education: assessment result could not be saved; completion is blocked for manual review.");
+        return;
+    }
     recordFormalAssessmentProgress(type, percentage);
-    const results = JSON.parse(localStorage.getItem("pacificEducationAssessments") || "[]");
-    results.push({ assessment: type, score: assessmentScore, total: total, percentage: percentage, classId: classId, date: new Date().toISOString() });
-    localStorage.setItem("pacificEducationAssessments", JSON.stringify(results));
 
     try {
         var firebaseService = window.PacificEducationFirebase;
