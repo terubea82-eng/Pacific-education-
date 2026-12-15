@@ -64,9 +64,17 @@
     var core=getCore();
     if(!core||typeof core.getState!=="function") return null;
     try{
-      var state=core.getState(),lesson=state&&state.lesson;
-      if(!lesson||lesson.calendarVersion!=="pacedu-115-v1"||!calendar.isValidDay(lesson.instructionalDayNumber)) return null;
-      return {calendarVersion:lesson.calendarVersion,eventId:lesson.eventId,academicYearId:lesson.academicYearId,termId:lesson.termId,dayOfTerm:lesson.dayOfTerm,instructionalDayNumber:lesson.instructionalDayNumber};
+      var state=core.getState(),lesson=state&&state.lesson,identity=state&&state.identity||{},student=state&&state.student||{};
+      if(identity.authorized!==true||!student.studentId||!lesson||lesson.calendarVersion!=="pacedu-115-v1"||!calendar.isValidDay(lesson.instructionalDayNumber)) return null;
+      var activeClass=student.classId||identity.classId||"";
+      if(!activeClass&&typeof window!=="undefined"){
+        var roster=window.PacificEducationTeacherClassRosterContext;
+        if(roster&&typeof roster.getClassId==="function"){
+          try{activeClass=roster.getClassId()||"";}catch(ignore){}
+        }
+      }
+      if(String(student.studentId)!==String(lesson.studentId)||!activeClass||String(activeClass)!==String(lesson.classId)) return null;
+      return {calendarVersion:lesson.calendarVersion,eventId:lesson.eventId,academicYearId:lesson.academicYearId,termId:lesson.termId,dayOfTerm:lesson.dayOfTerm,instructionalDayNumber:lesson.instructionalDayNumber,studentId:lesson.studentId,classId:lesson.classId};
     }catch(ignore){return null;}
   }
   return Object.freeze({version:"1.0.0",setInstructionalDay:setInstructionalDay,getCurrent:getCurrent});
