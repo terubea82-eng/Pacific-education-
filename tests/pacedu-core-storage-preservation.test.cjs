@@ -59,3 +59,13 @@ test("valid legacy 365-day history remains intact and readable", () => {
   assert.equal(loaded.api.getLearningHistory()[0].day, 365);
   assert.equal(loaded.api.getLearningHistory()[0].historyId, "legacy-365");
 });
+
+test("core write failure is surfaced and blocks subsequent mutations", () => {
+  const loaded = load(undefined, true);
+  const status = loaded.api.storageStatus();
+  assert.equal(status.readable, true);
+  assert.equal(status.writable, false);
+  assert.equal(status.requiresManualReview, true);
+  assert.equal(loaded.api.setIdentity({ name: "Test", authorized: true, prototypeSession: true }), false);
+  assert.equal(loaded.api.resetPrototypeState(), false);
+});
