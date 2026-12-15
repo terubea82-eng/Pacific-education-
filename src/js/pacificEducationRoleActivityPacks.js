@@ -45,12 +45,21 @@
   };
 
   function readAll() {
-    try { var value = JSON.parse(global.localStorage.getItem(STORAGE_KEY) || "{}"); return value && typeof value === "object" ? value : {}; }
-    catch (_) { return {}; }
+    try {
+      var raw = global.localStorage.getItem(STORAGE_KEY);
+      if (raw === null) return {};
+      var value = JSON.parse(raw);
+      if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+      return value;
+    } catch (_) { return null; }
   }
   function writeAll(value) {
-    try { global.localStorage.setItem(STORAGE_KEY, JSON.stringify(value)); return true; }
-    catch (_) { return false; }
+    if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+    try {
+      var serialized = JSON.stringify(value);
+      global.localStorage.setItem(STORAGE_KEY, serialized);
+      return global.localStorage.getItem(STORAGE_KEY) === serialized;
+    } catch (_) { return false; }
   }
   function escapeText(value) {
     return String(value == null ? "" : value).replace(/[&<>"]/g, function (c) { return ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" })[c]; });
@@ -715,7 +724,14 @@
        or appear as another role's saved work. Migrate only a legacy record whose
        stored role exactly matches the current role. */
     var key = ["role:" + role, legacyKey].join("|");
-    var all = readAll(); var prior = all[key];
+    var all = readAll();
+    if (!all) {
+      live.textContent = "Stored role-activity evidence is unreadable or has an invalid format. No records were changed. Preserve this device data and request manual technical review.";
+      save.disabled = true;
+      host.appendChild(card);
+      return true;
+    }
+    var prior = all[key];
     if (!prior && all[legacyKey] && all[legacyKey].role === role) {
       prior = all[legacyKey];
       all[key] = prior;
@@ -728,6 +744,10 @@
       if (!response) { live.textContent = "Please enter your response or work note before saving."; input.focus(); return; }
       if (!done.checked) { live.textContent = "Please confirm that you attempted or completed the task before saving."; done.focus(); return; }
       var records = readAll();
+      if (!records) {
+        live.textContent = "Stored role-activity evidence is unreadable or has an invalid format. No records were changed. Preserve this device data and request manual technical review.";
+        return;
+      }
       var learnerRegistration = null;
       try { learnerRegistration = JSON.parse(global.sessionStorage.getItem("pacificEducationPilotRegistration") || "null"); } catch (_) {}
       var preparedAt = new Date().toISOString();
