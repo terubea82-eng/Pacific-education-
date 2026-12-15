@@ -2,12 +2,11 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
-
-const hasIndexedDB = typeof globalThis.indexedDB !== "undefined";
+const indexedDB = require("fake-indexeddb").indexedDB;
 
 function loadStore(databaseName) {
-  const window = { indexedDB: globalThis.indexedDB };
-  const context = { window, indexedDB: globalThis.indexedDB, console };
+  const window = { indexedDB: indexedDB };
+  const context = { window, indexedDB: indexedDB, console };
   context.globalThis = context;
   vm.runInNewContext(
     fs.readFileSync("src/js/pacificEducationEvidenceStore.js", "utf8"),
@@ -15,21 +14,21 @@ function loadStore(databaseName) {
     { filename: "pacificEducationEvidenceStore.js" }
   );
   return window.PacificEducationEvidenceStore.create({
-    indexedDB: globalThis.indexedDB,
+    indexedDB: indexedDB,
     databaseName
   });
 }
 
 function deleteDatabase(name) {
   return new Promise((resolve, reject) => {
-    const request = globalThis.indexedDB.deleteDatabase(name);
+    const request = indexedDB.deleteDatabase(name);
     request.onsuccess = () => resolve();
     request.onerror = () => reject(request.error);
     request.onblocked = () => reject(new Error("delete blocked"));
   });
 }
 
-test("IndexedDB evidence store serializes concurrent appends without losing events", { skip: !hasIndexedDB }, async () => {
+test("IndexedDB evidence store serializes concurrent appends without losing events", , async () => {
   const name = "PacEduEvidenceConcurrentTest";
   await deleteDatabase(name);
   const store = loadStore(name);
@@ -48,7 +47,7 @@ test("IndexedDB evidence store serializes concurrent appends without losing even
   await deleteDatabase(name);
 });
 
-test("IndexedDB evidence store treats repeated event IDs idempotently", { skip: !hasIndexedDB }, async () => {
+test("IndexedDB evidence store treats repeated event IDs idempotently", , async () => {
   const name = "PacEduEvidenceIdempotentTest";
   await deleteDatabase(name);
   const store = loadStore(name);
@@ -64,7 +63,7 @@ test("IndexedDB evidence store treats repeated event IDs idempotently", { skip: 
   await deleteDatabase(name);
 });
 
-test("legacy migration is transactional, restartable and leaves the original localStorage value intact", { skip: !hasIndexedDB }, async () => {
+test("legacy migration is transactional, restartable and leaves the original localStorage value intact", , async () => {
   const name = "PacEduEvidenceMigrationTest";
   await deleteDatabase(name);
   const store = loadStore(name);
@@ -81,7 +80,7 @@ test("legacy migration is transactional, restartable and leaves the original loc
   await deleteDatabase(name);
 });
 
-test("malformed legacy data is quarantined exactly and never deleted from source storage", { skip: !hasIndexedDB }, async () => {
+test("malformed legacy data is quarantined exactly and never deleted from source storage", , async () => {
   const name = "PacEduEvidenceQuarantineTest";
   await deleteDatabase(name);
   const store = loadStore(name);
@@ -105,7 +104,7 @@ test("malformed legacy data is quarantined exactly and never deleted from source
   await deleteDatabase(name);
 });
 
-test("IndexedDB evidence store rejects missing event identity and oversized records", { skip: !hasIndexedDB }, async () => {
+test("IndexedDB evidence store rejects missing event identity and oversized records", , async () => {
   const name = "PacEduEvidenceValidationTest";
   await deleteDatabase(name);
   const store = loadStore(name);
