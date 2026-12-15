@@ -80,7 +80,8 @@ function startAssessment(type) {
         const question = window.currentAssessmentQuestion;
         if (!question) return;
         readFormalAssessmentAudio(function(audioDataUrl) {
-            var evidenceResult=saveFormalAssessmentEvidence(type, questionNumber + 1, question.question, answer, audioDataUrl);\n            if(!evidenceResult.success){if(typeof speakText==="function")speakText("Audio evidence could not be safely saved. Existing records are preserved. Please ask your teacher for manual review.");return;}
+            var evidenceResult=saveFormalAssessmentEvidence(type, questionNumber + 1, question.question, answer, audioDataUrl);
+            if(!evidenceResult.success){if(typeof speakText==="function")speakText("Audio evidence could not be safely saved. Existing records are preserved. Please ask your teacher for manual review.");return;}
             if (String(answer).trim().toLowerCase() === String(question.answer).trim().toLowerCase()) {
                 assessmentScore++;
                 if (typeof speakText === "function") speakText("Correct!");
@@ -149,5 +150,7 @@ window.PacificEducationAssessments = Object.freeze({
     getAssessment: function(type) { return assessmentData[type] || null; },
     start: function(type) { return startAssessment(type); },
     startAlphabet: function() { return startAlphabetAssessment(); },
-    startPhonics: function() { return startPhonicsAssessment(); },\n    saveAudioEvidence: saveFormalAssessmentEvidence,\n    audioEvidenceStorageStatus: readFormalAssessmentSubmissions
+    startPhonics: function() { return startPhonicsAssessment(); },
+    saveAudioEvidence: saveFormalAssessmentEvidence,
+    audioEvidenceStorageStatus: readFormalAssessmentSubmissions
 });
