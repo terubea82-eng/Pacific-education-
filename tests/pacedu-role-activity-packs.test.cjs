@@ -227,3 +227,19 @@ test("role activity does not link teacher review or progress until the exact res
   assert.match(source, /item\.responseId === reviewResponseId/);
   assert.match(source, /item\.reviewStatus === "pending-teacher-review"/);
 });
+
+
+test("role activity daily progress is read back and matched before completion is dispatched", () => {
+  const writeAt = source.indexOf("global.localStorage.setItem(progressKey, serializedProgress)");
+  const readAt = source.indexOf("var savedProgressRaw = global.localStorage.getItem(progressKey)", writeAt);
+  const verifyAt = source.indexOf("progressSaved = !!savedEntry", writeAt);
+  const eventGateAt = source.indexOf("if (progressSaved)", writeAt);
+  const dispatchAt = source.indexOf('new global.CustomEvent("pacificEducationDailyActivitySaved"', writeAt);
+  assert.ok(writeAt >= 0);
+  assert.ok(readAt > writeAt);
+  assert.ok(verifyAt > readAt);
+  assert.ok(eventGateAt > verifyAt);
+  assert.ok(dispatchAt > eventGateAt);
+  assert.match(source, /savedEntry\.activityId === activity\.id/);
+  assert.match(source, /savedEntry\.completed === true/);
+});
