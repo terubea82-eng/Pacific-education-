@@ -73,3 +73,41 @@ test("legacy 365-day queue records remain readable and unchanged", () => {
   assert.equal(runtime.raw(), legacy);
   assert.equal(runtime.writes.length, 0);
 });
+
+test("unreadable queue is surfaced by status and conflict inspection", () => {
+  const malformed = "{broken";
+  const runtime = makeRuntime(malformed);
+  const status = runtime.api.getQueueStatus();
+  const conflicts = runtime.api.getQueueConflictCandidates();
+  assert.equal(status.readable, false);
+  assert.equal(status.requiresManualReview, true);
+  assert.equal(status.count, null);
+  assert.equal(conflicts.requiresManualReview, true);
+  assert.equal(conflicts.count, null);
+  assert.equal(runtime.raw(), malformed);
+  assert.equal(runtime.writes.length, 0);
+});
+
+test("explicit clear refuses unreadable queue and preserves raw data", () => {
+  const malformed = "{broken";
+  const runtime = makeRuntime(malformed);
+  const result = runtime.api.clearQueue();
+  assert.equal(result.success, false);
+  assert.equal(result.requiresManualReview, true);
+  assert.equal(runtime.raw(), malformed);
+  assert.equal(runtime.writes.length, 0);
+});
+
+test("empty-string queue value is treated as unreadable, not an empty queue", () => {
+  const runtime = makeRuntime("");
+  const result = runtime.api.queueProgress({
+    type: "progress",
+    lessonId: "synthetic-lesson",
+    dayNumber: 1,
+    completed: true
+  });
+  assert.equal(result.success, false);
+  assert.equal(result.requiresManualReview, true);
+  assert.equal(runtime.raw(), "");
+  assert.equal(runtime.writes.length, 0);
+});
