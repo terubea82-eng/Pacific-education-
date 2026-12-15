@@ -31,7 +31,7 @@
     }
     return true;
   }
-  async function loadApprovedEvents(provider,scope){
+  function deepFreeze(value){\n    if(!object(value)&&!Array.isArray(value)) return value;\n    Object.keys(value).forEach(function(key){deepFreeze(value[key]);});\n    return Object.freeze(value);\n  }\n  async function loadApprovedEvents(provider,scope,verifyProvider){
     var scopeResult=validateScope(scope);
     if(!scopeResult.valid) return {success:false,reason:scopeResult.reason,records:[]};
     if(!object(provider)||provider.readOnly!==true||!nonblank(provider.providerId)||typeof provider.getEvents!=="function"){
@@ -55,7 +55,7 @@
     for(var i=0;i<raw.length;i++){
       if(!matchesScope(raw[i],scope)) return {success:false,reason:"SOURCE_SCOPE_MISMATCH",index:i,records:[]};
     }
-    return {success:true,providerId:provider.providerId,records:raw.slice()};
+    var detached;\n    try{detached=JSON.parse(JSON.stringify(raw));}catch(ignore){return {success:false,reason:"INVALID_SOURCE_RESPONSE",records:[]};}\n    return {success:true,providerId:provider.providerId,records:deepFreeze(detached)};
   }
   return Object.freeze({version:"1.0.0",validateScope:validateScope,loadApprovedEvents:loadApprovedEvents});
 });
