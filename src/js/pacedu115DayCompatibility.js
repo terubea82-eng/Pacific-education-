@@ -10,6 +10,11 @@
   var FIELDS=["eventId","academicYearId","termId","dayOfTerm","instructionalDayNumber","classId","studentId","subjectId","activityId","occurredAt","provenance"];
   function object(v){return !!v&&typeof v==="object"&&!Array.isArray(v);}
   function text(v){return typeof v==="string"&&v.trim().length>0;}
+  function validISODateTime(v){
+    if(!text(v)||!/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?(?:Z|[+-]\\d{2}:\\d{2})$/.test(v)) return false;
+    var datePart=v.slice(0,10),parsed=new Date(v);
+    return Number.isFinite(parsed.getTime())&&parsed.toISOString().slice(0,10)===datePart;
+  }
   function validate(event){
     if(!object(event)) return {valid:false,reason:"NOT_AN_OBJECT"};
     if(event.schemaVersion!==1) return {valid:false,reason:"UNSUPPORTED_SCHEMA_VERSION"};
@@ -22,7 +27,7 @@
     if(!Number.isInteger(event.dayOfTerm)) return {valid:false,reason:"INVALID_DAY_OF_TERM"};
     if(!Number.isInteger(event.instructionalDayNumber)||!calendar.isValidDay(event.instructionalDayNumber)) return {valid:false,reason:"INVALID_INSTRUCTIONAL_DAY"};
     if(calendar.getDayNumber(event.termId,event.dayOfTerm)!==event.instructionalDayNumber) return {valid:false,reason:"CALENDAR_POSITION_MISMATCH"};
-    if(!Number.isFinite(Date.parse(event.occurredAt))) return {valid:false,reason:"INVALID_OCCURRED_AT"};
+    if(!validISODateTime(event.occurredAt)) return {valid:false,reason:"INVALID_OCCURRED_AT"};
     return {valid:true,reason:null};
   }
   function classify(record){
@@ -33,5 +38,5 @@
     if(Number.isInteger(record.dayNumber)&&record.dayNumber>=1&&record.dayNumber<=365) return {classification:"legacy-365-history",reason:"LEGACY_FORMAT_PRESERVED"};
     return {classification:"manual-review",reason:"AMBIGUOUS_OR_UNRECOGNIZED_RECORD"};
   }
-  return Object.freeze({version:"1.0.0",calendarVersion:VERSION,validateNewEvent:validate,classifyRecord:classify});
+  return Object.freeze({version:"1.0.1",calendarVersion:VERSION,validateNewEvent:validate,classifyRecord:classify});
 });
