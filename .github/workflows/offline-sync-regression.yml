@@ -62,5 +62,8 @@ jobs:
         with:
           node-version: "24"
 
+      - name: Install isolated IndexedDB test implementation
+        run: npm install --no-save --package-lock=false fake-indexeddb@6.2.4
+
       - name: Run offline sync regression tests
         run: npm test
