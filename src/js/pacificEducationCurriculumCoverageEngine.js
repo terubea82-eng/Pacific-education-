@@ -215,6 +215,8 @@
 
     function getRemaining(filters) {
         filters = filters || {};
+        var storedRecords = load();
+        if (!storedRecords) return null;
         var reg = window.PacificEducationCurriculumAlignmentRegistry;
         if (!reg || typeof reg.list !== "function") return [];
         var indicators = reg.list(filters);
