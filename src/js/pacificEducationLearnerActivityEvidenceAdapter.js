@@ -28,14 +28,14 @@
       schemaVersion: 1,
       capturedAt: typeof response.date === "string" ? response.date : null,
       learnerId: response.studentId || null,
-      identityStatus: response.identityStatus || "awaiting-verified-learner-and-class",
+      identityStatus: "unverified-source-identity",
       classId: response.classId || null,
       classLevel: response.classLevel || null,
       subjectId: response.subject || null,
       term: response.term || null,
       dayNumber: Number.isFinite(Number(response.day)) ? Number(response.day) : null,
       activityId: response.activityId || null,
-      reviewStatus: response.reviewStatus || "pending-teacher-review",
+      reviewStatus: "pending-teacher-review",
       payload: response
     };
     var serialized;
