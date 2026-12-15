@@ -88,5 +88,5 @@ test("formal assessment completion preserves malformed history and verifies resu
   assert.ok(writeAt > shapeGuardAt);
   assert.ok(verifyAt > writeAt);
   assert.ok(progressAt > verifyAt);
-  assert.match(finish, /assessment result is unreadable/);
+  assert.match(finish, /stored assessment history is unreadable/);
 });
