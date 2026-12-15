@@ -1,4 +1,6 @@
 # Form 7 Mathematics — Day 1 Baseline Activity
+**Learner version:** Gold (provisional baseline differentiation; not a fixed ability label)  
+**Task demand:** product differentiation, quartic analysis, constrained modelling and learner-designed optimisation  
 **PacEdu tracking ID:** PACEDU-F7-MATH-D001-04  
 **Status:** CANDIDATE DRAFT · NOT_FOR_RELEASE  
 **Date:** PENDING_SCHOOL_CALENDAR · **Day:** Batch A / Day 1  
