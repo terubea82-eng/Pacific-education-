@@ -247,9 +247,7 @@ test("adjacent-day availability reports authorization, provider and calendar bou
   const writesBeforeAvailability = runtime.writes.length;
   assert.equal(runtime.adapter.canMoveAdjacent(1, () => ({})).available, true);
   assert.equal(runtime.writes.length, writesBeforeAvailability);
-  assert.equal(runtime.adapter.setInstructionalDay({
-    ...validEvent(), instructionalDayNumber: 1, termId: "Term 1", dayOfTerm: 1
-  }).success, true);
+  assert.equal(runtime.adapter.setInstructionalDay(targetEvent(1, "Term 1", 1)).success, true);
   const writesAtBoundary = runtime.writes.length;
   assert.equal(runtime.adapter.canMoveAdjacent(-1, () => ({})).reason, "CALENDAR_BOUNDARY");
   assert.equal(runtime.writes.length, writesAtBoundary);
