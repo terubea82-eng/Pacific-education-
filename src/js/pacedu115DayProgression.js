@@ -16,7 +16,21 @@
     var validation=compatibility.validateNewEvent(event);
     if(!validation.valid) return {success:false,reason:validation.reason};
     var core=getCore();
-    if(!core||typeof core.setLesson!=="function") return {success:false,reason:"PROTECTED_CORE_UNAVAILABLE"};
+    if(!core||typeof core.setLesson!=="function"||typeof core.getState!=="function") return {success:false,reason:"PROTECTED_CORE_UNAVAILABLE"};
+    var coreState;
+    try{coreState=core.getState()||{};}catch(ignore){return {success:false,reason:"PROTECTED_CORE_UNAVAILABLE"};}
+    var identity=coreState.identity||{},student=coreState.student||{};
+    var activeClass=student.classId||identity.classId||"";
+    if(!activeClass&&typeof window!=="undefined"){
+      var roster=window.PacificEducationTeacherClassRosterContext;
+      if(roster&&typeof roster.getClassId==="function"){
+        try{activeClass=roster.getClassId()||"";}catch(ignore){}
+      }
+    }
+    if(identity.authorized!==true) return {success:false,reason:"PROTECTED_CORE_REJECTED"};
+    if(!student.studentId||String(student.studentId)!==String(event.studentId)||!activeClass||String(activeClass)!==String(event.classId)){
+      return {success:false,reason:"LEARNER_CONTEXT_MISMATCH"};
+    }
     var lesson={
       lessonId:"pacedu-115-"+event.academicYearId+"-"+event.eventId,
       day:event.instructionalDayNumber,
