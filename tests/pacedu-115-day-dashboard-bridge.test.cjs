@@ -6,7 +6,8 @@ const vm = require("node:vm");
 function runtime(current){
   const nodes={
     teacherCurrentDay:{textContent:"Day 365",attrs:{},setAttribute(k,v){this.attrs[k]=v;}},
-    parentCurrentDay:{textContent:"Day 365",attrs:{},setAttribute(k,v){this.attrs[k]=v;}}
+    parentCurrentDay:{textContent:"Day 365",attrs:{},setAttribute(k,v){this.attrs[k]=v;}},
+    pacedu115DayLearnerStatus:{textContent:"",hidden:true,attrs:{},setAttribute(k,v){this.attrs[k]=v;}}
   };
   const listeners={};
   const document={
@@ -28,6 +29,8 @@ test("115-day bridge labels existing teacher and parent dashboard fields with te
   const r=runtime({calendarVersion:"pacedu-115-v1",instructionalDayNumber:46,termId:"Term 2",dayOfTerm:1});
   assert.equal(r.nodes.teacherCurrentDay.textContent,"Day 46 of 115 — Term 2, Day 1");
   assert.equal(r.nodes.parentCurrentDay.textContent,"Day 46 of 115 — Term 2, Day 1");
+  assert.equal(r.nodes.pacedu115DayLearnerStatus.hidden,false);
+  assert.match(r.nodes.pacedu115DayLearnerStatus.textContent,/115-day learning calendar: Day 46 of 115/);
   assert.equal(r.nodes.teacherCurrentDay.attrs["data-pacedu-calendar-version"],"pacedu-115-v1");
 });
 
@@ -35,6 +38,7 @@ test("legacy 365-day view is not modified when no explicit 115-day lesson is act
   const r=runtime(null);
   assert.equal(r.nodes.teacherCurrentDay.textContent,"Day 365");
   assert.equal(r.nodes.parentCurrentDay.textContent,"Day 365");
+  assert.equal(r.nodes.pacedu115DayLearnerStatus.hidden,true);
   const result=r.window.PacEdu115DayDashboardBridge.refresh(r.window,r.window.document);
   assert.equal(result.updated,false);
 });
@@ -45,4 +49,10 @@ test("bridge refreshes only the existing dashboard day labels on the 115-day eve
   r.listeners.pacedu115DayChanged[0]();
   assert.equal(r.nodes.teacherCurrentDay.textContent,"Day 115 of 115 — Term 3, Day 25");
   assert.equal(r.nodes.parentCurrentDay.textContent,"Day 115 of 115 — Term 3, Day 25");
+});
+
+test("learner status reports 115-day context without replacing legacy navigation",()=>{
+  const r=runtime({calendarVersion:"pacedu-115-v1",instructionalDayNumber:46,termId:"Term 2",dayOfTerm:1});
+  assert.match(r.nodes.pacedu115DayLearnerStatus.textContent,/legacy Previous Day and Next Day controls remain unchanged/);
+  assert.equal(r.nodes.pacedu115DayLearnerStatus.hidden,false);
 });
