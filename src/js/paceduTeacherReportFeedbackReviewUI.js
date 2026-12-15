@@ -39,7 +39,7 @@
     panel.style.cssText = "margin:16px 0;padding:14px;border:2px solid #9b7b35;border-radius:12px;";
     panel.setAttribute("aria-label", "Teacher review of PacEdu report comments and improvement plan");
     panel.appendChild(el("h3", "Examination report comments — teacher review"));
-    panel.appendChild(el("p", "Check each comment against the learner's marked examination evidence. Edit, approve or reject the draft. This screen does not issue a report."));
+    panel.appendChild(el("p", "Check each comment against the learner's marked examination evidence. You can preview edits here. Final approval and rejection are unavailable until secure server review is connected."));
     panel.appendChild(el("p", "Learner reference: " + (draft.learnerId || "missing") +
       " · Examination: " + (draft.examinationId || "missing") +
       " · Subject: " + (draft.subject || "missing")));
@@ -90,7 +90,7 @@
       }
       status.textContent = "Not approved or rejected: authenticated server-side teacher authorization and immutable audit storage are not connected. This screen cannot record a final decision or issue a report.";
     }
-    [["Preview edits (not saved)", "EDIT"], ["Approve comments and plan", "APPROVE"], ["Reject draft", "REJECT"]].forEach(function (choice) {
+    [["Preview edits (not saved)", "EDIT"], ["Request approval (not saved)", "APPROVE"], ["Request rejection (not saved)", "REJECT"]].forEach(function (choice) {
       var button = el("button", choice[0]);
       button.type = "button";
       button.style.cssText = "min-height:44px;padding:9px 12px;margin:5px;";
