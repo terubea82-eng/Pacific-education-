@@ -781,19 +781,30 @@
         live.textContent = reviewLinked
           ? "Saved on this device and added to the teacher review queue. Learner identity remains subject to verification; this is not teacher approval or an official curriculum result."
           : "Saved on this device, but the teacher review queue could not be updated. Tell your teacher or pilot coordinator; do not assume the submission was received.";
-        try {
+        if (reviewLinked) {
+          var progressSaved = true;
           var progressKey = "pacificEducationStudentDailyActivityProgressV1";
           if (role === "student" || role === "blind-learner" || role === "deaf-learner") {
-            var progress = JSON.parse(global.localStorage.getItem(progressKey) || "{}") || {};
-            progress[String(day)+":"+context.subject] = {completed:true,day:Number(day)||1,subject:context.subject,activityId:activity.id,reviewStatus:activity.verificationStatus};
-            global.localStorage.setItem(progressKey, JSON.stringify(progress));
+            try {
+              var rawProgress = global.localStorage.getItem(progressKey);
+              var progress = rawProgress === null ? {} : JSON.parse(rawProgress);
+              if (!progress || typeof progress !== "object" || Array.isArray(progress)) {
+                throw new Error("Stored daily progress has an invalid shape.");
+              }
+              progress[String(day)+":"+context.subject] = {completed:true,day:Number(day)||1,subject:context.subject,activityId:activity.id,reviewStatus:activity.verificationStatus};
+              global.localStorage.setItem(progressKey, JSON.stringify(progress));
+            } catch (_) { progressSaved = false; }
           }
-          try {
-            if (typeof global.dispatchEvent === "function" && typeof global.CustomEvent === "function") {
-              global.dispatchEvent(new global.CustomEvent("pacificEducationDailyActivitySaved", { detail: { day: Number(day) || 1, subject: context.subject } }));
-            }
-          } catch (_) {}
-        } catch (_) {}
+          if (progressSaved) {
+            try {
+              if (typeof global.dispatchEvent === "function" && typeof global.CustomEvent === "function") {
+                global.dispatchEvent(new global.CustomEvent("pacificEducationDailyActivitySaved", { detail: { day: Number(day) || 1, subject: context.subject } }));
+              }
+            } catch (_) {}
+          } else {
+            live.textContent = "Your response is saved on this device and is in the teacher review queue, but daily progress could not be updated. Do not retry by deleting stored data; ask your teacher or pilot coordinator for review.";
+          }
+        }
       } else live.textContent = "Could not save on this device. Keep your response and tell your teacher or pilot coordinator.";
     });
     host.appendChild(card);
