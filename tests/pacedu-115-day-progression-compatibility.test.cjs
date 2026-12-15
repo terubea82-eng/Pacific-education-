@@ -95,3 +95,56 @@ test("legacy-only calls never get silently reclassified as new 115-day plans", (
   assert.equal(engine.generateDailyPlan({ dayNumber: 46, classReference: "class-fixture", subjectId: "English", term: "Term 2" }).calendar.annualDailyActivityDays, 365);
   assert.equal(engine.generateDailyPlan({ dayNumber: 365, classReference: "class-fixture", subjectId: "English", term: "Term 3" }).dayNumber, 365);
 });
+
+test("daily lessons bridge routes explicit calendar requests through the 115-day engine", () => {
+  const calls = [];
+  const window = {
+    PacificEducationDailyCurriculumEngine: {
+      generate115DayPlan(input) { calls.push(["115", input]); return { success: true, dayNumber: 46, term: "Term 2", level: "Class 5", subjectId: "Mathematics", indicators: [], activities: [], assessments: [], calendar: { schoolDaysPerYear: 115 } }; },
+      generateDailyPlan(input) { calls.push(["legacy", input]); return { success: true, dayNumber: 365, term: "Term 3", level: "Class 5", subjectId: "Mathematics", indicators: [], activities: [], assessments: [], calendar: { schoolDaysPerYear: 180, annualDailyActivityDays: 365 } }; }
+    }
+  };
+  const context = { window, module: undefined, Object, JSON };
+  vm.runInNewContext(fs.readFileSync("src/js/pacificEducationCurriculumDailyLessonsBridge.js", "utf8"), context);
+  const bridge = window.PacificEducationCurriculumDailyLessonsBridge;
+  const current = bridge.generateDailyLesson({ calendarVersion: "pacedu-115-v1", instructionalDayNumber: 46, dayOfTerm: 1 });
+  const legacy = bridge.generateDailyLesson({ dayNumber: 365 });
+  assert.equal(current.success, true);
+  assert.equal(current.lesson.calendar.schoolDaysPerYear, 115);
+  assert.equal(legacy.success, true);
+  assert.equal(legacy.dayNumber, 365);
+  assert.deepEqual(calls.map(call => call[0]), ["115", "legacy"]);
+});
+
+test("daily progress recorder preserves explicit 115-day input over legacy local day setting", () => {
+  const values = {
+    pacificEducationCurrentDay: "365",
+    pacificEducationSubject: "Mathematics",
+    pacificEducationTerm: "Term 3"
+  };
+  const localStorage = { getItem(key) { return Object.prototype.hasOwnProperty.call(values, key) ? values[key] : null; } };
+  const window = {
+    localStorage,
+    PacificEducationTeacherClassRosterContext: {
+      getClassId() { return "class-fixture"; },
+      getClass(id) { return id === "class-fixture" ? { level: "Class 5" } : null; }
+    },
+    PacificEducationStudentCoverageContext: { getStudentId() { return "student-fixture"; } },
+    PacificEducationWorldClock: true,
+    PacificEducationIndividualUserAlignment: true,
+    PacificEducationGlobalEducationVoice: true
+  };
+  const document = { readyState: "complete", getElementById() { return {}; } };
+  const context = { window, document, localStorage, module: undefined, console, Number, String, Object, Array, JSON };
+  vm.runInNewContext(fs.readFileSync("src/js/pacificEducationDailyProgressRecorder.js", "utf8"), context);
+  const recorder = window.PacificEducationDailyProgressRecorder;
+  const current = recorder.getConfig({ calendarVersion: "pacedu-115-v1", instructionalDayNumber: 46, dayOfTerm: 1, term: "Term 2", subjectId: "Mathematics" });
+  assert.equal(current.dayNumber, 46);
+  assert.equal(current.instructionalDayNumber, 46);
+  assert.equal(current.dayOfTerm, 1);
+  assert.equal(current.calendarVersion, "pacedu-115-v1");
+  assert.equal(current.term, "Term 2");
+  const legacy = recorder.getConfig({ dayNumber: 7 });
+  assert.equal(legacy.dayNumber, 365);
+  assert.equal(legacy.calendarVersion, "");
+});
