@@ -104,6 +104,7 @@ test("legacy learner progress fields remain client-writable without granting 115
   const db = testEnv.authenticatedContext("learner-legacy").firestore();
   const legacyRecord = {
     uid: "learner-legacy",
+    studentId: "learner-legacy",
     activityId: "legacy-activity-7",
     day: 365,
     dayNumber: 365,
