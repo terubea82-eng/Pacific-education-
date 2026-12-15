@@ -53,7 +53,11 @@
 
         var rows = students.map(function(studentRef) {
             var summary = e.summarize({ studentId: studentRef, classId: classId });
-            var stageRecords = e.list({ studentId: studentRef, classId: classId }).filter(function(item) { return item && item.evidenceType === "indicator-stage" && String(item.classId || "") === String(classId); });
+            var storedRecords = e.list({ studentId: studentRef, classId: classId });
+            if (!summary || summary.storageUnreadable || !Array.isArray(storedRecords)) {
+                return { studentId: studentRef, storageUnreadable: true };
+            }
+            var stageRecords = storedRecords.filter(function(item) { return item && item.evidenceType === "indicator-stage" && String(item.classId || "") === String(classId); });
             return {
                 studentId: studentRef,
                 summary: summary,
@@ -61,6 +65,11 @@
                 approvedHomeCount: approvedHomeForStudent(studentRef).length
             };
         });
+
+        if (rows.some(function(row) { return row.storageUnreadable; })) {
+            target.innerHTML = '<div class="pacific-education-teacher-class-dashboard"><h2>Teacher Class Dashboard</h2><p role="alert">Stored curriculum evidence is unreadable for this class. Student progress totals and stage details are unavailable; no records were changed. Manual technical review is required before continuing.</p></div>';
+            return { success: false, storageUnreadable: true, error: "Stored curriculum evidence is unreadable; manual technical review required.", prototype: true };
+        }
 
         target.innerHTML =
             '<div class="pacific-education-teacher-class-dashboard">' +
@@ -95,7 +104,12 @@
                     render(targetId);
                     var detailTarget = target.querySelector("#pacificEducationTeacherIndicatorStageDetails");
                     if (detailTarget) {
-                        var detailRecords = e.list({ studentId: button.getAttribute("data-student"), classId: classId }).filter(function(item) { return item && item.evidenceType === "indicator-stage" && String(item.classId || "") === String(classId); });
+                        var storedDetailRecords = e.list({ studentId: button.getAttribute("data-student"), classId: classId });
+                        if (!Array.isArray(storedDetailRecords)) {
+                            detailTarget.innerHTML = "<h3>Achievement Indicator Stages</h3><p role=\"alert\">Stored evidence is unreadable. Manual technical review is required.</p>";
+                            return;
+                        }
+                        var detailRecords = storedDetailRecords.filter(function(item) { return item && item.evidenceType === "indicator-stage" && String(item.classId || "") === String(classId); });
                         detailTarget.innerHTML = "<h3>Completed Achievement Indicator Stages</h3>" + (detailRecords.length ? "<ul>" + detailRecords.map(function(item) { return "<li><strong>" + escapeHtml(item.indicatorId || "Indicator") + "</strong> — " + escapeHtml(item.activityType || "stage") + "</li>"; }).join("") + "</ul>" : "<p>No indicator stages recorded yet.</p>");
                     }
                     var lesson = lessonRenderer();
