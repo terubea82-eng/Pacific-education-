@@ -120,6 +120,10 @@
         var summary = e.summarize(filters);
         var records = e.list(filters);
         var remaining = e.getRemaining(filters);
+        if (!summary || summary.storageUnreadable || !Array.isArray(records) || !Array.isArray(remaining)) {
+            target.innerHTML = '<div class="pacific-education-student-progress-card"><h2>Student Progress</h2><p role="alert">Stored curriculum evidence is unreadable. Progress totals and stage completion are unavailable; no records were changed. Manual technical review is required before continuing.</p></div>';
+            return { success: false, storageUnreadable: true, error: "Stored curriculum evidence is unreadable; manual technical review required.", prototype: true };
+        }
         var approvedHomeRecords = getApprovedHomeAssessments(studentId, classContext.classId);
 
         var adaptiveCapability = "expected";
