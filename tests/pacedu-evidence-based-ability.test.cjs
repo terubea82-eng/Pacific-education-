@@ -187,3 +187,22 @@ test("teacher ability selector prefers the selected learner's marked-evidence re
   assert.equal(selectorWindow.PacificEducationCapabilitySelector.getCapability(), "advanced");
   assert.equal(evaluations, 1);
 });
+
+
+test("evidence-based exam and teacher-review writes require exact localStorage read-back", () => {
+  const source = fs.readFileSync("src/js/pacificEducationEvidenceBasedAbility.js", "utf8");
+  const writeStart = source.indexOf("function write(key, value)");
+  const writeEnd = source.indexOf("function text(v)", writeStart);
+  const writer = source.slice(writeStart, writeEnd);
+  assert.match(writer, /if\(!Array\.isArray\(value\)\) return false/);
+  assert.ok(writer.indexOf("setItem(key,serialized)") >= 0);
+  assert.ok(writer.indexOf("getItem(key)===serialized") > writer.indexOf("setItem(key,serialized)"));
+  const examWrite = source.indexOf("if(!write(EXAM_KEY,items))");
+  const examEvent = source.indexOf("pacificEducationTermExaminationMarked", examWrite);
+  assert.ok(examWrite >= 0);
+  assert.ok(examEvent > examWrite);
+  const reviewWrite = source.indexOf("if(!write(REVIEW_KEY,items))");
+  const reviewEvent = source.indexOf("pacificEducationEvidenceBasedAbilityUpdated", reviewWrite);
+  assert.ok(reviewWrite >= 0);
+  assert.ok(reviewEvent > reviewWrite);
+});
