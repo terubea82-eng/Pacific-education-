@@ -34,9 +34,9 @@ function detectConflicts(items){
  return conflicts;
 }
 function conflictSummary(){
- var queue=[];
- try{var r=runtime();if(r&&typeof r.getQueueStatus==="function"){var result=r.getQueueStatus();queue=result&&result.items||[];}else if(r&&typeof r.getQueue==="function"){var result2=r.getQueue();queue=result2&&result2.items||[];}}catch(e){}
- if(typeof queue.readable==="boolean"&&queue.readable===false)return{readable:false,count:null,reviewedCount:0,pendingCount:null,requiresManualReview:true,conflicts:[]};
+ var queue=[],readable=true;
+ try{var r=runtime();if(r&&typeof r.getQueueStatus==="function"){var result=r.getQueueStatus();if(result&&result.readable===false)readable=false;queue=result&&result.items||[];}else if(r&&typeof r.getQueue==="function"){var result2=r.getQueue();if(result2&&result2.readable===false)readable=false;queue=result2&&result2.items||[];}}catch(e){readable=false;}
+ if(!readable)return{readable:false,count:null,reviewedCount:0,pendingCount:null,requiresManualReview:true,conflicts:[]};
  var conflicts=detectConflicts(queue),pending=conflicts.filter(function(c){return !c.reviewed;});
  return{readable:true,count:conflicts.length,reviewedCount:conflicts.length-pending.length,pendingCount:pending.length,requiresManualReview:pending.length>0,conflicts:conflicts};
 }
