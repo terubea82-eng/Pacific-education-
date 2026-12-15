@@ -204,10 +204,30 @@
         productionEligible: false,
         prototype: true
       });
+      var savedResponseId = responses[responses.length - 1].responseId;
       try {
         window.localStorage.setItem(RESPONSES_KEY, JSON.stringify(responses));
       } catch (_) {
         status.textContent = "Could not save on this device. Check available storage and try again.";
+        return;
+      }
+      /* Verify the persisted response before clearing the teacher's entry or
+         announcing a successful save. This also catches immediate read-back
+         corruption and storage implementations that do not retain the write. */
+      try {
+        var verifyRaw = window.localStorage.getItem(RESPONSES_KEY);
+        var verifyRows = verifyRaw === null ? null : JSON.parse(verifyRaw);
+        var verified = Array.isArray(verifyRows) && verifyRows.some(function (item) {
+          return item && item.responseId === savedResponseId &&
+            item.reviewStatus === "pending-teacher-review" &&
+            item.teacherEnteredAnswer === true;
+        });
+        if (!verified) {
+          status.textContent = "PacEdu could not verify the saved answer. The entry has not been cleared and no success event was sent. Preserve this device data and request manual technical review.";
+          return;
+        }
+      } catch (_) {
+        status.textContent = "PacEdu could not verify the saved answer. The entry has not been cleared and no success event was sent. Preserve this device data and request manual technical review.";
         return;
       }
 
