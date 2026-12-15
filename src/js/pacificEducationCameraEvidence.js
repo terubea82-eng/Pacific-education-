@@ -181,6 +181,16 @@
         status.textContent = "PacEdu could not save this photo on the device. Free storage and try a smaller photo. It has not been submitted.";
         return;
       }
+      /* Confirm the response is readable from the shared store before announcing
+         progress or submission. A successful setItem call alone is not enough
+         if the stored value is immediately unreadable or has the wrong shape. */
+      var savedItems = readItems();
+      if (!savedItems || !savedItems.some(function(x) {
+        return x && x.responseId === record.responseId && x.reviewStatus === "pending-teacher-review";
+      })) {
+        status.textContent = "PacEdu could not verify the saved photo record. No progress was recorded. Keep this device data intact and request manual technical review.";
+        return;
+      }
       document.dispatchEvent(new CustomEvent("pacificEducationDailyProgressRecorded", { detail: {
         status: "practised", evidenceType: "photo-evidence", activityId: activityId,
         classId: learner.classId, subjectId: record.subject, term: record.term, dayNumber: day,
