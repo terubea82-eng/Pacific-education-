@@ -159,8 +159,17 @@
         return;
       }
 
-      var responses = read(RESPONSES_KEY, []);
-      if (!Array.isArray(responses)) responses = [];
+      var responsesRaw;
+      var responses;
+      try {
+        responsesRaw = window.localStorage.getItem(RESPONSES_KEY);
+        responses = responsesRaw === null ? [] : JSON.parse(responsesRaw);
+        if (!Array.isArray(responses)) throw new Error("Stored response history has an invalid shape.");
+        responses = responses.slice();
+      } catch (_) {
+        status.textContent = "Stored learner evidence is unreadable. No records were changed. Preserve this device data and request manual technical review.";
+        return;
+      }
       var now = new Date().toISOString();
       var assignment = resolveAssignment(classValue, learnerName);
       responses.push({
@@ -196,7 +205,7 @@
         prototype: true
       });
       try {
-        window.localStorage.setItem(RESPONSES_KEY, JSON.stringify(responses.slice(-500)));
+        window.localStorage.setItem(RESPONSES_KEY, JSON.stringify(responses));
       } catch (_) {
         status.textContent = "Could not save on this device. Check available storage and try again.";
         return;
