@@ -22,8 +22,12 @@
     {id:"extension",label:"Extension / challenge"}
   ];
   function read(key, fallback) {
-    try { var v=JSON.parse(window.localStorage.getItem(key)||"null"); return v==null?fallback:v; }
-    catch(e) { return fallback; }
+    try {
+      var raw=window.localStorage.getItem(key);
+      if(raw===null) return fallback;
+      var v=JSON.parse(raw);
+      return Array.isArray(v)?v:null;
+    } catch(e) { return null; }
   }
   function write(key, value) {
     try { window.localStorage.setItem(key,JSON.stringify(value)); return true; }
@@ -35,7 +39,7 @@
   function subject() { try{return text(localStorage.getItem("pacificEducationSubject"))||"English";}catch(e){return "English";} }
   function markedActivities(studentId,classId,termValue,subjectValue) {
     var unique={};
-    read(RESPONSE_KEY,[]).forEach(function(x) {
+    var rows=read(RESPONSE_KEY,[]);\n    if(!rows) return null;\n    rows.forEach(function(x) {
       if(!x || !same(x.studentId,studentId) || !same(x.classId,classId)) return;
       if(x.reviewStatus!=="teacher-approved" && x.reviewStatus!=="teacher-needs-practice") return;
       /* Evidence without an explicit matching term/subject cannot be safely attributed. */
@@ -48,7 +52,7 @@
     return Object.keys(unique).map(function(key){return unique[key];});
   }
   function examMarks(studentId,classId,termValue,subjectValue) {
-    return read(EXAM_KEY,[]).filter(function(x) {
+    var rows=read(EXAM_KEY,[]);\n    if(!rows) return null;\n    return rows.filter(function(x) {
       return x && same(x.studentId,studentId) && same(x.classId,classId) &&
         same(x.term,termValue) && same(x.subject,subjectValue) &&
         Number.isFinite(Number(x.mark)) && Number(x.maximum)>0;
@@ -105,7 +109,7 @@
     if(!Number.isFinite(mark)||!Number.isFinite(maximum)||maximum<=0||mark<0||mark>maximum) return {success:false,error:"Enter a valid mark between 0 and the maximum mark."};
     var items=read(EXAM_KEY,[]);
     items.push({id:"term-exam-"+Date.now(),studentId:studentId,classId:classId,term:termValue,subject:subjectValue,examTitle:text(input.examTitle)||"Term examination",mark:mark,maximum:maximum,markedAt:new Date().toISOString(),markedBy:text(input.markedBy)||"teacher",teacherMarked:true,prototype:true});
-    if(!write(EXAM_KEY,items.slice(-2000))) return {success:false,error:"Could not save the mark on this device."};
+    if(!write(EXAM_KEY,items)) return {success:false,error:"Could not save the mark on this device."};
     document.dispatchEvent(new CustomEvent("pacificEducationTermExaminationMarked",{detail:{studentId:studentId,classId:classId,term:termValue,subject:subjectValue}}));
     document.dispatchEvent(new CustomEvent("pacificEducationEvidenceBasedAbilityUpdated"));
     return {success:true,mark:items[items.length-1],prototype:true};
@@ -122,7 +126,7 @@
     var items=read(REVIEW_KEY,[]);
     var record={studentId:result.studentId,classId:result.classId,term:result.term,subject:result.subject,recommendedLevel:result.recommendation,finalLevel:finalLevel,status:status,reason:reason,markedActivities:result.markedActivities,examPercentage:result.examPercentage,reviewedAt:new Date().toISOString(),prototype:true};
     items.push(record);
-    if(!write(REVIEW_KEY,items.slice(-2000))) return {success:false,error:"Could not save the teacher review."};
+    if(!write(REVIEW_KEY,items)) return {success:false,error:"Could not save the teacher review."};
     document.dispatchEvent(new CustomEvent("pacificEducationEvidenceBasedAbilityUpdated"));
     return {success:true,review:record,prototype:true};
   }
