@@ -5,9 +5,10 @@ const vm = require("node:vm");
 
 const source = fs.readFileSync("src/js/pacificEducationTeacherReviewQueue.js", "utf8");
 
-function createHarness(initialResponses) {
+function createHarness(initialResponses, rawMode) {
+  const responseRaw = rawMode === "raw" ? String(initialResponses) : JSON.stringify(initialResponses);
   const values = new Map([
-    ["pacificEducationActivityResponses", JSON.stringify(initialResponses)],
+    ["pacificEducationActivityResponses", responseRaw],
     ["pacificEducationCapability", "existing-learner-capability"],
     ["pacificEducationAdaptiveLearningStatus", "existing-learner-status"],
     ["pacificEducationAdaptiveNextActivity", "existing-next-activity"],
@@ -134,4 +135,29 @@ test("manual answer assignment is verified only for an exact selected-class rost
   });
   assert.equal(resolver("Class 1", "learner-007").assignmentStatus, "unverified-manual-reference");
   assert.equal(resolver("class-1", "Learner not on roster").assignmentStatus, "unverified-manual-reference");
+});
+
+
+test("teacher review refuses malformed shared evidence without overwriting original bytes", () => {
+  const raw = "{broken response history";
+  const harness = createHarness(raw, "raw");
+  harness.api.review(0, "approved");
+  assert.equal(harness.values.get("pacificEducationActivityResponses"), raw);
+  assert.equal(harness.events.some((event) => event.type === "pacificEducationTeacherReviewCompleted"), false);
+  assert.equal(harness.getProgressCalls(), 0);
+});
+
+test("teacher review retains more than 500 historical responses after one review", () => {
+  const records = Array.from({ length: 520 }, (_, i) => ({
+    responseId: "old-" + i, studentId: "STU-001", classId: "CLASS-REF-1",
+    subject: "English", term: "Term 1", day: i + 1,
+    questionText: "Question " + i, response: "Answer " + i,
+    reviewStatus: i === 519 ? "pending-teacher-review" : "teacher-approved"
+  }));
+  const harness = createHarness(records);
+  harness.api.review(519, "approved");
+  const saved = JSON.parse(harness.values.get("pacificEducationActivityResponses"));
+  assert.equal(saved.length, 520);
+  assert.equal(saved[0].responseId, "old-0");
+  assert.equal(saved[519].reviewStatus, "teacher-approved");
 });
