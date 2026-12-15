@@ -51,7 +51,7 @@ jobs:
         run: npm ci
 
       - name: Install Firebase rules test tools without changing project manifests
-        run: npm install --no-save --package-lock=false firebase-tools @firebase/rules-unit-testing
+        run: npm install --no-save --package-lock=false firebase-tools @firebase/rules-unit-testing@5.0.2
 
       - name: Test Firestore and Storage rules in local emulators
         run: npx firebase-tools emulators:exec --only firestore,storage --project demo-pacedu-firestore-rules "node --test tests/firestore-rules.test.cjs"
