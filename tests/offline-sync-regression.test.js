@@ -3,8 +3,8 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 
-function loadPrototype() {
-  const storage = new Map();
+function loadPrototype(initialQueueRaw) {
+  const storage = new Map();\n  if (arguments.length && initialQueueRaw !== undefined) storage.set("pacificEducationOfflineProgressQueue", initialQueueRaw);
   const listeners = {};
   const document = {
     readyState: "complete",
@@ -121,4 +121,30 @@ test("offline state blocks retry even after conflicts are reviewed", () => {
   const result = window.PacificEducationOfflineSyncController.canRetrySync(0);
   assert.equal(result.allowed, false);
   assert.equal(result.reason, "OFFLINE");
+});
+
+test("unreadable offline queue blocks sync inspection and batch construction", () => {
+  const malformed = "{broken queue";
+  const { window, storage } = loadPrototype(malformed);
+  const controller = window.PacificEducationOfflineSyncController;
+  const inspection = controller.inspect();
+  assert.equal(inspection.ready, false);
+  assert.equal(inspection.reason, "OFFLINE_QUEUE_UNREADABLE");
+  assert.equal(inspection.requiresManualReview, true);
+  assert.equal(inspection.queuePreserved, true);
+
+  const batch = controller.buildSyncBatch();
+  assert.equal(batch.success, false);
+  assert.equal(batch.reason, "OFFLINE_QUEUE_UNREADABLE");
+  assert.equal(batch.queuePreserved, true);
+  assert.equal(storage.get("pacificEducationOfflineProgressQueue"), malformed);
+});
+
+test("sync conflict summary reports unreadable queue instead of zero conflicts", () => {
+  const malformed = "{broken queue";
+  const { window } = loadPrototype(malformed);
+  const summary = window.PacificEducationOfflineSyncController.conflictSummary();
+  assert.equal(summary.readable, false);
+  assert.equal(summary.count, null);
+  assert.equal(summary.requiresManualReview, true);
 });
