@@ -140,6 +140,21 @@
       status:STATUS,
       worksheetEligible:false
     }
+    ,{
+      sourceId:"FJ-MOE-Y6-Y8-TEACHERS-GUIDE-2015",
+      title:"Year 6 & Year 8 Teacher's Guide",
+      issuingAuthority:"Fiji Ministry of Education, Curriculum Development Unit",
+      hostingAuthority:"Fiji Ministry of Education",
+      url:"https://www.education.gov.fj/wp-content/uploads/2022/07/Y6_Y8_Guideline_2-Teachers_Guide.pdf",
+      sourceType:"OFFICIAL_TEACHER_GUIDE_CANDIDATE",
+      applicableLevels:["Class 6","Class 8"],
+      subjects:[],
+      supports:["official Ministry-hosted teacher guide with learning-outcome and achievement-indicator sections in the located document"],
+      doesNotProve:["current school adoption or whether a newer syllabus/guide supersedes this 2015 edition","complete subject coverage or current class-specific syllabus status","worksheet eligibility until exact relevant indicator, page and current applicability are verified"],
+      statedEdition:"First edition 2015 (as stated in the guide)",
+      status:STATUS,
+      worksheetEligible:false
+    }
   ];
   function freeze(value){
     if(value&&typeof value==="object"&&!Object.isFrozen(value)){
