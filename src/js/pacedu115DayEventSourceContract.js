@@ -33,12 +33,12 @@
   function validate(record){
     if(!object(record)) return {valid:false,reason:"NOT_AN_OBJECT"};
     if(record.schemaVersion!==1||record.calendarVersion!==VERSION) return {valid:false,reason:"UNSUPPORTED_EVENT_VERSION"};
-    if(!calendar||calendar.getDayNumber(record.termId,record.dayOfTerm)!==record.instructionalDayNumber) return {valid:false,reason:"CALENDAR_POSITION_MISMATCH"};
     var required=["eventId","academicYearId","classId","studentId","subjectId","termId","activityId","occurredAt"];
     for(var i=0;i<required.length;i++) if(!nonblank(record[required[i]])) return {valid:false,reason:"MISSING_"+required[i].toUpperCase()};
     if(!stableId(record.eventId)) return {valid:false,reason:"UNSTABLE_EVENT_ID"};
     if(!Number.isInteger(record.dayOfTerm)||record.dayOfTerm<1) return {valid:false,reason:"INVALID_DAY_OF_TERM"};
     if(!Number.isInteger(record.instructionalDayNumber)||record.instructionalDayNumber<1||record.instructionalDayNumber>115) return {valid:false,reason:"INVALID_INSTRUCTIONAL_DAY"};
+    if(!calendar||calendar.getDayNumber(record.termId,record.dayOfTerm)!==record.instructionalDayNumber) return {valid:false,reason:"CALENDAR_POSITION_MISMATCH"};
     if(!isoDate(record.occurredAt)) return {valid:false,reason:"INVALID_OCCURRED_AT"};
 
     var evidence=record.curriculumEvidence;
