@@ -81,6 +81,8 @@ test("115-day plan rejects missing markers, invalid boundaries, and term mismatc
     { instructionalDayNumber: 116 },
     { instructionalDayNumber: 365 },
     { dayOfTerm: 46 },
+    { instructionalDayNumber: "46" },
+    { dayOfTerm: "1" },
     { term: "Term 1" },
     { dayOfTerm: 2 }
   ]) {
