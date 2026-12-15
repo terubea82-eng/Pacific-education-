@@ -1,0 +1,59 @@
+/*
+ * PacEdu 115-day progression adapter.
+ * Opt-in only: validates explicit calendar identity, then delegates the lesson
+ * update to the existing protected PacificEducationCore authority.
+ * It never edits learningHistory or rewrites legacy day aliases.
+ */
+(function(root,factory){
+  "use strict";
+  var api=factory(root.PacEduInstructionalCalendar,root.PacEdu115DayCompatibility);
+  if(root) root.PacEdu115DayProgression=api;
+})(typeof window!=="undefined"?window:this,function(calendar,compatibility){
+  "use strict";
+  function getCore(){return typeof window!=="undefined"?window.PacificEducationCore:null;}
+  function setInstructionalDay(event){
+    if(!calendar||!compatibility) return {success:false,reason:"CALENDAR_DEPENDENCIES_UNAVAILABLE"};
+    var validation=compatibility.validateNewEvent(event);
+    if(!validation.valid) return {success:false,reason:validation.reason};
+    var core=getCore();
+    if(!core||typeof core.setLesson!=="function") return {success:false,reason:"PROTECTED_CORE_UNAVAILABLE"};
+    var lesson={
+      lessonId:"pacedu-115-"+event.academicYearId+"-"+event.eventId,
+      day:event.instructionalDayNumber,
+      subject:event.subjectId,
+      title:"PacEdu "+event.termId+" — Day "+event.instructionalDayNumber+" of 115",
+      concept:"Curriculum activity "+event.activityId,
+      status:"not_started",
+      schemaVersion:event.schemaVersion,
+      calendarVersion:event.calendarVersion,
+      eventId:event.eventId,
+      academicYearId:event.academicYearId,
+      termId:event.termId,
+      dayOfTerm:event.dayOfTerm,
+      instructionalDayNumber:event.instructionalDayNumber,
+      classId:event.classId,
+      studentId:event.studentId,
+      subjectId:event.subjectId,
+      activityId:event.activityId,
+      occurredAt:event.occurredAt,
+      provenance:event.provenance
+    };
+    var result;
+    try{result=core.setLesson(lesson);}catch(error){return {success:false,reason:"PROTECTED_CORE_REJECTED",error:String(error&&error.message||error)};}
+    if(result===false||result==null) return {success:false,reason:"PROTECTED_CORE_REJECTED"};
+    if(typeof window!=="undefined"&&typeof window.dispatchEvent==="function"&&typeof window.CustomEvent==="function"){
+      window.dispatchEvent(new window.CustomEvent("pacedu115DayChanged",{detail:{calendarVersion:event.calendarVersion,eventId:event.eventId,academicYearId:event.academicYearId,termId:event.termId,dayOfTerm:event.dayOfTerm,instructionalDayNumber:event.instructionalDayNumber}}));
+    }
+    return {success:true,lesson:result,calendarVersion:event.calendarVersion,instructionalDayNumber:event.instructionalDayNumber};
+  }
+  function getCurrent(){
+    var core=getCore();
+    if(!core||typeof core.getState!=="function") return null;
+    try{
+      var state=core.getState(),lesson=state&&state.lesson;
+      if(!lesson||lesson.calendarVersion!=="pacedu-115-v1"||!calendar.isValidDay(lesson.instructionalDayNumber)) return null;
+      return {calendarVersion:lesson.calendarVersion,eventId:lesson.eventId,academicYearId:lesson.academicYearId,termId:lesson.termId,dayOfTerm:lesson.dayOfTerm,instructionalDayNumber:lesson.instructionalDayNumber};
+    }catch(ignore){return null;}
+  }
+  return Object.freeze({version:"1.0.0",setInstructionalDay:setInstructionalDay,getCurrent:getCurrent});
+});
