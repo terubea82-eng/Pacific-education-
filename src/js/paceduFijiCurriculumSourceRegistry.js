@@ -125,6 +125,21 @@
       status:STATUS,
       worksheetEligible:false
     }
+    ,{
+      sourceId:"FJ-MOE-ANNUAL-REPORT-2022-2023",
+      title:"Ministry of Education Annual Report 2022–2023",
+      issuingAuthority:"Fiji Ministry of Education",
+      hostingAuthority:"Parliament of Fiji document repository",
+      url:"https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-Education-Annual-Report-2022%E2%80%932023.pdf",
+      sourceType:"CURRICULUM_RESOURCE_DISTRIBUTION_EVIDENCE",
+      applicableLevels:["Classes 1–4"],
+      subjects:[],
+      supports:["report that final syllabuses and literacy/numeracy guides for Years 1–4 were supplied to schools","report that curriculum documents such as syllabuses were uploaded to FEMIS and Moodle"],
+      doesNotProve:["the exact current syllabus text, edition or effective status for any subject","specific achievement-indicator wording or identifiers","that a historical document remains the currently adopted version"],
+      statedEdition:"Annual Report 2022–2023",
+      status:STATUS,
+      worksheetEligible:false
+    }
   ];
   function freeze(value){
     if(value&&typeof value==="object"&&!Object.isFrozen(value)){
