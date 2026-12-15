@@ -180,3 +180,29 @@ test("adjacent 115-day movement stops at the 1 and 115 calendar boundaries", () 
   assert.equal(runtime.adapter.setInstructionalDay(eventAt(115, "Term 3", 25)).success, true);
   assert.equal(runtime.adapter.moveAdjacent(1, () => { throw new Error("must not request an event"); }).reason, "CALENDAR_BOUNDARY");
 });
+
+
+test("adjacent-day availability reports authorization, provider and calendar boundaries without writes", () => {
+  const runtime = loadRuntime({
+    lesson: { lessonId: "legacy-lesson", day: 365, subject: "Mathematics", status: "completed" },
+    learningHistory: [{ day: 365, status: "completed" }]
+  });
+  assert.equal(runtime.adapter.canMoveAdjacent(1, () => ({})).reason, "NO_AUTHORIZED_115_DAY_CONTEXT");
+  assert.equal(runtime.core.authorizeUser({
+    authorized: true, prototypeSession: true, role: "teacher", userId: "test-teacher"
+  }), true);
+  assert.ok(runtime.core.setStudent({ studentId: "student-1", classId: "class-5" }));
+  assert.equal(runtime.adapter.setInstructionalDay(validEvent()).success, true);
+  assert.equal(runtime.adapter.canMoveAdjacent(1).reason, "EVENT_FACTORY_REQUIRED");
+  assert.equal(runtime.adapter.canMoveAdjacent(0, () => ({})).reason, "INVALID_DIRECTION");
+  const next = runtime.adapter.canMoveAdjacent(1, () => ({}));
+  assert.deepEqual(next, { available: true, targetDay: 47, targetTerm: "Term 2", targetDayOfTerm: 2 });
+  const before = JSON.stringify(runtime.core.getState());
+  assert.equal(runtime.adapter.setInstructionalDay({
+    ...validEvent(), instructionalDayNumber: 1, termId: "Term 1", dayOfTerm: 1
+  }).success, true);
+  assert.equal(runtime.adapter.canMoveAdjacent(-1, () => ({})).reason, "CALENDAR_BOUNDARY");
+  assert.equal(runtime.core.getState().lesson.day, 1);
+  assert.equal(JSON.stringify(runtime.core.getState().learningHistory), JSON.stringify([{ day: 365, status: "completed" }]));
+  assert.notEqual(JSON.stringify(runtime.core.getState()), before);
+});
