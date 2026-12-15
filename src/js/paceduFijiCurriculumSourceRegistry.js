@@ -111,6 +111,20 @@
       status:STATUS,
       worksheetEligible:false
     }
+    ,{
+      sourceId:"FJ-MOE-NCAR-POLICY-2022",
+      title:"Policy in National Curriculum Assessment and Reporting",
+      issuingAuthority:"Fiji Ministry of Education",
+      hostingAuthority:"Fiji Ministry of Education",
+      url:"https://www.education.gov.fj/wp-content/uploads/2022/11/POLICY-IN-NATIONAL-CURRICULUM-ASSESSMENT-AND-REPORTING.pdf",
+      sourceType:"ASSESSMENT_AND_REPORTING_POLICY",
+      applicableLevels:["ECE","Classes 1–8","Forms 3–7"],
+      subjects:[],
+      supports:["assessment and reporting policy context","requirement to report achievement against outcomes from appropriate syllabuses","developmentally appropriate assessment principles"],
+      doesNotProve:["individual subject syllabus outcomes or achievement indicators","the current edition or applicability of any subject prescription"],
+      status:STATUS,
+      worksheetEligible:false
+    }
   ];
   function freeze(value){
     if(value&&typeof value==="object"&&!Object.isFrozen(value)){
