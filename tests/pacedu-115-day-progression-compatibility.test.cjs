@@ -171,3 +171,23 @@ test("application loads calendar and compatibility before the engine, bridge, an
     assert.ok(positions[index - 1] < positions[index], paths[index] + " must load after " + paths[index - 1]);
   }
 });
+
+test("remaining lesson runtime consumers require explicit markers and retain legacy fallback", () => {
+  const renderer = fs.readFileSync("src/js/pacificEducationCurriculumLessonRenderer.js", "utf8");
+  const dashboard = fs.readFileSync("src/js/pacificEducationStudentProgressDashboardUI.js", "utf8");
+  const dailyLessons = fs.readFileSync("js/dailyLessons.js", "utf8");
+
+  assert.match(renderer, /function generateAndRender\(calendarContext\)/);
+  assert.match(renderer, /explicit115 && typeof e\.generate115DayPlan === "function"/);
+  assert.match(renderer, /e\.generateDailyPlan\(request\)/);
+
+  assert.match(dashboard, /function render\(targetId, calendarContext\)/);
+  assert.match(dashboard, /currentEngine\.generate115DayPlan\(dailyPlanRequest\)/);
+  assert.match(dashboard, /currentEngine\.generateDailyPlan\(dailyPlanRequest\)/);
+  assert.match(dashboard, /calendarVersion: explicit115 \? calendarContext\.calendarVersion : ""/);
+  assert.match(dashboard, /dayNumber: dailyPlanRequest\.dayNumber/);
+
+  assert.match(dailyLessons, /function getDailyLesson\(dayNumber, calendarContext\)/);
+  assert.match(dailyLessons, /!explicit115 && level === "Class 1"/);
+  assert.match(dailyLessons, /explicit115 \? engine\.generate115DayPlan\(request\) : engine\.generateDailyPlan\(request\)/);
+});
