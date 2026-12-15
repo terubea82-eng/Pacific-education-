@@ -41,10 +41,12 @@ test('does not invent grades without a source-verified grading policy', () => {
   assert.equal(result.subjects[0].grade, null);
   assert.equal(result.subjects[0].gradeStatus, 'PENDING_POLICY');
   const verified = buildCertificatePresentation({
-    ...base, gradingPolicy: { status: 'SOURCE_VERIFIED', policyId: 'FJ-2026-C6-MATH-v1' }
+    ...base, gradingPolicy: { status: 'SOURCE_VERIFIED', policyId: 'FJ-2026-C6-MATH-v1', jurisdiction: 'Fiji', academicPeriod: '2026', level: 'Class 6', subject: 'Mathematics' }
   });
   assert.equal(verified.subjects[0].grade, 'B');
   assert.equal(verified.subjects[0].gradeStatus, 'SOURCE_VERIFIED');
+  const wrongScope = buildCertificatePresentation({ ...base, gradingPolicy: { status: 'SOURCE_VERIFIED', policyId: 'FJ-2026-C6-MATH-v1', jurisdiction: 'Fiji', academicPeriod: '2026', level: 'Form 3', subject: 'Mathematics' } });
+  assert.equal(wrongScope.subjects[0].grade, null);
 });
 
 test('ECE remains descriptive and has no competitive grades', () => {
