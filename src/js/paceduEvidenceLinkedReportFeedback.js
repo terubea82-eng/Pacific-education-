@@ -41,11 +41,14 @@ function makeEvidenceLinkedFeedback(record) {
 
   const comments = [];
   const improvementPlan = [];
+  const seenQuestionIds = new Set();
   for (const q of record.questions) {
     if (!q || q.teacherMarked !== true || q.evidenceVerified !== true) {
       throw new Error('Every question must have teacher-marked, verified evidence.');
     }
     const questionId = requiredText(q.questionId, 'questionId');
+    if (seenQuestionIds.has(questionId)) throw new Error('Question IDs must be unique in a feedback draft.');
+    seenQuestionIds.add(questionId);
     const criterionId = requiredText(q.criterionId, 'criterionId');
     const outcomeId = requiredText(q.curriculumOutcomeId, 'curriculumOutcomeId');
     if (q.curriculumVerificationStatus !== 'SOURCE_VERIFIED') {
