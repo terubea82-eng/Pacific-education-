@@ -80,3 +80,18 @@ test("daily progress completion event is gated behind successful verified covera
   assert.ok(successReturn > completionEvent);
   assert.match(source, /partialEvidenceMayExist: true/);
 });
+
+
+test("coverage read APIs fail closed on malformed storage without throwing or presenting empty history", () => {
+  const malformed = "{malformed coverage";
+  const { api, values } = loadEngine({ raw: malformed });
+  assert.equal(api.get("SYNTHETIC-INDICATOR", "SYNTHETIC-STUDENT", "SYNTHETIC-CLASS"), null);
+  assert.equal(api.list({ classId: "SYNTHETIC-CLASS" }), null);
+  assert.equal(api.getRemaining({ classId: "SYNTHETIC-CLASS" }), null);
+  const summary = api.summarize({ classId: "SYNTHETIC-CLASS" });
+  assert.equal(summary.storageUnreadable, true);
+  const validation = api.validate();
+  assert.equal(validation.valid, false);
+  assert.equal(validation.storageUnreadable, true);
+  assert.equal(values.get("pacificEducationCurriculumCoverage"), malformed);
+});
