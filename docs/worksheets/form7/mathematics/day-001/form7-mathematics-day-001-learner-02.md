@@ -1,4 +1,6 @@
 # Form 7 Mathematics — Day 1 Baseline Activity
+**Learner version:** Bronze (provisional baseline differentiation; not a fixed ability label)  
+**Task demand:** polynomial/product expansion, stationary-point and inflection reasoning  
 **PacEdu tracking ID:** PACEDU-F7-MATH-D001-02  
 **Status:** CANDIDATE DRAFT · NOT_FOR_RELEASE  
 **Date:** PENDING_SCHOOL_CALENDAR · **Day:** Batch A / Day 1  
