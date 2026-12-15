@@ -3,9 +3,9 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 
-function loadPrototype(initialQueueRaw) {
+function loadPrototype(initialQueueRaw, initialReviewsRaw) {
   const storage = new Map();
-  if (arguments.length && initialQueueRaw !== undefined) storage.set("pacificEducationOfflineProgressQueue", initialQueueRaw);
+  if (arguments.length && initialQueueRaw !== undefined) storage.set("pacificEducationOfflineProgressQueue", initialQueueRaw);\n  if (arguments.length > 1 && initialReviewsRaw !== undefined) storage.set("pacificEducationOfflineSyncConflictReviews", initialReviewsRaw);
   const listeners = {};
   const document = {
     readyState: "complete",
@@ -148,4 +148,34 @@ test("sync conflict summary reports unreadable queue instead of zero conflicts",
   assert.equal(summary.readable, false);
   assert.equal(summary.count, null);
   assert.equal(summary.requiresManualReview, true);
+});
+
+test("unreadable conflict-review storage blocks retry and preserves its raw value", () => {
+  const malformed = "{broken review state";
+  const { window, storage } = loadPrototype(undefined, malformed);
+  const runtime = window.PacificEducationOfflineRuntime;
+  runtime.queueProgress({ type: "progress", lessonId: "math-review", dayNumber: 4, completed: false });
+  runtime.queueProgress({ type: "progress", lessonId: "math-review", dayNumber: 4, completed: true });
+  const controller = window.PacificEducationOfflineSyncController;
+
+  const summary = controller.conflictSummary();
+  assert.equal(summary.readable, false);
+  assert.equal(summary.reviewStoreUnreadable, true);
+  assert.equal(summary.requiresManualReview, true);
+  assert.equal(controller.inspect().reason, "CONFLICT_REVIEW_STORE_UNREADABLE");
+  assert.equal(controller.buildSyncBatch().reason, "CONFLICT_REVIEW_STORE_UNREADABLE");
+  assert.equal(controller.markConflictReviewed("progress|math-review|4").success, false);
+  assert.equal(controller.clearConflictReview("progress|math-review|4").success, false);
+  assert.equal(storage.get("pacificEducationOfflineSyncConflictReviews"), malformed);
+});
+
+test("server acknowledgement does not report queue cleared when queue is unreadable", () => {
+  const malformed = "{broken queue";
+  const { window, storage } = loadPrototype(malformed);
+  const result = window.PacificEducationOfflineSyncController.clearAfterServerAcknowledgement(true);
+  assert.equal(result.success, false);
+  assert.equal(result.cleared, false);
+  assert.equal(result.reason, "OFFLINE_QUEUE_UNREADABLE");
+  assert.equal(result.queuePreserved, true);
+  assert.equal(storage.get("pacificEducationOfflineProgressQueue"), malformed);
 });
