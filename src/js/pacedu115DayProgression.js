@@ -77,5 +77,19 @@
       return {calendarVersion:lesson.calendarVersion,eventId:lesson.eventId,academicYearId:lesson.academicYearId,termId:lesson.termId,dayOfTerm:lesson.dayOfTerm,instructionalDayNumber:lesson.instructionalDayNumber,studentId:lesson.studentId,classId:lesson.classId};
     }catch(ignore){return null;}
   }
-  return Object.freeze({version:"1.0.0",setInstructionalDay:setInstructionalDay,getCurrent:getCurrent});
+  function moveAdjacent(direction,eventFactory){
+    if(direction!==-1&&direction!==1) return {success:false,reason:"INVALID_DIRECTION"};
+    if(typeof eventFactory!=="function") return {success:false,reason:"EVENT_FACTORY_REQUIRED"};
+    var current=getCurrent();
+    if(!current) return {success:false,reason:"NO_AUTHORIZED_115_DAY_CONTEXT"};
+    var target=current.instructionalDayNumber+direction;
+    if(!calendar.isValidDay(target)) return {success:false,reason:"CALENDAR_BOUNDARY"};
+    var position=calendar.getPosition(target),event;
+    try{event=eventFactory(Object.freeze({current:current,targetDay:target,targetTerm:position.term,targetDayOfTerm:position.dayOfTerm}));}
+    catch(error){return {success:false,reason:"EVENT_FACTORY_FAILED"};}
+    if(!event||event.instructionalDayNumber!==target||event.termId!==position.term||event.dayOfTerm!==position.dayOfTerm) return {success:false,reason:"EVENT_TARGET_MISMATCH"};
+    if(String(event.studentId)!==String(current.studentId)||String(event.classId)!==String(current.classId)||String(event.academicYearId)!==String(current.academicYearId)||String(event.subjectId)!==String((function(){var s=getCore().getState();return s&&s.lesson&&s.lesson.subjectId||s&&s.lesson&&s.lesson.subject||"";})())) return {success:false,reason:"EVENT_CONTEXT_MISMATCH"};
+    return setInstructionalDay(event);
+  }
+  return Object.freeze({version:"1.1.0",setInstructionalDay:setInstructionalDay,getCurrent:getCurrent,moveAdjacent:moveAdjacent});
 });
