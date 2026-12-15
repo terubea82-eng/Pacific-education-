@@ -74,7 +74,7 @@
         }
       }
       if(String(student.studentId)!==String(lesson.studentId)||!activeClass||String(activeClass)!==String(lesson.classId)) return null;
-      return {calendarVersion:lesson.calendarVersion,eventId:lesson.eventId,academicYearId:lesson.academicYearId,termId:lesson.termId,dayOfTerm:lesson.dayOfTerm,instructionalDayNumber:lesson.instructionalDayNumber,studentId:lesson.studentId,classId:lesson.classId};
+      return {calendarVersion:lesson.calendarVersion,eventId:lesson.eventId,academicYearId:lesson.academicYearId,termId:lesson.termId,dayOfTerm:lesson.dayOfTerm,instructionalDayNumber:lesson.instructionalDayNumber,studentId:lesson.studentId,classId:lesson.classId,subjectId:lesson.subjectId||lesson.subject||""};
     }catch(ignore){return null;}
   }
   function canMoveAdjacent(direction,eventFactory){
@@ -98,8 +98,8 @@
     try{event=eventFactory(Object.freeze({current:current,targetDay:target,targetTerm:position.term,targetDayOfTerm:position.dayOfTerm}));}
     catch(error){return {success:false,reason:"EVENT_FACTORY_FAILED"};}
     if(!event||event.instructionalDayNumber!==target||event.termId!==position.term||event.dayOfTerm!==position.dayOfTerm) return {success:false,reason:"EVENT_TARGET_MISMATCH"};
-    if(String(event.studentId)!==String(current.studentId)||String(event.classId)!==String(current.classId)||String(event.academicYearId)!==String(current.academicYearId)||String(event.subjectId)!==String((function(){var s=getCore().getState();return s&&s.lesson&&s.lesson.subjectId||s&&s.lesson&&s.lesson.subject||"";})())) return {success:false,reason:"EVENT_CONTEXT_MISMATCH"};
+    if(String(event.studentId)!==String(current.studentId)||String(event.classId)!==String(current.classId)||String(event.academicYearId)!==String(current.academicYearId)||String(event.subjectId)!==String(current.subjectId)) return {success:false,reason:"EVENT_CONTEXT_MISMATCH"};
     return setInstructionalDay(event);
   }
-  return Object.freeze({version:"1.2.0",setInstructionalDay:setInstructionalDay,getCurrent:getCurrent,canMoveAdjacent:canMoveAdjacent,moveAdjacent:moveAdjacent});
+  return Object.freeze({version:"1.2.1",setInstructionalDay:setInstructionalDay,getCurrent:getCurrent,canMoveAdjacent:canMoveAdjacent,moveAdjacent:moveAdjacent});
 });
