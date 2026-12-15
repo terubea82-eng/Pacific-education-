@@ -47,8 +47,9 @@ test("wrong-shaped learningHistory blocks core state writes", () => {
 test("missing core state is a valid new store", () => {
   const loaded = load();
   assert.equal(loaded.api.storageStatus().readable, true);
+  // Core initialization records its startup audit/event, then this explicit call saves once.
   assert.equal(loaded.api.saveState(), true);
-  assert.equal(loaded.writes, 1);
+  assert.equal(loaded.writes, 2);
 });
 
 test("valid legacy 365-day history remains intact and readable", () => {
