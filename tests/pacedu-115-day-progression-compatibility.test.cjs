@@ -2,6 +2,8 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
+const calendar = require("../src/js/paceduInstructionalCalendar.js");
+const compatibility = require("../src/js/pacedu115DayCompatibility.js");
 
 function loadEngine() {
   const values = { pacificEducationCurriculumCountryCode: "FJ" };
@@ -17,6 +19,8 @@ function loadEngine() {
       upsertDailyActivity() {}
     }
   };
+  window.PacEduInstructionalCalendar = calendar;
+  window.PacEdu115DayCompatibility = compatibility;
   const context = { window, module: undefined, console, Date, Math, Number, String, Object, Array, JSON };
   vm.runInNewContext(fs.readFileSync("src/js/pacificEducationDailyCurriculumEngine.js", "utf8"), context);
   return window.PacificEducationDailyCurriculumEngine;
