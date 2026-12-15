@@ -5,7 +5,7 @@ const register=require("../src/js/paceduFijiSyllabusCoverageRegister.js");
 
 test("coverage register contains exactly ECE, Classes 1–8 and Forms 3–7",()=>{
   const levels=register.levels();
-  assert.equal(levels.length,15);
+  assert.equal(levels.length,14);
   assert.deepEqual(levels.map(x=>x.levelId),[
     "ECE","CLASS_1","CLASS_2","CLASS_3","CLASS_4","CLASS_5","CLASS_6","CLASS_7","CLASS_8",
     "FORM_3","FORM_4","FORM_5","FORM_6","FORM_7"
@@ -37,7 +37,7 @@ test("no level silently inherits a subject offering or syllabus mapping",()=>{
 });
 
 test("verification evidence requires exact official syllabus and separate educator review",()=>{
-  const requirements=register.evidenceRequirements();
+  const requirements=register.evidenceRequirements;
   assert.ok(requirements.some(x=>x.includes("exact syllabus")));
   assert.ok(requirements.some(x=>x.includes("achievement-indicator wording")));
   assert.ok(requirements.some(x=>x.includes("independent source verification")));
@@ -48,6 +48,6 @@ test("verification evidence requires exact official syllabus and separate educat
 test("register entries and evidence rules are immutable",()=>{
   assert.ok(Object.isFrozen(register.getLevel("FORM_7")));
   assert.ok(Object.isFrozen(register.getLevel("FORM_7").subjectMappings));
-  assert.ok(Object.isFrozen(register.evidenceRequirements()));
+  assert.ok(Object.isFrozen(register.evidenceRequirements));
   assert.equal(register.getLevel("FORM_8"),null);
 });
