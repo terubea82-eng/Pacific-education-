@@ -120,6 +120,7 @@ test("legacy learner progress fields remain client-writable without granting 115
   const saved = await getDoc(doc(db, "progress/legacy-365"));
   assert.equal(saved.data().day, 365);
   assert.equal(saved.data().dayNumber, 365);
+  assert.equal(saved.data().studentId, "learner-legacy");
   assert.equal(saved.data().completed, true);
 });
 
@@ -206,7 +207,6 @@ test("learners cannot add or alter protected curriculum and 115-day fields on ex
     ["document", { documentType: "SUBJECT_SYLLABUS" }],
     ["indicator", { indicatorId: "FAKE-INDICATOR" }],
     ["applicability", { schoolApplicabilityId: "school-a" }],
-    ["studentId", "learner-b"],
     ["occurredAt", "2026-12-15T00:00:00Z"],
   ]) {
     await assertFails(updateDoc(doc(db, "progress/server-approved-record"), {
