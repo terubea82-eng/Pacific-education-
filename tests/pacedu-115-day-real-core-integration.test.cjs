@@ -95,3 +95,21 @@ test("real Core rejects an event for a different learner or class without changi
   assert.equal(runtime.adapter.setInstructionalDay(wrongClass).reason, "LEARNER_CONTEXT_MISMATCH");
   assert.equal(JSON.stringify(runtime.core.getState().lesson), before);
 });
+
+test("115-day reads fail closed when authorization or active learner/class context changes", () => {
+  const runtime = loadRuntime({
+    lesson: { lessonId: "legacy-lesson", day: 365, subject: "English", status: "completed" },
+    learningHistory: [{ day: 365, status: "completed" }]
+  });
+  assert.equal(runtime.adapter.getCurrent(), null);
+  assert.equal(runtime.core.authorizeUser({
+    authorized: true, prototypeSession: true, role: "teacher", userId: "test-teacher"
+  }), true);
+  assert.ok(runtime.core.setStudent({ studentId: "student-1", classId: "class-5" }));
+  assert.equal(runtime.adapter.setInstructionalDay(validEvent()).success, true);
+  assert.equal(runtime.adapter.getCurrent().instructionalDayNumber, 46);
+  assert.ok(runtime.core.setStudent({ studentId: "student-2", classId: "class-5" }));
+  assert.equal(runtime.adapter.getCurrent(), null);
+  assert.ok(runtime.core.setStudent({ studentId: "student-1", classId: "class-6" }));
+  assert.equal(runtime.adapter.getCurrent(), null);
+});
