@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Evidence-linked report feedback drafts.
+ * Evidence-linked report feedback drafts. Client-side review requests never authorize publication.
  * This module never reads scans/OCR, infers misconceptions, or selects
  * unverified curriculum activities. All evidence and activity mappings must
  * be supplied by the authorised marking workflow and reviewed by a teacher.
@@ -119,8 +119,9 @@ function reviewFeedbackDraft(draft, decision) {
   const teacherId = requiredText(decision.teacherId, 'reviewingTeacherId');
   const at = requiredText(decision.reviewedAt, 'reviewedAt');
   if (decision.action === 'REJECT') {
-    return { ...draft, status: 'REJECTED', publishable: false,
-      teacherApproval: { action: 'REJECT', teacherId, reviewedAt: at,
+    return { ...draft, status: 'REJECTION_REQUESTED_PENDING_SERVER_AUTHORIZATION', publishable: false,
+      teacherApproval: null,
+      reviewRequest: { action: 'REJECT', claimedTeacherId: teacherId, requestedAt: at,
         reason: requiredText(decision.reason, 'rejectionReason') } };
   }
   const comments = decision.action === 'EDIT' ? decision.comments : draft.comments;
@@ -128,8 +129,13 @@ function reviewFeedbackDraft(draft, decision) {
   if (!Array.isArray(comments) || !Array.isArray(improvementPlan)) {
     throw new Error('Edited comments and improvement plan must be supplied as arrays.');
   }
-  return { ...draft, comments, improvementPlan, status: 'TEACHER_APPROVED',
-    publishable: true, teacherApproval: { action: decision.action, teacherId, reviewedAt: at } };
+  return { ...draft, comments, improvementPlan,
+    status: decision.action === 'APPROVE'
+      ? 'APPROVAL_REQUESTED_PENDING_SERVER_AUTHORIZATION'
+      : 'DRAFT_REQUIRES_TEACHER_REVIEW',
+    publishable: false,
+    teacherApproval: null,
+    reviewRequest: { action: decision.action, claimedTeacherId: teacherId, requestedAt: at } };
 }
 
 module.exports = { makeEvidenceLinkedFeedback, reviewFeedbackDraft };
