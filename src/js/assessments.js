@@ -32,19 +32,34 @@ function speakAssessmentQuestion(question) {    if (typeof speakText === "functi
     reader.readAsDataURL(file);
 }
 function getAssessmentClassId() { var r=window.PacificEducationTeacherClassRosterContext; return r&&typeof r.getClassId==="function"?String(r.getClassId()||"").trim():""; }
+function readFormalAssessmentSubmissions() {
+    var key="pacificEducationHomeSubmissions", raw;
+    try {
+        raw=localStorage.getItem(key);
+        if(raw===null) return {readable:true,items:[]};
+        var parsed=JSON.parse(raw);
+        if(!Array.isArray(parsed)) return {readable:false,items:null,requiresManualReview:true};
+        return {readable:true,items:parsed};
+    } catch(e) {
+        return {readable:false,items:null,requiresManualReview:true};
+    }
+}
 function saveFormalAssessmentEvidence(type, questionNumber, questionText, selectedAnswer, audioDataUrl) {
-    if(!audioDataUrl) return;
+    if(!audioDataUrl) return {success:true,skipped:true};
     var classId=getAssessmentClassId();
-    if(!classId) return;
-    var key="pacificEducationHomeSubmissions", items=[];
-    try{items=JSON.parse(localStorage.getItem(key)||"[]");}catch(e){items=[];}
+    if(!classId) return {success:false,reason:"ASSESSMENT_CLASS_UNAVAILABLE",requiresManualReview:true};
+    var snapshot=readFormalAssessmentSubmissions();
+    if(!snapshot.readable) return {success:false,reason:"HOME_SUBMISSIONS_UNREADABLE",requiresManualReview:true};
+    var items=snapshot.items.slice();
     var state=window.PacificEducationCore&&typeof window.PacificEducationCore.getState==="function"?window.PacificEducationCore.getState():{};
     var student=state&&state.student?state.student:{};
     var item={submissionId:"formal-audio-"+type+"-"+Date.now()+"-"+questionNumber,studentId:student.studentId||student.id||"pilot-student-demo",studentName:student.name||"Student",classId:classId,classLevel:(function(){var rr=window.PacificEducationTeacherClassRosterContext;var cc=rr&&typeof rr.getClass==="function"?rr.getClass(getAssessmentClassId()):null;return cc&&cc.level?String(cc.level):"";})(),subject:localStorage.getItem("pacificEducationSubject")||"",term:localStorage.getItem("pacificEducationTerm")||"",type:"formal-assessment-audio",activityType:type,day:type==="alphabet"?30:60,answers:[{questionNumber:questionNumber,question:questionText,answer:selectedAnswer||""}],audioDataUrl:audioDataUrl,imageDataUrl:"",status:"pending-special-education-review",mark:null,specialEducationMark:null,specialEducationComment:"",specialEducationReviewedAt:null,teacherGuidance:"",teacherAuthorizationComment:"",teacherAuthorizedAt:null,submittedAt:new Date().toISOString(),reviewedAt:null};
     items.push(item);
-    localStorage.setItem(key,JSON.stringify(items.slice(-100)));
-    var f=window.PacificEducationFirebase;
-    if(f&&typeof f.submitHomeSubmission==="function")f.submitHomeSubmission(item).catch(function(e){console.warn("Formal assessment audio sync deferred:",e);});
+    try { localStorage.setItem("pacificEducationHomeSubmissions",JSON.stringify(items)); }
+    catch(e) { return {success:false,reason:"HOME_SUBMISSIONS_WRITE_FAILED",requiresManualReview:true}; }
+    var firebaseService=window.PacificEducationFirebase;
+    if(firebaseService&&typeof firebaseService.submitHomeSubmission==="function")firebaseService.submitHomeSubmission(item).catch(function(e){console.warn("Formal assessment audio sync deferred:",e);});
+    return {success:true,item:item};
 }
 function startAssessment(type) {
     const assessment = assessmentData[type];
@@ -65,7 +80,7 @@ function startAssessment(type) {
         const question = window.currentAssessmentQuestion;
         if (!question) return;
         readFormalAssessmentAudio(function(audioDataUrl) {
-            saveFormalAssessmentEvidence(type, questionNumber + 1, question.question, answer, audioDataUrl);
+            var evidenceResult=saveFormalAssessmentEvidence(type, questionNumber + 1, question.question, answer, audioDataUrl);\n            if(!evidenceResult.success){if(typeof speakText==="function")speakText("Audio evidence could not be safely saved. Existing records are preserved. Please ask your teacher for manual review.");return;}
             if (String(answer).trim().toLowerCase() === String(question.answer).trim().toLowerCase()) {
                 assessmentScore++;
                 if (typeof speakText === "function") speakText("Correct!");
@@ -134,5 +149,5 @@ window.PacificEducationAssessments = Object.freeze({
     getAssessment: function(type) { return assessmentData[type] || null; },
     start: function(type) { return startAssessment(type); },
     startAlphabet: function() { return startAlphabetAssessment(); },
-    startPhonics: function() { return startPhonicsAssessment(); }
+    startPhonics: function() { return startPhonicsAssessment(); },\n    saveAudioEvidence: saveFormalAssessmentEvidence,\n    audioEvidenceStorageStatus: readFormalAssessmentSubmissions
 });
