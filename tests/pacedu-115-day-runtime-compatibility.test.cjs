@@ -7,6 +7,15 @@ const compatibility=require("../src/js/pacedu115DayCompatibility.js");
 function event(patch={}){return {schemaVersion:1,calendarVersion:"pacedu-115-v1",eventId:"evt-115-46",academicYearId:"AY-2027",termId:"Term 2",dayOfTerm:1,instructionalDayNumber:46,classId:"class-5",studentId:"student-1",subjectId:"Mathematics",activityId:"math-46",occurredAt:"2026-12-15T00:00:00.000Z",provenance:"teacher-recorded",...patch};}
 function runtime(core){
   const events=[];
+  const originalGetState=typeof core.getState==="function"?core.getState.bind(core):function(){return {};};
+  core.getState=function(){
+    const state=originalGetState()||{};
+    return {
+      ...state,
+      identity:{authorized:true,...(state.identity||{})},
+      student:{studentId:"student-1",classId:"class-5",...(state.student||{})}
+    };
+  };
   class CustomEvent{constructor(type,options){this.type=type;this.detail=options&&options.detail;}}
   const window={PacificEducationCore:core,CustomEvent,dispatchEvent(e){events.push(e);}};
   const context={window,module:undefined,Date,Number,String,Object,Array,JSON};
