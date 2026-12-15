@@ -32,6 +32,13 @@
       var node=doc.getElementById(id);
       if(node){node.textContent=label;node.setAttribute("data-pacedu-calendar-version","pacedu-115-v1");updated++;}
     });
+    var learnerStatus=doc.getElementById("pacedu115DayLearnerStatus");
+    if(learnerStatus){
+      learnerStatus.textContent="115-day learning calendar: "+label+". The legacy Previous Day and Next Day controls remain unchanged.";
+      learnerStatus.hidden=false;
+      learnerStatus.setAttribute("data-pacedu-calendar-version","pacedu-115-v1");
+      updated++;
+    }
     return {updated:updated>0,count:updated,label:label};
   }
   return Object.freeze({version:"1.0.0",refresh:refresh});
