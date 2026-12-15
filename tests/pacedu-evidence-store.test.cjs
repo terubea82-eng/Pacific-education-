@@ -115,3 +115,41 @@ test("IndexedDB evidence store rejects missing event identity and oversized reco
   await store.close();
   await deleteDatabase(name);
 });
+
+test("IndexedDB evidence store rejects an event ID reused for different content", { skip: !hasIndexedDB }, async () => {
+  const name = "PacEduEvidenceCollisionTest";
+  await deleteDatabase(name);
+  const store = loadStore(name);
+  const first = await store.append({ eventId: "event-fixed", learnerId: "learner-1", score: 5 });
+  const collision = await store.append({ eventId: "event-fixed", learnerId: "learner-1", score: 9 });
+  assert.equal(first.success, true);
+  assert.equal(collision.success, false);
+  assert.equal(collision.reason, "EVENT_ID_COLLISION");
+  const saved = await store.list();
+  assert.equal(saved.items.length, 1);
+  assert.equal(saved.items[0].score, 5);
+  await store.close();
+  await deleteDatabase(name);
+});
+
+test("wrong-shape legacy data is quarantined without changing the source", { skip: !hasIndexedDB }, async () => {
+  const name = "PacEduEvidenceWrongShapeTest";
+  await deleteDatabase(name);
+  const store = loadStore(name);
+  const raw = JSON.stringify({ not: "an array" });
+  const storage = { getItem(key) { return key === "legacy-object" ? raw : null; } };
+  const result = await store.migrateLegacy(storage, "legacy-object");
+  assert.equal(result.status, "QUARANTINED");
+  assert.equal(storage.getItem("legacy-object"), raw);
+  const db = await store.open();
+  const records = await new Promise((resolve, reject) => {
+    const tx = db.transaction(["quarantine"], "readonly");
+    const request = tx.objectStore("quarantine").getAll();
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+  assert.equal(records.length, 1);
+  assert.equal(records[0].reason, "WRONG_SHAPE");
+  await store.close();
+  await deleteDatabase(name);
+});
