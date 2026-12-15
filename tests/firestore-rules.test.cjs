@@ -178,6 +178,18 @@ test("learners cannot add or alter protected curriculum and 115-day fields on ex
   await assertFails(updateDoc(doc(db, "progress/server-approved-record"), {
     curriculumEvidence: { verificationStatus: "SOURCE_VERIFIED", indicatorId: "FAKE" },
   }));
+  await assertFails(updateDoc(doc(db, "progress/server-approved-record"), {
+    schemaVersion: 1,
+  }));
+  await assertFails(updateDoc(doc(db, "progress/server-approved-record"), {
+    eventId: "forged-event-id",
+  }));
+  await assertFails(updateDoc(doc(db, "progress/server-approved-record"), {
+    termId: "T3",
+  }));
+  await assertFails(updateDoc(doc(db, "progress/server-approved-record"), {
+    provenance: { sourceSystem: "learner-client", sourceRecordId: "fake", recordedAt: new Date() },
+  }));
 });
 
 test("users can create ordinary profile data but cannot self-assign a role", async () => {
