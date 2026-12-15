@@ -53,6 +53,7 @@ test("explicit 115-day plans map 45 + 45 + 25 without changing legacy plan seman
     assert.equal(plan.calendar.daysPerTerm, term === "Term 3" ? 25 : 45);
     assert.equal(plan.calendar.schoolDaysPerYear, 115);
     assert.equal(plan.calendar.annualDailyActivityDays, 115);
+    assert.equal(plan.activities[0].type, "teaching");
   }
 
   const legacy = engine.generateDailyPlan({
