@@ -7,7 +7,7 @@
 "use strict";
 var VERSION="1.3.0",QUEUE_KEY="pacificEducationOfflineProgressQueue";
 var ALLOWED_TYPES={progress:true,lesson_completion:true};
-function q(){try{var raw=localStorage.getItem(QUEUE_KEY);if(raw===null||raw==="")return[];var v=JSON.parse(raw);return Array.isArray(v)?v:null;}catch(e){return null;}}
+function q(){try{var raw=localStorage.getItem(QUEUE_KEY);if(raw===null)return[];var v=JSON.parse(raw);return Array.isArray(v)?v:null;}catch(e){return null;}}
 function save(x){try{localStorage.setItem(QUEUE_KEY,JSON.stringify(x));return true;}catch(e){return false;}}
 function safeString(v,max){if(typeof v!=="string")return null;var t=v.trim();if(!t||t.length>max||/[<>"'\`\r\n]/.test(t))return null;return t;}
 function safeDay(v){var n=Number(v);return Number.isInteger(n)&&n>=1&&n<=365?n:null;}
