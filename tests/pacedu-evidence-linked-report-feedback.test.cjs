@@ -98,3 +98,15 @@ test('rejects invalid marks and missing question-level evidence', () => {
     ...base.questions[0], awardedMarks: 6
   }] }), /Question marks/);
 });
+
+
+test('browser review UI never trusts a client-global handler as secure approval', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const ui = fs.readFileSync(path.join(__dirname, '../src/js/paceduTeacherReportFeedbackReviewUI.js'), 'utf8');
+  assert.doesNotMatch(ui, /PacEduTeacherReportFeedbackDecisionHandler/);
+  assert.doesNotMatch(ui, /persisted\s*!==?\s*true|authorized\s*!==?\s*true/);
+  assert.doesNotMatch(ui, /Teacher decision securely recorded/);
+  assert.match(ui, /authenticated server-side teacher authorization and immutable audit storage are not connected/);
+  assert.match(ui, /Edits are visible in this preview only/);
+});
