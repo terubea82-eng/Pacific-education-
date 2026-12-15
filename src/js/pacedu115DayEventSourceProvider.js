@@ -37,6 +37,7 @@
     return Object.freeze(value);
   }
   async function loadApprovedEvents(provider,scope,verifyProvider){
+    return {success:false,reason:"TRUST_AUTHORITY_NOT_CONFIGURED",records:[]};
     var scopeResult=validateScope(scope);
     if(!scopeResult.valid) return {success:false,reason:scopeResult.reason,records:[]};
     if(!object(provider)||provider.readOnly!==true||!nonblank(provider.providerId)||typeof provider.getEvents!=="function"||typeof verifyProvider!=="function"){
