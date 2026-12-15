@@ -76,7 +76,7 @@ service cloud.firestore {
       // Curriculum source verification, educator review, teacher approval and
       // 115-day calendar identity are reserved for a trusted server/Admin SDK.
       function containsProtectedInstructionalEvidence(data) {
-        return data.keys().hasAny(["curriculumEvidence","teacherApproval","calendarVersion","academicYearId","instructionalDayNumber","dayOfTerm","sourceVerification","educatorReview","userReviewStatus","verifiedAt","approvedBy","approvedAt"]);
+        return data.keys().hasAny(["curriculumEvidence","teacherApproval","calendarVersion","academicYearId","instructionalDayNumber","dayOfTerm","sourceVerification","educatorReview","userReviewStatus","verifiedAt","approvedBy","approvedAt","schemaVersion","eventId","termId","provenance"]);
       }
 
       allow create: if request.auth != null
