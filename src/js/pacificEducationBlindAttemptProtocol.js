@@ -35,7 +35,7 @@
     var a=readAudit();if(!a)return{success:false,reason:"BLIND_AUDIT_UNREADABLE",requiresManualReview:true,prototype:true};
     a.push(item);
     var serialized=JSON.stringify(a);
-    try{localStorage.setItem(AUDIT_KEY,serialized);var raw=localStorage.getItem(AUDIT_KEY);if(raw!==serialized)return{success:false,reason:"BLIND_AUDIT_READBACK_MISMATCH",requiresManualReview:true,prototype:true};var verified=JSON.parse(raw);var found=Array.isArray(verified)&&verified.some(function(row){return row&&row===item;});if(!found)return{success:false,reason:"BLIND_AUDIT_RECORD_UNVERIFIED",requiresManualReview:true,prototype:true};return{success:true,recordCount:verified.length,prototype:true};}
+    try{localStorage.setItem(AUDIT_KEY,serialized);var raw=localStorage.getItem(AUDIT_KEY);if(raw!==serialized)return{success:false,reason:"BLIND_AUDIT_READBACK_MISMATCH",requiresManualReview:true,prototype:true};var verified=JSON.parse(raw);var itemSerialized=JSON.stringify(item);var found=Array.isArray(verified)&&verified.some(function(row){return row&&JSON.stringify(row)===itemSerialized;});if(!found)return{success:false,reason:"BLIND_AUDIT_RECORD_UNVERIFIED",requiresManualReview:true,prototype:true};return{success:true,recordCount:verified.length,prototype:true};}
     catch(e){return{success:false,reason:"BLIND_AUDIT_WRITE_FAILED",requiresManualReview:true,prototype:true};}
   }
   function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]);});}
