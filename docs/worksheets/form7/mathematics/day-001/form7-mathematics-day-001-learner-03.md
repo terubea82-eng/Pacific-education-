@@ -15,15 +15,46 @@
 4. A rectangle has perimeter 40 cm. Express its area in terms of one side x and find the maximum area.
 5. Explain how the derivative helps identify an optimum.
 ## Working space
-1. ______________________________________
 
-2. ______________________________________
+1.
 
-3. ______________________________________
+____________________________________________________________
 
-4. Area model: ______ Maximum: ______
+____________________________________________________________
 
-5. ______________________________________
+____________________________________________________________
+
+2.
+
+____________________________________________________________
+
+____________________________________________________________
+
+____________________________________________________________
+
+3.
+
+____________________________________________________________
+
+____________________________________________________________
+
+____________________________________________________________
+
+4.
+
+____________________________________________________________
+
+____________________________________________________________
+
+____________________________________________________________
+
+5.
+
+____________________________________________________________
+
+____________________________________________________________
+
+____________________________________________________________
 **Accessibility:** Large print/high contrast, graph paper, diagrams, tables, oral/dictated/signed/AAC response, extra time and breaks.
 **Safety:** Use fictional contexts only; no personal financial or identifying information needed.
 **Source and indicator:** Current authorized Fiji Form 7 Mathematics syllabus, exact outcome/code/edition/page/section/URL: PENDING_VERIFICATION. **PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED: NO.** Individual subject selection and school offering: NOT CONFIRMED.
