@@ -31,6 +31,8 @@ test("activity adapter requires caller-supplied event identity and preserves sou
   const adapted = adapter.toEvidenceRecord(response, { eventId: "synthetic-event-1" });
   assert.equal(adapted.success, true);
   assert.equal(adapted.record.category, "learner-activity-response");
+  assert.equal(adapted.record.identityStatus, "unverified-source-identity");
+  assert.equal(adapted.record.reviewStatus, "pending-teacher-review");
   assert.deepEqual(JSON.parse(JSON.stringify(adapted.record.payload)), response);
   assert.equal(response.audioDataUrl, "data:audio/test;base64,AA==");
 });
