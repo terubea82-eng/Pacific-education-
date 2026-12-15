@@ -84,36 +84,13 @@
         rejectionReason.focus();
         return;
       }
-      var handler = window.PacEduTeacherReportFeedbackDecisionHandler;
-      if (typeof handler !== "function") {
-        status.textContent = "Not saved: secure teacher authorization and server-side audit storage are not connected. No report has been approved or issued.";
+      if (action === "EDIT") {
+        status.textContent = "Edits are visible in this preview only. They have not been saved because the authenticated server review service is not connected.";
         return;
       }
-      var comments = edits.map(function (entry) {
-        return Object.assign({}, entry.original, entry.current);
-      });
-      var decision = {
-        action: action,
-        draft: activeDraft,
-        comments: comments,
-        improvementPlan: planEdits.map(function (entry) {
-          return Object.assign({}, entry.original, entry.current);
-        }),
-        reason: rejectionReason.value.trim(),
-        requestedAt: new Date().toISOString()
-      };
-      Promise.resolve(handler(decision)).then(function (result) {
-        if (!result || result.persisted !== true || result.authorized !== true) {
-          status.textContent = "Decision not confirmed by the secure review service. The report remains unpublished.";
-          return;
-        }
-        status.textContent = "Teacher decision securely recorded. Report publication remains a separate authorized step.";
-        panel.setAttribute("data-review-decision", action);
-      }).catch(function () {
-        status.textContent = "Secure review could not be completed. The report remains unpublished.";
-      });
+      status.textContent = "Not approved or rejected: authenticated server-side teacher authorization and immutable audit storage are not connected. This screen cannot record a final decision or issue a report.";
     }
-    [["Save edits for teacher review", "EDIT"], ["Approve comments and plan", "APPROVE"], ["Reject draft", "REJECT"]].forEach(function (choice) {
+    [["Preview edits (not saved)", "EDIT"], ["Approve comments and plan", "APPROVE"], ["Reject draft", "REJECT"]].forEach(function (choice) {
       var button = el("button", choice[0]);
       button.type = "button";
       button.style.cssText = "min-height:44px;padding:9px 12px;margin:5px;";
