@@ -148,3 +148,20 @@ test("daily progress recorder preserves explicit 115-day input over legacy local
   assert.equal(legacy.dayNumber, 365);
   assert.equal(legacy.calendarVersion, "");
 });
+
+test("application loads calendar and compatibility before the engine, bridge, and recorder", () => {
+  const html = fs.readFileSync("src/index.html", "utf8");
+  const paths = [
+    "paceduInstructionalCalendar.js",
+    "pacedu115DayCompatibility.js",
+    "pacificEducationDailyCurriculumEngine.js",
+    "pacificEducationCurriculumDailyLessonsBridge.js",
+    "pacificEducationCurriculumCoverageEngine.js",
+    "pacificEducationDailyProgressRecorder.js"
+  ];
+  const positions = paths.map(path => html.indexOf(path));
+  assert.ok(positions.every(position => position >= 0), "all required runtime scripts are loaded");
+  for (let index = 1; index < positions.length; index += 1) {
+    assert.ok(positions[index - 1] < positions[index], paths[index] + " must load after " + paths[index - 1]);
+  }
+});
