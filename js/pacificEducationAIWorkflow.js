@@ -52,15 +52,16 @@
   function readAudit() {
     try {
       const raw = window.localStorage.getItem(AUDIT_KEY);
-      const data = raw ? JSON.parse(raw) : [];
-
-      return Array.isArray(data) ? data : [];
+      if (raw === null) return [];
+      const data = JSON.parse(raw);
+      return Array.isArray(data) ? data : null;
     } catch (error) {
-      return [];
+      return null;
     }
   }
 
   function writeAudit(records) {
+    if (!Array.isArray(records)) return false;
     try {
       window.localStorage.setItem(
         AUDIT_KEY,
@@ -87,11 +88,10 @@
     };
 
     const records = readAudit();
-
+    if (!records) return { success: false, reason: "audit_storage_unreadable" };
     records.push(record);
-    writeAudit(records);
-
-    return record;
+    if (!writeAudit(records)) return { success: false, reason: "audit_storage_write_failed" };
+    return { success: true, record: record };
   }
 
   function getAudit() {
@@ -141,10 +141,12 @@
       };
     }
 
-    audit("ai_workflow_started", {
-      requestType:
-        request.type || "education_assistance"
+    const auditResult = audit("ai_workflow_started", {
+      requestType: request.type || "education_assistance"
     });
+    if (!auditResult.success) {
+      return { success: false, status: "blocked", reason: auditResult.reason };
+    }
 
     return {
       success: true,
@@ -175,10 +177,10 @@
       return result;
     }
 
-    audit("ai_assistance_prepared", {
-      requestType:
-        request.type || "education_assistance"
+    const auditResult = audit("ai_assistance_prepared", {
+      requestType: request.type || "education_assistance"
     });
+    if (!auditResult.success) return { success: false, status: "blocked", reason: auditResult.reason };
 
     return Object.assign({}, result, {
       assistance: {
@@ -214,6 +216,8 @@
 
       auditPersistence:
         "local_browser_only",
+      auditReadable: readAudit() !== null,
+      auditRequiresManualReview: readAudit() === null,
 
       serverAuditRequiredForProduction: true
     };
