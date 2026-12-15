@@ -4,7 +4,8 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 
 function loadPrototype(initialQueueRaw) {
-  const storage = new Map();\n  if (arguments.length && initialQueueRaw !== undefined) storage.set("pacificEducationOfflineProgressQueue", initialQueueRaw);
+  const storage = new Map();
+  if (arguments.length && initialQueueRaw !== undefined) storage.set("pacificEducationOfflineProgressQueue", initialQueueRaw);
   const listeners = {};
   const document = {
     readyState: "complete",
