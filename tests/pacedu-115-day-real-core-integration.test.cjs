@@ -113,3 +113,70 @@ test("115-day reads fail closed when authorization or active learner/class conte
   assert.ok(runtime.core.setStudent({ studentId: "student-1", classId: "class-6" }));
   assert.equal(runtime.adapter.getCurrent(), null);
 });
+
+
+test("adjacent 115-day movement requires a real event factory and preserves learner context", () => {
+  const runtime = loadRuntime({
+    lesson: { lessonId: "legacy-lesson", day: 365, subject: "Mathematics", status: "completed" },
+    learningHistory: [{ day: 365, status: "completed" }]
+  });
+  assert.equal(runtime.core.authorizeUser({
+    authorized: true, prototypeSession: true, role: "teacher", userId: "test-teacher"
+  }), true);
+  assert.ok(runtime.core.setStudent({ studentId: "student-1", classId: "class-5" }));
+  assert.equal(runtime.adapter.setInstructionalDay(validEvent()).success, true);
+  assert.equal(runtime.adapter.moveAdjacent(1).reason, "EVENT_FACTORY_REQUIRED");
+  const moved = runtime.adapter.moveAdjacent(-1, ({ targetDay, targetTerm, targetDayOfTerm }) => ({
+    ...validEvent(),
+    eventId: "evt-real-core-" + targetDay,
+    activityId: "math-" + targetDay,
+    termId: targetTerm,
+    dayOfTerm: targetDayOfTerm,
+    instructionalDayNumber: targetDay
+  }));
+  assert.equal(moved.success, true);
+  assert.equal(runtime.adapter.getCurrent().instructionalDayNumber, 45);
+  assert.equal(runtime.core.getState().lesson.termId, "Term 1");
+  assert.deepEqual(runtime.core.getState().learningHistory, [{ day: 365, status: "completed" }]);
+});
+
+test("adjacent 115-day movement rejects fabricated target or changed learner context", () => {
+  const runtime = loadRuntime({
+    lesson: { lessonId: "legacy-lesson", day: 365, subject: "Mathematics", status: "completed" },
+    learningHistory: []
+  });
+  assert.equal(runtime.core.authorizeUser({
+    authorized: true, prototypeSession: true, role: "teacher", userId: "test-teacher"
+  }), true);
+  assert.ok(runtime.core.setStudent({ studentId: "student-1", classId: "class-5" }));
+  assert.equal(runtime.adapter.setInstructionalDay(validEvent()).success, true);
+  const before = JSON.stringify(runtime.core.getState().lesson);
+  const wrongTarget = runtime.adapter.moveAdjacent(1, () => validEvent());
+  assert.equal(wrongTarget.reason, "EVENT_TARGET_MISMATCH");
+  const wrongContext = runtime.adapter.moveAdjacent(1, ({ targetDay, targetTerm, targetDayOfTerm }) => ({
+    ...validEvent(), eventId: "wrong-context", activityId: "math-" + targetDay,
+    studentId: "student-2", termId: targetTerm, dayOfTerm: targetDayOfTerm,
+    instructionalDayNumber: targetDay
+  }));
+  assert.equal(wrongContext.reason, "EVENT_CONTEXT_MISMATCH");
+  assert.equal(JSON.stringify(runtime.core.getState().lesson), before);
+});
+
+test("adjacent 115-day movement stops at the 1 and 115 calendar boundaries", () => {
+  const runtime = loadRuntime({
+    lesson: { lessonId: "legacy-lesson", day: 365, subject: "Mathematics", status: "completed" },
+    learningHistory: []
+  });
+  assert.equal(runtime.core.authorizeUser({
+    authorized: true, prototypeSession: true, role: "teacher", userId: "test-teacher"
+  }), true);
+  assert.ok(runtime.core.setStudent({ studentId: "student-1", classId: "class-5" }));
+  const eventAt = (day, termId, dayOfTerm) => ({
+    ...validEvent(), eventId: "evt-" + day, activityId: "math-" + day,
+    instructionalDayNumber: day, termId, dayOfTerm
+  });
+  assert.equal(runtime.adapter.setInstructionalDay(eventAt(1, "Term 1", 1)).success, true);
+  assert.equal(runtime.adapter.moveAdjacent(-1, () => { throw new Error("must not request an event"); }).reason, "CALENDAR_BOUNDARY");
+  assert.equal(runtime.adapter.setInstructionalDay(eventAt(115, "Term 3", 25)).success, true);
+  assert.equal(runtime.adapter.moveAdjacent(1, () => { throw new Error("must not request an event"); }).reason, "CALENDAR_BOUNDARY");
+});
