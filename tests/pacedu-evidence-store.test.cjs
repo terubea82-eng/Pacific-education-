@@ -292,3 +292,47 @@ test("evidence restore rejects a modified backup checksum before writing", { ski
   await deleteDatabase(sourceName);
   await deleteDatabase(targetName);
 });
+
+
+test("evidence restore is not replayed over a database after the first successful restore", { skip: !hasIndexedDB }, async () => {
+  const sourceName = "PacEduEvidenceBackupReplaySourceTest";
+  const targetName = "PacEduEvidenceBackupReplayTargetTest";
+  await deleteDatabase(sourceName);
+  await deleteDatabase(targetName);
+  const source = loadStore(sourceName);
+  assert.equal((await source.append({ eventId: "single-restore-event", learnerId: "learner-1", score: 7 })).success, true);
+  const backup = await source.backup();
+  const target = loadStore(targetName);
+  const first = await target.restoreBackup(backup.snapshot);
+  const replay = await target.restoreBackup(backup.snapshot);
+  assert.equal(first.success, true);
+  assert.equal(replay.success, false);
+  assert.equal(replay.reason, "RESTORE_TARGET_NOT_EMPTY");
+  const saved = await target.list();
+  assert.equal(saved.success, true);
+  assert.equal(saved.items.length, 1);
+  assert.equal(saved.items[0].eventId, "single-restore-event");
+  await source.close();
+  await target.close();
+  await deleteDatabase(sourceName);
+  await deleteDatabase(targetName);
+});
+
+test("evidence restore rejects unsupported backup schema before opening the target", { skip: !hasIndexedDB }, async () => {
+  const name = "PacEduEvidenceBackupSchemaTest";
+  await deleteDatabase(name);
+  const target = loadStore(name);
+  const result = await target.restoreBackup({
+    format: "PACEDU_EVIDENCE_BACKUP",
+    schemaVersion: 999,
+    evidence: [],
+    metadata: [],
+    quarantine: [],
+    checksum: "not-a-valid-checksum"
+  });
+  assert.equal(result.success, false);
+  assert.equal(result.reason, "INVALID_BACKUP_FORMAT");
+  assert.equal((await target.list()).items.length, 0);
+  await target.close();
+  await deleteDatabase(name);
+});
