@@ -146,6 +146,9 @@ test("daily progress recorder preserves explicit 115-day input over legacy local
   assert.equal(current.dayOfTerm, 1);
   assert.equal(current.calendarVersion, "pacedu-115-v1");
   assert.equal(current.term, "Term 2");
+  const untrustedTypes = recorder.getConfig({ calendarVersion: "pacedu-115-v1", instructionalDayNumber: "46", dayOfTerm: "1", term: "Term 2" });
+  assert.equal(typeof untrustedTypes.instructionalDayNumber, "string");
+  assert.equal(typeof untrustedTypes.dayOfTerm, "string");
   const legacy = recorder.getConfig({ dayNumber: 7 });
   assert.equal(legacy.dayNumber, 365);
   assert.equal(legacy.calendarVersion, "");
