@@ -13,9 +13,11 @@
 
   function readItems() {
     try {
-      var value = JSON.parse(window.localStorage.getItem(RESPONSE_KEY) || "[]");
-      return Array.isArray(value) ? value : [];
-    } catch (e) { return []; }
+      var raw = window.localStorage.getItem(RESPONSE_KEY);
+      if (raw === null) return [];
+      var value = JSON.parse(raw);
+      return Array.isArray(value) ? value : null;
+    } catch (e) { return null; }
   }
   function learnerContext() {
     var c = null, roster = window.PacificEducationTeacherClassRosterContext;
@@ -134,7 +136,12 @@
         status.textContent = "Cannot submit for assessment yet: learner and class must match the pilot class roster.";
         return;
       }
-      var pendingPhotos = readItems().filter(function(x) {
+      var items = readItems();
+      if (!items) {
+        status.textContent = "Stored learner evidence is unreadable. No records were changed. Keep this device data intact and ask for manual technical review.";
+        return;
+      }
+      var pendingPhotos = items.filter(function(x) {
         return x && x.photoDataUrl && x.reviewStatus === "pending-teacher-review" &&
           x.studentId === learner.studentId && x.classId === learner.classId;
       }).length;
@@ -142,7 +149,6 @@
         status.textContent = "There are already five photo submissions awaiting review on this device. Ask the teacher to review them before adding another.";
         return;
       }
-      var items = readItems();
       var activityType = String(ctx.type || "daily-activity");
       var day = Number(ctx.dayNumber) || 1;
       var activityId = String(ctx.activityId || ("daily-activity-" + activityType + "-day-" + day));
