@@ -1,7 +1,7 @@
 /*
  * Read-only adapter boundary for a future authoritative 115-day event source.
  * This module never invents activities, writes storage, or advances a learner.
- * A provider must be explicitly supplied by a trusted integration.
+ * A provider must be explicitly supplied and independently verified.
  */
 (function(root,factory){
   "use strict";
@@ -31,12 +31,20 @@
     }
     return true;
   }
-  function deepFreeze(value){\n    if(!object(value)&&!Array.isArray(value)) return value;\n    Object.keys(value).forEach(function(key){deepFreeze(value[key]);});\n    return Object.freeze(value);\n  }\n  async function loadApprovedEvents(provider,scope,verifyProvider){
+  function deepFreeze(value){
+    if(!object(value)&&!Array.isArray(value)) return value;
+    Object.keys(value).forEach(function(key){deepFreeze(value[key]);});
+    return Object.freeze(value);
+  }
+  async function loadApprovedEvents(provider,scope,verifyProvider){
     var scopeResult=validateScope(scope);
     if(!scopeResult.valid) return {success:false,reason:scopeResult.reason,records:[]};
-    if(!object(provider)||provider.readOnly!==true||!nonblank(provider.providerId)||typeof provider.getEvents!=="function"){
+    if(!object(provider)||provider.readOnly!==true||!nonblank(provider.providerId)||typeof provider.getEvents!=="function"||typeof verifyProvider!=="function"){
       return {success:false,reason:"TRUSTED_READ_ONLY_PROVIDER_REQUIRED",records:[]};
     }
+    try{
+      if(await verifyProvider(provider.providerId,provider)!==true) return {success:false,reason:"PROVIDER_NOT_TRUSTED",records:[]};
+    }catch(ignore){return {success:false,reason:"PROVIDER_NOT_TRUSTED",records:[]};}
     var raw;
     try{raw=await provider.getEvents(Object.freeze({
       academicYearId:scope.academicYearId,
@@ -55,7 +63,9 @@
     for(var i=0;i<raw.length;i++){
       if(!matchesScope(raw[i],scope)) return {success:false,reason:"SOURCE_SCOPE_MISMATCH",index:i,records:[]};
     }
-    var detached;\n    try{detached=JSON.parse(JSON.stringify(raw));}catch(ignore){return {success:false,reason:"INVALID_SOURCE_RESPONSE",records:[]};}\n    return {success:true,providerId:provider.providerId,records:deepFreeze(detached)};
+    var detached;
+    try{detached=JSON.parse(JSON.stringify(raw));}catch(ignore){return {success:false,reason:"INVALID_SOURCE_RESPONSE",records:[]};}
+    return {success:true,providerId:provider.providerId,records:deepFreeze(detached)};
   }
-  return Object.freeze({version:"1.0.0",validateScope:validateScope,loadApprovedEvents:loadApprovedEvents});
+  return Object.freeze({version:"1.1.0",validateScope:validateScope,loadApprovedEvents:loadApprovedEvents});
 });
