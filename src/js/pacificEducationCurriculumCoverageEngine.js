@@ -147,14 +147,18 @@
     }
 
     function get(indicatorId, studentId, classId) {
-        var item = find(load(), indicatorId, studentId, arguments[2]);
+        var records = load();
+        if (!records) return null;
+        var item = find(records, indicatorId, studentId, arguments[2]);
         return item ? copy(item) : null;
     }
 
     function list(filters) {
         filters = filters || {};
         var classId = getClassId(filters);
-        return load().filter(function(r) {
+        var records = load();
+        if (!records) return null;
+        return records.filter(function(r) {
             return classId && r.classId === String(classId) &&
                 (!filters.indicatorId || r.indicatorId === filters.indicatorId) &&
                 (!filters.studentId || r.studentId === filters.studentId) &&
@@ -167,6 +171,9 @@
 
     function summarize(filters) {
         var records = list(filters);
+        if (!records) {
+            return { storageUnreadable: true, error: "Stored curriculum coverage history is unreadable. Manual technical review is required.", prototype: true };
+        }
         var out = {
             totalIndicators: 0,
             notStarted: 0,
@@ -210,8 +217,10 @@
         filters = filters || {};
         var reg = window.PacificEducationCurriculumAlignmentRegistry;
         if (!reg || typeof reg.list !== "function") return [];
+        var indicators = reg.list(filters);
+        if (!Array.isArray(indicators)) return null;
 
-        return reg.list(filters).filter(function(indicator) {
+        return indicators.filter(function(indicator) {
             var item = get(indicator.id, filters.studentId, filters.classId);
             return !item || item.status !== "covered";
         }).map(copy);
@@ -219,7 +228,11 @@
 
     function validate() {
         var errors = [];
-        load().forEach(function(r) {
+        var records = load();
+        if (!records) {
+            return { valid: false, storageUnreadable: true, errors: ["Stored curriculum coverage history is unreadable; no records were changed."], recordCount: null, prototype: true };
+        }
+        records.forEach(function(r) {
             if (!r.classId) errors.push(r.indicatorId + ": Coverage record missing Class Reference");
             if (!r.indicatorId) errors.push("Coverage record missing indicatorId");
             if (STATES.indexOf(r.status) < 0) {
@@ -236,7 +249,7 @@
         return {
             valid: errors.length === 0,
             errors: errors,
-            recordCount: load().length,
+            recordCount: records.length,
             prototype: true
         };
     }
