@@ -66,6 +66,12 @@
 
     function record(input) {
         var config = getConfig(input);
+        /* Coverage evidence currently stores a legacy dayNumber without the
+           complete calendar identity envelope. Refuse 115-day writes until
+           that evidence schema and its readers are migrated together. */
+        if (config.calendarVersion) {
+            return { success: false, error: "115-day progress evidence is not yet supported by the coverage storage schema; no evidence was written." };
+        }
         if (!config.classId) {
             return { success: false, error: "Select an existing class before recording daily progress" };
         }
