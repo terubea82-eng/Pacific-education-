@@ -172,3 +172,28 @@ test("offline queue reports a storage write failure without claiming persistence
   assert.equal(result.success, false);
   assert.equal(result.reason, "STORAGE_WRITE_FAILED");
 });
+
+
+test("unreadable offline queue blocks conflict review, batch creation and retry", () => {
+  const { window, storage } = loadPrototype();
+  const malformed = '{"unfinished":';
+  storage.set("pacificEducationOfflineProgressQueue", malformed);
+  const controller = window.PacificEducationOfflineSyncController;
+  const summary = controller.conflictSummary();
+  assert.equal(summary.success, false);
+  assert.equal(summary.reason, "STORAGE_DATA_INVALID");
+  assert.equal(controller.buildSyncBatch().success, false);
+  assert.equal(controller.canRetrySync(0).allowed, false);
+  assert.equal(controller.canRetrySync(0).reason, "STORAGE_DATA_INVALID");
+  assert.equal(storage.get("pacificEducationOfflineProgressQueue"), malformed);
+});
+
+test("offline queue read exception blocks sync rather than treating evidence as empty", () => {
+  const { window } = loadPrototype();
+  window.localStorage.getItem = function() { throw new Error("storage unavailable"); };
+  const controller = window.PacificEducationOfflineSyncController;
+  assert.equal(controller.conflictSummary().success, false);
+  assert.equal(controller.buildSyncBatch().success, false);
+  assert.equal(controller.canRetrySync(0).allowed, false);
+  assert.equal(controller.canRetrySync(0).reason, "STORAGE_READ_FAILED");
+});
