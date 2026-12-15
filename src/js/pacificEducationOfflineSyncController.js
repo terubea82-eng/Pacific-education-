@@ -36,19 +36,20 @@ function detectConflicts(items){
 function conflictSummary(){
  var queue=[];
  try{var r=runtime();if(r&&typeof r.getQueueStatus==="function"){var result=r.getQueueStatus();queue=result&&result.items||[];}else if(r&&typeof r.getQueue==="function"){var result2=r.getQueue();queue=result2&&result2.items||[];}}catch(e){}
+ if(typeof queue.readable==="boolean"&&queue.readable===false)return{readable:false,count:null,reviewedCount:0,pendingCount:null,requiresManualReview:true,conflicts:[]};
  var conflicts=detectConflicts(queue),pending=conflicts.filter(function(c){return !c.reviewed;});
- return{count:conflicts.length,reviewedCount:conflicts.length-pending.length,pendingCount:pending.length,requiresManualReview:pending.length>0,conflicts:conflicts};
+ return{readable:true,count:conflicts.length,reviewedCount:conflicts.length-pending.length,pendingCount:pending.length,requiresManualReview:pending.length>0,conflicts:conflicts};
 }
 function inspect(){
  connectionState=navigator.onLine?"online":"offline";
  var r=runtime();if(!r||typeof r.getQueue!=="function")return{ready:false,reason:"OFFLINE_RUNTIME_UNAVAILABLE",prototype:true};
- var q=r.getQueue(),conflicts=conflictSummary();
+ var q=r.getQueue();if(q&&q.readable===false)return{ready:false,reason:"OFFLINE_QUEUE_UNREADABLE",queuedProgressCount:null,queuePreserved:true,requiresManualReview:true,serverSyncConfigured:false,productionApproved:false,prototype:true};var conflicts=conflictSummary();
  return{ready:true,queuedProgressCount:q.count||0,serverSyncConfigured:false,syncStatus:"SERVER_ENDPOINT_REQUIRED",retryPolicy:{maxAttempts:MAX_RETRIES,baseDelayMs:BASE_DELAY_MS},conflictCount:conflicts.count||0,reviewedConflictCount:conflicts.reviewedCount||0,pendingConflictCount:conflicts.pendingCount||0,requiresManualReview:Boolean(conflicts.requiresManualReview),connectionState:connectionState,lastTransitionAt:lastTransitionAt,lastTransition:lastTransition,productionApproved:false,prototype:true};
 }
 function hasConflictFor(item,items){var key=conflictKey(item);return(items||[]).some(function(x){return conflictKey(x)===key&&x&&item&&x.completed!==item.completed;});}
 function buildSyncBatch(){
  var r=runtime();if(!r||typeof r.getQueue!=="function")return{success:false,reason:"OFFLINE_RUNTIME_UNAVAILABLE",prototype:true};
- var q=r.getQueue(),raw=q.items||[],conflicts=detectConflicts(raw),pending=conflicts.filter(function(c){return !c.reviewed;});
+ var q=r.getQueue();if(q&&q.readable===false)return{success:false,reason:"OFFLINE_QUEUE_UNREADABLE",queuePreserved:true,requiresManualReview:true,productionApproved:false,prototype:true};var raw=q.items||[],conflicts=detectConflicts(raw),pending=conflicts.filter(function(c){return !c.reviewed;});
  var items=raw.map(function(item){var conflicted=hasConflictFor(item,raw),reviewed=false;if(conflicted){var key=conflictKey(item);reviewed=conflicts.some(function(c){return c.key===key&&c.reviewed;});}
   return{eventId:eventId(item),type:item.type,lessonId:item.lessonId,dayNumber:item.dayNumber,completed:Boolean(item.completed),queuedAt:item.queuedAt||null,retry:retryPlan(0),requiresManualReview:conflicted&&!reviewed,reviewedConflict:conflicted&&reviewed};
  });
