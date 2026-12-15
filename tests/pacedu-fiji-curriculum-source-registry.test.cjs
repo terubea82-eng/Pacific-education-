@@ -4,7 +4,7 @@ const assert=require("node:assert/strict");
 const registry=require("../src/js/paceduFijiCurriculumSourceRegistry.js");
 
 test("registry is a discovery register, not a curriculum verification authority",()=>{
-  assert.equal(registry.version,"1.0.0");
+  assert.equal(registry.version,"1.2.0");
   assert.equal(registry.isWorksheetEligible(),false);
   const records=registry.list();
   assert.ok(records.length>=6);
