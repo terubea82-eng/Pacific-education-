@@ -1,0 +1,47 @@
+"use strict";
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const registry=require("../src/js/paceduFijiCurriculumSourceRegistry.js");
+
+test("registry is a discovery register, not a curriculum verification authority",()=>{
+  assert.equal(registry.version,"1.0.0");
+  assert.equal(registry.isWorksheetEligible(),false);
+  const records=registry.list();
+  assert.ok(records.length>=6);
+  for(const record of records){
+    assert.ok(record.sourceId);
+    assert.ok(record.title);
+    assert.ok(record.url.startsWith("https://"));
+    assert.equal(record.status,"LOCATED_REQUIRES_APPLICABILITY_REVIEW");
+    assert.equal(record.worksheetEligible,false);
+    assert.notEqual(record.status,"SOURCE_VERIFIED");
+  }
+});
+
+test("ECE query returns only sources explicitly scoped to ECE",()=>{
+  const results=registry.find({level:"ECE"});
+  assert.ok(results.length>=3);
+  assert.ok(results.every(record=>record.applicableLevels.includes("ECE")));
+});
+
+test("subject query does not treat policy or inclusion guidance as a syllabus",()=>{
+  const results=registry.find({subject:"English"});
+  assert.ok(results.length>=1);
+  assert.ok(results.every(record=>record.subjects.includes("English")));
+  assert.ok(results.every(record=>record.sourceType!=="POLICY"&&record.sourceType!=="INCLUSION_GUIDANCE"));
+});
+
+test("third-party Year 1 English copy remains a candidate only",()=>{
+  const record=registry.get("FJ-CDU-Y1-ENGLISH-2013-REV2019");
+  assert.ok(record);
+  assert.match(record.hostingAuthority,/Third-party/);
+  assert.equal(record.worksheetEligible,false);
+  assert.ok(record.doesNotProve.some(item=>item.includes("current adoption")));
+});
+
+test("returned records are immutable and unknown IDs fail closed",()=>{
+  const record=registry.get("FJ-MOE-NNM-ECE");
+  assert.ok(Object.isFrozen(record));
+  assert.ok(Object.isFrozen(record.applicableLevels));
+  assert.equal(registry.get("UNKNOWN"),null);
+});
