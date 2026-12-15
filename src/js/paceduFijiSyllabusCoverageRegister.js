@@ -21,15 +21,22 @@
     levelId:"FORM_"+f,label:"Form "+f,stage:"SECONDARY",structure:"SUBJECTS_TO_VERIFY",
     note:"Confirm current syllabus and actual school/student subject offering; Form 3 is secondary."
   });
+  function deepFreeze(value){
+    if(value&&typeof value==="object"&&!Object.isFrozen(value)){
+      Object.keys(value).forEach(function(key){deepFreeze(value[key]);});
+      Object.freeze(value);
+    }
+    return value;
+  }
   levels=levels.map(function(level){
     level.status=STATUS;
     level.sourceIds=[];
     level.subjectMappings=[];
     level.worksheetEligible=false;
-    return Object.freeze(level);
+    return deepFreeze(level);
   });
   Object.freeze(levels);
-  var evidenceRequirements=Object.freeze([
+  var evidenceRequirements=deepFreeze([
     "official issuing authority and authorized document copy",
     "exact syllabus or prescription title",
     "edition, publication/revision date and effective/adoption status",
