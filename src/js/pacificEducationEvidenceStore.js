@@ -72,17 +72,23 @@
         return new Promise(function (resolve) {
           var tx;
           var duplicate = false;
+          var collision = false;
           var failure = null;
           try {
             tx = db.transaction([EVIDENCE], "readwrite");
             var store = tx.objectStore(EVIDENCE);
             var get = store.get(record.eventId);
             get.onsuccess = function () {
-              if (get.result) { duplicate = true; return; }
+              if (get.result) {
+                duplicate = true;
+                if (JSON.stringify(get.result) !== JSON.stringify(record)) collision = true;
+                return;
+              }
               store.add(record);
             };
             get.onerror = function () { failure = "INDEXEDDB_READ_FAILED"; };
             tx.oncomplete = function () {
+              if (collision) { resolve(makeError("EVENT_ID_COLLISION", { eventId: record.eventId })); return; }
               resolve(duplicate ? { success: true, duplicate: true, eventId: record.eventId, prototype: true } :
                 { success: true, duplicate: false, eventId: record.eventId, prototype: true });
             };
