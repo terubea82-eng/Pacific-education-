@@ -8,12 +8,14 @@ const source = fs.readFileSync("src/js/pacificEducationEvidenceBasedAbility.js",
 function harness(options = {}) {
   const values = new Map();
   const events = [];
+  let failWrite = false;
+  let corruptReadBack = false;
   const storage = {
     getItem(key) { return values.has(key) ? values.get(key) : null; },
     setItem(key, value) {
-      if (options.failWrite) throw new Error("quota");
+      if (failWrite) throw new Error("quota");
       values.set(key, String(value));
-      if (options.corruptReadBack) values.set(key, "[]");
+      if (corruptReadBack) values.set(key, "[]");
     },
     removeItem(key) { values.delete(key); }
   };
@@ -31,7 +33,11 @@ function harness(options = {}) {
     PacificEducationTeacherClassRosterContext: null
   };
   vm.runInNewContext(source, { window, document, localStorage: storage, sessionStorage: storage, CustomEvent });
-  return { api: window.PacificEducationEvidenceBasedAbility, storage, events };
+  return {
+    api: window.PacificEducationEvidenceBasedAbility, storage, events,
+    setFailWrite(value) { failWrite = value; },
+    setCorruptReadBack(value) { corruptReadBack = value; }
+  };
 }
 
 function activity(studentId, day, reviewStatus, term = "Term 1", subject = "English") {
@@ -215,9 +221,11 @@ test("evidence-based exam and teacher-review writes require exact localStorage r
 
 test("failed or mismatched exam evidence writes do not dispatch success events", () => {
   for (const options of [{ failWrite: true }, { corruptReadBack: true }]) {
-    const { api, storage, events } = harness(options);
+    const { api, storage, events, setFailWrite, setCorruptReadBack } = harness();
     const original = JSON.stringify([{ id: "legacy-exam", studentId: "OLD", classId: "OLD-CLASS", mark: 10, maximum: 20 }]);
     storage.setItem("pacificEducationTermExaminationMarksV1", original);
+    setFailWrite(!!options.failWrite);
+    setCorruptReadBack(!!options.corruptReadBack);
     const result = api.recordTermMark({
       studentId: "STU-001", classId: "CLASS-REF-1",
       term: "Term 1", subject: "English", mark: 40, maximum: 50
@@ -231,7 +239,7 @@ test("failed or mismatched exam evidence writes do not dispatch success events",
 
 test("failed or mismatched teacher-review writes do not dispatch success events", () => {
   for (const options of [{ failWrite: true }, { corruptReadBack: true }]) {
-    const { api, storage, events } = harness(options);
+    const { api, storage, events, setFailWrite, setCorruptReadBack } = harness();
     storage.setItem("pacificEducationActivityResponses", JSON.stringify([
       activity("STU-001", 1, "teacher-approved"),
       activity("STU-001", 2, "teacher-approved"),
@@ -244,6 +252,8 @@ test("failed or mismatched teacher-review writes do not dispatch success events"
       term: "Term 1", subject: "English", mark: 45, maximum: 50, teacherMarked: true
     }]));
     const original = storage.getItem("pacificEducationAbilityReviewRecordsV1");
+    setFailWrite(!!options.failWrite);
+    setCorruptReadBack(!!options.corruptReadBack);
     const result = api.reviewRecommendation({
       studentId: "STU-001", classId: "CLASS-REF-1",
       term: "Term 1", subject: "English"
