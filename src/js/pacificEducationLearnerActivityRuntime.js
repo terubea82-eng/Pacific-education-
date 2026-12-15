@@ -110,6 +110,18 @@
 
   function save(type, response, audio, ctx, verifiedVoice) {
     var outcome = assessmentPolicy(type, response, ctx, verifiedVoice);
+    var homeKey = "pacificEducationHomeSubmissions";
+    var home = null;
+    if (audio) {
+      try {
+        var rawHome = localStorage.getItem(homeKey);
+        home = rawHome === null ? [] : JSON.parse(rawHome);
+        if (!Array.isArray(home)) return { success: false, reason: "HOME_SUBMISSIONS_UNREADABLE", requiresManualReview: true };
+        home = home.slice();
+      } catch (e) {
+        return { success: false, reason: "HOME_SUBMISSIONS_UNREADABLE", requiresManualReview: true };
+      }
+    }
     var key = "pacificEducationActivityResponses";
     var items = [];
     try { items = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
@@ -153,9 +165,6 @@
     }
 
     if (audio) {
-      var homeKey = "pacificEducationHomeSubmissions";
-      var home = [];
-      try { home = JSON.parse(localStorage.getItem(homeKey) || "[]"); } catch (e) {}
       home.push({
         submissionId: "audio-activity-" + Date.now(),
         classId: ctx.classId,
@@ -172,8 +181,10 @@
         status: "pending-special-education-review",
         submittedAt: new Date().toISOString()
       });
-      localStorage.setItem(homeKey, JSON.stringify(home.slice(-100)));
+      try { localStorage.setItem(homeKey, JSON.stringify(home)); }
+      catch (e) { return { success: false, reason: "HOME_SUBMISSIONS_WRITE_FAILED", requiresManualReview: true }; }
     }
+    return { success: true };
   }
 
   function resetTemporaryAnswerState() {
@@ -187,8 +198,15 @@
     var verifiedVoice = !!window.__pacificEducationVerifiedVoiceAttempt;
     readAudio(function(audio) {
       if (verifiedVoice) { try { window.__pacificEducationVerifiedVoiceAttempt = false; } catch (e) {} }
-      save(type, response, audio, ctx, verifiedVoice);
+      var saveResult = save(type, response, audio, ctx, verifiedVoice);
       resetTemporaryAnswerState();
+      if (!saveResult || !saveResult.success) {
+        var failurePanel = ctx.renderTargetId ? document.getElementById(ctx.renderTargetId) : document.getElementById("dailyLessonActivity");
+        var failureMessage = '<div class="activity"><h3>Evidence could not be safely saved</h3><p>Your existing records have been preserved. Please ask your teacher for manual review before continuing.</p></div>';
+        if (failurePanel) { failurePanel.innerHTML = failureMessage; failurePanel.hidden = false; failurePanel.setAttribute("aria-live", "assertive"); }
+        else if (typeof window.showLesson === "function") window.showLesson("Manual review required", failureMessage);
+        return;
+      }
       var status = assessmentPolicy(type, response, ctx, verifiedVoice).status;
       var panel = ctx.renderTargetId ? document.getElementById(ctx.renderTargetId) : document.getElementById("dailyLessonActivity");
       var completion = '<div class="activity"><h3>' + escape(LABELS[type]) + ' complete</h3><p>Your answer and the curriculum question have been recorded.</p>' +
