@@ -1,0 +1,50 @@
+# PacEdu curriculum coverage persistence recovery review — 2026-12-16
+
+## Scope and safety
+
+Read-only comparison of current `main` (base commit `1fee2840e56b395a9adb4d799794e65a0459333f`) with draft PR #442 (`a854248eecda1d549b3e46324129f46b328d9ca4`) and its companion test PR #441. This review branch contains documentation only. No runtime code, learner records, Firebase data, APK, Pages deployment, or production configuration is changed.
+
+## Positive changes in PR #442
+
+- Malformed or wrong-shaped active coverage data is reported as a read failure instead of being silently treated as an empty array during writes.
+- Storage write exceptions and read-back mismatches are surfaced to the caller.
+- Overflow beyond 5,000 active records is copied into a separate archive key before active history is shortened.
+- Daily progress reporting now checks returned evidence-write results before dispatching completion events or invoking the Firebase progress sync.
+- Tests use synthetic storage and do not require real learner data.
+
+## Blocking correctness findings
+
+### 1. Archived records are not included in normal reads
+
+The proposed engine writes overflow records to `pacificEducationCurriculumCoverageArchive`, but `get()`, `list()`, `summarize()`, `getRemaining()`, and `validate()` continue to read only the active `pacificEducationCurriculumCoverage` key. Once an old record is moved out of the active array, ordinary application APIs cannot retrieve it. Physical retention is not equivalent to usable history. Add a tested archive-aware read contract (or a paginated unified reader) before accepting this design.
+
+### 2. Read errors are hidden by query APIs
+
+The proposed `get()` returns `null` and `list()` returns `[]` when `load()` fails. Those values are indistinguishable from “no record exists” to existing callers. `validate()` exposes an error, but callers are not required to invoke it first. Use explicit result envelopes or a documented error channel for every read API, then update callers and tests so corruption/storage denial cannot be mistaken for empty history.
+
+### 3. Multi-indicator writes are not atomic
+
+The daily recorder writes evidence one item at a time. If a later indicator/stage write fails, earlier writes remain persisted. The revised recorder correctly avoids announcing full completion, but a partial set of evidence remains. Add a batch/transaction contract with stable idempotency keys and interruption/retry tests, or explicitly expose and reconcile partial progress without presenting it as a completed lesson.
+
+### 4. Test does not actually prove Firebase is never called
+
+The test harness supplies an empty `PacificEducationFirebase` object and checks an unused `firebaseCalls` array. It does not install a spy for `saveProgress`. The assertion therefore cannot detect an invocation. Add a spy that increments and rejects/records any call, and test both successful and failed evidence paths. The intended scope should be stated precisely: synthetic regression tests may prove no live Firebase access only if every Firebase entry point is instrumented.
+
+### 5. Archive consistency and capacity require more tests
+
+The archive is an unbounded localStorage JSON array, which can itself exceed quota and become expensive to rewrite. The existing overflow tests cover basic retention and one write-failure/retry case, but not repeated overflow, large archive quota, duplicate-but-updated records, interrupted writes, concurrent tabs, or archive-aware reads. A bounded/paginated durable store is needed before claiming long-term evidence retention.
+
+## Required next work
+
+1. Define read API error semantics and archive-aware history access.
+2. Design a transaction/batch interface with idempotent event IDs for each indicator/stage write.
+3. Instrument Firebase calls in tests; prove test isolation rather than relying on an empty stub.
+4. Add repeated-overflow, quota, interrupted-write, concurrent-tab, archive-query and partial-batch recovery tests.
+5. Rebase the repair and test work onto current `main` only after the design is corrected; rerun all required workflows on the resulting exact commit.
+6. Keep this prototype separate from production authorization and live learner data until independent review and real Android force-stop/restart acceptance.
+
+## Decision
+
+**PR #442 and PR #441 are not ready to merge.** The fail-closed write handling is a useful improvement, but the archive/read mismatch and non-atomic multi-record writes prevent a safe acceptance claim. Keep both drafts open and isolated pending correction.
+
+This audit is a technical review artifact, not an approval for pilot or production release.
