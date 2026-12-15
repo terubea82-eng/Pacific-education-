@@ -33,6 +33,8 @@ on:
       - "manifest.webmanifest"
       - "service-worker.js"
       - "src/js/pacificEducationOfflineRuntime.js"
+      - "src/js/pacificEducationEvidenceStore.js"
+      - "src/js/pacificEducationLearnerActivityEvidenceAdapter.js"
       - "src/js/pacificEducationOfflineSyncController.js"
       - "src/js/pacificEducationPWAInstall.js"
       - "src/js/pacificEducationAccessibilityRuntime.js"
