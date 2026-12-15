@@ -32,8 +32,8 @@
         var subjectId = input.subjectId || "";
         var term = input.term || "";
         var calendarVersion = String(input.calendarVersion || "");
-        var instructionalDayNumber = Number(input.instructionalDayNumber || 0);
-        var dayOfTerm = Number(input.dayOfTerm || 0);
+        var instructionalDayNumber = input.instructionalDayNumber === undefined ? 0 : input.instructionalDayNumber;
+        var dayOfTerm = input.dayOfTerm === undefined ? 0 : input.dayOfTerm;
         var dayNumber = Number(input.dayNumber || 1);
 
         try {
