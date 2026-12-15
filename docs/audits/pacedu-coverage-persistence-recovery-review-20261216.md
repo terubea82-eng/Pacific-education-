@@ -48,3 +48,28 @@ The archive is an unbounded localStorage JSON array, which can itself exceed quo
 **PR #442 and PR #441 are not ready to merge.** The fail-closed write handling is a useful improvement, but the archive/read mismatch and non-atomic multi-record writes prevent a safe acceptance claim. Keep both drafts open and isolated pending correction.
 
 This audit is a technical review artifact, not an approval for pilot or production release.
+
+
+## Additional test-harness review
+
+The companion test PR #441 was inspected directly. The test file confirms useful synthetic tests for malformed JSON, quota failure, archive write counts, and suppressing the completion event after failed writes. However:
+
+- The archive test checks that records physically exist across two localStorage keys; it does not call the engine's public read APIs to prove archived records can be retrieved.
+- `recorderHarness` initializes `firebaseCalls = []` but does not attach a `saveProgress` spy to `PacificEducationFirebase`. The zero-call assertions therefore do not prove that Firebase was not invoked.
+- The write-failure tests inject failures at individual localStorage write positions. They do not prove atomicity or rollback when a later indicator/stage record fails after an earlier record succeeded.
+- The synthetic test suite does not exercise two browser tabs racing to archive/write the same history, interrupted archive updates, archive quota exhaustion after active-key mutation, or retry idempotency.
+
+## Minimum storage API contract before implementation acceptance
+
+The implementation should not claim evidence-retention safety until all of these are specified and tested:
+
+1. **Explicit read outcomes:** distinguish `ok + records`, `not found`, `corrupt`, and `storage unavailable`. Do not map a failed read to `null` or `[]` where callers can mistake it for valid empty history.
+2. **Unified history:** public list/get/summarize/validate APIs must include archived history or return a stable continuation cursor that can reach it. Preserve deterministic ordering and report partial/incomplete reads.
+3. **Atomic batch or visible partial status:** a lesson containing multiple indicator/stage writes must either commit as one batch or return a durable partial result with stable event IDs and a supported reconciliation path. Never emit the completed event for a partial batch.
+4. **Idempotent retry:** retries after force-stop, quota errors, or uncertain commit outcomes must not duplicate evidence. Event identity must include learner, class, subject, term, academic year, calendar version, activity and stable event ID.
+5. **Safe archival:** do not delete/shorten the active source until archive write, read-back, digest/count reconciliation and metadata commit have all succeeded. Archive storage must be bounded/paginated and handle quota errors without losing the original source.
+6. **Cross-tab safety:** use a transactional store/locking protocol so concurrent tabs cannot overwrite each other's updates or archive the same records inconsistently.
+7. **Test isolation:** install a `saveProgress` spy that fails the test on any invocation; instrument every network/Firebase entry point used by the tested code.
+8. **Migration and rollback:** keep legacy keys unchanged until full inventory, migration counts/digests, interruption recovery, rollback and physical-device acceptance pass.
+
+These are acceptance criteria, not claims that the current prototype already meets them.
