@@ -15,7 +15,7 @@ var lastTransitionAt=Date.now();
 var lastTransition=null;
 function runtime(){return window.PacificEducationOfflineRuntime||null;}
 function eventId(item){
- var s=[item&&item.type||"",item&&item.lessonId||"",item&&item.dayNumber||"",item&&item.completed?"1":"0"].join("|"),h=2166136261;
+ var s=JSON.stringify([item&&item.type||"",item&&item.learnerId||"",item&&item.classId||"",item&&item.subjectId||"",item&&item.term||"",item&&item.academicYear||"",item&&item.calendarVersion||"",item&&item.activityId||"",item&&item.lessonId||"",item&&item.dayNumber||"",item&&item.eventId||"",item&&item.completed?"1":"0"]),h=2166136261;
  for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}
  return "pe-"+(h>>>0).toString(16);
 }
@@ -24,7 +24,7 @@ function reviewKey(conflict){return String(conflict&&conflict.key||"");}
 function readReviews(){try{var v=JSON.parse(localStorage.getItem(REVIEW_KEY)||"{}");return v&&typeof v==="object"&&!Array.isArray(v)?v:{};}catch(e){return{};}}
 function saveReviews(v){try{return localStorage.setItem(REVIEW_KEY,JSON.stringify(v)),true;}catch(e){return false;}}
 function isConflictReviewed(conflict){var key=reviewKey(conflict);if(!key)return false;return !!readReviews()[key];}
-function conflictKey(item){item=item||{};return[item.type||"",item.lessonId||"",item.dayNumber==null?"":item.dayNumber].join("|");}
+function conflictKey(item){item=item||{};return[item.type||"",item.learnerId||"",item.classId||"",item.subjectId||"",item.term||"",item.academicYear||"",item.calendarVersion||"",item.activityId||"",item.lessonId||"",item.dayNumber==null?"":item.dayNumber].join("|");}
 function detectConflicts(items){
  var seen={},conflicts=[];
  (items||[]).forEach(function(item){var key=conflictKey(item);if(!key)return;
@@ -43,6 +43,7 @@ function inspect(){
  connectionState=navigator.onLine?"online":"offline";
  var r=runtime();if(!r||typeof r.getQueue!=="function")return{ready:false,reason:"OFFLINE_RUNTIME_UNAVAILABLE",prototype:true};
  var q=r.getQueue(),conflicts=conflictSummary();
+ if(q.success===false)return{ready:false,reason:q.reason||"OFFLINE_QUEUE_UNREADABLE",queuedProgressCount:0,serverSyncConfigured:false,productionApproved:false,prototype:true};
  return{ready:true,queuedProgressCount:q.count||0,serverSyncConfigured:false,syncStatus:"SERVER_ENDPOINT_REQUIRED",retryPolicy:{maxAttempts:MAX_RETRIES,baseDelayMs:BASE_DELAY_MS},conflictCount:conflicts.count||0,reviewedConflictCount:conflicts.reviewedCount||0,pendingConflictCount:conflicts.pendingCount||0,requiresManualReview:Boolean(conflicts.requiresManualReview),connectionState:connectionState,lastTransitionAt:lastTransitionAt,lastTransition:lastTransition,productionApproved:false,prototype:true};
 }
 function hasConflictFor(item,items){var key=conflictKey(item);return(items||[]).some(function(x){return conflictKey(x)===key&&x&&item&&x.completed!==item.completed;});}
@@ -50,7 +51,7 @@ function buildSyncBatch(){
  var r=runtime();if(!r||typeof r.getQueue!=="function")return{success:false,reason:"OFFLINE_RUNTIME_UNAVAILABLE",prototype:true};
  var q=r.getQueue(),raw=q.items||[],conflicts=detectConflicts(raw),pending=conflicts.filter(function(c){return !c.reviewed;});
  var items=raw.map(function(item){var conflicted=hasConflictFor(item,raw),reviewed=false;if(conflicted){var key=conflictKey(item);reviewed=conflicts.some(function(c){return c.key===key&&c.reviewed;});}
-  return{eventId:eventId(item),type:item.type,lessonId:item.lessonId,dayNumber:item.dayNumber,completed:Boolean(item.completed),queuedAt:item.queuedAt||null,retry:retryPlan(0),requiresManualReview:conflicted&&!reviewed,reviewedConflict:conflicted&&reviewed};
+  return{eventId:item.eventId||eventId(item),type:item.type,lessonId:item.lessonId,dayNumber:item.dayNumber,completed:Boolean(item.completed),learnerId:item.learnerId||null,classId:item.classId||null,subjectId:item.subjectId||null,term:item.term||null,academicYear:item.academicYear||null,calendarVersion:item.calendarVersion||null,activityId:item.activityId||null,queuedAt:item.queuedAt||null,retry:retryPlan(0),requiresManualReview:conflicted&&!reviewed,reviewedConflict:conflicted&&reviewed};
  });
  return{success:true,items:items,count:items.length,conflictCount:conflicts.length,pendingConflictCount:pending.length,requiresManualReview:pending.length>0,containsSensitiveFields:false,idempotencyKeysIncluded:true,retryPolicy:{maxAttempts:MAX_RETRIES,baseDelayMs:BASE_DELAY_MS},prototype:true};
 }
