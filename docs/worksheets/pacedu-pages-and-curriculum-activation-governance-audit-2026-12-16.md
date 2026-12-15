@@ -31,3 +31,7 @@ This is an automated release/activation pathway. Its checks are useful safeguard
 - No curriculum activation or bot commit was initiated by this audit.
 - Given the prior instruction not to publish or deploy to production without authorization, treat further automatic publishing as requiring Owner review. This document records the risk; it does not itself change repository settings or workflow behavior.
 - Production remains blocked pending evidence integrity, official curriculum verification, teacher review, identity/security, Android acceptance, recovery, and explicit release authorization.
+
+
+## Repository-wide deployment-action cross-check
+A repository-scoped GitHub code search for `actions/deploy-pages` returned exactly the two workflow files named above: `.github/workflows/deploy-pilot-pages.yml` and `.github/workflows/pacedu-curriculum-framework-auto-activation.yml`. This confirms the two deployment-action call sites visible to that search. It does not establish that no other publishing mechanism exists (for example, external hosting integrations or repository settings), which require separate settings/owner review.
