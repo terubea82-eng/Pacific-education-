@@ -12,6 +12,8 @@ on:
       - "tests/pacedu-teacher-confirmed-marking-result.test.cjs"
       - "tests/pacedu-evidence-linked-report-feedback.test.cjs"
       - "tests/pacedu-examination-feedback-adapter.test.cjs"
+      - "src/js/paceduCertificatePresentation.js"
+      - "tests/pacedu-certificate-presentation.test.cjs"
       - "package.json"
       - ".github/workflows/pacedu-report-feedback-security-tests.yml"
   pull_request:
@@ -25,6 +27,8 @@ on:
       - "tests/pacedu-teacher-confirmed-marking-result.test.cjs"
       - "tests/pacedu-evidence-linked-report-feedback.test.cjs"
       - "tests/pacedu-examination-feedback-adapter.test.cjs"
+      - "src/js/paceduCertificatePresentation.js"
+      - "tests/pacedu-certificate-presentation.test.cjs"
       - "package.json"
       - ".github/workflows/pacedu-report-feedback-security-tests.yml"
 
