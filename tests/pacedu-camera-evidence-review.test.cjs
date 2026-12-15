@@ -70,3 +70,17 @@ test("registration save message discloses session-only storage and no cross-devi
   assert.match(index, /Registration is saved for this open app session only/);
   assert.match(index, /does not sync to another device/);
 });
+
+
+test("camera evidence verifies the stored response before emitting progress or submission events", () => {
+  const writeAt = camera.indexOf("window.localStorage.setItem(RESPONSE_KEY, JSON.stringify(items))");
+  const verifyAt = camera.indexOf("var savedItems = readItems()", writeAt);
+  const progressAt = camera.indexOf("pacificEducationDailyProgressRecorded", writeAt);
+  const submittedAt = camera.indexOf("pacificEducationCameraEvidenceSubmitted", writeAt);
+  assert.ok(writeAt >= 0);
+  assert.ok(verifyAt > writeAt);
+  assert.ok(progressAt > verifyAt);
+  assert.ok(submittedAt > verifyAt);
+  assert.match(camera, /savedItems\.some\(function\(x\)\s*\{\s*return x && x\.responseId === record\.responseId && x\.reviewStatus === "pending-teacher-review"/);
+  assert.match(camera, /could not verify the saved photo record/);
+});
