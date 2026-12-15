@@ -51,6 +51,28 @@ function validEvent() {
   };
 }
 
+function targetEvent(day, termId, dayOfTerm, eventId, activityId) {
+  const event = {
+    ...validEvent(),
+    eventId: eventId || "evt-real-core-" + day,
+    activityId: activityId || "math-" + day,
+    instructionalDayNumber: day,
+    termId,
+    dayOfTerm
+  };
+  Object.assign(event.teacherApproval.scope, {
+    academicYearId: event.academicYearId,
+    calendarVersion: event.calendarVersion,
+    classId: event.classId,
+    subjectId: event.subjectId,
+    termId,
+    dayOfTerm,
+    instructionalDayNumber: day,
+    activityId: event.activityId
+  });
+  return event;
+}
+
 test("real Core blocks unauthorised 115-day updates and leaves lesson/history unchanged", () => {
   const legacy = { day: 365, status: "completed", evidence: { id: "legacy-evidence" } };
   const runtime = loadRuntime({
@@ -158,14 +180,8 @@ test("adjacent 115-day movement requires a real event factory and preserves lear
   assert.ok(runtime.core.setStudent({ studentId: "student-1", classId: "class-5" }));
   assert.equal(runtime.adapter.setInstructionalDay(validEvent()).success, true);
   assert.equal(runtime.adapter.moveAdjacent(1).reason, "EVENT_FACTORY_REQUIRED");
-  const moved = runtime.adapter.moveAdjacent(-1, ({ targetDay, targetTerm, targetDayOfTerm }) => ({
-    ...validEvent(),
-    eventId: "evt-real-core-" + targetDay,
-    activityId: "math-" + targetDay,
-    termId: targetTerm,
-    dayOfTerm: targetDayOfTerm,
-    instructionalDayNumber: targetDay
-  }));
+  const moved = runtime.adapter.moveAdjacent(-1, ({ targetDay, targetTerm, targetDayOfTerm }) =>
+    targetEvent(targetDay, targetTerm, targetDayOfTerm));
   assert.equal(moved.success, true);
   assert.equal(runtime.adapter.getCurrent().instructionalDayNumber, 45);
   assert.equal(runtime.core.getState().lesson.termId, "Term 1");
@@ -186,9 +202,8 @@ test("adjacent 115-day movement rejects fabricated target or changed learner con
   const wrongTarget = runtime.adapter.moveAdjacent(1, () => validEvent());
   assert.equal(wrongTarget.reason, "EVENT_TARGET_MISMATCH");
   const wrongContext = runtime.adapter.moveAdjacent(1, ({ targetDay, targetTerm, targetDayOfTerm }) => ({
-    ...validEvent(), eventId: "wrong-context", activityId: "math-" + targetDay,
-    studentId: "student-2", termId: targetTerm, dayOfTerm: targetDayOfTerm,
-    instructionalDayNumber: targetDay
+    ...targetEvent(targetDay, targetTerm, targetDayOfTerm, "wrong-context"),
+    studentId: "student-2"
   }));
   assert.equal(wrongContext.reason, "EVENT_CONTEXT_MISMATCH");
   assert.equal(JSON.stringify(runtime.core.getState().lesson), before);
@@ -203,10 +218,7 @@ test("adjacent 115-day movement stops at the 1 and 115 calendar boundaries", () 
     authorized: true, prototypeSession: true, role: "teacher", userId: "test-teacher"
   }), true);
   assert.ok(runtime.core.setStudent({ studentId: "student-1", classId: "class-5" }));
-  const eventAt = (day, termId, dayOfTerm) => ({
-    ...validEvent(), eventId: "evt-" + day, activityId: "math-" + day,
-    instructionalDayNumber: day, termId, dayOfTerm
-  });
+  const eventAt = (day, termId, dayOfTerm) => targetEvent(day, termId, dayOfTerm);
   assert.equal(runtime.adapter.setInstructionalDay(eventAt(1, "Term 1", 1)).success, true);
   assert.equal(runtime.adapter.moveAdjacent(-1, () => { throw new Error("must not request an event"); }).reason, "CALENDAR_BOUNDARY");
   assert.equal(runtime.adapter.setInstructionalDay(eventAt(115, "Term 3", 25)).success, true);
@@ -269,14 +281,8 @@ test("adjacent 115-day movement fails closed when the protected Core state read 
 
   let result;
   assert.doesNotThrow(() => {
-    result = runtime.adapter.moveAdjacent(1, ({ targetDay, targetTerm, targetDayOfTerm }) => ({
-      ...validEvent(),
-      eventId: "evt-real-core-" + targetDay,
-      activityId: "math-" + targetDay,
-      termId: targetTerm,
-      dayOfTerm: targetDayOfTerm,
-      instructionalDayNumber: targetDay
-    }));
+    result = runtime.adapter.moveAdjacent(1, ({ targetDay, targetTerm, targetDayOfTerm }) =>
+      targetEvent(targetDay, targetTerm, targetDayOfTerm));
   });
   assert.equal(result.success, false);
   assert.equal(result.reason, "PROTECTED_CORE_UNAVAILABLE");
