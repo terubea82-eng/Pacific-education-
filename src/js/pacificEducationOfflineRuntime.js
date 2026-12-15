@@ -32,11 +32,12 @@ function getQueueConflictCandidates(){
 }
 function getQueueStatus(){
  var result=getQueue();
- var items=result&&Array.isArray(result.items)?result.items:[];
- return {count:items.length,items:items.slice(),prototype:true};
+ if(!result.readable)return {count:null,items:[],readable:false,requiresManualReview:true,prototype:true};
+ var items=result.items;
+ return {count:items.length,items:items.slice(),readable:true,requiresManualReview:false,prototype:true};
 }
-function getQueue(){return{items:q(),count:q().length,prototype:true};}
-function clearQueue(){return{success:save([]),prototype:true};}
+function getQueue(){var items=q();if(!items)return{items:[],count:null,readable:false,requiresManualReview:true,reason:"OFFLINE_QUEUE_UNREADABLE",prototype:true};return{items:items.slice(),count:items.length,readable:true,requiresManualReview:false,prototype:true};}
+function clearQueue(){var items=q();if(!items)return{success:false,reason:"OFFLINE_QUEUE_UNREADABLE",requiresManualReview:true,prototype:true};return{success:save([]),prototype:true};}
 function registerServiceWorker(){if(!("serviceWorker"in navigator))return Promise.resolve({registered:false,reason:"SERVICE_WORKER_UNAVAILABLE",prototype:true});/* The pilot entry page is under /src while dependencies also live under /js; use the root-scoped prototype worker consistently. */return navigator.serviceWorker.register("../service-worker.js").then(function(r){return{registered:true,scope:r.scope,prototype:true};}).catch(function(){return{registered:false,reason:"SERVICE_WORKER_REGISTRATION_FAILED",prototype:true};});}
 function connection(){var c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;return c?{effectiveType:c.effectiveType||null,downlinkMbps:typeof c.downlink==="number"?c.downlink:null,rttMs:typeof c.rtt==="number"?c.rtt:null,saveData:c.saveData===true}:null;}
 function status(){var queue=q();return{version:VERSION,online:navigator.onLine,queuedProgressCount:queue?queue.length:null,queueReadable:!!queue,queueRequiresManualReview:!queue,serviceWorkerSupported:"serviceWorker"in navigator,serviceWorkerControlled:!!(navigator.serviceWorker&&navigator.serviceWorker.controller),connection:connection(),lowBandwidthFallback:true,queueContainsLessonMetadataOnly:true,clientCacheMustNotContainSecrets:true,productionApproved:false,realDeviceTestingRequired:true};}
