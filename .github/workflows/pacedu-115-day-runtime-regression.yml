@@ -1,0 +1,58 @@
+name: PacEdu 115-day Runtime Compatibility Regression
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "src/js/paceduInstructionalCalendar.js"
+      - "src/js/pacedu115DayCompatibility.js"
+      - "src/js/pacedu115DayProgression.js"
+      - "src/js/pacedu115DayDashboardBridge.js"
+      - "src/js/pacedu115DayEventSourceContract.js"
+      - "src/js/pacedu115DayEventSourceProvider.js"
+      - "src/js/paceduFijiCurriculumSourceRegistry.js"
+      - "src/js/paceduFijiSyllabusCoverageRegister.js"
+      - "src/js/paceduFijiSyllabusEvidenceContract.js"
+      - "js/pacificEducationCore.js"
+      - "tests/pacedu-115-day-*.test.cjs"
+      - "tests/pacedu-fiji-curriculum-source-registry.test.cjs"
+      - "tests/pacedu-fiji-syllabus-coverage-register.test.cjs"
+      - "tests/pacedu-fiji-syllabus-evidence-contract.test.cjs"
+      - "package.json"
+      - ".github/workflows/pacedu-115-day-runtime-regression.yml"
+  push:
+    branches:
+      - "pacedu/115-day-runtime-compatibility-staging-20261215"
+    paths:
+      - "src/js/paceduInstructionalCalendar.js"
+      - "src/js/pacedu115DayCompatibility.js"
+      - "src/js/pacedu115DayProgression.js"
+      - "src/js/pacedu115DayDashboardBridge.js"
+      - "src/js/pacedu115DayEventSourceContract.js"
+      - "src/js/pacedu115DayEventSourceProvider.js"
+      - "src/js/paceduFijiCurriculumSourceRegistry.js"
+      - "src/js/paceduFijiSyllabusCoverageRegister.js"
+      - "src/js/paceduFijiSyllabusEvidenceContract.js"
+      - "js/pacificEducationCore.js"
+      - "tests/pacedu-115-day-*.test.cjs"
+      - "tests/pacedu-fiji-curriculum-source-registry.test.cjs"
+      - "tests/pacedu-fiji-syllabus-coverage-register.test.cjs"
+      - "tests/pacedu-fiji-syllabus-evidence-contract.test.cjs"
+      - "package.json"
+      - ".github/workflows/pacedu-115-day-runtime-regression.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  runtime-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test 115-day compatibility and Fiji curriculum/syllabus register boundaries
+        run: node --test tests/pacedu-115-day-*.test.cjs tests/pacedu-fiji-curriculum-source-registry.test.cjs tests/pacedu-fiji-syllabus-coverage-register.test.cjs tests/pacedu-fiji-syllabus-evidence-contract.test.cjs

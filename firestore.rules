@@ -72,12 +72,21 @@ service cloud.firestore {
     }
 
     match /progress/{progressId} {
+      // Client progress remains backward-compatible for ordinary legacy fields.
+      // Curriculum source verification, educator review, teacher approval and
+      // 115-day calendar identity are reserved for a trusted server/Admin SDK.
+      function containsProtectedInstructionalEvidence(data) {
+        return data.keys().hasAny(["curriculumEvidence","teacherApproval","calendarVersion","academicYearId","instructionalDayNumber","dayOfTerm","sourceVerification","educatorReview","userReviewStatus","verifiedAt","approvedBy","approvedAt","schemaVersion","eventId","termId","provenance","occurredAt","mappingId","levelId","schoolApplicabilityId","document","indicator","applicability"]);
+      }
+
       allow create: if request.auth != null
-        && request.resource.data.uid == request.auth.uid;
+        && request.resource.data.uid == request.auth.uid
+        && !containsProtectedInstructionalEvidence(request.resource.data);
 
       allow update: if request.auth != null
         && resource.data.uid == request.auth.uid
-        && request.resource.data.uid == request.auth.uid;
+        && request.resource.data.uid == request.auth.uid
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(["curriculumEvidence","teacherApproval","calendarVersion","academicYearId","instructionalDayNumber","dayOfTerm","sourceVerification","educatorReview","userReviewStatus","verifiedAt","approvedBy","approvedAt","schemaVersion","eventId","termId","provenance","occurredAt","mappingId","levelId","schoolApplicabilityId","document","indicator","applicability"]);
 
       allow read: if request.auth != null
         && resource.data.uid == request.auth.uid;

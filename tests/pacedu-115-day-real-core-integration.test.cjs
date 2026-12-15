@@ -1,0 +1,57 @@
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const vm=require("node:vm");
+
+function loadRuntime(initialState){
+  const values=new Map();
+  if(initialState) values.set("pacificEducationCoreState",JSON.stringify(initialState));
+  const writes=[];
+  const localStorage={getItem(key){return values.has(key)?values.get(key):null;},setItem(key,value){writes.push({key,value});values.set(key,value);}};
+  const window={localStorage};
+  const context={window,console,Date,Math,JSON,Object,Array,Number,String,Boolean,RegExp,Error};
+  vm.runInNewContext(fs.readFileSync("js/pacificEducationCore.js","utf8"),context);
+  vm.runInNewContext(fs.readFileSync("src/js/paceduInstructionalCalendar.js","utf8"),context);
+  vm.runInNewContext(fs.readFileSync("src/js/pacedu115DayCompatibility.js","utf8"),context);
+  vm.runInNewContext(fs.readFileSync("src/js/pacedu115DayEventSourceContract.js","utf8"),context);
+  vm.runInNewContext(fs.readFileSync("src/js/pacedu115DayProgression.js","utf8"),context);
+  return {window,core:window.PacificEducationCore,adapter:window.PacEdu115DayProgression,values,writes};
+}
+
+test("direct fabricated 115-day event cannot update protected Core",()=>{
+  const legacy={day:365,status:"completed",evidence:{id:"legacy-evidence"}};
+  const runtime=loadRuntime({lesson:{lessonId:"legacy-lesson",day:365,subject:"English",status:"completed"},learningHistory:[legacy]});
+  runtime.core.authorizeUser({authorized:true,prototypeSession:true,role:"teacher",userId:"test-teacher"});
+  runtime.core.setStudent({studentId:"student-1",classId:"class-5"});
+  const before=JSON.stringify(runtime.core.getState());
+  const writesBefore=runtime.writes.length;
+  const fabricated={schemaVersion:1,calendarVersion:"pacedu-115-v1",eventId:"fake",academicYearId:"AY-2027",termId:"Term 2",dayOfTerm:1,instructionalDayNumber:46,classId:"class-5",studentId:"student-1",subjectId:"Mathematics",activityId:"fake-activity",occurredAt:"2026-12-15T00:00:00.000Z",provenance:{sourceSystem:"fake"},curriculumEvidence:{verificationStatus:"SOURCE_VERIFIED"},teacherApproval:{status:"APPROVED"}};
+  const result=runtime.adapter.setInstructionalDay(fabricated);
+  assert.equal(result.success,false);
+  assert.equal(result.reason,"TRUST_AUTHORITY_NOT_CONFIGURED");
+  assert.equal(JSON.stringify(runtime.core.getState()),before);
+  assert.equal(runtime.writes.length,writesBefore);
+  assert.equal(runtime.core.getState().lesson.day,365);
+  assert.deepEqual(runtime.core.getState().learningHistory,[legacy]);
+});
+
+test("saved structurally plausible 115-day lesson is not exposed as current progress",()=>{
+  const runtime=loadRuntime({
+    identity:{authorized:true,classId:"class-5"},
+    student:{studentId:"student-1",classId:"class-5"},
+    lesson:{lessonId:"fake-115",day:46,calendarVersion:"pacedu-115-v1",eventId:"fake",academicYearId:"AY-2027",termId:"Term 2",dayOfTerm:1,instructionalDayNumber:46,classId:"class-5",studentId:"student-1"},
+    learningHistory:[{day:365,status:"completed"}]
+  });
+  assert.equal(runtime.adapter.getCurrent(),null);
+  assert.equal(runtime.adapter.canMoveAdjacent(1,()=>({})).reason,"NO_AUTHORIZED_115_DAY_CONTEXT");
+  assert.equal(runtime.adapter.moveAdjacent(1,()=>({})).reason,"NO_AUTHORIZED_115_DAY_CONTEXT");
+});
+
+test("legacy 365-day lesson and learning history remain intact",()=>{
+  const legacy={day:365,status:"completed"};
+  const runtime=loadRuntime({lesson:{lessonId:"legacy",day:365,subject:"English",status:"completed"},learningHistory:[legacy]});
+  const before=JSON.stringify(runtime.core.getState());
+  assert.equal(runtime.adapter.setInstructionalDay({eventId:"forged"}).reason,"TRUST_AUTHORITY_NOT_CONFIGURED");
+  assert.equal(runtime.adapter.getCurrent(),null);
+  assert.equal(JSON.stringify(runtime.core.getState()),before);
+});
