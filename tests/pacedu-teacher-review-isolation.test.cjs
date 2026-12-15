@@ -196,3 +196,13 @@ test("evidence-based ability refuses malformed learner evidence instead of treat
   assert.match(ability, /if\(!items\) return \{success:false,error:"Stored teacher review history is unreadable/);
   assert.doesNotMatch(ability, /items\.slice\(-2000\)/);
 });
+
+
+test("role activity does not advance daily progress when teacher-review linking fails", () => {
+  const rolePacks = fs.readFileSync("src/js/pacificEducationRoleActivityPacks.js", "utf8");
+  assert.match(rolePacks, /if \(reviewLinked\) \{/);
+  assert.match(rolePacks, /rawProgress = global\.localStorage\.getItem\(progressKey\)/);
+  assert.match(rolePacks, /Array\.isArray\(progress\)/);
+  assert.match(rolePacks, /if \(progressSaved\)/);
+  assert.doesNotMatch(rolePacks, /JSON\.parse\(global\.localStorage\.getItem\(progressKey\) \|\| "\{\}"\) \|\| \{\}/);
+});
