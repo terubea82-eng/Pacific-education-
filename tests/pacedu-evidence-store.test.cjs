@@ -1,0 +1,116 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+
+const hasIndexedDB = typeof globalThis.indexedDB !== "undefined";
+
+function loadStore(databaseName) {
+  const window = { indexedDB: globalThis.indexedDB };
+  const context = { window, indexedDB: globalThis.indexedDB, console };
+  context.globalThis = context;
+  vm.runInNewContext(
+    fs.readFileSync("src/js/pacificEducationEvidenceStore.js", "utf8"),
+    context,
+    { filename: "pacificEducationEvidenceStore.js" }
+  );
+  return window.PacificEducationEvidenceStore.create({
+    indexedDB: globalThis.indexedDB,
+    databaseName
+  });
+}
+
+function deleteDatabase(name) {
+  return new Promise((resolve, reject) => {
+    const request = globalThis.indexedDB.deleteDatabase(name);
+    request.onsuccess = () => resolve();
+    request.onerror = () => reject(request.error);
+    request.onblocked = () => reject(new Error("delete blocked"));
+  });
+}
+
+test("IndexedDB evidence store serializes concurrent appends without losing events", { skip: !hasIndexedDB }, async () => {
+  const name = "PacEduEvidenceConcurrentTest";
+  await deleteDatabase(name);
+  const store = loadStore(name);
+  const writes = Array.from({ length: 40 }, (_, index) => store.append({
+    eventId: "event-" + index,
+    learnerId: "learner-" + (index % 2),
+    subjectId: "mathematics",
+    dayNumber: index + 1
+  }));
+  const results = await Promise.all(writes);
+  assert.equal(results.every(result => result.success), true);
+  const saved = await store.list();
+  assert.equal(saved.success, true);
+  assert.equal(saved.items.length, 40);
+  await store.close();
+  await deleteDatabase(name);
+});
+
+test("IndexedDB evidence store treats repeated event IDs idempotently", { skip: !hasIndexedDB }, async () => {
+  const name = "PacEduEvidenceIdempotentTest";
+  await deleteDatabase(name);
+  const store = loadStore(name);
+  const record = { eventId: "same-event", learnerId: "learner-1", dayNumber: 1 };
+  const first = await store.append(record);
+  const second = await store.append(record);
+  assert.equal(first.success, true);
+  assert.equal(first.duplicate, false);
+  assert.equal(second.success, true);
+  assert.equal(second.duplicate, true);
+  assert.equal((await store.list()).items.length, 1);
+  await store.close();
+  await deleteDatabase(name);
+});
+
+test("legacy migration is transactional, restartable and leaves the original localStorage value intact", { skip: !hasIndexedDB }, async () => {
+  const name = "PacEduEvidenceMigrationTest";
+  await deleteDatabase(name);
+  const store = loadStore(name);
+  const raw = JSON.stringify([{ learnerId: "learner-1", result: "saved" }, { learnerId: "learner-2", result: "saved" }]);
+  const storage = { getItem(key) { return key === "legacy-evidence" ? raw : null; } };
+  const first = await store.migrateLegacy(storage, "legacy-evidence");
+  const second = await store.migrateLegacy(storage, "legacy-evidence");
+  assert.equal(first.status, "MIGRATED");
+  assert.equal(first.migrated, 2);
+  assert.equal(second.status, "ALREADY_MIGRATED");
+  assert.equal(storage.getItem("legacy-evidence"), raw);
+  assert.equal((await store.list()).items.length, 2);
+  await store.close();
+  await deleteDatabase(name);
+});
+
+test("malformed legacy data is quarantined exactly and never deleted from source storage", { skip: !hasIndexedDB }, async () => {
+  const name = "PacEduEvidenceQuarantineTest";
+  await deleteDatabase(name);
+  const store = loadStore(name);
+  const raw = '{"unfinished":';
+  const storage = { getItem(key) { return key === "legacy-bad" ? raw : null; } };
+  const result = await store.migrateLegacy(storage, "legacy-bad");
+  assert.equal(result.success, true);
+  assert.equal(result.status, "QUARANTINED");
+  assert.equal(storage.getItem("legacy-bad"), raw);
+  const db = await store.open();
+  const quarantine = await new Promise((resolve, reject) => {
+    const tx = db.transaction(["quarantine"], "readonly");
+    const request = tx.objectStore("quarantine").getAll();
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+  assert.equal(quarantine.length, 1);
+  assert.equal(quarantine[0].rawValue, raw);
+  assert.equal(quarantine[0].reason, "MALFORMED_JSON");
+  await store.close();
+  await deleteDatabase(name);
+});
+
+test("IndexedDB evidence store rejects missing event identity and oversized records", { skip: !hasIndexedDB }, async () => {
+  const name = "PacEduEvidenceValidationTest";
+  await deleteDatabase(name);
+  const store = loadStore(name);
+  assert.equal((await store.append({ learnerId: "learner-1" })).reason, "EVENT_ID_REQUIRED");
+  assert.equal((await store.append({ eventId: "large", payload: "x".repeat(140000) })).reason, "RECORD_TOO_LARGE");
+  await store.close();
+  await deleteDatabase(name);
+});
