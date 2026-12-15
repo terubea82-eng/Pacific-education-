@@ -45,9 +45,9 @@ var compatibility=window.PacEdu115DayCompatibility;
 if(!calendar||!compatibility||o.calendarVersion!==compatibility.calendarVersion){
 return{success:false,blocked:true,reason:"Explicit PacEdu 115-day calendar contract required",prototype:true};
 }
-var day=Number(o.instructionalDayNumber);
+var day=o.instructionalDayNumber;
 var term=String(o.termId||o.term||"");
-var dayOfTerm=Number(o.dayOfTerm);
+var dayOfTerm=o.dayOfTerm;
 if(!calendar.isValidDay(day)||!Number.isInteger(dayOfTerm)||calendar.getDayNumber(term,dayOfTerm)!==day){
 return{success:false,blocked:true,reason:"115-day calendar position is invalid or inconsistent",prototype:true};
 }
