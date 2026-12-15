@@ -10,7 +10,7 @@ on:
       - "tests/firestore-rules.test.cjs"
       - ".github/workflows/firestore-rules-tests.yml"
   push:
-    branches: [main]
+    branches: [main, pacedu/teacher-marking-station-staging-20261215]
     paths:
       - "firestore.rules"
       - "storage.rules"
