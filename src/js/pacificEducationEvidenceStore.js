@@ -275,6 +275,7 @@
         return new Promise(function (resolve) {
           var tx;
           var occupied = false;
+          var failureReason = "BACKUP_RESTORE_TRANSACTION_FAILED";
           try {
             tx = db.transaction([EVIDENCE, META, QUARANTINE], "readwrite");
             var evidence = tx.objectStore(EVIDENCE);
@@ -288,13 +289,13 @@
                 quarantine: snapshot.quarantine.length
               }, prototype: true });
             };
-            tx.onabort = tx.onerror = function () { resolve(makeError("BACKUP_RESTORE_TRANSACTION_FAILED")); };
+            tx.onabort = tx.onerror = function () { resolve(makeError(failureReason)); };
             // Queue inserts only after all three stores have confirmed an empty target.
             var counts = 0;
             function maybeRestore() {
               counts++;
               if (counts !== 3) return;
-              if (occupied) { tx.abort(); return; }
+              if (occupied) { failureReason = "RESTORE_TARGET_NOT_EMPTY"; tx.abort(); return; }
               snapshot.evidence.forEach(function (record) { evidence.add(record); });
               snapshot.metadata.forEach(function (record) { metadata.add(record); });
               snapshot.quarantine.forEach(function (record) { quarantine.add(record); });
@@ -305,7 +306,7 @@
                 if (count.result !== 0) occupied = true;
                 maybeRestore();
               };
-              count.onerror = function () { tx.abort(); };
+              count.onerror = function () { failureReason = "BACKUP_RESTORE_PREFLIGHT_FAILED"; tx.abort(); };
             });
           } catch (error) { resolve(makeError("BACKUP_RESTORE_TRANSACTION_FAILED")); }
         });
