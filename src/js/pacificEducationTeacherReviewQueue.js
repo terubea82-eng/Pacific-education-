@@ -80,7 +80,7 @@ function applyAdaptiveReview(item,status){
 }
 function review(index,status){
  if(status!=="approved"&&status!=="needs-practice")return;
- var a=read(KEY);if(!a||!a[index])return;
+ var a=read(KEY), home=read(HOME);if(!a||!home||!a[index])return;
  var note=document.getElementById("trq-"+index);
  a[index].reviewStatus=status==="approved"?"teacher-approved":"teacher-needs-practice";
  a[index].teacherGuidance=note?note.value:"";a[index].teacherReviewedAt=new Date().toISOString();
