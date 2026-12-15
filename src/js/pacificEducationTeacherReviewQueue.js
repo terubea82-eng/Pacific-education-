@@ -4,18 +4,23 @@
 (function(window, document){
 "use strict";
 var KEY="pacificEducationActivityResponses", HOME="pacificEducationHomeSubmissions";
-function read(k){try{var v=JSON.parse(window.localStorage.getItem(k)||"[]");return Array.isArray(v)?v:[];}catch(e){return[];}}
-function write(k,v){try{window.localStorage.setItem(k,JSON.stringify(v.slice(-500)));return true;}catch(e){return false;}}
+function read(k){try{var raw=window.localStorage.getItem(k);if(raw===null)return[];var v=JSON.parse(raw);return Array.isArray(v)?v:null;}catch(e){return null;}}
+function write(k,v){if(!Array.isArray(v))return false;try{window.localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
 function safePhoto(v){return typeof v==="string"&&v.length<=900000&&/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v)?v:"";}
 function node(tag,text){var n=document.createElement(tag);if(text!==undefined&&text!==null)n.textContent=String(text);return n;}
 function appendText(parent,tag,label,value){var p=node(tag);p.appendChild(node("strong",label));p.appendChild(document.createTextNode(" "+String(value==null?"":value)));parent.appendChild(p);return p;}
 function render(){
  var root=document.getElementById("pacificEducationTeacherSubmissionQueue"); if(!root)return;
- var activities=read(KEY).map(function(x,i){return Object.assign({},x,{__index:i});});
- var pending=activities.filter(function(x){return x.reviewStatus==="pending-teacher-review"||!x.reviewStatus;});
- var audio=read(HOME).filter(function(x){return x.type==="daily-activity-audio"||x.status==="pending-special-education-review";});
+ var storedActivities=read(KEY), storedAudio=read(HOME);
  var wrap=node("div");wrap.className="activity";
  wrap.appendChild(node("h3","Teacher Review Queue"));
+ if(storedActivities===null||storedAudio===null){
+  wrap.appendChild(node("p","Stored evidence is unreadable or has an invalid format. No records were changed. New review actions are blocked; preserve this device and request manual technical review."));
+  root.replaceChildren(wrap);return;
+ }
+ var activities=storedActivities.map(function(x,i){return Object.assign({},x,{__index:i});});
+ var pending=activities.filter(function(x){return x.reviewStatus==="pending-teacher-review"||!x.reviewStatus;});
+ var audio=storedAudio.filter(function(x){return x.type==="daily-activity-audio"||x.status==="pending-special-education-review";});
  var count=node("p");count.appendChild(node("strong","Pending learner responses: "+pending.length));wrap.appendChild(count);
  if(!pending.length)wrap.appendChild(node("p","No pending text responses."));
  pending.slice(-25).reverse().forEach(function(x){
@@ -75,7 +80,7 @@ function applyAdaptiveReview(item,status){
 }
 function review(index,status){
  if(status!=="approved"&&status!=="needs-practice")return;
- var a=read(KEY);if(!a[index])return;
+ var a=read(KEY);if(!a||!a[index])return;
  var note=document.getElementById("trq-"+index);
  a[index].reviewStatus=status==="approved"?"teacher-approved":"teacher-needs-practice";
  a[index].teacherGuidance=note?note.value:"";a[index].teacherReviewedAt=new Date().toISOString();
