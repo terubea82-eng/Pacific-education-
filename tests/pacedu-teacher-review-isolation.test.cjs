@@ -5,10 +5,13 @@ const vm = require("node:vm");
 
 const source = fs.readFileSync("src/js/pacificEducationTeacherReviewQueue.js", "utf8");
 
-function createHarness(initialResponses, rawMode) {
+function createHarness(initialResponses, rawMode, initialHome, homeRawMode) {
   const responseRaw = rawMode === "raw" ? String(initialResponses) : JSON.stringify(initialResponses);
+  const homeRows = initialHome === undefined ? [] : initialHome;
+  const homeRaw = homeRawMode === "raw" ? String(homeRows) : JSON.stringify(homeRows);
   const values = new Map([
     ["pacificEducationActivityResponses", responseRaw],
+    ["pacificEducationHomeSubmissions", homeRaw],
     ["pacificEducationCapability", "existing-learner-capability"],
     ["pacificEducationAdaptiveLearningStatus", "existing-learner-status"],
     ["pacificEducationAdaptiveNextActivity", "existing-next-activity"],
@@ -205,4 +208,24 @@ test("role activity does not advance daily progress when teacher-review linking 
   assert.match(rolePacks, /Array\.isArray\(progress\)/);
   assert.match(rolePacks, /if \(progressSaved\)/);
   assert.doesNotMatch(rolePacks, /JSON\.parse\(global\.localStorage\.getItem\(progressKey\) \|\| "\{\}"\) \|\| \{\}/);
+});
+
+
+test("teacher review refuses to proceed when shared home-submission history is unreadable", () => {
+  const responses = [{
+    responseId: "response-home-corruption",
+    studentId: "STU-001",
+    classId: "CLASS-REF-1",
+    subject: "English",
+    term: "Term 1",
+    day: 1,
+    reviewStatus: "pending-teacher-review"
+  }];
+  const rawHome = "{broken home history";
+  const harness = createHarness(responses, undefined, rawHome, "raw");
+  harness.api.review(0, "approved");
+  assert.deepEqual(JSON.parse(harness.values.get("pacificEducationActivityResponses")), responses);
+  assert.equal(harness.values.get("pacificEducationHomeSubmissions"), rawHome);
+  assert.equal(harness.events.some((event) => event.type === "pacificEducationTeacherReviewCompleted"), false);
+  assert.equal(harness.getProgressCalls(), 0);
 });
