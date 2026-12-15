@@ -13,9 +13,11 @@
 
   function readItems() {
     try {
-      var value = JSON.parse(window.localStorage.getItem(RESPONSE_KEY) || "[]");
-      return Array.isArray(value) ? value : [];
-    } catch (e) { return []; }
+      var raw = window.localStorage.getItem(RESPONSE_KEY);
+      if (raw === null) return [];
+      var value = JSON.parse(raw);
+      return Array.isArray(value) ? value : null;
+    } catch (e) { return null; }
   }
   function learnerContext() {
     var c = null, roster = window.PacificEducationTeacherClassRosterContext;
@@ -134,7 +136,12 @@
         status.textContent = "Cannot submit for assessment yet: learner and class must match the pilot class roster.";
         return;
       }
-      var pendingPhotos = readItems().filter(function(x) {
+      var items = readItems();
+      if (!items) {
+        status.textContent = "Stored learner evidence is unreadable. No records were changed. Keep this device data intact and ask for manual technical review.";
+        return;
+      }
+      var pendingPhotos = items.filter(function(x) {
         return x && x.photoDataUrl && x.reviewStatus === "pending-teacher-review" &&
           x.studentId === learner.studentId && x.classId === learner.classId;
       }).length;
@@ -142,7 +149,6 @@
         status.textContent = "There are already five photo submissions awaiting review on this device. Ask the teacher to review them before adding another.";
         return;
       }
-      var items = readItems();
       var activityType = String(ctx.type || "daily-activity");
       var day = Number(ctx.dayNumber) || 1;
       var activityId = String(ctx.activityId || ("daily-activity-" + activityType + "-day-" + day));
@@ -173,6 +179,16 @@
         window.localStorage.setItem(RESPONSE_KEY, JSON.stringify(items));
       } catch (e) {
         status.textContent = "PacEdu could not save this photo on the device. Free storage and try a smaller photo. It has not been submitted.";
+        return;
+      }
+      /* Confirm the response is readable from the shared store before announcing
+         progress or submission. A successful setItem call alone is not enough
+         if the stored value is immediately unreadable or has the wrong shape. */
+      var savedItems = readItems();
+      if (!savedItems || !savedItems.some(function(x) {
+        return x && x.responseId === record.responseId && x.reviewStatus === "pending-teacher-review";
+      })) {
+        status.textContent = "PacEdu could not verify the saved photo record. No progress was recorded. Keep this device data intact and request manual technical review.";
         return;
       }
       document.dispatchEvent(new CustomEvent("pacificEducationDailyProgressRecorded", { detail: {

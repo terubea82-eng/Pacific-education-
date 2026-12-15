@@ -110,9 +110,34 @@
 
   function save(type, response, audio, ctx, verifiedVoice) {
     var outcome = assessmentPolicy(type, response, ctx, verifiedVoice);
+    var homeKey = "pacificEducationHomeSubmissions";
+    var home = null;
     var key = "pacificEducationActivityResponses";
-    var items = [];
-    try { items = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
+    var items = null;
+    var rawItems = null;
+
+    /* Validate every shared history store before writing either one. A corrupt
+       store must never be silently replaced with an empty collection. */
+    try {
+      rawItems = localStorage.getItem(key);
+      items = rawItems === null ? [] : JSON.parse(rawItems);
+      if (!Array.isArray(items)) return { success: false, reason: "ACTIVITY_RESPONSES_UNREADABLE", requiresManualReview: true };
+      items = items.slice();
+    } catch (e) {
+      return { success: false, reason: "ACTIVITY_RESPONSES_UNREADABLE", requiresManualReview: true };
+    }
+
+    if (audio) {
+      try {
+        var rawHome = localStorage.getItem(homeKey);
+        home = rawHome === null ? [] : JSON.parse(rawHome);
+        if (!Array.isArray(home)) return { success: false, reason: "HOME_SUBMISSIONS_UNREADABLE", requiresManualReview: true };
+        home = home.slice();
+      } catch (e) {
+        return { success: false, reason: "HOME_SUBMISSIONS_UNREADABLE", requiresManualReview: true };
+      }
+    }
+
     items.push({
       type: type,
       activityId: "daily-activity-" + type + "-day-" + ctx.dayNumber,
@@ -130,7 +155,29 @@
       reviewStatus: outcome.status,
       date: new Date().toISOString()
     });
-    localStorage.setItem(key, JSON.stringify(items.slice(-500)));
+    try { localStorage.setItem(key, JSON.stringify(items)); }
+    catch (e) { return { success: false, reason: "ACTIVITY_RESPONSES_WRITE_FAILED", requiresManualReview: true }; }
+
+    if (audio) {
+      home.push({
+        submissionId: "audio-activity-" + Date.now(),
+        classId: ctx.classId,
+        studentId: ctx.studentId || null,
+        studentName: (function(){try{var c=JSON.parse(sessionStorage.getItem("paceduActiveStudentContextV1")||"null");return c&&c.identityVerified===true?String(c.displayName||"Student"):"Student";}catch(e){return "Student";}})(),
+        classLevel: ctx.level,
+        subject: ctx.subjectId,
+        term: ctx.term,
+        type: "daily-activity-audio",
+        activityType: type,
+        day: ctx.dayNumber,
+        answers: [{ questionNumber: 1, question: ctx.questionText, answer: response || "" }],
+        audioDataUrl: audio,
+        status: "pending-special-education-review",
+        submittedAt: new Date().toISOString()
+      });
+      try { localStorage.setItem(homeKey, JSON.stringify(home)); }
+      catch (e) { return { success: false, reason: "HOME_SUBMISSIONS_WRITE_FAILED_AFTER_ACTIVITY_SAVE", requiresManualReview: true, activityResponseSaved: true }; }
+    }
 
     var recorder = window.PacificEducationDailyProgressRecorder;
     if (recorder && typeof recorder.record === "function") {
@@ -152,28 +199,7 @@
       } catch (e) {}
     }
 
-    if (audio) {
-      var homeKey = "pacificEducationHomeSubmissions";
-      var home = [];
-      try { home = JSON.parse(localStorage.getItem(homeKey) || "[]"); } catch (e) {}
-      home.push({
-        submissionId: "audio-activity-" + Date.now(),
-        classId: ctx.classId,
-        studentId: ctx.studentId || null,
-        studentName: (function(){try{var c=JSON.parse(sessionStorage.getItem("paceduActiveStudentContextV1")||"null");return c&&c.identityVerified===true?String(c.displayName||"Student"):"Student";}catch(e){return "Student";}})(),
-        classLevel: ctx.level,
-        subject: ctx.subjectId,
-        term: ctx.term,
-        type: "daily-activity-audio",
-        activityType: type,
-        day: ctx.dayNumber,
-        answers: [{ questionNumber: 1, question: ctx.questionText, answer: response || "" }],
-        audioDataUrl: audio,
-        status: "pending-special-education-review",
-        submittedAt: new Date().toISOString()
-      });
-      localStorage.setItem(homeKey, JSON.stringify(home.slice(-100)));
-    }
+    return { success: true };
   }
 
   function resetTemporaryAnswerState() {
@@ -187,8 +213,15 @@
     var verifiedVoice = !!window.__pacificEducationVerifiedVoiceAttempt;
     readAudio(function(audio) {
       if (verifiedVoice) { try { window.__pacificEducationVerifiedVoiceAttempt = false; } catch (e) {} }
-      save(type, response, audio, ctx, verifiedVoice);
+      var saveResult = save(type, response, audio, ctx, verifiedVoice);
       resetTemporaryAnswerState();
+      if (!saveResult || !saveResult.success) {
+        var failurePanel = ctx.renderTargetId ? document.getElementById(ctx.renderTargetId) : document.getElementById("dailyLessonActivity");
+        var failureMessage = '<div class="activity"><h3>Evidence could not be safely saved</h3><p>Your existing records have been preserved. Please ask your teacher for manual review before continuing.</p></div>';
+        if (failurePanel) { failurePanel.innerHTML = failureMessage; failurePanel.hidden = false; failurePanel.setAttribute("aria-live", "assertive"); }
+        else if (typeof window.showLesson === "function") window.showLesson("Manual review required", failureMessage);
+        return;
+      }
       var status = assessmentPolicy(type, response, ctx, verifiedVoice).status;
       var panel = ctx.renderTargetId ? document.getElementById(ctx.renderTargetId) : document.getElementById("dailyLessonActivity");
       var completion = '<div class="activity"><h3>' + escape(LABELS[type]) + ' complete</h3><p>Your answer and the curriculum question have been recorded.</p>' +

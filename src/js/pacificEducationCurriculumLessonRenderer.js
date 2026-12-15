@@ -245,9 +245,11 @@
             var indicatorId=x.indicatorId||x.id;
             var existingRecords=[];
             var coverage=window.PacificEducationCurriculumCoverageEngine;
-            if(coverage&&typeof coverage.list==="function"){var coreUser=window.PacificEducationCore&&typeof window.PacificEducationCore.getCurrentUser==="function" ? window.PacificEducationCore.getCurrentUser() : null;existingRecords=coverage.list({studentId:coreUser&&coreUser.userId});}
-            var priorComplete=stageOrder.slice(0,currentIndex).every(function(s){return existingRecords.some(function(r){return r&&r.evidenceType==="indicator-stage"&&r.indicatorId===indicatorId&&(r.stageType===s||r.activityType===s);});});
-            if(currentIndex>0&&!priorComplete){var locked=document.createElement("p");locked.textContent="Complete the previous stage first.";locked.setAttribute("aria-live","polite");card.appendChild(locked);}
+            var evidenceReadable=true;
+            if(coverage&&typeof coverage.list==="function"){var coreUser=window.PacificEducationCore&&typeof window.PacificEducationCore.getCurrentUser==="function" ? window.PacificEducationCore.getCurrentUser() : null;existingRecords=coverage.list({studentId:coreUser&&coreUser.userId});evidenceReadable=Array.isArray(existingRecords);}
+            var priorComplete=evidenceReadable&&stageOrder.slice(0,currentIndex).every(function(s){return existingRecords.some(function(r){return r&&r.evidenceType==="indicator-stage"&&r.indicatorId===indicatorId&&(r.stageType===s||r.activityType===s);});});
+            if(!evidenceReadable){var review=document.createElement("p");review.textContent="Stored learning evidence is unreadable. Stage status is unavailable; manual technical review is required.";review.setAttribute("role","alert");review.setAttribute("aria-live","polite");card.appendChild(review);}
+            else if(currentIndex>0&&!priorComplete){var locked=document.createElement("p");locked.textContent="Complete the previous stage first.";locked.setAttribute("aria-live","polite");card.appendChild(locked);}
             var startStage=document.createElement("button");
             startStage.type="button";
             startStage.textContent="Start "+(labels[type]||"Stage")+" Activity";
@@ -435,7 +437,7 @@ function attachTextAudioControls(targetId, text) {
         }
     }
 
-    function generateAndRender() {
+    function generateAndRender(calendarContext) {
         ensureCurriculumData();
         var e = engine();
         if (!e || typeof e.generateDailyPlan !== "function") return false;
@@ -445,14 +447,30 @@ function attachTextAudioControls(targetId, text) {
             setText("pacificEducationCurriculumLessonStatus", "Select an existing Class Reference first.");
             return false;
         }
-        var result = e.generateDailyPlan({
+        var request = {
             classId: classContext.classId,
             level: classContext.level || getLevel(),
             subjectId: getSubject(),
             term: getTerm(),
             capability: getCapability(),
             dayNumber: getDay()
-        });
+        };
+        var explicit115 = calendarContext && typeof calendarContext === "object" &&
+            Object.prototype.hasOwnProperty.call(calendarContext, "calendarVersion") &&
+            Object.prototype.hasOwnProperty.call(calendarContext, "instructionalDayNumber") &&
+            Object.prototype.hasOwnProperty.call(calendarContext, "dayOfTerm");
+        if (explicit115) {
+            request.calendarVersion = calendarContext.calendarVersion;
+            request.instructionalDayNumber = calendarContext.instructionalDayNumber;
+            request.dayOfTerm = calendarContext.dayOfTerm;
+            request.term = calendarContext.termId || calendarContext.term || request.term;
+        }
+        if (explicit115 && typeof e.generate115DayPlan !== "function") {
+            setText("pacificEducationCurriculumLessonStatus", "115-day calendar request blocked: the compatible progression engine is unavailable. No legacy day was substituted.");
+            return false;
+        }
+        var result = explicit115 ?
+            e.generate115DayPlan(request) : e.generateDailyPlan(request);
         return render({
             success: result.success,
             evidenceStatus: result.evidenceStatus,

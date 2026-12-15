@@ -490,9 +490,13 @@
        GET DAILY LESSON
     ========================================= */
 
-    function getDailyLesson(dayNumber) {
+    function getDailyLesson(dayNumber, calendarContext) {
 
-        const day = Math.max(1, Math.min(365, Number(dayNumber) || 1));
+        const explicit115 = calendarContext && typeof calendarContext === "object" &&
+            Object.prototype.hasOwnProperty.call(calendarContext, "calendarVersion") &&
+            Object.prototype.hasOwnProperty.call(calendarContext, "instructionalDayNumber") &&
+            Object.prototype.hasOwnProperty.call(calendarContext, "dayOfTerm");
+        const day = explicit115 ? calendarContext.instructionalDayNumber : Math.max(1, Math.min(365, Number(dayNumber) || 1));
         const roster = window.PacificEducationTeacherClassRosterContext;
         const classId = roster && typeof roster.getClassId === "function" ? String(roster.getClassId() || "").trim() : "";
         const selectedClass = classId && roster && typeof roster.getClass === "function" ? roster.getClass(classId) : null;
@@ -507,20 +511,26 @@
          * Every other class/subject uses the curriculum engine so the same
          * page-by-page Day 1–365 navigation works across the full selector.
          */
-        if (level === "Class 1" && subject === "English" && dailyLessons[day]) {
+        if (!explicit115 && level === "Class 1" && subject === "English" && dailyLessons[day]) {
             return Object.assign({}, dailyLessons[day], { classId: classId, level: level, subjectId: subject, term: term });
         }
 
         try {
             const engine = window.PacificEducationDailyCurriculumEngine;
-            if (engine && typeof engine.generateDailyPlan === "function") {
-                const plan = engine.generateDailyPlan({
+            if (engine && (explicit115 ? typeof engine.generate115DayPlan === "function" : typeof engine.generateDailyPlan === "function")) {
+                const request = {
                     dayNumber: day,
                     level: level,
                     subjectId: subject,
-                    term: term,
+                    term: explicit115 ? (calendarContext.termId || calendarContext.term || term) : term,
                     capability: capability
-                });
+                };
+                if (explicit115) {
+                    request.calendarVersion = calendarContext.calendarVersion;
+                    request.instructionalDayNumber = calendarContext.instructionalDayNumber;
+                    request.dayOfTerm = calendarContext.dayOfTerm;
+                }
+                const plan = explicit115 ? engine.generate115DayPlan(request) : engine.generateDailyPlan(request);
 
                 if (plan && plan.success && Array.isArray(plan.activities) && plan.activities.length) {
                     const activity = plan.activities[0];

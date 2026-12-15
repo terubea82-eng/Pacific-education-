@@ -52,3 +52,41 @@ test("verified voice responses always remain pending teacher review", () => {
   assert.equal(result.score, null);
   assert.equal(result.assessed, false);
 });
+
+
+test("formal assessment audio evidence is read-back verified before external sync or success", () => {
+  const assessmentSource = fs.readFileSync("src/js/assessments.js", "utf8");
+  const saveStart = assessmentSource.indexOf("function saveFormalAssessmentEvidence");
+  const saveEnd = assessmentSource.indexOf("function startAssessment", saveStart);
+  const writer = assessmentSource.slice(saveStart, saveEnd);
+  const writeAt = writer.indexOf('localStorage.setItem("pacificEducationHomeSubmissions",serialized)');
+  const readBackAt = writer.indexOf('localStorage.getItem("pacificEducationHomeSubmissions")', writeAt);
+  const recordVerifyAt = writer.indexOf('row.submissionId===item.submissionId', readBackAt);
+  const syncAt = writer.indexOf("firebaseService.submitHomeSubmission", recordVerifyAt);
+  const successAt = writer.indexOf("return {success:true,item:item}", recordVerifyAt);
+  assert.ok(writeAt >= 0);
+  assert.ok(readBackAt > writeAt);
+  assert.ok(recordVerifyAt > readBackAt);
+  assert.ok(syncAt > recordVerifyAt);
+  assert.ok(successAt > recordVerifyAt);
+  assert.match(writer, /HOME_SUBMISSIONS_RECORD_UNVERIFIED/);
+});
+
+
+test("formal assessment completion preserves malformed history and verifies result before progress", () => {
+  const assessmentSource = fs.readFileSync("src/js/assessments.js", "utf8");
+  const finishStart = assessmentSource.indexOf("function finishAssessment");
+  const finishEnd = assessmentSource.indexOf("function startAlphabetAssessment", finishStart);
+  const finish = assessmentSource.slice(finishStart, finishEnd);
+  const parseAt = finish.indexOf("JSON.parse(resultsRaw)");
+  const shapeGuardAt = finish.indexOf("if(!Array.isArray(results))", parseAt);
+  const writeAt = finish.indexOf('localStorage.setItem("pacificEducationAssessments",serializedResults)');
+  const verifyAt = finish.indexOf('localStorage.getItem("pacificEducationAssessments")!==serializedResults', writeAt);
+  const progressAt = finish.indexOf("recordFormalAssessmentProgress(type, percentage)");
+  assert.ok(parseAt >= 0);
+  assert.ok(shapeGuardAt > parseAt);
+  assert.ok(writeAt > shapeGuardAt);
+  assert.ok(verifyAt > writeAt);
+  assert.ok(progressAt > verifyAt);
+  assert.match(finish, /stored assessment history is unreadable/);
+});

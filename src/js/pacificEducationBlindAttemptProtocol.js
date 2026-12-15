@@ -28,11 +28,15 @@
     }catch(e){return "";}
   }
   function readAudit(){
-    try{return JSON.parse(localStorage.getItem(AUDIT_KEY)||"[]")||[];}catch(e){return [];}
+    try{var raw=localStorage.getItem(AUDIT_KEY);if(raw===null)return[];var value=JSON.parse(raw);return Array.isArray(value)?value:null;}catch(e){return null;}
   }
+  function auditStorageStatus(){var value=readAudit();return{readable:value!==null,recordCount:value===null?null:value.length,requiresManualReview:value===null,prototype:true};}
   function writeAudit(item){
-    var a=readAudit(); a.push(item); if(a.length>500)a=a.slice(-500);
-    try{localStorage.setItem(AUDIT_KEY,JSON.stringify(a));}catch(e){}
+    var a=readAudit();if(!a)return{success:false,reason:"BLIND_AUDIT_UNREADABLE",requiresManualReview:true,prototype:true};
+    a.push(item);
+    var serialized=JSON.stringify(a);
+    try{localStorage.setItem(AUDIT_KEY,serialized);var raw=localStorage.getItem(AUDIT_KEY);if(raw!==serialized)return{success:false,reason:"BLIND_AUDIT_READBACK_MISMATCH",requiresManualReview:true,prototype:true};var verified=JSON.parse(raw);var itemSerialized=JSON.stringify(item);var found=Array.isArray(verified)&&verified.some(function(row){return row&&JSON.stringify(row)===itemSerialized;});if(!found)return{success:false,reason:"BLIND_AUDIT_RECORD_UNVERIFIED",requiresManualReview:true,prototype:true};return{success:true,recordCount:verified.length,prototype:true};}
+    catch(e){return{success:false,reason:"BLIND_AUDIT_WRITE_FAILED",requiresManualReview:true,prototype:true};}
   }
   function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]);});}
   function status(text){
@@ -123,7 +127,7 @@
     try{rec.start();}catch(e){active.awaiting=false;setBusy(false);announce("Voice listening could not start. No answer was submitted. Please try again.");}
   }
   function saveAudit(transcript,confirmed,audioDataUrl){
-    writeAudit({
+    return writeAudit({
       attemptId:"BLIND-"+Date.now()+"-"+Math.random().toString(36).slice(2,8),
       question:active.question, type:active.type, day:active.day, contextKey:contextKey(),
       exactSpokenText:String(transcript||""), confirmed:!!confirmed,
@@ -152,7 +156,7 @@
   function confirmSpelling(){
     if(!active.spelling||isAssessment())return;
     active.transcript=active.spelling.toLowerCase(); active.awaiting=true; active.spelling="";
-    saveAudit(active.transcript,true,"");
+    var auditResult=saveAudit(active.transcript,true,"");if(!auditResult.success){active.awaiting=false;announce("Your spelling could not be safely saved. Existing records are preserved. Manual review is required; nothing was submitted.");return;}
     guidanceMessage("Confirmed. I will keep your spelling as your answer. I will not change it to match a right answer.");
     guidanceMessage("Guidance: if you want help, I can give neutral feedback about clarity, spelling, pronunciation, grammar, or whether your response is complete. I will not reveal or force the expected answer.");
   }
@@ -160,7 +164,7 @@
     if(!active.awaiting||!String(active.transcript||"").trim())return;
     var transcript=String(active.transcript), audio=String(active.audioDataUrl||"");
     active.awaiting=false; setBusy(true);
-    saveAudit(transcript,true,audio);
+    var auditResult=saveAudit(transcript,true,audio);if(!auditResult.success){active.awaiting=true;setBusy(false);announce("Your confirmed answer could not be safely saved. Existing records are preserved. Manual review is required; nothing was submitted.");return;}
     window.__pacificEducationVerifiedVoiceAttempt=true;
     announce("Confirmed. Your exact spoken answer has been recorded. Submitting it for teacher review.");
     try{
@@ -240,5 +244,5 @@
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
   window.addEventListener("load",init);
   document.addEventListener("pacificEducationSelectionChanged",function(){setTimeout(init,50);});
-  window.PacificEducationBlindAttemptProtocol={version:VERSION,start:startRecognition,confirm:submitConfirmed,change:changeAnswer};
+  window.PacificEducationBlindAttemptProtocol={version:VERSION,start:startRecognition,confirm:submitConfirmed,change:changeAnswer,auditStorageStatus:auditStorageStatus};
 })(window,document);

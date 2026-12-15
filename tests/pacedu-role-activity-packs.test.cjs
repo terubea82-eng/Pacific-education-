@@ -199,3 +199,47 @@ test("saved learner work carries dated assignment context into the teacher revie
   assert.match(queue, /Prepared \/ submitted:/);
   assert.doesNotMatch(renderer, /studentId:\s*enteredId/);
 });
+
+
+test("role activity storage fails closed on malformed or wrong-shaped evidence", () => {
+  assert.match(source, /if \(raw === null\) return \{\}/);
+  assert.match(source, /if \(!value \|\| typeof value !== "object" \|\| Array\.isArray\(value\)\) return null/);
+  assert.match(source, /if \(!records\) \{/);
+  assert.match(source, /Stored role-activity evidence is unreadable or has an invalid format/);
+  assert.doesNotMatch(source, /catch \(_\) \{ return \{\}; \}/);
+});
+
+test("role activity primary evidence write is read-back verified", () => {
+  assert.match(source, /global\.localStorage\.setItem\(STORAGE_KEY, serialized\)/);
+  assert.match(source, /global\.localStorage\.getItem\(STORAGE_KEY\) === serialized/);
+  assert.match(source, /if \(writeAll\(records\)\)/);
+});
+
+test("role activity does not link teacher review or progress until the exact response is verified", () => {
+  const writeAt = source.indexOf("global.localStorage.setItem(reviewKey, serializedReviewRows)");
+  const verifyAt = source.indexOf("var savedReviewRaw = global.localStorage.getItem(reviewKey)", writeAt);
+  const linkedAt = source.indexOf("reviewLinked = Array.isArray(savedReviewRows)", writeAt);
+  const progressAt = source.indexOf("if (reviewLinked)", writeAt);
+  assert.ok(writeAt >= 0);
+  assert.ok(verifyAt > writeAt);
+  assert.ok(linkedAt > verifyAt);
+  assert.ok(progressAt > linkedAt);
+  assert.match(source, /item\.responseId === reviewResponseId/);
+  assert.match(source, /item\.reviewStatus === "pending-teacher-review"/);
+});
+
+
+test("role activity daily progress is read back and matched before completion is dispatched", () => {
+  const writeAt = source.indexOf("global.localStorage.setItem(progressKey, serializedProgress)");
+  const readAt = source.indexOf("var savedProgressRaw = global.localStorage.getItem(progressKey)", writeAt);
+  const verifyAt = source.indexOf("progressSaved = !!savedEntry", writeAt);
+  const eventGateAt = source.indexOf("if (progressSaved)", writeAt);
+  const dispatchAt = source.indexOf('new global.CustomEvent("pacificEducationDailyActivitySaved"', writeAt);
+  assert.ok(writeAt >= 0);
+  assert.ok(readAt > writeAt);
+  assert.ok(verifyAt > readAt);
+  assert.ok(eventGateAt > verifyAt);
+  assert.ok(dispatchAt > eventGateAt);
+  assert.match(source, /savedEntry\.activityId === activity\.id/);
+  assert.match(source, /savedEntry\.completed === true/);
+});

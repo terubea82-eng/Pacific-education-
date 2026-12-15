@@ -66,6 +66,10 @@
 
         var summary = e.summarize(filters);
         var remaining = e.getRemaining(filters);
+        if (!summary || summary.storageUnreadable || !Array.isArray(remaining)) {
+            target.innerHTML = '<div class="pacific-education-coverage-card"><h2>Curriculum Coverage</h2><p role="alert">Stored curriculum evidence is unreadable. Progress totals are unavailable; no records were changed. Manual technical review is required before continuing.</p></div>';
+            return { success: false, storageUnreadable: true, error: "Stored curriculum evidence is unreadable; manual technical review required.", prototype: true };
+        }
 
         target.innerHTML =
             '<div class="pacific-education-coverage-card">' +

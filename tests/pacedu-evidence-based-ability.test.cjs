@@ -5,16 +5,23 @@ const vm = require("node:vm");
 
 const source = fs.readFileSync("src/js/pacificEducationEvidenceBasedAbility.js", "utf8");
 
-function harness() {
+function harness(options = {}) {
   const values = new Map();
+  const events = [];
+  let failWrite = false;
+  let corruptReadBack = false;
   const storage = {
     getItem(key) { return values.has(key) ? values.get(key) : null; },
-    setItem(key, value) { values.set(key, String(value)); },
+    setItem(key, value) {
+      if (failWrite) throw new Error("quota");
+      values.set(key, String(value));
+      if (corruptReadBack) values.set(key, "[]");
+    },
     removeItem(key) { values.delete(key); }
   };
   const document = {
     addEventListener() {},
-    dispatchEvent() {},
+    dispatchEvent(event) { events.push(event.type); },
     getElementById() { return null; },
     querySelector() { return null; }
   };
@@ -26,7 +33,11 @@ function harness() {
     PacificEducationTeacherClassRosterContext: null
   };
   vm.runInNewContext(source, { window, document, localStorage: storage, sessionStorage: storage, CustomEvent });
-  return { api: window.PacificEducationEvidenceBasedAbility, storage };
+  return {
+    api: window.PacificEducationEvidenceBasedAbility, storage, events,
+    setFailWrite(value) { failWrite = value; },
+    setCorruptReadBack(value) { corruptReadBack = value; }
+  };
 }
 
 function activity(studentId, day, reviewStatus, term = "Term 1", subject = "English") {
@@ -186,4 +197,69 @@ test("teacher ability selector prefers the selected learner's marked-evidence re
   });
   assert.equal(selectorWindow.PacificEducationCapabilitySelector.getCapability(), "advanced");
   assert.equal(evaluations, 1);
+});
+
+
+test("evidence-based exam and teacher-review writes require exact localStorage read-back", () => {
+  const source = fs.readFileSync("src/js/pacificEducationEvidenceBasedAbility.js", "utf8");
+  const writeStart = source.indexOf("function write(key, value)");
+  const writeEnd = source.indexOf("function text(v)", writeStart);
+  const writer = source.slice(writeStart, writeEnd);
+  assert.match(writer, /if\(!Array\.isArray\(value\)\) return false/);
+  assert.ok(writer.indexOf("setItem(key,serialized)") >= 0);
+  assert.ok(writer.indexOf("getItem(key)===serialized") > writer.indexOf("setItem(key,serialized)"));
+  const examWrite = source.indexOf("if(!write(EXAM_KEY,items))");
+  const examEvent = source.indexOf("pacificEducationTermExaminationMarked", examWrite);
+  assert.ok(examWrite >= 0);
+  assert.ok(examEvent > examWrite);
+  const reviewWrite = source.indexOf("if(!write(REVIEW_KEY,items))");
+  const reviewEvent = source.indexOf("pacificEducationEvidenceBasedAbilityUpdated", reviewWrite);
+  assert.ok(reviewWrite >= 0);
+  assert.ok(reviewEvent > reviewWrite);
+});
+
+
+test("failed or mismatched exam evidence writes do not dispatch success events", () => {
+  for (const options of [{ failWrite: true }, { corruptReadBack: true }]) {
+    const { api, storage, events, setFailWrite, setCorruptReadBack } = harness();
+    const original = JSON.stringify([{ id: "legacy-exam", studentId: "OLD", classId: "OLD-CLASS", mark: 10, maximum: 20 }]);
+    storage.setItem("pacificEducationTermExaminationMarksV1", original);
+    setFailWrite(!!options.failWrite);
+    setCorruptReadBack(!!options.corruptReadBack);
+    const result = api.recordTermMark({
+      studentId: "STU-001", classId: "CLASS-REF-1",
+      term: "Term 1", subject: "English", mark: 40, maximum: 50
+    });
+    assert.equal(result.success, false);
+    assert.equal(events.includes("pacificEducationTermExaminationMarked"), false);
+    assert.equal(events.includes("pacificEducationEvidenceBasedAbilityUpdated"), false);
+    if (options.failWrite) assert.equal(storage.getItem("pacificEducationTermExaminationMarksV1"), original);
+  }
+});
+
+test("failed or mismatched teacher-review writes do not dispatch success events", () => {
+  for (const options of [{ failWrite: true }, { corruptReadBack: true }]) {
+    const { api, storage, events, setFailWrite, setCorruptReadBack } = harness();
+    storage.setItem("pacificEducationActivityResponses", JSON.stringify([
+      activity("STU-001", 1, "teacher-approved"),
+      activity("STU-001", 2, "teacher-approved"),
+      activity("STU-001", 3, "teacher-approved"),
+      activity("STU-001", 4, "teacher-approved"),
+      activity("STU-001", 5, "teacher-approved")
+    ]));
+    storage.setItem("pacificEducationTermExaminationMarksV1", JSON.stringify([{
+      id: "exam-1", studentId: "STU-001", classId: "CLASS-REF-1",
+      term: "Term 1", subject: "English", mark: 45, maximum: 50, teacherMarked: true
+    }]));
+    const original = storage.getItem("pacificEducationAbilityReviewRecordsV1");
+    setFailWrite(!!options.failWrite);
+    setCorruptReadBack(!!options.corruptReadBack);
+    const result = api.reviewRecommendation({
+      studentId: "STU-001", classId: "CLASS-REF-1",
+      term: "Term 1", subject: "English"
+    });
+    assert.equal(result.success, false);
+    assert.equal(events.includes("pacificEducationEvidenceBasedAbilityUpdated"), false);
+    if (options.failWrite) assert.equal(storage.getItem("pacificEducationAbilityReviewRecordsV1"), original);
+  }
 });

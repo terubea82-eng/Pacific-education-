@@ -22,12 +22,20 @@
     {id:"extension",label:"Extension / challenge"}
   ];
   function read(key, fallback) {
-    try { var v=JSON.parse(window.localStorage.getItem(key)||"null"); return v==null?fallback:v; }
-    catch(e) { return fallback; }
+    try {
+      var raw=window.localStorage.getItem(key);
+      if(raw===null) return fallback;
+      var v=JSON.parse(raw);
+      return Array.isArray(v)?v:null;
+    } catch(e) { return null; }
   }
   function write(key, value) {
-    try { window.localStorage.setItem(key,JSON.stringify(value)); return true; }
-    catch(e) { return false; }
+    if(!Array.isArray(value)) return false;
+    try {
+      var serialized=JSON.stringify(value);
+      window.localStorage.setItem(key,serialized);
+      return window.localStorage.getItem(key)===serialized;
+    } catch(e) { return false; }
   }
   function text(v) { return String(v==null?"":v).trim(); }
   function same(a,b) { return text(a)!=="" && text(a)===text(b); }
@@ -35,7 +43,9 @@
   function subject() { try{return text(localStorage.getItem("pacificEducationSubject"))||"English";}catch(e){return "English";} }
   function markedActivities(studentId,classId,termValue,subjectValue) {
     var unique={};
-    read(RESPONSE_KEY,[]).forEach(function(x) {
+    var rows=read(RESPONSE_KEY,[]);
+    if(!rows) return null;
+    rows.forEach(function(x) {
       if(!x || !same(x.studentId,studentId) || !same(x.classId,classId)) return;
       if(x.reviewStatus!=="teacher-approved" && x.reviewStatus!=="teacher-needs-practice") return;
       /* Evidence without an explicit matching term/subject cannot be safely attributed. */
@@ -48,7 +58,9 @@
     return Object.keys(unique).map(function(key){return unique[key];});
   }
   function examMarks(studentId,classId,termValue,subjectValue) {
-    return read(EXAM_KEY,[]).filter(function(x) {
+    var rows=read(EXAM_KEY,[]);
+    if(!rows) return null;
+    return rows.filter(function(x) {
       return x && same(x.studentId,studentId) && same(x.classId,classId) &&
         same(x.term,termValue) && same(x.subject,subjectValue) &&
         Number.isFinite(Number(x.mark)) && Number(x.maximum)>0;
@@ -56,6 +68,7 @@
   }
   function latestReview(studentId,classId,termValue,subjectValue) {
     var items=read(REVIEW_KEY,[]);
+    if(!items) return {__storageUnreadable:true};
     for(var i=items.length-1;i>=0;i--) {
       var x=items[i];
       if(x && same(x.studentId,studentId) && same(x.classId,classId) && same(x.term,termValue) && same(x.subject,subjectValue)) return x;
@@ -69,6 +82,9 @@
     if(!studentId || !classId) return {status:"identity-required",message:"A verified student reference and Class Reference are required. PacEdu will not match evidence by name alone.",studentId:studentId||null,classId:classId||null,term:termValue,subject:subjectValue,prototype:true};
     var activities=markedActivities(studentId,classId,termValue,subjectValue);
     var exams=examMarks(studentId,classId,termValue,subjectValue);
+    if(!activities || !exams) return {status:"evidence-storage-unreadable",message:"Stored learner evidence is unreadable or has an invalid format. No records were changed. Manual technical review is required.",studentId:studentId,classId:classId,term:termValue,subject:subjectValue,prototype:true};
+    var reviewHistory=read(REVIEW_KEY,[]);
+    if(!reviewHistory) return {status:"evidence-storage-unreadable",message:"Stored teacher review history is unreadable. No records were changed. Manual technical review is required.",studentId:studentId,classId:classId,term:termValue,subject:subjectValue,prototype:true};
     var exam=exams.length?exams[exams.length-1]:null;
     var practiceCount=activities.filter(function(x){return x.reviewStatus==="teacher-needs-practice";}).length;
     var approvedCount=activities.length-practiceCount;
@@ -93,6 +109,7 @@
       bandRule="Foundation: the term exam or teacher-approved daily activity rate is below 40%; provide targeted teaching support and gather fresh evidence.";
     }
     var review=latestReview(studentId,classId,termValue,subjectValue);
+    if(review&&review.__storageUnreadable) return {status:"evidence-storage-unreadable",message:"Stored teacher review history is unreadable. No records were changed. Manual technical review is required.",studentId:studentId,classId:classId,term:termValue,subject:subjectValue,prototype:true};
     return {status:"recommendation-ready",message:"Provisional recommendation only; teacher review is required.",studentId:studentId,classId:classId,term:termValue,subject:subjectValue,markedActivities:activities.length,minimumActivities:MIN_MARKED_ACTIVITIES,approvedActivities:approvedCount,needsPractice:practiceCount,activityApprovalRate:activityApprovalRate,examMark:Number(exam.mark),examMaximum:Number(exam.maximum),examPercentage:percentage,recommendation:recommendation,recommendationLabel:labelFor(recommendation),bandRule:bandRule,review:review,finalLevel:review&&review.finalLevel?review.finalLevel:null,reviewStatus:review?review.status:"pending-teacher-review",prototype:true};
   }
   function labelFor(id) { var x=LEVELS.concat(LEGACY_LEVELS).find(function(v){return v.id===id;}); return x?x.label:"Pending evidence"; }
@@ -104,8 +121,10 @@
     if(!termValue||!subjectValue) return {success:false,error:"Term and subject are required."};
     if(!Number.isFinite(mark)||!Number.isFinite(maximum)||maximum<=0||mark<0||mark>maximum) return {success:false,error:"Enter a valid mark between 0 and the maximum mark."};
     var items=read(EXAM_KEY,[]);
+    if(!items) return {success:false,error:"Stored examination history is unreadable. No records were changed; manual technical review is required."};
+    items=items.slice();
     items.push({id:"term-exam-"+Date.now(),studentId:studentId,classId:classId,term:termValue,subject:subjectValue,examTitle:text(input.examTitle)||"Term examination",mark:mark,maximum:maximum,markedAt:new Date().toISOString(),markedBy:text(input.markedBy)||"teacher",teacherMarked:true,prototype:true});
-    if(!write(EXAM_KEY,items.slice(-2000))) return {success:false,error:"Could not save the mark on this device."};
+    if(!write(EXAM_KEY,items)) return {success:false,error:"Could not save the mark on this device."};
     document.dispatchEvent(new CustomEvent("pacificEducationTermExaminationMarked",{detail:{studentId:studentId,classId:classId,term:termValue,subject:subjectValue}}));
     document.dispatchEvent(new CustomEvent("pacificEducationEvidenceBasedAbilityUpdated"));
     return {success:true,mark:items[items.length-1],prototype:true};
@@ -120,9 +139,11 @@
     var status=finalLevel===result.recommendation?"confirmed":"adjusted";
     if(status==="adjusted"&&!reason) return {success:false,error:"Record a reason when adjusting PacEdu's recommendation."};
     var items=read(REVIEW_KEY,[]);
+    if(!items) return {success:false,error:"Stored teacher review history is unreadable. No records were changed; manual technical review is required."};
+    items=items.slice();
     var record={studentId:result.studentId,classId:result.classId,term:result.term,subject:result.subject,recommendedLevel:result.recommendation,finalLevel:finalLevel,status:status,reason:reason,markedActivities:result.markedActivities,examPercentage:result.examPercentage,reviewedAt:new Date().toISOString(),prototype:true};
     items.push(record);
-    if(!write(REVIEW_KEY,items.slice(-2000))) return {success:false,error:"Could not save the teacher review."};
+    if(!write(REVIEW_KEY,items)) return {success:false,error:"Could not save the teacher review."};
     document.dispatchEvent(new CustomEvent("pacificEducationEvidenceBasedAbilityUpdated"));
     return {success:true,review:record,prototype:true};
   }

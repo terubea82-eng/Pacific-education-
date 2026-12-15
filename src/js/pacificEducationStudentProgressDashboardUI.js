@@ -81,7 +81,7 @@
         return records.slice(-10).reverse().map(function(r){ return "<article><strong>"+escapeHtml(r.type||"Home assessment")+"</strong> — "+escapeHtml(r.subject||"")+" — Teacher mark: <strong>"+escapeHtml(r.teacherMark)+"%</strong><br><small>Special Education mark: "+escapeHtml(r.specialEducationMark)+"% | Teacher authorized: "+escapeHtml(r.teacherAuthorizedAt||"")+"</small>"+(r.audioDataUrl?"<p>🎧 <audio controls preload=\"metadata\" src=\""+r.audioDataUrl+"\"></audio></p>":"")+"<p><strong>Special Education:</strong> "+escapeHtml(r.specialEducationComment||"")+"</p><p><strong>Teacher:</strong> "+escapeHtml(r.teacherGuidance||"")+" "+escapeHtml(r.teacherAuthorizationComment||"")+"</p></article>"; }).join("");
     }
 
-    function render(targetId) {
+    function render(targetId, calendarContext) {
         var target = document.getElementById(
             targetId || "pacificEducationStudentProgressDashboard"
         );
@@ -120,6 +120,10 @@
         var summary = e.summarize(filters);
         var records = e.list(filters);
         var remaining = e.getRemaining(filters);
+        if (!summary || summary.storageUnreadable || !Array.isArray(records) || !Array.isArray(remaining)) {
+            target.innerHTML = '<div class="pacific-education-student-progress-card"><h2>Student Progress</h2><p role="alert">Stored curriculum evidence is unreadable. Progress totals and stage completion are unavailable; no records were changed. Manual technical review is required before continuing.</p></div>';
+            return { success: false, storageUnreadable: true, error: "Stored curriculum evidence is unreadable; manual technical review required.", prototype: true };
+        }
         var approvedHomeRecords = getApprovedHomeAssessments(studentId, classContext.classId);
 
         var adaptiveCapability = "expected";
@@ -156,26 +160,43 @@
 
         var stageRecords = e.list(filters).filter(function(item){ return item && item.evidenceType === "indicator-stage"; });
         var stageCompleted = stageRecords.length;
-        var dailyPlan = dailyEngine() &&
-            typeof dailyEngine().generateDailyPlan === "function" ?
-            dailyEngine().generateDailyPlan({
-                dayNumber: currentDay,
-                level: level || "Class 1",
-                subjectId: subjectId,
-                term: term,
-                studentId: studentId,
-                classReference: classContext.classId
-            }) : null;
+        var dailyPlanRequest = {
+            dayNumber: currentDay,
+            level: level || "Class 1",
+            subjectId: subjectId,
+            term: term,
+            studentId: studentId,
+            classReference: classContext.classId
+        };
+        var explicit115 = calendarContext && typeof calendarContext === "object" &&
+            Object.prototype.hasOwnProperty.call(calendarContext, "calendarVersion") &&
+            Object.prototype.hasOwnProperty.call(calendarContext, "instructionalDayNumber") &&
+            Object.prototype.hasOwnProperty.call(calendarContext, "dayOfTerm");
+        if (explicit115) {
+            dailyPlanRequest.calendarVersion = calendarContext.calendarVersion;
+            dailyPlanRequest.instructionalDayNumber = calendarContext.instructionalDayNumber;
+            dailyPlanRequest.dayOfTerm = calendarContext.dayOfTerm;
+            dailyPlanRequest.term = calendarContext.termId || calendarContext.term || term;
+            dailyPlanRequest.dayNumber = calendarContext.instructionalDayNumber;
+            currentDay = calendarContext.instructionalDayNumber;
+            term = dailyPlanRequest.term;
+        }
+        var currentEngine = dailyEngine();
+        var dailyPlan = currentEngine && explicit115 &&
+            typeof currentEngine.generate115DayPlan === "function" ?
+            currentEngine.generate115DayPlan(dailyPlanRequest) :
+            currentEngine && typeof currentEngine.generateDailyPlan === "function" ?
+            currentEngine.generateDailyPlan(dailyPlanRequest) : null;
 
         var curriculumIndicators = dailyPlan && Array.isArray(dailyPlan.indicators) ? dailyPlan.indicators.map(function(x){ return x && x.indicator ? x.indicator : x; }).filter(Boolean) : [];
 
         var integration = integrationPlanner() &&
             typeof integrationPlanner().build === "function" ?
             integrationPlanner().build({
-                dayNumber: currentDay,
+                dayNumber: dailyPlanRequest.dayNumber,
                 level: level || "Class 1",
                 subjectId: subjectId,
-                term: term,
+                term: dailyPlanRequest.term,
                 studentId: studentId,
                 classReference: classContext.classId
             }) : null;
@@ -242,7 +263,10 @@
                 term: term,
                 dayNumber: currentDay,
                 studentId: studentId,
-                activityId: "daily-"+String(currentDay)+"-"+String(subjectId)
+                activityId: "daily-"+String(currentDay)+"-"+String(subjectId),
+                calendarVersion: explicit115 ? calendarContext.calendarVersion : "",
+                instructionalDayNumber: explicit115 ? calendarContext.instructionalDayNumber : 0,
+                dayOfTerm: explicit115 ? calendarContext.dayOfTerm : 0
             });
             if (message) {
                 message.textContent = result.success ?

@@ -10,7 +10,6 @@
 
     var VERSION = "1.1.0";
     var STORAGE_KEY = "pacificEducationCurriculumCoverage";
-    var MAX_RECORDS = 5000;
     var STATES = ["not-started", "taught", "practised", "assessed", "covered"];
     var STAGE_TYPES = ["teach", "guided-practice", "independent-practice", "application", "check-assessment", "remedial-extension"];
 
@@ -27,18 +26,22 @@
     function load() {
         try {
             var raw = window.localStorage.getItem(STORAGE_KEY);
-            var data = raw ? JSON.parse(raw) : [];
-            return Array.isArray(data) ? data : [];
+            if (raw === null) return [];
+            var data = JSON.parse(raw);
+            return Array.isArray(data) ? data : null;
         } catch (e) {
-            return [];
+            return null;
         }
     }
 
     function save(records) {
+        if (!Array.isArray(records)) return false;
         try {
-            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(records.slice(-MAX_RECORDS)));
+            var serialized = JSON.stringify(records);
+            window.localStorage.setItem(STORAGE_KEY, serialized);
+            return window.localStorage.getItem(STORAGE_KEY) === serialized;
         } catch (e) {
-            /* Prototype fallback: memory is not a security boundary. */
+            return false;
         }
     }
 
@@ -61,6 +64,9 @@
             input.status : "taught";
 
         var records = load();
+        if (!records) {
+            return { success: false, error: "Stored curriculum coverage history is unreadable; no records were changed. Manual technical review is required." };
+        }
         var existing = find(records, input.indicatorId, input.studentId, classId);
         var isStage = input.evidenceType === "indicator-stage";
         var stageType = input.stageType || input.activityType || null;
@@ -98,7 +104,9 @@
                 updatedAt: now
             };
             records.push(stageRecord);
-            save(records);
+            if (!save(records)) {
+                return { success: false, error: "Curriculum coverage evidence could not be verified after saving." };
+            }
             return { success: true, record: copy(stageRecord), prototype: true };
         }
 
@@ -131,20 +139,26 @@
         }
 
         if (!existing) records.push(item);
-        save(records);
+        if (!save(records)) {
+            return { success: false, error: "Curriculum coverage evidence could not be verified after saving." };
+        }
 
         return { success: true, record: copy(item), prototype: true };
     }
 
     function get(indicatorId, studentId, classId) {
-        var item = find(load(), indicatorId, studentId, arguments[2]);
+        var records = load();
+        if (!records) return null;
+        var item = find(records, indicatorId, studentId, arguments[2]);
         return item ? copy(item) : null;
     }
 
     function list(filters) {
         filters = filters || {};
         var classId = getClassId(filters);
-        return load().filter(function(r) {
+        var records = load();
+        if (!records) return null;
+        return records.filter(function(r) {
             return classId && r.classId === String(classId) &&
                 (!filters.indicatorId || r.indicatorId === filters.indicatorId) &&
                 (!filters.studentId || r.studentId === filters.studentId) &&
@@ -157,6 +171,9 @@
 
     function summarize(filters) {
         var records = list(filters);
+        if (!records) {
+            return { storageUnreadable: true, error: "Stored curriculum coverage history is unreadable. Manual technical review is required.", prototype: true };
+        }
         var out = {
             totalIndicators: 0,
             notStarted: 0,
@@ -198,10 +215,14 @@
 
     function getRemaining(filters) {
         filters = filters || {};
+        var storedRecords = load();
+        if (!storedRecords) return null;
         var reg = window.PacificEducationCurriculumAlignmentRegistry;
         if (!reg || typeof reg.list !== "function") return [];
+        var indicators = reg.list(filters);
+        if (!Array.isArray(indicators)) return null;
 
-        return reg.list(filters).filter(function(indicator) {
+        return indicators.filter(function(indicator) {
             var item = get(indicator.id, filters.studentId, filters.classId);
             return !item || item.status !== "covered";
         }).map(copy);
@@ -209,7 +230,11 @@
 
     function validate() {
         var errors = [];
-        load().forEach(function(r) {
+        var records = load();
+        if (!records) {
+            return { valid: false, storageUnreadable: true, errors: ["Stored curriculum coverage history is unreadable; no records were changed."], recordCount: null, prototype: true };
+        }
+        records.forEach(function(r) {
             if (!r.classId) errors.push(r.indicatorId + ": Coverage record missing Class Reference");
             if (!r.indicatorId) errors.push("Coverage record missing indicatorId");
             if (STATES.indexOf(r.status) < 0) {
@@ -226,7 +251,7 @@
         return {
             valid: errors.length === 0,
             errors: errors,
-            recordCount: load().length,
+            recordCount: records.length,
             prototype: true
         };
     }

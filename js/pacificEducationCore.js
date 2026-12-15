@@ -5,6 +5,8 @@
   const VERSION = "1.3.1";
   const STORAGE_KEY = "pacificEducationCoreState";
   const PASS_MARK = 80;
+  let storageReadable = true;
+  let storageWritable = true;
 
   const ROLES = Object.freeze([
     "student",
@@ -133,19 +135,26 @@
 
   function loadState() {
     try {
-      const raw =
-        window.localStorage &&
-        window.localStorage.getItem(STORAGE_KEY);
-
-      if (!raw) {
+      if (!window.localStorage || typeof window.localStorage.getItem !== "function") {
+        storageReadable = false;
         return clone(DEFAULT_STATE);
       }
-
-      return merge(
-        clone(DEFAULT_STATE),
-        JSON.parse(raw)
-      );
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw === null) return clone(DEFAULT_STATE);
+      const parsed = JSON.parse(raw);
+      if (!isObject(parsed)) {
+        storageReadable = false;
+        return clone(DEFAULT_STATE);
+      }
+      ["activities", "learningHistory", "assessments", "marks", "interventions", "audit", "events"].forEach(function (key) {
+        if (Object.prototype.hasOwnProperty.call(parsed, key) && !Array.isArray(parsed[key])) {
+          storageReadable = false;
+        }
+      });
+      if (!storageReadable) return clone(DEFAULT_STATE);
+      return merge(clone(DEFAULT_STATE), parsed);
     } catch (error) {
+      storageReadable = false;
       return clone(DEFAULT_STATE);
     }
   }
@@ -153,21 +162,20 @@
   let state = loadState();
 
   function saveState() {
+    if (!storageReadable || !storageWritable || !window.localStorage || typeof window.localStorage.setItem !== "function") return false;
     state.version = VERSION;
-
     try {
-      if (window.localStorage) {
-        window.localStorage.setItem(
-          STORAGE_KEY,
-          JSON.stringify(state)
-        );
-      }
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      return true;
     } catch (error) {
-      console.error(
-        "Pacific Education Core save failed",
-        error
-      );
+      storageWritable = false;
+      console.error("Pacific Education Core save failed", error);
+      return false;
     }
+  }
+
+  function getStorageStatus() {
+    return { readable: storageReadable, writable: storageWritable, requiresManualReview: !storageReadable || !storageWritable, prototype: true };
   }
 
   function getState() {
@@ -224,6 +232,7 @@
   }
 
   function requireAuthorization(action) {
+    if (!storageReadable || !storageWritable) return false;
     if (isAuthorized()) {
       return true;
     }
@@ -239,7 +248,7 @@
   }
 
   function setIdentity(value) {
-    if (!isObject(value)) {
+    if (!storageReadable || !storageWritable || !isObject(value)) {
       return false;
     }
 
@@ -305,6 +314,7 @@
   }
 
   function authorizeUser(context) {
+    if (!storageReadable || !storageWritable) return false;
     /*
      * Prototype browser authorization is deliberately explicit.
      * It is not authentication and cannot be used as production identity proof.
@@ -1576,6 +1586,7 @@
 
   function getStatus() {
     return {
+      storage: getStorageStatus(),
       version:
         VERSION,
 
@@ -1620,6 +1631,7 @@
   }
 
   function connectModules(modules) {
+    if (!storageReadable || !storageWritable) return { connected: false, reason: "CORE_STORAGE_UNREADABLE", requiresManualReview: true, prototype: true };
     modules = isObject(modules)
       ? modules
       : {};
@@ -1652,6 +1664,7 @@
   }
 
   function resetPrototypeState() {
+    if (!storageReadable || !storageWritable) return false;
     state =
       clone(DEFAULT_STATE);
 
@@ -1677,6 +1690,7 @@
    * Prototype only. This is not a production data-management function.
    */
   function resetPrototypeProgress() {
+    if (!storageReadable || !storageWritable) return false;
     const preserved = {
       identity: clone(state.identity),
       workspace: clone(state.workspace),
@@ -1723,6 +1737,8 @@
     getState: getState,
 
     saveState: saveState,
+
+    storageStatus: getStorageStatus,
 
     identity: identity,
 
