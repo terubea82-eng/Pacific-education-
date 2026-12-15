@@ -325,3 +325,39 @@ test("legacy dashboard completion refuses explicit 115-day context before Core o
   assert.ok(guard > start && guard < auth, "calendar guard must run before authorization, Core reads or writes");
   assert.match(source.slice(start, auth), /return false;/);
 });
+
+
+test("daily progress recorder blocks 115-day evidence until coverage schema carries calendar identity", () => {
+  let coverageWrites = 0;
+  let events = 0;
+  const window = {
+    localStorage: { getItem() { return "365"; } },
+    PacificEducationTeacherClassRosterContext: {
+      getClassId() { return "class-fixture"; },
+      getClass() { return { level: "Class 5" }; }
+    },
+    PacificEducationCurriculumCoverageEngine: { record() { coverageWrites += 1; return { success: true, record: {} }; } },
+    PacificEducationCurriculumDailyLessonsBridge: {
+      generateDailyLesson() { return { success: true, lesson: { learningAreas: [{ id: "indicator-fixture" }] } }; }
+    }
+  };
+  const document = { dispatchEvent() { events += 1; } };
+  const context = {
+    window, document, console, Date, Math, Number, String, Object, Array, JSON,
+    CustomEvent: function CustomEvent() {}
+  };
+  vm.runInNewContext(fs.readFileSync("src/js/pacificEducationDailyProgressRecorder.js", "utf8"), context);
+  const result = window.PacificEducationDailyProgressRecorder.record({
+    calendarVersion: "pacedu-115-v1",
+    instructionalDayNumber: 46,
+    dayOfTerm: 1,
+    term: "Term 2",
+    subjectId: "Mathematics",
+    classId: "class-fixture",
+    studentId: "synthetic-student"
+  });
+  assert.equal(result.success, false);
+  assert.match(result.error, /no evidence was written/);
+  assert.equal(coverageWrites, 0);
+  assert.equal(events, 0);
+});
