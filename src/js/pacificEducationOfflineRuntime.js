@@ -1,47 +1,263 @@
 /* PACIFIC EDUCATION — OFFLINE RUNTIME
- * Prototype only. Queue contains lesson progress metadata only.
+ * Prototype only. Queue contains learning progress metadata only.
  * Never use this client queue as production authentication,
  * authorization, payment verification, or safeguarding storage.
  */
-(function(window){
-"use strict";
-var VERSION="1.3.0",QUEUE_KEY="pacificEducationOfflineProgressQueue";
-var ALLOWED_TYPES={progress:true,lesson_completion:true};
-function q(){try{var v=JSON.parse(localStorage.getItem(QUEUE_KEY)||"[]");return Array.isArray(v)?v:[];}catch(e){return[];}}
-function save(x){try{localStorage.setItem(QUEUE_KEY,JSON.stringify(x));return true;}catch(e){return false;}}
-function safeString(v,max){if(typeof v!=="string")return null;var t=v.trim();if(!t||t.length>max||/[<>"'\`\r\n]/.test(t))return null;return t;}
-function safeDay(v){var n=Number(v);return Number.isInteger(n)&&n>=1&&n<=365?n:null;}
-function queueProgress(item){
- item=item&&typeof item==="object"?item:{};
- var type=safeString(item.type,32)||"progress",lessonId=safeString(item.lessonId,128),dayNumber=safeDay(item.dayNumber);
- if(!ALLOWED_TYPES[type]||dayNumber===null)return{success:false,reason:"INVALID_PROTOTYPE_QUEUE_ITEM",prototype:true};
- var safe={type:type,lessonId:lessonId,dayNumber:dayNumber,completed:Boolean(item.completed),queuedAt:new Date().toISOString()};
- var list=q(),duplicate=list.some(function(x){return x&&x.lessonId===safe.lessonId&&x.dayNumber===safe.dayNumber&&x.completed===safe.completed;});
- if(!duplicate)list.push(safe);
- return{success:save(list),queued:safe,duplicate:duplicate,count:list.length,prototype:true};
-}
-function getQueueConflictCandidates(){
- var q=getQueue();
- var seen={},duplicates=[];
- (q.items||[]).forEach(function(item){
-   var key=[item&&item.type||"",item&&item.lessonId||"",item&&item.dayNumber==null?"":item.dayNumber].join("|");
-   if(seen[key]&&seen[key].completed!==item.completed)duplicates.push({key:key,requiresReview:true});
-   else if(!seen[key])seen[key]=item;
- });
- return {count:duplicates.length,requiresManualReview:duplicates.length>0,items:duplicates,prototype:true};
-}
-function getQueueStatus(){
- var result=getQueue();
- var items=result&&Array.isArray(result.items)?result.items:[];
- return {count:items.length,items:items.slice(),prototype:true};
-}
-function getQueue(){return{items:q(),count:q().length,prototype:true};}
-function clearQueue(){return{success:save([]),prototype:true};}
-function registerServiceWorker(){if(!("serviceWorker"in navigator))return Promise.resolve({registered:false,reason:"SERVICE_WORKER_UNAVAILABLE",prototype:true});/* The pilot entry page is under /src while dependencies also live under /js; use the root-scoped prototype worker consistently. */return navigator.serviceWorker.register("../service-worker.js").then(function(r){return{registered:true,scope:r.scope,prototype:true};}).catch(function(){return{registered:false,reason:"SERVICE_WORKER_REGISTRATION_FAILED",prototype:true};});}
-function connection(){var c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;return c?{effectiveType:c.effectiveType||null,downlinkMbps:typeof c.downlink==="number"?c.downlink:null,rttMs:typeof c.rtt==="number"?c.rtt:null,saveData:c.saveData===true}:null;}
-function status(){return{version:VERSION,online:navigator.onLine,queuedProgressCount:q().length,serviceWorkerSupported:"serviceWorker"in navigator,serviceWorkerControlled:!!(navigator.serviceWorker&&navigator.serviceWorker.controller),connection:connection(),lowBandwidthFallback:true,queueContainsLessonMetadataOnly:true,clientCacheMustNotContainSecrets:true,productionApproved:false,realDeviceTestingRequired:true};}
-function listenConnectivity(callback){if(typeof callback!=="function")return function(){};var handler=function(){callback(status());};window.addEventListener("online",handler);window.addEventListener("offline",handler);var c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;if(c&&c.addEventListener)c.addEventListener("change",handler);return function(){window.removeEventListener("online",handler);window.removeEventListener("offline",handler);if(c&&c.removeEventListener)c.removeEventListener("change",handler);};}
-window.PacificEducationOfflineRuntime=Object.freeze({name:"PacificEducationOfflineRuntime",version:VERSION,queueProgress:queueProgress,getQueue:getQueue,
- getQueueStatus:getQueueStatus,
- getQueueConflictCandidates:getQueueConflictCandidates,clearQueue:clearQueue,registerServiceWorker:registerServiceWorker,status:status,listenConnectivity:listenConnectivity});
+(function (window) {
+  "use strict";
+
+  var VERSION = "1.4.0";
+  var QUEUE_KEY = "pacificEducationOfflineProgressQueue";
+  var ALLOWED_TYPES = { progress: true, lesson_completion: true };
+  var CONTEXT_FIELDS = [
+    "learnerId", "classId", "subjectId", "term",
+    "academicYear", "calendarVersion", "activityId", "eventId"
+  ];
+
+  function safeString(value, max) {
+    if (typeof value !== "string") return null;
+    var text = value.trim();
+    if (!text || text.length > max || /[<>"'`\r\n]/.test(text)) return null;
+    return text;
+  }
+
+  function safeDay(value) {
+    var number = Number(value);
+    return Number.isInteger(number) && number >= 1 && number <= 365 ? number : null;
+  }
+
+  function readQueue() {
+    var raw;
+    try {
+      raw = localStorage.getItem(QUEUE_KEY);
+    } catch (error) {
+      return { success: false, reason: "STORAGE_READ_FAILED", items: [] };
+    }
+    if (raw === null) return { success: true, items: [] };
+    try {
+      var value = JSON.parse(raw);
+      if (!Array.isArray(value)) {
+        return { success: false, reason: "STORAGE_DATA_INVALID", items: [] };
+      }
+      return { success: true, items: value };
+    } catch (error) {
+      return { success: false, reason: "STORAGE_DATA_INVALID", items: [] };
+    }
+  }
+
+  function saveQueue(items) {
+    var serialized;
+    try {
+      serialized = JSON.stringify(items);
+      localStorage.setItem(QUEUE_KEY, serialized);
+    } catch (error) {
+      return { success: false, reason: "STORAGE_WRITE_FAILED" };
+    }
+    try {
+      if (localStorage.getItem(QUEUE_KEY) !== serialized) {
+        return { success: false, reason: "STORAGE_READBACK_FAILED" };
+      }
+    } catch (error) {
+      return { success: false, reason: "STORAGE_READBACK_FAILED" };
+    }
+    return { success: true };
+  }
+
+  function eventIdentity(item) {
+    var context = [
+      item.type || "",
+      item.learnerId || "",
+      item.classId || "",
+      item.subjectId || "",
+      item.term || "",
+      item.academicYear || "",
+      item.calendarVersion || "",
+      item.activityId || "",
+      item.lessonId || "",
+      item.dayNumber
+    ];
+    if (item.eventId) return JSON.stringify(["event", context, item.eventId]);
+    return JSON.stringify(["legacy", context, Boolean(item.completed)]);
+  }
+
+  function queueProgress(input) {
+    input = input && typeof input === "object" ? input : {};
+    var type = safeString(input.type, 32) || "progress";
+    var lessonId = safeString(input.lessonId, 128);
+    var dayNumber = safeDay(input.dayNumber);
+    if (!ALLOWED_TYPES[type] || !lessonId || dayNumber === null) {
+      return { success: false, reason: "INVALID_PROTOTYPE_QUEUE_ITEM", prototype: true };
+    }
+
+    var safe = {
+      type: type,
+      lessonId: lessonId,
+      dayNumber: dayNumber,
+      completed: Boolean(input.completed),
+      queuedAt: new Date().toISOString()
+    };
+
+    for (var i = 0; i < CONTEXT_FIELDS.length; i++) {
+      var field = CONTEXT_FIELDS[i];
+      if (input[field] !== undefined && input[field] !== null && input[field] !== "") {
+        var value = safeString(input[field], 128);
+        if (!value) {
+          return { success: false, reason: "INVALID_PROTOTYPE_QUEUE_ITEM", field: field, prototype: true };
+        }
+        safe[field] = value;
+      }
+    }
+
+    var loaded = readQueue();
+    if (!loaded.success) {
+      return { success: false, reason: loaded.reason, prototype: true };
+    }
+
+    var duplicate = loaded.items.some(function (item) {
+      return item && eventIdentity(item) === eventIdentity(safe);
+    });
+    if (duplicate) {
+      return {
+        success: true, queued: safe, duplicate: true,
+        count: loaded.items.length, prototype: true
+      };
+    }
+
+    var next = loaded.items.concat([safe]);
+    var saved = saveQueue(next);
+    if (!saved.success) {
+      return { success: false, reason: saved.reason, queued: safe, prototype: true };
+    }
+    return {
+      success: true, queued: safe, duplicate: false,
+      count: next.length, prototype: true
+    };
+  }
+
+  function getQueue() {
+    var loaded = readQueue();
+    return {
+      success: loaded.success,
+      reason: loaded.reason || null,
+      items: loaded.items,
+      count: loaded.items.length,
+      prototype: true
+    };
+  }
+
+  function getQueueStatus() {
+    var result = getQueue();
+    return {
+      success: result.success,
+      reason: result.reason,
+      count: result.count,
+      items: result.items.slice(),
+      prototype: true
+    };
+  }
+
+  function getQueueConflictCandidates() {
+    var queue = getQueue();
+    var seen = {};
+    var duplicates = [];
+    (queue.items || []).forEach(function (item) {
+      var key = [
+        item && item.type || "",
+        item && item.learnerId || "",
+        item && item.classId || "",
+        item && item.subjectId || "",
+        item && item.term || "",
+        item && item.academicYear || "",
+        item && item.calendarVersion || "",
+        item && item.activityId || "",
+        item && item.lessonId || "",
+        item && item.dayNumber == null ? "" : item.dayNumber
+      ].join("|");
+      if (seen[key] && seen[key].completed !== item.completed) {
+        duplicates.push({ key: key, requiresReview: true });
+      } else if (!seen[key]) {
+        seen[key] = item;
+      }
+    });
+    return {
+      success: queue.success,
+      reason: queue.reason,
+      count: duplicates.length,
+      requiresManualReview: duplicates.length > 0,
+      items: duplicates,
+      prototype: true
+    };
+  }
+
+  function clearQueue() {
+    var result = saveQueue([]);
+    return { success: result.success, reason: result.reason || null, prototype: true };
+  }
+
+  function registerServiceWorker() {
+    if (!("serviceWorker" in navigator)) {
+      return Promise.resolve({ registered: false, reason: "SERVICE_WORKER_UNAVAILABLE", prototype: true });
+    }
+    return navigator.serviceWorker.register("../service-worker.js").then(function (registration) {
+      return { registered: true, scope: registration.scope, prototype: true };
+    }).catch(function () {
+      return { registered: false, reason: "SERVICE_WORKER_REGISTRATION_FAILED", prototype: true };
+    });
+  }
+
+  function connection() {
+    var value = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    return value ? {
+      effectiveType: value.effectiveType || null,
+      downlinkMbps: typeof value.downlink === "number" ? value.downlink : null,
+      rttMs: typeof value.rtt === "number" ? value.rtt : null,
+      saveData: value.saveData === true
+    } : null;
+  }
+
+  function status() {
+    var queue = getQueue();
+    return {
+      version: VERSION,
+      online: navigator.onLine,
+      queuedProgressCount: queue.count,
+      queueReadable: queue.success,
+      queueReadError: queue.reason,
+      serviceWorkerSupported: "serviceWorker" in navigator,
+      serviceWorkerControlled: !!(navigator.serviceWorker && navigator.serviceWorker.controller),
+      connection: connection(),
+      lowBandwidthFallback: true,
+      queueContainsLessonMetadataOnly: true,
+      clientCacheMustNotContainSecrets: true,
+      productionApproved: false,
+      realDeviceTestingRequired: true
+    };
+  }
+
+  function listenConnectivity(callback) {
+    if (typeof callback !== "function") return function () {};
+    var handler = function () { callback(status()); };
+    window.addEventListener("online", handler);
+    window.addEventListener("offline", handler);
+    var value = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (value && value.addEventListener) value.addEventListener("change", handler);
+    return function () {
+      window.removeEventListener("online", handler);
+      window.removeEventListener("offline", handler);
+      if (value && value.removeEventListener) value.removeEventListener("change", handler);
+    };
+  }
+
+  window.PacificEducationOfflineRuntime = Object.freeze({
+    name: "PacificEducationOfflineRuntime",
+    version: VERSION,
+    queueProgress: queueProgress,
+    getQueue: getQueue,
+    getQueueStatus: getQueueStatus,
+    getQueueConflictCandidates: getQueueConflictCandidates,
+    clearQueue: clearQueue,
+    registerServiceWorker: registerServiceWorker,
+    status: status,
+    listenConnectivity: listenConnectivity
+  });
 })(window);
