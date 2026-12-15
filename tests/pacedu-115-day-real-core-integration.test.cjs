@@ -212,3 +212,39 @@ test("adjacent-day availability reports authorization, provider and calendar bou
   assert.equal(runtime.core.getState().lesson.day, 1);
   assert.equal(JSON.stringify(runtime.core.getState().learningHistory), JSON.stringify([{ day: 365, status: "completed" }]));
 });
+
+test("adjacent 115-day movement fails closed when the protected Core state read fails", () => {
+  const runtime = loadRuntime({
+    lesson: { lessonId: "legacy-lesson", day: 365, subject: "Mathematics", status: "completed" },
+    learningHistory: [{ day: 365, status: "completed" }]
+  });
+  assert.equal(runtime.core.authorizeUser({
+    authorized: true, prototypeSession: true, role: "teacher", userId: "test-teacher"
+  }), true);
+  assert.ok(runtime.core.setStudent({ studentId: "student-1", classId: "class-5" }));
+  assert.equal(runtime.adapter.setInstructionalDay(validEvent()).success, true);
+
+  const originalGetState = runtime.core.getState.bind(runtime.core);
+  let reads = 0;
+  runtime.core.getState = () => {
+    reads += 1;
+    if (reads === 2) throw new Error("simulated protected Core state failure");
+    return originalGetState();
+  };
+
+  let result;
+  assert.doesNotThrow(() => {
+    result = runtime.adapter.moveAdjacent(1, ({ targetDay, targetTerm, targetDayOfTerm }) => ({
+      ...validEvent(),
+      eventId: "evt-real-core-" + targetDay,
+      activityId: "math-" + targetDay,
+      termId: targetTerm,
+      dayOfTerm: targetDayOfTerm,
+      instructionalDayNumber: targetDay
+    }));
+  });
+  assert.equal(result.success, false);
+  assert.equal(result.reason, "PROTECTED_CORE_UNAVAILABLE");
+  assert.equal(originalGetState().lesson.day, 46);
+  assert.deepEqual(originalGetState().learningHistory, [{ day: 365, status: "completed" }]);
+});
