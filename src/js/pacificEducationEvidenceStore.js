@@ -280,10 +280,6 @@
             var evidence = tx.objectStore(EVIDENCE);
             var metadata = tx.objectStore(META);
             var quarantine = tx.objectStore(QUARANTINE);
-            [evidence, metadata, quarantine].forEach(function (store) {
-              var count = store.count();
-              count.onsuccess = function () { if (count.result !== 0) occupied = true; };
-            });
             tx.oncomplete = function () {
               if (occupied) { resolve(makeError("RESTORE_TARGET_NOT_EMPTY")); return; }
               resolve({ success: true, restored: {
@@ -293,19 +289,23 @@
               }, prototype: true });
             };
             tx.onabort = tx.onerror = function () { resolve(makeError("BACKUP_RESTORE_TRANSACTION_FAILED")); };
-            tx.addEventListener("complete", function () {});
             // Queue inserts only after all three stores have confirmed an empty target.
             var counts = 0;
             function maybeRestore() {
               counts++;
-              if (counts !== 3 || occupied) return;
+              if (counts !== 3) return;
+              if (occupied) { tx.abort(); return; }
               snapshot.evidence.forEach(function (record) { evidence.add(record); });
               snapshot.metadata.forEach(function (record) { metadata.add(record); });
               snapshot.quarantine.forEach(function (record) { quarantine.add(record); });
             }
             [evidence, metadata, quarantine].forEach(function (store) {
               var count = store.count();
-              count.onsuccess = maybeRestore;
+              count.onsuccess = function () {
+                if (count.result !== 0) occupied = true;
+                maybeRestore();
+              };
+              count.onerror = function () { tx.abort(); };
             });
           } catch (error) { resolve(makeError("BACKUP_RESTORE_TRANSACTION_FAILED")); }
         });
