@@ -30,7 +30,7 @@ test("malformed baseline history blocks a new baseline and preserves original by
   const { api, target, values } = load(malformed);
   const status = api.storageStatus();
   assert.equal(status.readable, false);\n  assert.equal(status.requiresManualReview, true);
-  assert.equal(api.gate(1), false);
+  assert.equal(api.gate(1), false);\n  assert.equal(api.current(), null);\n  assert.equal(api.isComplete(), false);
   assert.equal(api.start(), false);
   assert.match(target.textContent, /preserved.*Manual review is required/i);
   assert.equal(values.get("pacificEducationTermBaselineAssessments"), malformed);
