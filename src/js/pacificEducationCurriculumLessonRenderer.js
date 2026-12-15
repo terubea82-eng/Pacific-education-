@@ -245,9 +245,11 @@
             var indicatorId=x.indicatorId||x.id;
             var existingRecords=[];
             var coverage=window.PacificEducationCurriculumCoverageEngine;
-            if(coverage&&typeof coverage.list==="function"){var coreUser=window.PacificEducationCore&&typeof window.PacificEducationCore.getCurrentUser==="function" ? window.PacificEducationCore.getCurrentUser() : null;existingRecords=coverage.list({studentId:coreUser&&coreUser.userId});}
-            var priorComplete=stageOrder.slice(0,currentIndex).every(function(s){return existingRecords.some(function(r){return r&&r.evidenceType==="indicator-stage"&&r.indicatorId===indicatorId&&(r.stageType===s||r.activityType===s);});});
-            if(currentIndex>0&&!priorComplete){var locked=document.createElement("p");locked.textContent="Complete the previous stage first.";locked.setAttribute("aria-live","polite");card.appendChild(locked);}
+            var evidenceReadable=true;
+            if(coverage&&typeof coverage.list==="function"){var coreUser=window.PacificEducationCore&&typeof window.PacificEducationCore.getCurrentUser==="function" ? window.PacificEducationCore.getCurrentUser() : null;existingRecords=coverage.list({studentId:coreUser&&coreUser.userId});evidenceReadable=Array.isArray(existingRecords);}
+            var priorComplete=evidenceReadable&&stageOrder.slice(0,currentIndex).every(function(s){return existingRecords.some(function(r){return r&&r.evidenceType==="indicator-stage"&&r.indicatorId===indicatorId&&(r.stageType===s||r.activityType===s);});});
+            if(!evidenceReadable){var review=document.createElement("p");review.textContent="Stored learning evidence is unreadable. Stage status is unavailable; manual technical review is required.";review.setAttribute("role","alert");review.setAttribute("aria-live","polite");card.appendChild(review);}
+            else if(currentIndex>0&&!priorComplete){var locked=document.createElement("p");locked.textContent="Complete the previous stage first.";locked.setAttribute("aria-live","polite");card.appendChild(locked);}
             var startStage=document.createElement("button");
             startStage.type="button";
             startStage.textContent="Start "+(labels[type]||"Stage")+" Activity";
