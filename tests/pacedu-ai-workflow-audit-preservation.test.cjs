@@ -3,12 +3,12 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 
-function load(raw) {
+function load(raw, failWrite) {
   const values = new Map();
   if (raw !== undefined) values.set("pacificEducationAIWorkflowAudit", raw);
   const localStorage = {
     getItem(key) { return values.has(key) ? values.get(key) : null; },
-    setItem(key, value) { values.set(key, String(value)); },
+    setItem(key, value) { if (failWrite) throw new Error("quota exceeded"); values.set(key, String(value)); },
   };
   const window = {
     localStorage,
@@ -49,4 +49,11 @@ test("missing AI workflow audit remains a valid empty store", () => {
   const { api } = load();
   assert.equal(api.getStatus().auditReadable, true);
   assert.equal(api.start({ type: "support" }).success, true);
+});
+
+test("AI workflow is blocked when audit storage write fails", () => {
+  const { api } = load(undefined, true);
+  const result = api.start({ type: "support" });
+  assert.equal(result.success, false);
+  assert.equal(result.reason, "audit_storage_write_failed");
 });
