@@ -161,3 +161,27 @@ test("teacher review retains more than 500 historical responses after one review
   assert.equal(saved[0].responseId, "old-0");
   assert.equal(saved[519].reviewStatus, "teacher-approved");
 });
+
+
+test("teacher manual answer writer refuses malformed history and does not truncate it", () => {
+  const manual = fs.readFileSync("src/js/pacificEducationTeacherQuickManualAnswer.js", "utf8");
+  assert.match(manual, /responsesRaw = window\.localStorage\.getItem\(RESPONSES_KEY\)/);
+  assert.match(manual, /if \(!Array\.isArray\(responses\)\) throw/);
+  assert.match(manual, /JSON\.stringify\(responses\)/);
+  assert.doesNotMatch(manual, /responses\.slice\(-500\)/);
+});
+
+test("role activity review linking refuses malformed history and retains all rows", () => {
+  const rolePacks = fs.readFileSync("src/js/pacificEducationRoleActivityPacks.js", "utf8");
+  assert.match(rolePacks, /rawReviewRows = global\.localStorage\.getItem\(reviewKey\)/);
+  assert.match(rolePacks, /if \(!Array\.isArray\(reviewRows\)\) throw/);
+  assert.match(rolePacks, /JSON\.stringify\(reviewRows\)/);
+  assert.doesNotMatch(rolePacks, /reviewRows\.slice\(-500\)/);
+});
+
+test("camera evidence refuses malformed shared response history before saving", () => {
+  const camera = fs.readFileSync("src/js/pacificEducationCameraEvidence.js", "utf8");
+  assert.match(camera, /return Array\.isArray\(value\) \? value : null/);
+  assert.match(camera, /if \(!items\)/);
+  assert.match(camera, /Stored learner evidence is unreadable/);
+});
