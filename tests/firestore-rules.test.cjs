@@ -100,6 +100,86 @@ test("a learner can update their own progress but cannot transfer ownership", as
   }));
 });
 
+test("legacy learner progress fields remain client-writable without granting 115-day authority", async () => {
+  const db = testEnv.authenticatedContext("learner-legacy").firestore();
+  const legacyRecord = {
+    uid: "learner-legacy",
+    activityId: "legacy-activity-7",
+    day: 365,
+    dayNumber: 365,
+    subject: "English",
+    term: "Term 3",
+    completed: false,
+    updatedAt: new Date(),
+  };
+
+  await assertSucceeds(setDoc(doc(db, "progress/legacy-365"), legacyRecord));
+  await assertSucceeds(updateDoc(doc(db, "progress/legacy-365"), {
+    completed: true,
+  }));
+  const saved = await getDoc(doc(db, "progress/legacy-365"));
+  assert.equal(saved.data().day, 365);
+  assert.equal(saved.data().dayNumber, 365);
+  assert.equal(saved.data().completed, true);
+});
+
+test("learners cannot create progress carrying authoritative curriculum or 115-day fields", async () => {
+  const db = testEnv.authenticatedContext("learner-a").firestore();
+  const protectedEvidence = {
+    curriculumEvidence: { verificationStatus: "SOURCE_VERIFIED" },
+    teacherApproval: { status: "APPROVED" },
+    calendarVersion: "pacedu-115-v1",
+    academicYearId: "2027",
+    instructionalDayNumber: 46,
+    dayOfTerm: 1,
+    sourceVerification: { status: "SOURCE_VERIFIED" },
+    educatorReview: { status: "USER_REVIEWED" },
+    userReviewStatus: "USER_REVIEWED",
+    verifiedAt: new Date(),
+    approvedBy: "teacher-a",
+    approvedAt: new Date(),
+  };
+
+  await assertFails(setDoc(doc(db, "progress/forged-115-day"), {
+    uid: "learner-a",
+    activityId: "activity-a",
+    day: 46,
+    ...protectedEvidence,
+  }));
+});
+
+test("learners cannot add or alter protected curriculum and 115-day fields on existing progress", async () => {
+  await testEnv.withSecurityRulesDisabled(async (context) => {
+    await setDoc(doc(context.firestore(), "progress/server-approved-record"), {
+      uid: "learner-a",
+      activityId: "activity-a",
+      completed: false,
+      curriculumEvidence: { verificationStatus: "SOURCE_VERIFIED", indicatorId: "FJ-IND-1" },
+      teacherApproval: { status: "APPROVED", approvedBy: "teacher-a" },
+      calendarVersion: "pacedu-115-v1",
+      academicYearId: "2027",
+      instructionalDayNumber: 46,
+    });
+  });
+
+  const db = testEnv.authenticatedContext("learner-a").firestore();
+  // Ordinary legacy progress updates remain permitted.
+  await assertSucceeds(updateDoc(doc(db, "progress/server-approved-record"), {
+    completed: true,
+  }));
+
+  // A learner cannot add or change any trusted field, even on their own record.
+  await assertFails(updateDoc(doc(db, "progress/server-approved-record"), {
+    teacherApproval: { status: "APPROVED", approvedBy: "learner-a" },
+  }));
+  await assertFails(updateDoc(doc(db, "progress/server-approved-record"), {
+    instructionalDayNumber: 47,
+  }));
+  await assertFails(updateDoc(doc(db, "progress/server-approved-record"), {
+    curriculumEvidence: { verificationStatus: "SOURCE_VERIFIED", indicatorId: "FAKE" },
+  }));
+});
+
 test("users can create ordinary profile data but cannot self-assign a role", async () => {
   const db = testEnv.authenticatedContext("learner-a").firestore();
   await assertSucceeds(setDoc(doc(db, "users/learner-a"), {
