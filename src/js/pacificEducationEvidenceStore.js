@@ -174,7 +174,7 @@
                 var evidence = tx.objectStore(EVIDENCE);
                 var rawHash = hashText(raw);
                 parsed.forEach(function (item, index) {
-                  evidence.put({
+                  evidence.add({
                     eventId: "legacy:" + hashText(key) + ":" + rawHash + ":" + index,
                     legacySourceKey: key,
                     legacyIndex: index,
