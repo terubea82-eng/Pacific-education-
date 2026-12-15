@@ -60,6 +60,7 @@ if(!result.success)return result;
 var position=calendar.getPosition(day);
 result.dayNumber=day;
 result.schedule={term:position.term,dayOfTerm:position.dayOfTerm,week:Math.ceil(day/5),dayOfWeek:((day-1)%5)+1,phase:"Teaching",teachingWeeksPerYear:23};
+result.activities.forEach(function(activity){activity.type="teaching";});
 result.calendar={model:"115 instructional days across three terms (45 + 45 + 25)",daysPerTerm:position.termDayCount,schoolDaysPerYear:115,annualDailyActivityDays:115,termStartDay:position.termStartDay,termDayCount:position.termDayCount,calendarVersion:compatibility.calendarVersion};
 result.pilotCoverage={levels:LEVELS,subjects:SUB,terms:["Term 1","Term 2","Term 3"],activityDays:115};
 return result;
