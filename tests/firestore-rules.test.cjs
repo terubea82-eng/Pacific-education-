@@ -138,6 +138,14 @@ test("learners cannot create progress carrying authoritative curriculum or 115-d
     verifiedAt: new Date(),
     approvedBy: "teacher-a",
     approvedAt: new Date(),
+    studentId: "learner-a",
+    occurredAt: "2026-12-15T00:00:00Z",
+    mappingId: "mapping-1",
+    levelId: "class-4",
+    schoolApplicabilityId: "school-1",
+    document: { documentType: "SUBJECT_SYLLABUS" },
+    indicator: { indicatorId: "FAKE-INDICATOR" },
+    applicability: { schoolApplicabilityId: "school-1" },
   };
 
   await assertFails(setDoc(doc(db, "progress/forged-115-day"), {
@@ -190,6 +198,21 @@ test("learners cannot add or alter protected curriculum and 115-day fields on ex
   await assertFails(updateDoc(doc(db, "progress/server-approved-record"), {
     provenance: { sourceSystem: "learner-client", sourceRecordId: "fake", recordedAt: new Date() },
   }));
+  // Syllabus evidence contract fields are protected at the document root too.
+  for (const [field, value] of [
+    ["mappingId", "forged-mapping"],
+    ["levelId", "form-7"],
+    ["schoolApplicabilityId", "school-a"],
+    ["document", { documentType: "SUBJECT_SYLLABUS" }],
+    ["indicator", { indicatorId: "FAKE-INDICATOR" }],
+    ["applicability", { schoolApplicabilityId: "school-a" }],
+    ["studentId", "learner-b"],
+    ["occurredAt", "2026-12-15T00:00:00Z"],
+  ]) {
+    await assertFails(updateDoc(doc(db, "progress/server-approved-record"), {
+      [field]: value,
+    }));
+  }
 });
 
 test("users can create ordinary profile data but cannot self-assign a role", async () => {
