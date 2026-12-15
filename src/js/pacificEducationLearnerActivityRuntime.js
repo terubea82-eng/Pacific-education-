@@ -112,6 +112,21 @@
     var outcome = assessmentPolicy(type, response, ctx, verifiedVoice);
     var homeKey = "pacificEducationHomeSubmissions";
     var home = null;
+    var key = "pacificEducationActivityResponses";
+    var items = null;
+    var rawItems = null;
+
+    /* Validate every shared history store before writing either one. A corrupt
+       store must never be silently replaced with an empty collection. */
+    try {
+      rawItems = localStorage.getItem(key);
+      items = rawItems === null ? [] : JSON.parse(rawItems);
+      if (!Array.isArray(items)) return { success: false, reason: "ACTIVITY_RESPONSES_UNREADABLE", requiresManualReview: true };
+      items = items.slice();
+    } catch (e) {
+      return { success: false, reason: "ACTIVITY_RESPONSES_UNREADABLE", requiresManualReview: true };
+    }
+
     if (audio) {
       try {
         var rawHome = localStorage.getItem(homeKey);
@@ -122,6 +137,27 @@
         return { success: false, reason: "HOME_SUBMISSIONS_UNREADABLE", requiresManualReview: true };
       }
     }
+
+    items.push({
+      type: type,
+      activityId: "daily-activity-" + type + "-day-" + ctx.dayNumber,
+      studentId: ctx.studentId || null,
+      identityStatus: ctx.identityStatus || "awaiting-verified-learner-and-class",
+      day: ctx.dayNumber,
+      response: response || "",
+      questionText: ctx.questionText,
+      audioDataUrl: audio || "",
+      classId: ctx.classId,
+      classLevel: ctx.level,
+      subject: ctx.subjectId,
+      term: ctx.term,
+      curriculumContext: ctx,
+      reviewStatus: outcome.status,
+      date: new Date().toISOString()
+    });
+    try { localStorage.setItem(key, JSON.stringify(items)); }
+    catch (e) { return { success: false, reason: "ACTIVITY_RESPONSES_WRITE_FAILED", requiresManualReview: true }; }
+
     if (audio) {
       home.push({
         submissionId: "audio-activity-" + Date.now(),
@@ -140,29 +176,8 @@
         submittedAt: new Date().toISOString()
       });
       try { localStorage.setItem(homeKey, JSON.stringify(home)); }
-      catch (e) { return { success: false, reason: "HOME_SUBMISSIONS_WRITE_FAILED", requiresManualReview: true }; }
+      catch (e) { return { success: false, reason: "HOME_SUBMISSIONS_WRITE_FAILED_AFTER_ACTIVITY_SAVE", requiresManualReview: true, activityResponseSaved: true }; }
     }
-    var key = "pacificEducationActivityResponses";
-    var items = [];
-    try { items = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
-    items.push({
-      type: type,
-      activityId: "daily-activity-" + type + "-day-" + ctx.dayNumber,
-      studentId: ctx.studentId || null,
-      identityStatus: ctx.identityStatus || "awaiting-verified-learner-and-class",
-      day: ctx.dayNumber,
-      response: response || "",
-      questionText: ctx.questionText,
-      audioDataUrl: audio || "",
-      classId: ctx.classId,
-      classLevel: ctx.level,
-      subject: ctx.subjectId,
-      term: ctx.term,
-      curriculumContext: ctx,
-      reviewStatus: outcome.status,
-      date: new Date().toISOString()
-    });
-    localStorage.setItem(key, JSON.stringify(items.slice(-500)));
 
     var recorder = window.PacificEducationDailyProgressRecorder;
     if (recorder && typeof recorder.record === "function") {
