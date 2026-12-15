@@ -199,6 +199,119 @@
       }).catch(function () { return makeError("INDEXEDDB_OPEN_FAILED"); });
     }
 
+    function backup() {
+      return open().then(function (db) {
+        return new Promise(function (resolve) {
+          var tx;
+          var snapshot = null;
+          try {
+            tx = db.transaction([EVIDENCE, META, QUARANTINE], "readonly");
+            var evidenceRequest = tx.objectStore(EVIDENCE).getAll();
+            var metadataRequest = tx.objectStore(META).getAll();
+            var quarantineRequest = tx.objectStore(QUARANTINE).getAll();
+            tx.oncomplete = function () {
+              var payload = {
+                format: "PACEDU_EVIDENCE_BACKUP",
+                schemaVersion: DB_VERSION,
+                sourceDatabase: databaseName,
+                exportedAt: new Date().toISOString(),
+                evidence: evidenceRequest.result || [],
+                metadata: metadataRequest.result || [],
+                quarantine: quarantineRequest.result || []
+              };
+              snapshot = {
+                format: payload.format,
+                schemaVersion: payload.schemaVersion,
+                sourceDatabase: payload.sourceDatabase,
+                exportedAt: payload.exportedAt,
+                evidence: payload.evidence,
+                metadata: payload.metadata,
+                quarantine: payload.quarantine,
+                checksum: hashText(stableStringify(payload))
+              };
+              resolve({ success: true, snapshot: snapshot, prototype: true });
+            };
+            tx.onerror = tx.onabort = function () { resolve(makeError("BACKUP_READ_FAILED")); };
+          } catch (error) { resolve(makeError("BACKUP_READ_FAILED")); }
+        });
+      }).catch(function () { return makeError("INDEXEDDB_OPEN_FAILED"); });
+    }
+
+    function restoreBackup(snapshot) {
+      if (!snapshot || typeof snapshot !== "object" || snapshot.format !== "PACEDU_EVIDENCE_BACKUP" ||
+          snapshot.schemaVersion !== DB_VERSION || !Array.isArray(snapshot.evidence) ||
+          !Array.isArray(snapshot.metadata) || !Array.isArray(snapshot.quarantine) ||
+          typeof snapshot.checksum !== "string") {
+        return Promise.resolve(makeError("INVALID_BACKUP_FORMAT"));
+      }
+      var payload = {
+        format: snapshot.format,
+        schemaVersion: snapshot.schemaVersion,
+        sourceDatabase: snapshot.sourceDatabase,
+        exportedAt: snapshot.exportedAt,
+        evidence: snapshot.evidence,
+        metadata: snapshot.metadata,
+        quarantine: snapshot.quarantine
+      };
+      if (hashText(stableStringify(payload)) !== snapshot.checksum) {
+        return Promise.resolve(makeError("BACKUP_CHECKSUM_MISMATCH"));
+      }
+      for (var i = 0; i < snapshot.evidence.length; i++) {
+        if (validateRecord(snapshot.evidence[i])) return Promise.resolve(makeError("INVALID_BACKUP_EVIDENCE"));
+      }
+      for (var m = 0; m < snapshot.metadata.length; m++) {
+        if (!snapshot.metadata[m] || typeof snapshot.metadata[m].key !== "string" || !snapshot.metadata[m].key) {
+          return Promise.resolve(makeError("INVALID_BACKUP_METADATA"));
+        }
+      }
+      for (var q = 0; q < snapshot.quarantine.length; q++) {
+        if (!snapshot.quarantine[q] || typeof snapshot.quarantine[q] !== "object" ||
+            typeof snapshot.quarantine[q].sourceKey !== "string" ||
+            typeof snapshot.quarantine[q].rawValue !== "string") {
+          return Promise.resolve(makeError("INVALID_BACKUP_QUARANTINE"));
+        }
+      }
+      return open().then(function (db) {
+        return new Promise(function (resolve) {
+          var tx;
+          var occupied = false;
+          try {
+            tx = db.transaction([EVIDENCE, META, QUARANTINE], "readwrite");
+            var evidence = tx.objectStore(EVIDENCE);
+            var metadata = tx.objectStore(META);
+            var quarantine = tx.objectStore(QUARANTINE);
+            [evidence, metadata, quarantine].forEach(function (store) {
+              var count = store.count();
+              count.onsuccess = function () { if (count.result !== 0) occupied = true; };
+            });
+            tx.oncomplete = function () {
+              if (occupied) { resolve(makeError("RESTORE_TARGET_NOT_EMPTY")); return; }
+              resolve({ success: true, restored: {
+                evidence: snapshot.evidence.length,
+                metadata: snapshot.metadata.length,
+                quarantine: snapshot.quarantine.length
+              }, prototype: true });
+            };
+            tx.onabort = tx.onerror = function () { resolve(makeError("BACKUP_RESTORE_TRANSACTION_FAILED")); };
+            tx.addEventListener("complete", function () {});
+            // Queue inserts only after all three stores have confirmed an empty target.
+            var counts = 0;
+            function maybeRestore() {
+              counts++;
+              if (counts !== 3 || occupied) return;
+              snapshot.evidence.forEach(function (record) { evidence.add(record); });
+              snapshot.metadata.forEach(function (record) { metadata.add(record); });
+              snapshot.quarantine.forEach(function (record) { quarantine.add(record); });
+            }
+            [evidence, metadata, quarantine].forEach(function (store) {
+              var count = store.count();
+              count.onsuccess = maybeRestore;
+            });
+          } catch (error) { resolve(makeError("BACKUP_RESTORE_TRANSACTION_FAILED")); }
+        });
+      }).catch(function () { return makeError("INDEXEDDB_OPEN_FAILED"); });
+    }
+
     function close() {
       if (!databasePromise) return Promise.resolve();
       return databasePromise.then(function (db) { db.close(); databasePromise = null; }).catch(function () { databasePromise = null; });
@@ -209,6 +322,8 @@
       append: append,
       list: list,
       migrateLegacy: migrateLegacy,
+      backup: backup,
+      restoreBackup: restoreBackup,
       close: close,
       databaseName: databaseName,
       productionApproved: false
