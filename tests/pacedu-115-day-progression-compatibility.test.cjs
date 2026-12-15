@@ -178,7 +178,8 @@ test("remaining lesson runtime consumers require explicit markers and retain leg
   const dailyLessons = fs.readFileSync("js/dailyLessons.js", "utf8");
 
   assert.match(renderer, /function generateAndRender\(calendarContext\)/);
-  assert.match(renderer, /explicit115 && typeof e\.generate115DayPlan === "function"/);
+  assert.match(renderer, /if \(explicit115 && typeof e\.generate115DayPlan !== "function"\)/);
+  assert.match(renderer, /No legacy day was substituted/);
   assert.match(renderer, /e\.generateDailyPlan\(request\)/);
 
   assert.match(dashboard, /function render\(targetId, calendarContext\)/);
