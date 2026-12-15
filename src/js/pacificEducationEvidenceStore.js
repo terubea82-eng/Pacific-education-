@@ -131,9 +131,18 @@
             tx = db.transaction([EVIDENCE, META, QUARANTINE], "readwrite");
             var meta = tx.objectStore(META);
             var markerKey = "legacy-migration:" + key;
+            var currentRawHash = hashText(raw);
             var markerRequest = meta.get(markerKey);
             markerRequest.onsuccess = function () {
               if (markerRequest.result) {
+                if (markerRequest.result.rawHash !== currentRawHash) {
+                  result = makeError("LEGACY_SOURCE_CHANGED", {
+                    sourceKey: key,
+                    previousHash: markerRequest.result.rawHash,
+                    currentHash: currentRawHash
+                  });
+                  return;
+                }
                 result = { success: true, status: "ALREADY_MIGRATED", migrated: markerRequest.result.migrated || 0, prototype: true };
                 return;
               }
@@ -162,7 +171,7 @@
                 key: markerKey,
                 status: result.status,
                 migrated: result.migrated,
-                rawHash: hashText(raw),
+                rawHash: currentRawHash,
                 completedAt: new Date().toISOString()
               });
             };
