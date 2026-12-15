@@ -12,7 +12,7 @@
   var OFFICIAL="FIJI_MINISTRY_OF_EDUCATION";
   function object(v){return !!v&&typeof v==="object"&&!Array.isArray(v);}
   function text(v){return typeof v==="string"&&v.trim().length>0;}
-  function date(v){return text(v)&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v));}
+  function date(v){if(!text(v)||!/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;var parsed=new Date(v+"T00:00:00.000Z");return Number.isFinite(parsed.getTime())&&parsed.toISOString().slice(0,10)===v;}
   function validate(record){
     if(!object(record)) return {valid:false,reason:"NOT_AN_OBJECT"};
     var required=["mappingId","levelId","subjectId","schoolApplicabilityId"];
@@ -48,5 +48,5 @@
     }
     return {valid:true,reason:null,results:results};
   }
-  return Object.freeze({version:"1.0.0",validateMapping:validate,validateBatch:validateBatch});
+  return Object.freeze({version:"1.0.1",validateMapping:validate,validateBatch:validateBatch});
 });
