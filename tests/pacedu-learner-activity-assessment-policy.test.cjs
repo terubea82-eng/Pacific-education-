@@ -71,3 +71,22 @@ test("formal assessment audio evidence is read-back verified before external syn
   assert.ok(successAt > recordVerifyAt);
   assert.match(writer, /HOME_SUBMISSIONS_RECORD_UNVERIFIED/);
 });
+
+
+test("formal assessment completion preserves malformed history and verifies result before progress", () => {
+  const assessmentSource = fs.readFileSync("src/js/assessments.js", "utf8");
+  const finishStart = assessmentSource.indexOf("function finishAssessment");
+  const finishEnd = assessmentSource.indexOf("function startAlphabetAssessment", finishStart);
+  const finish = assessmentSource.slice(finishStart, finishEnd);
+  const parseAt = finish.indexOf("JSON.parse(resultsRaw)");
+  const shapeGuardAt = finish.indexOf("if(!Array.isArray(results))", parseAt);
+  const writeAt = finish.indexOf('localStorage.setItem("pacificEducationAssessments",serializedResults)');
+  const verifyAt = finish.indexOf('localStorage.getItem("pacificEducationAssessments")!==serializedResults', writeAt);
+  const progressAt = finish.indexOf("recordFormalAssessmentProgress(type, percentage)");
+  assert.ok(parseAt >= 0);
+  assert.ok(shapeGuardAt > parseAt);
+  assert.ok(writeAt > shapeGuardAt);
+  assert.ok(verifyAt > writeAt);
+  assert.ok(progressAt > verifyAt);
+  assert.match(finish, /assessment result is unreadable/);
+});
