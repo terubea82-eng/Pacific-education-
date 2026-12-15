@@ -1,0 +1,77 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+
+function loadRuntime(initialState) {
+  const values = new Map();
+  if (initialState) values.set("pacificEducationCoreState", JSON.stringify(initialState));
+  const writes = [];
+  const localStorage = {
+    getItem(key) { return values.has(key) ? values.get(key) : null; },
+    setItem(key, value) { writes.push({ key, value }); values.set(key, value); }
+  };
+  const window = { localStorage };
+  const context = { window, console, Date, Math, JSON, Object, Array, Number, String, Boolean, RegExp, Error };
+  vm.runInNewContext(fs.readFileSync("js/pacificEducationCore.js", "utf8"), context);
+  vm.runInNewContext(fs.readFileSync("src/js/paceduInstructionalCalendar.js", "utf8"), context);
+  vm.runInNewContext(fs.readFileSync("src/js/pacedu115DayCompatibility.js", "utf8"), context);
+  vm.runInNewContext(fs.readFileSync("src/js/pacedu115DayProgression.js", "utf8"), context);
+  return { core: window.PacificEducationCore, adapter: window.PacEdu115DayProgression, values, writes };
+}
+
+function validEvent() {
+  return {
+    schemaVersion: 1,
+    calendarVersion: "pacedu-115-v1",
+    eventId: "evt-real-core-46",
+    academicYearId: "AY-2027",
+    termId: "Term 2",
+    dayOfTerm: 1,
+    instructionalDayNumber: 46,
+    classId: "class-5",
+    studentId: "student-1",
+    subjectId: "Mathematics",
+    activityId: "math-46",
+    occurredAt: "2026-12-15T00:00:00.000Z",
+    provenance: "teacher-recorded"
+  };
+}
+
+test("real Core blocks unauthorised 115-day updates and leaves lesson/history unchanged", () => {
+  const legacy = { day: 365, status: "completed", evidence: { id: "legacy-evidence" } };
+  const runtime = loadRuntime({
+    lesson: { lessonId: "legacy-lesson", day: 365, subject: "English", status: "completed" },
+    learningHistory: [legacy]
+  });
+  const before = JSON.stringify(runtime.core.getState().learningHistory);
+  const result = runtime.adapter.setInstructionalDay(validEvent());
+  assert.equal(result.success, false);
+  assert.equal(result.reason, "PROTECTED_CORE_REJECTED");
+  assert.equal(runtime.core.getState().lesson.day, 365);
+  assert.equal(JSON.stringify(runtime.core.getState().learningHistory), before);
+});
+
+test("real authorised Core accepts explicit 115-day lesson while preserving legacy history", () => {
+  const legacy = { day: 365, status: "completed", evidence: { id: "legacy-evidence" } };
+  const runtime = loadRuntime({
+    lesson: { lessonId: "legacy-lesson", day: 365, subject: "English", status: "completed" },
+    learningHistory: [legacy]
+  });
+  assert.equal(runtime.core.authorizeUser({
+    authorized: true, prototypeSession: true, role: "teacher", userId: "test-teacher"
+  }), true);
+
+  const beforeHistory = JSON.stringify(runtime.core.getState().learningHistory);
+  const result = runtime.adapter.setInstructionalDay(validEvent());
+  assert.equal(result.success, true);
+  assert.equal(runtime.core.getState().lesson.day, 46);
+  assert.equal(runtime.core.getState().lesson.calendarVersion, "pacedu-115-v1");
+  assert.equal(runtime.core.getState().lesson.eventId, "evt-real-core-46");
+  assert.equal(JSON.stringify(runtime.core.getState().learningHistory), beforeHistory);
+
+  const persisted = JSON.parse(runtime.values.get("pacificEducationCoreState"));
+  assert.equal(persisted.lesson.day, 46);
+  assert.deepEqual(persisted.learningHistory, [legacy]);
+  assert.ok(runtime.writes.length > 0);
+});
