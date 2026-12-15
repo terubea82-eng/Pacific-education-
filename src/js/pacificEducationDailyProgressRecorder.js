@@ -149,6 +149,21 @@
             }
         });
 
+        if (!records.length) {
+            return { success: false, error: "No valid curriculum indicator evidence was recorded; progress was not completed." };
+        }
+        var failedRecord = records.find(function(result) {
+            return !result || result.success !== true || !result.record;
+        });
+        if (failedRecord) {
+            return {
+                success: false,
+                error: "One or more curriculum evidence writes could not be verified. No completion event was sent; inspect stored evidence before retrying.",
+                partialEvidenceMayExist: true,
+                failedRecord: failedRecord
+            };
+        }
+
         document.dispatchEvent(new CustomEvent("pacificEducationDailyProgressRecorded", { detail: { classId: config.classId, studentId: config.studentId, dayNumber: config.dayNumber, activityId: activityId, subjectId: config.subjectId, term: config.term } }));
         document.dispatchEvent(new CustomEvent("pacificEducationCoverageRefresh"));
         try {
