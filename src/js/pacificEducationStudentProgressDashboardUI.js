@@ -178,6 +178,8 @@
             dailyPlanRequest.dayOfTerm = calendarContext.dayOfTerm;
             dailyPlanRequest.term = calendarContext.termId || calendarContext.term || term;
             dailyPlanRequest.dayNumber = calendarContext.instructionalDayNumber;
+            currentDay = calendarContext.instructionalDayNumber;
+            term = dailyPlanRequest.term;
         }
         var currentEngine = dailyEngine();
         var dailyPlan = currentEngine && explicit115 &&
@@ -191,10 +193,10 @@
         var integration = integrationPlanner() &&
             typeof integrationPlanner().build === "function" ?
             integrationPlanner().build({
-                dayNumber: currentDay,
+                dayNumber: dailyPlanRequest.dayNumber,
                 level: level || "Class 1",
                 subjectId: subjectId,
-                term: term,
+                term: dailyPlanRequest.term,
                 studentId: studentId,
                 classReference: classContext.classId
             }) : null;
