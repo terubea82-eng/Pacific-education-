@@ -229,3 +229,20 @@ test("teacher review refuses to proceed when shared home-submission history is u
   assert.equal(harness.events.some((event) => event.type === "pacificEducationTeacherReviewCompleted"), false);
   assert.equal(harness.getProgressCalls(), 0);
 });
+
+
+test("teacher manual answer verifies persisted response before clearing fields or emitting success", () => {
+  const manual = fs.readFileSync("src/js/pacificEducationTeacherQuickManualAnswer.js", "utf8");
+  const writeAt = manual.indexOf("window.localStorage.setItem(RESPONSES_KEY, JSON.stringify(responses))");
+  const verifyAt = manual.indexOf("var verifyRaw = window.localStorage.getItem(RESPONSES_KEY)", writeAt);
+  const successAt = manual.indexOf('status.textContent = "Answer saved to the local Teacher Review Queue', writeAt);
+  const clearAt = manual.indexOf('question.control.value = "";', successAt);
+  const eventAt = manual.indexOf("pacificEducationTeacherManualAnswerSaved", writeAt);
+  assert.ok(writeAt >= 0);
+  assert.ok(verifyAt > writeAt);
+  assert.ok(successAt > verifyAt);
+  assert.ok(clearAt > successAt);
+  assert.ok(eventAt > verifyAt);
+  assert.match(manual, /item\.teacherEnteredAnswer === true/);
+  assert.match(manual, /could not verify the saved answer/);
+});
