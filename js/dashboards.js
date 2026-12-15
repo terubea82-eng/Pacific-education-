@@ -1210,7 +1210,14 @@
        COMPLETE REAL LESSON
        ===================================================== */
 
-    function completeLesson() {
+    function completeLesson(calendarContext) {
+        /* The dashboard completion engine is intentionally legacy 1–365.
+         * Never route a versioned 115-day request through Core's legacy day field. */
+        if (calendarContext && typeof calendarContext === "object") {
+            console.warn("Pacific Education: 115-day calendar context requires the versioned progression pipeline.");
+            return false;
+        }
+
         if (!isAuthorized()) {
             console.warn(
                 "Pacific Education: lesson completion blocked because the user is not authorized."
