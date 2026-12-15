@@ -45,6 +45,24 @@ test("routes a valid explicit 115-day event through protected Core with identity
   assert.equal(received.academicYearId,"AY-2027");assert.equal(received.studentId,"student-1");
   assert.equal(r.api.getCurrent().instructionalDayNumber,46);assert.equal(r.events.length,1);
 });
+test("rejects unverified curriculum and missing teacher approval before protected Core writes",()=>{
+  let calls=0;const r=runtime({setLesson(){calls++;return true;}});
+  const noSource=event();noSource.curriculumEvidence.verificationStatus="NOT_YET_MAPPED";
+  assert.equal(r.api.setInstructionalDay(noSource).reason,"CURRICULUM_SOURCE_NOT_VERIFIED");
+  const noApproval=event();noApproval.teacherApproval.status="PENDING";
+  assert.equal(r.api.setInstructionalDay(noApproval).reason,"TEACHER_APPROVAL_SCOPE_MISMATCH");
+  const wrongScope=event();wrongScope.teacherApproval.scope.academicYearId="AY-2026";
+  assert.equal(r.api.setInstructionalDay(wrongScope).reason,"TEACHER_APPROVAL_SCOPE_MISMATCH");
+  assert.equal(calls,0);
+});
+test("saved 115-day lesson retains source verification, educator review and teacher approval evidence",()=>{
+  let received=null;const r=runtime({setLesson(value){received=value;return value;},getState(){return {lesson:received};}});
+  assert.equal(r.api.setInstructionalDay(event()).success,true);
+  assert.equal(received.curriculumEvidence.verificationStatus,"SOURCE_VERIFIED");
+  assert.equal(received.curriculumEvidence.userReviewStatus,"USER_REVIEWED");
+  assert.equal(received.teacherApproval.status,"APPROVED");
+  assert.equal(r.api.getCurrent().instructionalDayNumber,46);
+});
 test("Core rejection fails closed and does not emit progression",()=>{
   const r=runtime({setLesson(){return false;}});
   assert.equal(r.api.setInstructionalDay(event()).success,false);assert.equal(r.events.length,0);
