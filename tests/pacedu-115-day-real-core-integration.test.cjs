@@ -90,6 +90,25 @@ test("real authorised Core accepts explicit 115-day lesson while preserving lega
   assert.ok(runtime.writes.length > 0);
 });
 
+test("real Core refuses unverified or unapproved curriculum evidence without changing lesson or legacy history", () => {
+  const runtime = loadRuntime({
+    lesson: { lessonId: "legacy-lesson", day: 365, subject: "English", status: "completed" },
+    learningHistory: [{ day: 365, status: "completed" }]
+  });
+  assert.equal(runtime.core.authorizeUser({
+    authorized: true, prototypeSession: true, role: "teacher", userId: "test-teacher"
+  }), true);
+  assert.ok(runtime.core.setStudent({ studentId: "student-1", classId: "class-5" }));
+  const before = JSON.stringify(runtime.core.getState());
+  const unverified = validEvent();
+  unverified.curriculumEvidence.verificationStatus = "NOT_YET_MAPPED";
+  assert.equal(runtime.adapter.setInstructionalDay(unverified).reason, "CURRICULUM_SOURCE_NOT_VERIFIED");
+  const unapproved = validEvent();
+  unapproved.teacherApproval.status = "PENDING_TEACHER_REVIEW";
+  assert.equal(runtime.adapter.setInstructionalDay(unapproved).reason, "TEACHER_APPROVAL_SCOPE_MISMATCH");
+  assert.equal(JSON.stringify(runtime.core.getState()), before);
+});
+
 test("real Core rejects an event for a different learner or class without changing the current lesson", () => {
   const runtime = loadRuntime({
     lesson: { lessonId: "legacy-lesson", day: 365, subject: "English", status: "completed" },
