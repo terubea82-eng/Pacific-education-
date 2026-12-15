@@ -314,3 +314,14 @@ test("teacher daily activity coordinator refuses explicit 115-day context withou
   assert.deepEqual(writes, []);
   assert.equal(upserts, 0);
 });
+
+
+test("legacy dashboard completion refuses explicit 115-day context before Core or storage access", () => {
+  const source = fs.readFileSync("js/dashboards.js", "utf8");
+  const start = source.indexOf("function completeLesson(calendarContext)");
+  assert.notEqual(start, -1);
+  const guard = source.indexOf("if (calendarContext && typeof calendarContext === \"object\")", start);
+  const auth = source.indexOf("if (!isAuthorized())", start);
+  assert.ok(guard > start && guard < auth, "calendar guard must run before authorization, Core reads or writes");
+  assert.match(source.slice(start, auth), /return false;/);
+});
