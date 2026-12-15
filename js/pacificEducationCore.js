@@ -6,6 +6,7 @@
   const STORAGE_KEY = "pacificEducationCoreState";
   const PASS_MARK = 80;
   let storageReadable = true;
+  let storageWritable = true;
 
   const ROLES = Object.freeze([
     "student",
@@ -161,19 +162,20 @@
   let state = loadState();
 
   function saveState() {
-    if (!storageReadable || !window.localStorage || typeof window.localStorage.setItem !== "function") return false;
+    if (!storageReadable || !storageWritable || !window.localStorage || typeof window.localStorage.setItem !== "function") return false;
     state.version = VERSION;
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       return true;
     } catch (error) {
+      storageWritable = false;
       console.error("Pacific Education Core save failed", error);
       return false;
     }
   }
 
   function getStorageStatus() {
-    return { readable: storageReadable, requiresManualReview: !storageReadable, prototype: true };
+    return { readable: storageReadable, writable: storageWritable, requiresManualReview: !storageReadable || !storageWritable, prototype: true };
   }
 
   function getState() {
@@ -230,7 +232,7 @@
   }
 
   function requireAuthorization(action) {
-    if (!storageReadable) return false;
+    if (!storageReadable || !storageWritable) return false;
     if (isAuthorized()) {
       return true;
     }
@@ -246,7 +248,7 @@
   }
 
   function setIdentity(value) {
-    if (!storageReadable || !isObject(value)) {
+    if (!storageReadable || !storageWritable || !isObject(value)) {
       return false;
     }
 
@@ -312,7 +314,7 @@
   }
 
   function authorizeUser(context) {
-    if (!storageReadable) return false;
+    if (!storageReadable || !storageWritable) return false;
     /*
      * Prototype browser authorization is deliberately explicit.
      * It is not authentication and cannot be used as production identity proof.
@@ -1629,7 +1631,7 @@
   }
 
   function connectModules(modules) {
-    if (!storageReadable) return { connected: false, reason: "CORE_STORAGE_UNREADABLE", requiresManualReview: true, prototype: true };
+    if (!storageReadable || !storageWritable) return { connected: false, reason: "CORE_STORAGE_UNREADABLE", requiresManualReview: true, prototype: true };
     modules = isObject(modules)
       ? modules
       : {};
@@ -1662,7 +1664,7 @@
   }
 
   function resetPrototypeState() {
-    if (!storageReadable) return false;
+    if (!storageReadable || !storageWritable) return false;
     state =
       clone(DEFAULT_STATE);
 
@@ -1688,7 +1690,7 @@
    * Prototype only. This is not a production data-management function.
    */
   function resetPrototypeProgress() {
-    if (!storageReadable) return false;
+    if (!storageReadable || !storageWritable) return false;
     const preserved = {
       identity: clone(state.identity),
       workspace: clone(state.workspace),
