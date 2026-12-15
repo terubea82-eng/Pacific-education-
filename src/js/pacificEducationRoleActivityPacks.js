@@ -780,8 +780,9 @@
           var reviewRows = rawReviewRows === null ? [] : JSON.parse(rawReviewRows);
           if (!Array.isArray(reviewRows)) throw new Error("Stored learner response history has an invalid shape.");
           reviewRows = reviewRows.slice();
+          var reviewResponseId = "pe-response-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,8);
           reviewRows.push({
-            responseId:"pe-response-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,8),
+            responseId:reviewResponseId,
             assignmentId:assignmentId, activityId:activity.id, title:activity.title,
             studentName:learnerRegistration && learnerRegistration.name || "",
             learnerNameOrReference:learnerRegistration && learnerRegistration.name || "",
@@ -795,8 +796,14 @@
             reviewStatus:"pending-teacher-review", evidenceType:activity.evidence,
             source:"PacEdu learner workspace; local pilot"
           });
-          global.localStorage.setItem(reviewKey, JSON.stringify(reviewRows));
-          reviewLinked = true;
+          var serializedReviewRows = JSON.stringify(reviewRows);
+          global.localStorage.setItem(reviewKey, serializedReviewRows);
+          var savedReviewRaw = global.localStorage.getItem(reviewKey);
+          var savedReviewRows = savedReviewRaw === null ? null : JSON.parse(savedReviewRaw);
+          reviewLinked = Array.isArray(savedReviewRows) && savedReviewRows.some(function (item) {
+            return item && item.responseId === reviewResponseId &&
+              item.reviewStatus === "pending-teacher-review";
+          });
         } catch (_) {}
         live.textContent = reviewLinked
           ? "Saved on this device and added to the teacher review queue. Learner identity remains subject to verification; this is not teacher approval or an official curriculum result."
