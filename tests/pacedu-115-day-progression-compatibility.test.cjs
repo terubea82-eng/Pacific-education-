@@ -274,3 +274,43 @@ test("daily progress flow retains its unmarked legacy 365-day setter", () => {
     ["dailyLessonDay", "365"]
   ]);
 });
+
+
+test("teacher daily activity coordinator refuses explicit 115-day context without legacy writes", () => {
+  const writes = [];
+  let upserts = 0;
+  const values = {
+    pacificEducationCurriculumCountryCode: "FJ",
+    currentDayNumber: "365",
+    pacificEducationSubject: "Mathematics",
+    pacificEducationTerm: "Term 3"
+  };
+  const localStorage = {
+    getItem(key) { return Object.prototype.hasOwnProperty.call(values, key) ? values[key] : null; },
+    setItem(key, value) { writes.push([key, value]); }
+  };
+  const window = {
+    localStorage,
+    PacificEducationSchoolIdentity: { getProfile() { return { schoolName: "Synthetic School", schoolId: "school-fixture" }; } },
+    PacificEducationCountryConfig: { upsertDailyActivity() { upserts += 1; } },
+    addEventListener() {}
+  };
+  const document = { readyState: "loading", addEventListener() {} };
+  const context = { window, document, localStorage, console, Date, Math, Number, String, Object, Array, JSON, setTimeout() {} };
+  vm.runInNewContext(fs.readFileSync("src/js/pacificEducationTeacherDailyActivityCoordinator.js", "utf8"), context);
+
+  const result = window.PacificEducationTeacherDailyActivityCoordinator.request({
+    calendarVersion: "pacedu-115-v1",
+    academicYearId: "synthetic-year",
+    termId: "T2",
+    dayOfTerm: 1,
+    instructionalDayNumber: 46,
+    subjectId: "Mathematics",
+    classId: "class-fixture"
+  });
+
+  assert.equal(result.success, false);
+  assert.match(result.reason, /not yet integrated/);
+  assert.deepEqual(writes, []);
+  assert.equal(upserts, 0);
+});
