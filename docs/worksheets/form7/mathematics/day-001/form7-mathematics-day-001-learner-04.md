@@ -15,16 +15,46 @@
 4. Explain why checking the feasible domain and boundary values matters in optimisation.
 5. Create a polynomial optimisation problem, solve it and justify the maximum or minimum.
 ## Working space
-1. ______________________________________
 
-2. ______________________________________
+1.
 
-3. Model: __________ Dimensions: _________
+____________________________________________________________
 
-4. ______________________________________
+____________________________________________________________
 
-5. Problem/model: ________________________
-   Solution/check: ________________________
+____________________________________________________________
+
+2.
+
+____________________________________________________________
+
+____________________________________________________________
+
+____________________________________________________________
+
+3.
+
+____________________________________________________________
+
+____________________________________________________________
+
+____________________________________________________________
+
+4.
+
+____________________________________________________________
+
+____________________________________________________________
+
+____________________________________________________________
+
+5.
+
+____________________________________________________________
+
+____________________________________________________________
+
+____________________________________________________________
 **Accessibility:** Large print/high contrast, graph paper, diagrams, tables, oral/dictated/signed/AAC response, extra time and breaks.
 **Safety:** Use fictional contexts only; no personal financial or identifying information needed.
 **Source and indicator:** Current authorized Fiji Form 7 Mathematics syllabus, exact outcome/code/edition/page/section/URL: PENDING_VERIFICATION. **PACEDU_SUGGESTED — NOT OFFICIAL; SOURCE_VERIFIED: NO.** Individual subject selection and school offering: NOT CONFIRMED.
