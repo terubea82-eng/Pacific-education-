@@ -211,6 +211,21 @@ test("legacy migration never overwrites an existing evidence event ID", { skip: 
   assert.equal(saved.items.length, 1);
   assert.equal(saved.items[0].learnerId, "existing-learner");
   assert.equal(saved.items[0].score, 99);
+
+  // Remove the conflicting seed and retry the same source. A successful retry
+  // proves the failed transaction did not leave a migration marker behind.
+  const db = await store.open();
+  await new Promise((resolve, reject) => {
+    const tx = db.transaction(["evidence"], "readwrite");
+    tx.objectStore("evidence").delete(expectedId);
+    tx.oncomplete = resolve;
+    tx.onerror = tx.onabort = () => reject(tx.error || new Error("delete failed"));
+  });
+  const retry = await store.migrateLegacy(storage, "legacy-collision");
+  assert.equal(retry.success, true);
+  assert.equal(retry.status, "MIGRATED");
+  assert.equal(retry.migrated, 1);
+  assert.equal((await store.list()).items.length, 1);
   await store.close();
   await deleteDatabase(name);
 });
