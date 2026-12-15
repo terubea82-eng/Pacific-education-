@@ -169,7 +169,12 @@ return {countryCode:countryCode,country:country,school:school,schoolId:schoolId,
     item.coordinationGroup=key;item.applicableClassCount=group.classIds.length;item.applicableClassIds=group.classIds.slice();item.classPlans=group.classPlans.slice();return item;
   }
 
-  function request(){
+  function request(calendarContext){
+    /* The teacher coordinator is still a legacy day/term consumer. Refuse an
+       explicit calendar envelope until it can persist the full canonical identity. */
+    if(calendarContext && typeof calendarContext === "object"){
+      return {success:false,reason:"115-day calendar context is not yet integrated with teacher activity coordination; no request was written."};
+    }
     var ctx=context();
     if(!ctx.countryCode) return {success:false,reason:"Registered country curriculum link required."};
     if(!ctx.schoolId) return {success:false,reason:"Authorized school context required."};
