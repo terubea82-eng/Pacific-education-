@@ -501,7 +501,7 @@ test("device speaker diagnostic invokes speech and presents an honest result", a
   await expect.poll(() => page.evaluate(() => window.__paceduSpeechCalls.length)).toBe(2);
   await expect.poll(() => page.evaluate(() => {
     const status = document.querySelector("#pacificEducationVoiceStatus");
-    return status && /AI Playback narrator is speaking|conversation complete/i.test(status.textContent);
+    return status && /AI Playback: Speaker 1 is speaking|AI Playback: Speaker 2 is speaking|AI Playback conversation complete/i.test(status.textContent);
   }), { timeout: 8000 }).toBeTruthy();
   await expect.poll(() => page.locator("#report").textContent()).toContain("lifecycleEvents");
   const calls = await page.evaluate(() => window.__paceduSpeechCalls);
