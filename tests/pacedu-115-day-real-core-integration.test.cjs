@@ -16,6 +16,7 @@ function loadRuntime(initialState) {
   vm.runInNewContext(fs.readFileSync("js/pacificEducationCore.js", "utf8"), context);
   vm.runInNewContext(fs.readFileSync("src/js/paceduInstructionalCalendar.js", "utf8"), context);
   vm.runInNewContext(fs.readFileSync("src/js/pacedu115DayCompatibility.js", "utf8"), context);
+  vm.runInNewContext(fs.readFileSync("src/js/pacedu115DayEventSourceContract.js", "utf8"), context);
   vm.runInNewContext(fs.readFileSync("src/js/pacedu115DayProgression.js", "utf8"), context);
   return { window, core: window.PacificEducationCore, adapter: window.PacEdu115DayProgression, values, writes };
 }
@@ -34,7 +35,19 @@ function validEvent() {
     subjectId: "Mathematics",
     activityId: "math-46",
     occurredAt: "2026-12-15T00:00:00.000Z",
-    provenance: "teacher-recorded"
+    provenance: { sourceSystem: "PACEDU_APPROVED_ACTIVITY_REGISTRY", sourceRecordId: "REGISTRY-46", recordedAt: "2026-12-15T00:00:00.000Z" },
+    curriculumEvidence: {
+      sourceAuthority: "FIJI_MINISTRY_OF_EDUCATION", sourceDocumentId: "DOC-MATH-Y5",
+      sourceTitle: "Mathematics Year 5 Syllabus", sourceEdition: "2026 edition",
+      indicatorId: "MATH-Y5-OUTCOME-02", sourceUri: "https://education.gov.fj/example",
+      verificationStatus: "SOURCE_VERIFIED", verifiedBy: "REVIEWER-1", verifiedAt: "2026-12-14T00:00:00.000Z",
+      userReviewStatus: "USER_REVIEWED", reviewedBy: "TEACHER-1", reviewedAt: "2026-12-14T00:00:00.000Z"
+    },
+    teacherApproval: {
+      status: "APPROVED", approvedBy: "TEACHER-1", approvedAt: "2026-12-15T00:00:00.000Z",
+      scope: { academicYearId: "AY-2027", calendarVersion: "pacedu-115-v1", classId: "class-5",
+        subjectId: "Mathematics", termId: "Term 2", dayOfTerm: 1, instructionalDayNumber: 46, activityId: "math-46" }
+    }
   };
 }
 
