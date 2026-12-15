@@ -36,5 +36,5 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Test calendar contract and real protected Core integration
-        run: node --test tests/pacedu-115-day-runtime-compatibility.test.cjs tests/pacedu-115-day-real-core-integration.test.cjs
+      - name: Test all 115-day compatibility, dashboard and event-source boundaries
+        run: node --test tests/pacedu-115-day-*.test.cjs
