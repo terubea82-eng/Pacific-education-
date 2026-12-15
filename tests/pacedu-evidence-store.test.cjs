@@ -153,3 +153,20 @@ test("wrong-shape legacy data is quarantined without changing the source", { ski
   await store.close();
   await deleteDatabase(name);
 });
+
+test("legacy migration refuses to silently skip a source that changed after migration", { skip: !hasIndexedDB }, async () => {
+  const name = "PacEduEvidenceChangedSourceTest";
+  await deleteDatabase(name);
+  const store = loadStore(name);
+  let raw = JSON.stringify([{ eventId: "legacy-one", score: 4 }]);
+  const storage = { getItem(key) { return key === "legacy-changing" ? raw : null; } };
+  const first = await store.migrateLegacy(storage, "legacy-changing");
+  assert.equal(first.status, "MIGRATED");
+  raw = JSON.stringify([{ eventId: "legacy-one", score: 4 }, { eventId: "legacy-two", score: 8 }]);
+  const second = await store.migrateLegacy(storage, "legacy-changing");
+  assert.equal(second.success, false);
+  assert.equal(second.reason, "LEGACY_SOURCE_CHANGED");
+  assert.equal((await store.list()).items.length, 1);
+  await store.close();
+  await deleteDatabase(name);
+});
