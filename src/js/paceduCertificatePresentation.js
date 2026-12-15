@@ -60,6 +60,10 @@ function buildCertificatePresentation(record) {
     let gradeStatus = earlyYears ? 'DESCRIPTIVE_ECE_NO_COMPETITIVE_GRADE' : 'PENDING_POLICY';
     if (!earlyYears && record.gradingPolicy && record.gradingPolicy.status === 'SOURCE_VERIFIED' &&
         typeof record.gradingPolicy.policyId === 'string' && record.gradingPolicy.policyId.trim() &&
+        record.gradingPolicy.jurisdiction === jurisdiction &&
+        record.gradingPolicy.academicPeriod === academicPeriod &&
+        record.gradingPolicy.level === level &&
+        record.gradingPolicy.subject === name &&
         typeof subject.grade === 'string' && subject.grade.trim()) {
       grade = subject.grade.trim();
       gradeStatus = 'SOURCE_VERIFIED';
