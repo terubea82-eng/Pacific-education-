@@ -1,0 +1,43 @@
+name: PacEdu Report Feedback Security Tests
+
+on:
+  push:
+    branches:
+      - pacedu/teacher-marking-station-staging-20261215
+    paths:
+      - "src/js/paceduTeacherConfirmedMarkingResult.js"
+      - "src/js/paceduEvidenceLinkedReportFeedback.js"
+      - "src/js/paceduExaminationFeedbackAdapter.js"
+      - "src/js/paceduTeacherReportFeedbackReviewUI.js"
+      - "tests/pacedu-teacher-confirmed-marking-result.test.cjs"
+      - "tests/pacedu-evidence-linked-report-feedback.test.cjs"
+      - "tests/pacedu-examination-feedback-adapter.test.cjs"
+      - "package.json"
+      - ".github/workflows/pacedu-report-feedback-security-tests.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "src/js/paceduTeacherConfirmedMarkingResult.js"
+      - "src/js/paceduEvidenceLinkedReportFeedback.js"
+      - "src/js/paceduExaminationFeedbackAdapter.js"
+      - "src/js/paceduTeacherReportFeedbackReviewUI.js"
+      - "tests/pacedu-teacher-confirmed-marking-result.test.cjs"
+      - "tests/pacedu-evidence-linked-report-feedback.test.cjs"
+      - "tests/pacedu-examination-feedback-adapter.test.cjs"
+      - "package.json"
+      - ".github/workflows/pacedu-report-feedback-security-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  report-feedback-security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run marking, evidence-linked feedback and authorization-boundary tests
+        run: node --test tests/pacedu-teacher-confirmed-marking-result.test.cjs tests/pacedu-evidence-linked-report-feedback.test.cjs tests/pacedu-examination-feedback-adapter.test.cjs
