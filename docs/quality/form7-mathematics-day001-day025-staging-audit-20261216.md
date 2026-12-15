@@ -70,3 +70,23 @@ The Ministry's 2022–2023 Annual Report documents distinct Life Mathematics and
 Reference: https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-Education-Annual-Report-2022%E2%80%932023.pdf
 
 **Status remains unchanged:** `SOURCE_VERIFIED: NO`, `NOT_FOR_RELEASE`, and `PENDING_TEACHER_REVIEW` until the primary current syllabus/indicator source and pathway are verified. No official curriculum approval is inferred from this research note.
+
+
+## 2026 curriculum-framework status check — 16 December 2026
+
+The Minister for Education's statement to Parliament on 25 May 2026 says the Ministry had officially launched the comprehensive review of the 2013 Fiji National Curriculum Framework. It records that the inception workshop was held on 13 May 2026 and that the reviewed framework and findings were still to be submitted for Cabinet endorsement after consultations and analysis. This confirms an active national framework review; it does not identify a replacement Form 7 Mathematics syllabus or publish approved Form 7 indicators.
+
+Official primary source (Daily Hansard, 25 May 2026, Ministerial Statement, pp. 705–706): https://www.parliament.gov.fj/wp-content/uploads/2026/06/Daily-Hansard-Monday-25th-May-2026.pdf
+
+The Education Act 2026 states that commencement is by Ministerial Gazette notice (section 1(2)); section 175(6) continues existing approved curriculum and assessment standards until replacement standards are developed for use by the National Curriculum and Assessment Authority. The Parliament Gazette index consulted for this audit did not visibly identify an Education Act commencement notice. This is a search/index limitation, not proof that no notice exists. Obtain confirmation from the Ministry or the official Gazette before making any legal or curriculum-transition assumption.
+
+Official Gazette index: https://www.parliament.gov.fj/gazette/
+
+### Curriculum decision
+
+- Do not infer that the revised National Curriculum Framework is already approved or in force.
+- Do not infer that the RSMC Year 9 rollout supplies Form 7 outcomes.
+- Do not substitute the EQAP SPFSC Mathematics with Calculus syllabus for a current Ministry-approved Form 7 programme without confirming the learner pathway and Ministry prescription.
+- Keep the Form 7 indicator register and all worksheet files at `SOURCE_VERIFIED: NO`, `PACEDU_SUGGESTED — NOT OFFICIAL`, `PENDING_TEACHER_REVIEW`, and `NOT_FOR_RELEASE`.
+
+No official curriculum approval is inferred from this research. No runtime, Firebase, learner data, APK, Pages deployment or production configuration was changed.
