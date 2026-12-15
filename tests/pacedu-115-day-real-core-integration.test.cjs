@@ -62,6 +62,7 @@ test("real authorised Core accepts explicit 115-day lesson while preserving lega
     authorized: true, prototypeSession: true, role: "teacher", userId: "test-teacher"
   }), true);
 
+  assert.ok(runtime.core.setStudent({ studentId: "student-1", classId: "class-5" }));
   const beforeHistory = JSON.stringify(runtime.core.getState().learningHistory);
   const result = runtime.adapter.setInstructionalDay(validEvent());
   assert.equal(result.success, true);
@@ -74,4 +75,23 @@ test("real authorised Core accepts explicit 115-day lesson while preserving lega
   assert.equal(persisted.lesson.day, 46);
   assert.deepEqual(persisted.learningHistory, [legacy]);
   assert.ok(runtime.writes.length > 0);
+});
+
+test("real Core rejects an event for a different learner or class without changing the current lesson", () => {
+  const runtime = loadRuntime({
+    lesson: { lessonId: "legacy-lesson", day: 365, subject: "English", status: "completed" },
+    learningHistory: [{ day: 365, status: "completed" }]
+  });
+  assert.equal(runtime.core.authorizeUser({
+    authorized: true, prototypeSession: true, role: "teacher", userId: "test-teacher"
+  }), true);
+  assert.ok(runtime.core.setStudent({ studentId: "student-1", classId: "class-5" }));
+  const before = JSON.stringify(runtime.core.getState().lesson);
+  const wrongStudent = validEvent();
+  wrongStudent.studentId = "student-2";
+  assert.equal(runtime.adapter.setInstructionalDay(wrongStudent).reason, "LEARNER_CONTEXT_MISMATCH");
+  const wrongClass = validEvent();
+  wrongClass.classId = "class-6";
+  assert.equal(runtime.adapter.setInstructionalDay(wrongClass).reason, "LEARNER_CONTEXT_MISMATCH");
+  assert.equal(JSON.stringify(runtime.core.getState().lesson), before);
 });
