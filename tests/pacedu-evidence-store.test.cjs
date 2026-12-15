@@ -170,3 +170,17 @@ test("legacy migration refuses to silently skip a source that changed after migr
   await store.close();
   await deleteDatabase(name);
 });
+
+test("identical event payloads with different object-key order remain idempotent", { skip: !hasIndexedDB }, async () => {
+  const name = "PacEduEvidenceStableCompareTest";
+  await deleteDatabase(name);
+  const store = loadStore(name);
+  const first = await store.append({ eventId: "ordered-event", learnerId: "learner-1", details: { a: 1, b: 2 } });
+  const second = await store.append({ details: { b: 2, a: 1 }, learnerId: "learner-1", eventId: "ordered-event" });
+  assert.equal(first.success, true);
+  assert.equal(second.success, true);
+  assert.equal(second.duplicate, true);
+  assert.equal((await store.list()).items.length, 1);
+  await store.close();
+  await deleteDatabase(name);
+});
