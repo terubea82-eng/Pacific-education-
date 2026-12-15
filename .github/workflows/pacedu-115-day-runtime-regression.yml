@@ -1,0 +1,40 @@
+name: PacEdu 115-day Runtime Compatibility Regression
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "src/js/paceduInstructionalCalendar.js"
+      - "src/js/pacedu115DayCompatibility.js"
+      - "src/js/pacedu115DayProgression.js"
+      - "js/pacificEducationCore.js"
+      - "tests/pacedu-115-day-*.test.cjs"
+      - "package.json"
+      - ".github/workflows/pacedu-115-day-runtime-regression.yml"
+  push:
+    branches:
+      - "pacedu/115-day-runtime-compatibility-staging-20261215"
+    paths:
+      - "src/js/paceduInstructionalCalendar.js"
+      - "src/js/pacedu115DayCompatibility.js"
+      - "src/js/pacedu115DayProgression.js"
+      - "js/pacificEducationCore.js"
+      - "tests/pacedu-115-day-*.test.cjs"
+      - "package.json"
+      - ".github/workflows/pacedu-115-day-runtime-regression.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  runtime-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test calendar contract and real protected Core integration
+        run: node --test tests/pacedu-115-day-runtime-compatibility.test.cjs tests/pacedu-115-day-real-core-integration.test.cjs
