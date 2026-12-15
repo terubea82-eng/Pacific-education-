@@ -11,9 +11,11 @@ on:
       - "src/js/pacedu115DayEventSourceContract.js"
       - "src/js/pacedu115DayEventSourceProvider.js"
       - "src/js/paceduFijiCurriculumSourceRegistry.js"
+      - "src/js/paceduFijiSyllabusCoverageRegister.js"
       - "js/pacificEducationCore.js"
       - "tests/pacedu-115-day-*.test.cjs"
       - "tests/pacedu-fiji-curriculum-source-registry.test.cjs"
+      - "tests/pacedu-fiji-syllabus-coverage-register.test.cjs"
       - "package.json"
       - ".github/workflows/pacedu-115-day-runtime-regression.yml"
   push:
@@ -46,5 +48,5 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Test all 115-day compatibility and curriculum source-registry boundaries
-        run: node --test tests/pacedu-115-day-*.test.cjs tests/pacedu-fiji-curriculum-source-registry.test.cjs
+      - name: Test 115-day compatibility and Fiji curriculum/syllabus register boundaries
+        run: node --test tests/pacedu-115-day-*.test.cjs tests/pacedu-fiji-curriculum-source-registry.test.cjs tests/pacedu-fiji-syllabus-coverage-register.test.cjs
