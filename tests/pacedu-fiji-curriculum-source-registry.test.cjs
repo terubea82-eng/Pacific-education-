@@ -45,3 +45,13 @@ test("returned records are immutable and unknown IDs fail closed",()=>{
   assert.ok(Object.isFrozen(record.applicableLevels));
   assert.equal(registry.get("UNKNOWN"),null);
 });
+
+test("national assessment policy is context only and never a subject indicator source",()=>{
+  const record=registry.get("FJ-MOE-NCAR-POLICY-2022");
+  assert.ok(record);
+  assert.equal(record.sourceType,"ASSESSMENT_AND_REPORTING_POLICY");
+  assert.deepEqual(record.subjects,[]);
+  assert.equal(record.worksheetEligible,false);
+  assert.ok(record.doesNotProve.some(item=>item.includes("subject syllabus outcomes")));
+  assert.equal(record.status,"LOCATED_REQUIRES_APPLICABILITY_REVIEW");
+});
