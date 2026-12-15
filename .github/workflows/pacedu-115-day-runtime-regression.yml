@@ -10,8 +10,12 @@ on:
       - "src/js/pacedu115DayDashboardBridge.js"
       - "src/js/pacedu115DayEventSourceContract.js"
       - "src/js/pacedu115DayEventSourceProvider.js"
+      - "src/js/paceduFijiCurriculumSourceRegistry.js"
       - "js/pacificEducationCore.js"
+      - "src/js/paceduFijiCurriculumSourceRegistry.js"
       - "tests/pacedu-115-day-*.test.cjs"
+      - "tests/pacedu-fiji-curriculum-source-registry.test.cjs"
+      - "tests/pacedu-fiji-curriculum-source-registry.test.cjs"
       - "package.json"
       - ".github/workflows/pacedu-115-day-runtime-regression.yml"
   push:
@@ -40,4 +44,4 @@ jobs:
         with:
           node-version: 22
       - name: Test all 115-day compatibility, dashboard and event-source boundaries
-        run: node --test tests/pacedu-115-day-*.test.cjs
+        run: node --test tests/pacedu-115-day-*.test.cjs tests/pacedu-fiji-curriculum-source-registry.test.cjs
