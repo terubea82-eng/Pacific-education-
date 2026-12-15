@@ -59,18 +59,31 @@
     });
     var plan = el("div");
     plan.appendChild(el("h4", "Proposed improvement activities"));
-    draft.improvementPlan.forEach(function (item) {
-      plan.appendChild(el("p", (item.title || "Activity not assigned") +
+    var planEdits = draft.improvementPlan.map(function (item, i) {
+      var article = el("article");
+      article.style.cssText = "border-top:1px solid #bbb;padding:10px 0;";
+      article.appendChild(el("p", "Linked question: " + (item.questionNumber || item.questionId || (i + 1)) +
         " · Outcome: " + (item.curriculumOutcomeId || "not recorded") +
-        " · " + (item.status || "pending teacher review")));
+        " · Verification: " + (item.verificationStatus || item.status || "not recorded")));
+      var current = { title: item.title, teacherInstructions: item.teacherInstructions || "" };
+      addField(article, "Teacher-edited activity title", current.title, 1, function (v) { current.title = v; });
+      addField(article, "Teacher instructions / support steps", current.teacherInstructions, 2, function (v) { current.teacherInstructions = v; });
+      plan.appendChild(article);
+      return { original: item, current: current };
     });
     panel.appendChild(plan);
+    var rejectionReason = addField(panel, "Reason if rejecting this draft (required for rejection)", "", 2, function () {});
     var status = el("p", "Teacher decision has not been saved. A trusted server-side review service is required.");
     status.setAttribute("role", "status");
     status.setAttribute("aria-live", "polite");
     panel.appendChild(status);
 
     function send(action) {
+      if (action === "REJECT" && !rejectionReason.value.trim()) {
+        status.textContent = "Enter a reason before rejecting this draft. Nothing has been saved.";
+        rejectionReason.focus();
+        return;
+      }
       var handler = window.PacEduTeacherReportFeedbackDecisionHandler;
       if (typeof handler !== "function") {
         status.textContent = "Not saved: secure teacher authorization and server-side audit storage are not connected. No report has been approved or issued.";
@@ -83,7 +96,10 @@
         action: action,
         draft: activeDraft,
         comments: comments,
-        improvementPlan: activeDraft.improvementPlan,
+        improvementPlan: planEdits.map(function (entry) {
+          return Object.assign({}, entry.original, entry.current);
+        }),
+        reason: rejectionReason.value.trim(),
         requestedAt: new Date().toISOString()
       };
       Promise.resolve(handler(decision)).then(function (result) {
@@ -104,6 +120,8 @@
       button.addEventListener("click", function () { send(choice[1]); });
       panel.appendChild(button);
     });
+    var previous = document.getElementById("paceduEvidenceLinkedReportFeedbackReview");
+    if (previous && previous.parentNode) previous.parentNode.removeChild(previous);
     root.appendChild(panel);
     return { success: true, rendered: true, publishable: false };
   }
