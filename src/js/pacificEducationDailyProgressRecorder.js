@@ -31,12 +31,16 @@
         if (selectedClass && selectedClass.level) level = String(selectedClass.level);
         var subjectId = input.subjectId || "";
         var term = input.term || "";
+        var calendarVersion = String(input.calendarVersion || "");
+        var instructionalDayNumber = Number(input.instructionalDayNumber || 0);
+        var dayOfTerm = Number(input.dayOfTerm || 0);
         var dayNumber = Number(input.dayNumber || 1);
 
         try {
             subjectId = subjectId || localStorage.getItem("pacificEducationSubject") || "";
             term = term || localStorage.getItem("pacificEducationTerm") || "";
-            dayNumber = Number(localStorage.getItem("pacificEducationCurrentDay") || dayNumber || 1);
+            if (calendarVersion) dayNumber = instructionalDayNumber;
+            else dayNumber = Number(localStorage.getItem("pacificEducationCurrentDay") || dayNumber || 1);
         } catch (ignore) {}
 
         return {
@@ -44,6 +48,9 @@
             subjectId: subjectId,
             term: term,
             dayNumber: dayNumber,
+            calendarVersion: calendarVersion,
+            instructionalDayNumber: instructionalDayNumber,
+            dayOfTerm: dayOfTerm,
             classId: classId,
             studentId: input.studentId || getStudentId()
         };
@@ -164,7 +171,7 @@
             };
         }
 
-        document.dispatchEvent(new CustomEvent("pacificEducationDailyProgressRecorded", { detail: { classId: config.classId, studentId: config.studentId, dayNumber: config.dayNumber, activityId: activityId, subjectId: config.subjectId, term: config.term } }));
+        document.dispatchEvent(new CustomEvent("pacificEducationDailyProgressRecorded", { detail: { classId: config.classId, studentId: config.studentId, dayNumber: config.dayNumber, calendarVersion: config.calendarVersion || null, instructionalDayNumber: config.instructionalDayNumber || null, dayOfTerm: config.dayOfTerm || null, activityId: activityId, subjectId: config.subjectId, term: config.term } }));
         document.dispatchEvent(new CustomEvent("pacificEducationCoverageRefresh"));
         try {
             var firebaseService = window.PacificEducationFirebase;
