@@ -116,3 +116,31 @@ test('browser review UI never trusts a client-global handler as secure approval'
   assert.match(ui, /authenticated server-side teacher authorization and immutable audit storage are not connected/);
   assert.match(ui, /Edits are visible in this preview only/);
 });
+
+test('preserves a genuine 0 percent result as a marked learning gap with evidence-linked next steps', () => {
+  const zero = makeEvidenceLinkedFeedback({ ...base, questions: [{
+    ...base.questions[0], awardedMarks: 0, availableMarks: 5,
+    teacherObservation: 'No correct division steps were shown in this response.',
+    teacherNextStep: 'Begin with concrete sharing using counters and teacher modelling.'
+  }] });
+  assert.equal(zero.comments[0].awardedMarks, 0);
+  assert.equal(zero.comments[0].availableMarks, 5);
+  assert.match(zero.comments[0].draftComment, /not yet fully demonstrated/);
+  assert.equal(zero.improvementPlan[0].activityId, 'activity-division-01');
+  assert.equal(zero.publishable, false);
+});
+
+test('rejects duplicate question IDs even when feedback builder is called directly', () => {
+  assert.throws(() => makeEvidenceLinkedFeedback({
+    ...base, questions: [base.questions[0], { ...base.questions[0] }]
+  }), /Question IDs must be unique/);
+});
+
+test('review UI labels every decision as an unsaved request', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const ui = fs.readFileSync(path.join(__dirname, '../src/js/paceduTeacherReportFeedbackReviewUI.js'), 'utf8');
+  assert.match(ui, /Request approval \(not saved\)/);
+  assert.match(ui, /Request rejection \(not saved\)/);
+  assert.match(ui, /Final approval and rejection are unavailable/);
+});
