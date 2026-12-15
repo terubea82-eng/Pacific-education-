@@ -5,8 +5,8 @@
   function core(){return window.PacificEducationCore||null;}
   function studentId(){var c=core(),s=c&&typeof c.getState==="function"?c.getState().student:null;return s&&(s.studentId||s.id)||"pilot-student-demo";}
   function context(){return {studentId:studentId(),level:localStorage.getItem("pacificEducationLevel")||"Class 1",subjectId:localStorage.getItem("pacificEducationSubject")||"English",term:localStorage.getItem("pacificEducationTerm")||"Term 1"};}
-  function records(){try{return JSON.parse(localStorage.getItem(KEY)||"[]");}catch(e){return [];}}
-  function save(x){var a=records().filter(function(r){return !(r.studentId===x.studentId&&r.level===x.level&&r.term===x.term);});a.push(x);localStorage.setItem(KEY,JSON.stringify(a.slice(-500)));}
+  function records(){try{var raw=localStorage.getItem(KEY);if(raw===null)return[];var value=JSON.parse(raw);return Array.isArray(value)?value:null;}catch(e){return null;}}
+  function save(x){var existing=records();if(!existing)return false;var a=existing.filter(function(r){return !(r.studentId===x.studentId&&r.level===x.level&&r.term===x.term);});a.push(x);try{localStorage.setItem(KEY,JSON.stringify(a.slice(-500)));return true;}catch(e){return false;}}
   function current(){var c=context();return records().find(function(r){return r.studentId===c.studentId&&r.level===c.level&&r.term===c.term;})||null;}
   function questions(){return [
     {skill:"Reading / language",q:"Read or listen to this instruction and explain what you understand.",mode:"open"},
@@ -16,7 +16,7 @@
     {skill:"Learning independence",q:"Show or explain how you normally complete a learning activity.",mode:"open"}
   ];}
   function speak(text){if(typeof window.speakText==="function")window.speakText(text);else if(window.speechSynthesis){window.speechSynthesis.cancel();window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));}}
-  function start(){var c=context(), qs=questions(), answers=[],i=0; var target=document.getElementById("pacificEducationTermBaseline");if(!target)return false;
+  function start(){var c=context(), qs=questions(), answers=[],i=0; var target=document.getElementById("pacificEducationTermBaseline");if(!target)return false;if(records()===null){target.textContent="Saved baseline records cannot be read safely. Existing data has been preserved. Manual review is required; this assessment is paused.";return false;}
     function render(){
       var q=qs[i];
       /* Build UI with DOM APIs and textContent. Learner/term/question text is
@@ -68,11 +68,12 @@
         }else done("");
       };
     }
-    function finish(){var answered=answers.filter(function(a){return !!(String(a.answer||"").trim()||String(a.audioDataUrl||""));}).length;var percentage=Math.round((answered/qs.length)*100);var r={id:"baseline-"+c.studentId+"-"+c.term+"-"+Date.now(),studentId:c.studentId,level:c.level,subjectId:c.subjectId,term:c.term,schoolId:localStorage.getItem("pacificEducationSchoolId")||"",answers:answers,percentage:percentage,scorePercentage:percentage,assessmentType:"term-baseline",completedAt:new Date().toISOString(),status:"completed",teacherReviewRequired:true,prototype:true};save(r);target.innerHTML='<h3>Baseline assessment completed</h3><p>Your starting skills evidence has been recorded for the selected term. Teacher review is required.</p>';document.dispatchEvent(new CustomEvent("pacificEducationBaselineCompleted",{detail:r}));}
+    function finish(){var answered=answers.filter(function(a){return !!(String(a.answer||"").trim()||String(a.audioDataUrl||""));}).length;var percentage=Math.round((answered/qs.length)*100);var r={id:"baseline-"+c.studentId+"-"+c.term+"-"+Date.now(),studentId:c.studentId,level:c.level,subjectId:c.subjectId,term:c.term,schoolId:localStorage.getItem("pacificEducationSchoolId")||"",answers:answers,percentage:percentage,scorePercentage:percentage,assessmentType:"term-baseline",completedAt:new Date().toISOString(),status:"completed",teacherReviewRequired:true,prototype:true};if(!save(r)){target.textContent="Baseline answers could not be saved safely. Existing stored data was preserved. Please stop and request manual review.";return;}target.innerHTML='<h3>Baseline assessment completed</h3><p>Your starting skills evidence has been recorded for the selected term. Teacher review is required.</p>';document.dispatchEvent(new CustomEvent("pacificEducationBaselineCompleted",{detail:r}));}
     render();return true;
   }
   function isComplete(){return !!current();}
-  function gate(day){if(day<1||day>5)return false;return !isComplete();}
-  window.PacificEducationTermBaselineAssessment=Object.freeze({version:VERSION,start:start,isComplete:isComplete,gate:gate,current:current});
+  function storageStatus(){return{readable:records()!==null,requiresManualReview:records()===null,prototype:true};}
+  function gate(day){if(day<1||day>5||records()===null)return false;return !isComplete();}
+  window.PacificEducationTermBaselineAssessment=Object.freeze({version:VERSION,start:start,isComplete:isComplete,gate:gate,current:current,storageStatus:storageStatus});
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){var t=document.getElementById("pacificEducationTermBaseline");if(t)t.innerHTML='<p>Every learner must complete a baseline skills assessment during Week 1 of every term.</p><button type="button" id="peStartBaseline">Start mandatory baseline assessment</button>';var b=document.getElementById("peStartBaseline");if(b)b.onclick=start;});
 })(window,document);
