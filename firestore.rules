@@ -76,7 +76,7 @@ service cloud.firestore {
       // Curriculum source verification, educator review, teacher approval and
       // 115-day calendar identity are reserved for a trusted server/Admin SDK.
       function containsProtectedInstructionalEvidence(data) {
-        return data.keys().hasAny(["curriculumEvidence","teacherApproval","calendarVersion","academicYearId","instructionalDayNumber","dayOfTerm","sourceVerification","educatorReview","userReviewStatus","verifiedAt","approvedBy","approvedAt","schemaVersion","eventId","termId","provenance","studentId","occurredAt","mappingId","levelId","schoolApplicabilityId","document","indicator","applicability"]);
+        return data.keys().hasAny(["curriculumEvidence","teacherApproval","calendarVersion","academicYearId","instructionalDayNumber","dayOfTerm","sourceVerification","educatorReview","userReviewStatus","verifiedAt","approvedBy","approvedAt","schemaVersion","eventId","termId","provenance","occurredAt","mappingId","levelId","schoolApplicabilityId","document","indicator","applicability"]);
       }
 
       allow create: if request.auth != null
@@ -86,7 +86,7 @@ service cloud.firestore {
       allow update: if request.auth != null
         && resource.data.uid == request.auth.uid
         && request.resource.data.uid == request.auth.uid
-        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(["curriculumEvidence","teacherApproval","calendarVersion","academicYearId","instructionalDayNumber","dayOfTerm","sourceVerification","educatorReview","userReviewStatus","verifiedAt","approvedBy","approvedAt","schemaVersion","eventId","termId","provenance","studentId","occurredAt","mappingId","levelId","schoolApplicabilityId","document","indicator","applicability"]);
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(["curriculumEvidence","teacherApproval","calendarVersion","academicYearId","instructionalDayNumber","dayOfTerm","sourceVerification","educatorReview","userReviewStatus","verifiedAt","approvedBy","approvedAt","schemaVersion","eventId","termId","provenance","occurredAt","mappingId","levelId","schoolApplicabilityId","document","indicator","applicability"]);
 
       allow read: if request.auth != null
         && resource.data.uid == request.auth.uid;
