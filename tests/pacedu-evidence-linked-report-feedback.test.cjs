@@ -68,18 +68,22 @@ test('requires teacher action when no verified improvement activity exists', () 
   assert.equal(draft.improvementPlan[0].activityId, null);
 });
 
-test('teacher must approve or edit before draft becomes publishable', () => {
+test('client review requests never authorize publication without a trusted server', () => {
   const draft = makeEvidenceLinkedFeedback(base);
   const approved = reviewFeedbackDraft(draft, { action: 'APPROVE', teacherId: 'teacher-reviewer', reviewedAt: '2026-12-15T21:00:00+12:00' });
-  assert.equal(approved.publishable, true);
-  assert.equal(approved.status, 'TEACHER_APPROVED');
+  assert.equal(approved.publishable, false);
+  assert.equal(approved.status, 'APPROVAL_REQUESTED_PENDING_SERVER_AUTHORIZATION');
+  assert.equal(approved.teacherApproval, null);
+  assert.equal(approved.reviewRequest.claimedTeacherId, 'teacher-reviewer');
   const edited = reviewFeedbackDraft(draft, {
     action: 'EDIT', teacherId: 'teacher-reviewer', reviewedAt: '2026-12-15T21:00:00+12:00',
     comments: [{ ...draft.comments[0], draftComment: 'Teacher-edited comment.' }],
     improvementPlan: draft.improvementPlan
   });
   assert.equal(edited.comments[0].draftComment, 'Teacher-edited comment.');
-  assert.equal(edited.teacherApproval.action, 'EDIT');
+  assert.equal(edited.publishable, false);
+  assert.equal(edited.teacherApproval, null);
+  assert.equal(edited.reviewRequest.action, 'EDIT');
 });
 
 test('rejected comments cannot be published', () => {
@@ -89,7 +93,9 @@ test('rejected comments cannot be published', () => {
     reviewedAt: '2026-12-15T21:00:00+12:00', reason: 'Evidence needs correction.'
   });
   assert.equal(rejected.publishable, false);
-  assert.equal(rejected.status, 'REJECTED');
+  assert.equal(rejected.status, 'REJECTION_REQUESTED_PENDING_SERVER_AUTHORIZATION');
+  assert.equal(rejected.teacherApproval, null);
+  assert.equal(rejected.reviewRequest.reason, 'Evidence needs correction.');
 });
 
 test('rejects invalid marks and missing question-level evidence', () => {
