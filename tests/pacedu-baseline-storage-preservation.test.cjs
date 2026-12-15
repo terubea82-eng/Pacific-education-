@@ -28,7 +28,8 @@ function load(raw) {
 test("malformed baseline history blocks a new baseline and preserves original bytes", () => {
   const malformed = "{broken baseline history";
   const { api, target, values } = load(malformed);
-  const status = api.storageStatus();\n  assert.equal(status.readable, false);\n  assert.equal(status.requiresManualReview, true);
+  const status = api.storageStatus();
+  assert.equal(status.readable, false);\n  assert.equal(status.requiresManualReview, true);
   assert.equal(api.gate(1), false);
   assert.equal(api.start(), false);
   assert.match(target.textContent, /preserved.*Manual review is required/i);
