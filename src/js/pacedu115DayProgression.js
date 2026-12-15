@@ -6,13 +6,13 @@
  */
 (function(root,factory){
   "use strict";
-  var api=factory(root.PacEduInstructionalCalendar,root.PacEdu115DayCompatibility);
+  var api=factory(root.PacEduInstructionalCalendar,root.PacEdu115DayCompatibility,root.PacEdu115DayEventSourceContract);
   if(root) root.PacEdu115DayProgression=api;
-})(typeof window!=="undefined"?window:this,function(calendar,compatibility){
+})(typeof window!=="undefined"?window:this,function(calendar,compatibility,eventSourceContract){
   "use strict";
   function getCore(){return typeof window!=="undefined"?window.PacificEducationCore:null;}
   function setInstructionalDay(event){
-    if(!calendar||!compatibility) return {success:false,reason:"CALENDAR_DEPENDENCIES_UNAVAILABLE"};
+    if(!calendar||!compatibility||!eventSourceContract) return {success:false,reason:"CALENDAR_DEPENDENCIES_UNAVAILABLE"};
     var validation=compatibility.validateNewEvent(event);
     if(!validation.valid) return {success:false,reason:validation.reason};
     var core=getCore();
@@ -31,6 +31,8 @@
     if(!student.studentId||String(student.studentId)!==String(event.studentId)||!activeClass||String(activeClass)!==String(event.classId)){
       return {success:false,reason:"LEARNER_CONTEXT_MISMATCH"};
     }
+    var sourceValidation=eventSourceContract.validateSourceRecord(event);
+    if(!sourceValidation.valid) return {success:false,reason:sourceValidation.reason};
     var lesson={
       lessonId:"pacedu-115-"+event.academicYearId+"-"+event.eventId,
       day:event.instructionalDayNumber,
@@ -50,7 +52,9 @@
       subjectId:event.subjectId,
       activityId:event.activityId,
       occurredAt:event.occurredAt,
-      provenance:event.provenance
+      provenance:event.provenance,
+      curriculumEvidence:JSON.parse(JSON.stringify(event.curriculumEvidence)),
+      teacherApproval:JSON.parse(JSON.stringify(event.teacherApproval))
     };
     var result;
     try{result=core.setLesson(lesson);}catch(error){return {success:false,reason:"PROTECTED_CORE_REJECTED",error:String(error&&error.message||error)};}
@@ -65,7 +69,7 @@
     if(!core||typeof core.getState!=="function") return null;
     try{
       var state=core.getState(),lesson=state&&state.lesson,identity=state&&state.identity||{},student=state&&state.student||{};
-      if(identity.authorized!==true||!student.studentId||!lesson||lesson.calendarVersion!=="pacedu-115-v1"||!calendar.isValidDay(lesson.instructionalDayNumber)) return null;
+      if(identity.authorized!==true||!student.studentId||!lesson||lesson.calendarVersion!=="pacedu-115-v1"||!calendar.isValidDay(lesson.instructionalDayNumber)||!eventSourceContract||!eventSourceContract.validateSourceRecord(lesson).valid) return null;
       var activeClass=student.classId||identity.classId||"";
       if(!activeClass&&typeof window!=="undefined"){
         var roster=window.PacificEducationTeacherClassRosterContext;
@@ -101,5 +105,5 @@
     if(String(event.studentId)!==String(current.studentId)||String(event.classId)!==String(current.classId)||String(event.academicYearId)!==String(current.academicYearId)||String(event.subjectId)!==String(current.subjectId)) return {success:false,reason:"EVENT_CONTEXT_MISMATCH"};
     return setInstructionalDay(event);
   }
-  return Object.freeze({version:"1.2.1",setInstructionalDay:setInstructionalDay,getCurrent:getCurrent,canMoveAdjacent:canMoveAdjacent,moveAdjacent:moveAdjacent});
+  return Object.freeze({version:"1.3.0",setInstructionalDay:setInstructionalDay,getCurrent:getCurrent,canMoveAdjacent:canMoveAdjacent,moveAdjacent:moveAdjacent});
 });
