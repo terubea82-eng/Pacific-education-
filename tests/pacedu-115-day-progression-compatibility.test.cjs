@@ -191,3 +191,11 @@ test("remaining lesson runtime consumers require explicit markers and retain leg
   assert.match(dailyLessons, /!explicit115 && level === "Class 1"/);
   assert.match(dailyLessons, /explicit115 \? engine\.generate115DayPlan\(request\) : engine\.generateDailyPlan\(request\)/);
 });
+
+
+test("curriculum renderer fails closed instead of routing an explicit 115-day request into the legacy engine", () => {
+  const renderer = fs.readFileSync("src/js/pacificEducationCurriculumLessonRenderer.js", "utf8");
+  assert.match(renderer, /if \(explicit115 && typeof e\.generate115DayPlan !== "function"\)/);
+  assert.match(renderer, /No legacy day was substituted/);
+  assert.match(renderer, /var result = explicit115 \?\s*e\.generate115DayPlan\(request\) : e\.generateDailyPlan\(request\)/);
+});
