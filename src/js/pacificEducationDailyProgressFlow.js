@@ -63,7 +63,19 @@
         return getCoreDay();
     }
 
-    function setDay(day) {
+    function setDay(day, calendarContext) {
+        /*
+         * A calendar context must never be routed through the legacy Core
+         * day setter. Core setLesson() and the compatibility aliases are
+         * keyed only by a numeric 1–365 day and cannot preserve academic
+         * year, term, subject, or calendar identity. Until a namespaced
+         * progression API exists, reject this route without any writes.
+         * Calls without calendarContext retain the legacy 365-day path.
+         */
+        if (calendarContext && typeof calendarContext === "object") {
+            return false;
+        }
+
         var safeDay = Math.min(
             MAX_DAY,
             Math.max(MIN_DAY, Math.floor(Number(day) || MIN_DAY))
