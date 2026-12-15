@@ -49,7 +49,12 @@ test("keeps source verification and user review as separate required states",()=
   assert.equal(contract.validateSourceRecord(r).reason,"USER_REVIEW_NOT_COMPLETE");
 });
 
-test("rejects a term and day that do not match the 115-day calendar",()=>{\n  const r=validRecord();r.termId="Term 1";\n  assert.equal(contract.validateSourceRecord(r).reason,"CALENDAR_POSITION_MISMATCH");\n});\n\ntest("rejects approval from an old or mismatched scope",()=>{
+test("rejects a term and day that do not match the 115-day calendar",()=>{
+  const r=validRecord();r.termId="Term 1";
+  assert.equal(contract.validateSourceRecord(r).reason,"CALENDAR_POSITION_MISMATCH");
+});
+
+test("rejects approval from an old or mismatched scope",()=>{
   const r=validRecord();r.teacherApproval.scope.academicYearId="AY-2026";
   assert.equal(contract.validateSourceRecord(r).reason,"TEACHER_APPROVAL_SCOPE_MISMATCH");
   const legacy=validRecord();legacy.teacherApproval.scope={classId:legacy.classId,subjectId:legacy.subjectId,termId:legacy.termId,dayOfTerm:legacy.dayOfTerm,instructionalDayNumber:legacy.instructionalDayNumber};
