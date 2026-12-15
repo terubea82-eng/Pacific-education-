@@ -341,7 +341,7 @@ test("daily progress recorder blocks 115-day evidence until coverage schema carr
       generateDailyLesson() { return { success: true, lesson: { learningAreas: [{ id: "indicator-fixture" }] } }; }
     }
   };
-  const document = { dispatchEvent() { events += 1; } };
+  const document = { dispatchEvent() { events += 1; }, getElementById() { return null; }, createElement() { return { set src(value) {}, onerror: null }; }, head: { appendChild() {} } };
   const context = {
     window, document, console, Date, Math, Number, String, Object, Array, JSON,
     CustomEvent: function CustomEvent() {}
