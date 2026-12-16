@@ -7,12 +7,14 @@ const source = fs.readFileSync("src/js/pacificEducationCurriculumCoverageEngine.
 
 function createEngine(options = {}) {
   const data = new Map();
+  let writeCount = 0;
   const storage = {
     getItem(key) {
       if (options.readThrows) throw new Error("read blocked");
       return data.has(key) ? data.get(key) : null;
     },
     setItem(key, value) {
+      writeCount++;
       if (options.writeThrows) throw new Error("quota exceeded");
       data.set(key, String(value));
     },
@@ -20,7 +22,7 @@ function createEngine(options = {}) {
   };
   const window = { localStorage: storage };
   vm.runInNewContext(source, { window, JSON, Date, Number, String, Object, Array });
-  return { engine: window.PacificEducationCurriculumCoverageEngine, data };
+  return { engine: window.PacificEducationCurriculumCoverageEngine, data, getWriteCount: () => writeCount };
 }
 
 const validInput = {
@@ -76,4 +78,39 @@ test("readStatus distinguishes an empty store from an unreadable store", () => {
     JSON.parse(JSON.stringify(engine.readStatus())),
     { readable: true, recordCount: 0, error: null, prototype: true }
   );
+});
+
+
+test("batch validation failure leaves the original store untouched", () => {
+  const { engine, data, getWriteCount } = createEngine();
+  const invalid = { ...validInput, indicatorId: "" };
+  const result = engine.recordBatch([validInput, invalid]);
+  assert.equal(result.success, false);
+  assert.equal(result.failedIndex, 1);
+  assert.equal(result.persisted, false);
+  assert.equal(getWriteCount(), 0);
+  assert.equal(data.size, 0);
+});
+
+test("valid evidence batch commits with exactly one storage write", () => {
+  const { engine, data, getWriteCount } = createEngine();
+  const result = engine.recordBatch([
+    validInput,
+    { ...validInput, indicatorId: "indicator-2", status: "practised" }
+  ]);
+  assert.equal(result.success, true);
+  assert.equal(result.persisted, true);
+  assert.equal(result.recordCount, 2);
+  assert.equal(getWriteCount(), 1);
+  assert.equal(JSON.parse(data.get("pacificEducationCurriculumCoverage")).length, 2);
+});
+
+test("batch storage quota failure reports no successful persistence", () => {
+  const { engine, data, getWriteCount } = createEngine({ writeThrows: true });
+  const result = engine.recordBatch([validInput]);
+  assert.equal(result.success, false);
+  assert.equal(result.error, "COVERAGE_STORAGE_WRITE_FAILED");
+  assert.equal(result.persisted, false);
+  assert.equal(getWriteCount(), 1);
+  assert.equal(data.size, 0);
 });
