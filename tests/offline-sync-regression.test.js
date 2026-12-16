@@ -197,3 +197,20 @@ test("offline queue read exception blocks sync rather than treating evidence as 
   assert.equal(controller.canRetrySync(0).allowed, false);
   assert.equal(controller.canRetrySync(0).reason, "STORAGE_READ_FAILED");
 });
+
+
+test("bare acknowledgement cannot clear queued evidence while server sync is unconfigured", () => {
+  const { window } = loadPrototype();
+  const runtime = window.PacificEducationOfflineRuntime;
+  runtime.queueProgress({
+    type: "progress", lessonId: "math-ack", dayNumber: 4, completed: true,
+    learnerId: "synthetic-learner", eventId: "synthetic-event-ack"
+  });
+  const before = runtime.getQueueStatus().count;
+  const result = window.PacificEducationOfflineSyncController.clearAfterServerAcknowledgement(true);
+  assert.equal(result.success, false);
+  assert.equal(result.reason, "SERVER_SYNC_NOT_CONFIGURED");
+  assert.equal(result.cleared, false);
+  assert.equal(result.queuePreserved, true);
+  assert.equal(runtime.getQueueStatus().count, before);
+});
