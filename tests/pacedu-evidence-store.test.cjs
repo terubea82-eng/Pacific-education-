@@ -351,3 +351,104 @@ test("evidence restore rejects unsupported backup schema before opening the targ
   await target.close();
   await deleteDatabase(name);
 });
+
+
+function loadMigrationCoordinator() {
+  const window = {};
+  const context = { window, console };
+  context.globalThis = context;
+  vm.runInNewContext(
+    fs.readFileSync("src/js/pacificEducationEvidenceMigrationCoordinator.js", "utf8"),
+    context,
+    { filename: "pacificEducationEvidenceMigrationCoordinator.js" }
+  );
+  return window.PacificEducationEvidenceMigrationCoordinator;
+}
+
+test("migration coordinator is explicit-call only and opens readiness after verified migration", { skip: !hasIndexedDB }, async () => {
+  const name = "PacEduEvidenceCoordinatorReadyTest";
+  await deleteDatabase(name);
+  const store = loadStore(name);
+  const values = new Map([
+    ["legacy-progress", JSON.stringify([{ learnerId: "learner-1", day: 1 }, { learnerId: "learner-1", day: 2 }])],
+    ["legacy-assessments", JSON.stringify([{ learnerId: "learner-2", score: 8 }])]
+  ]);
+  const storage = { getItem(key) { return values.has(key) ? values.get(key) : null; } };
+  const coordinator = loadMigrationCoordinator().create({
+    store,
+    storage,
+    keys: ["legacy-progress", "legacy-assessments"]
+  });
+  assert.equal(coordinator.getStatus().status, "NOT_STARTED");
+  assert.equal(coordinator.isReady(), false);
+  assert.equal(values.has("legacy-progress"), true);
+  const result = await coordinator.prepare();
+  assert.equal(result.status, "READY");
+  assert.equal(result.ready, true);
+  assert.equal(result.checkedKeys.length, 2);
+  assert.equal(coordinator.isReady(), true);
+  assert.equal(values.get("legacy-progress"), JSON.stringify([{ learnerId: "learner-1", day: 1 }, { learnerId: "learner-1", day: 2 }]));
+  assert.equal((await store.list()).items.length, 3);
+  await store.close();
+  await deleteDatabase(name);
+});
+
+test("migration coordinator keeps readiness closed for quarantined legacy data", { skip: !hasIndexedDB }, async () => {
+  const name = "PacEduEvidenceCoordinatorQuarantineTest";
+  await deleteDatabase(name);
+  const store = loadStore(name);
+  const raw = '{"malformed":';
+  const storage = { getItem(key) { return key === "legacy-bad" ? raw : null; } };
+  const coordinator = loadMigrationCoordinator().create({ store, storage, keys: ["legacy-bad"] });
+  const result = await coordinator.prepare();
+  assert.equal(result.status, "BLOCKED");
+  assert.equal(result.ready, false);
+  assert.equal(result.error, "LEGACY_QUARANTINED_REVIEW_REQUIRED");
+  assert.equal(storage.getItem("legacy-bad"), raw);
+  assert.equal(coordinator.isReady(), false);
+  await store.close();
+  await deleteDatabase(name);
+});
+
+test("migration coordinator detects a legacy source that changes during preparation", { skip: !hasIndexedDB }, async () => {
+  const name = "PacEduEvidenceCoordinatorChangedSourceTest";
+  await deleteDatabase(name);
+  const store = loadStore(name);
+  const original = JSON.stringify([{ learnerId: "learner-1", score: 4 }]);
+  const changed = JSON.stringify([{ learnerId: "learner-1", score: 5 }]);
+  let reads = 0;
+  const storage = {
+    getItem(key) {
+      if (key !== "legacy-changing") return null;
+      reads++;
+      return reads >= 3 ? changed : original;
+    }
+  };
+  const coordinator = loadMigrationCoordinator().create({ store, storage, keys: ["legacy-changing"] });
+  const result = await coordinator.prepare();
+  assert.equal(result.status, "BLOCKED");
+  assert.equal(result.error, "LEGACY_SOURCE_CHANGED_DURING_PREPARE");
+  assert.equal(coordinator.isReady(), false);
+  await store.close();
+  await deleteDatabase(name);
+});
+
+test("migration coordinator blocks readiness when IndexedDB verification count is incomplete", { skip: !hasIndexedDB }, async () => {
+  const name = "PacEduEvidenceCoordinatorCountMismatchTest";
+  await deleteDatabase(name);
+  const actualStore = loadStore(name);
+  const storage = { getItem(key) { return key === "legacy-count" ? JSON.stringify([{ learnerId: "learner-1" }]) : null; } };
+  const store = {
+    migrateLegacy: actualStore.migrateLegacy,
+    list() { return Promise.resolve({ success: true, items: [], prototype: true }); }
+  };
+  const coordinator = loadMigrationCoordinator().create({ store, storage, keys: ["legacy-count"] });
+  const result = await coordinator.prepare();
+  assert.equal(result.status, "BLOCKED");
+  assert.equal(result.error, "LEGACY_MIGRATION_COUNT_MISMATCH");
+  assert.equal(result.expected, 1);
+  assert.equal(result.actual, 0);
+  assert.equal(coordinator.isReady(), false);
+  await actualStore.close();
+  await deleteDatabase(name);
+});
