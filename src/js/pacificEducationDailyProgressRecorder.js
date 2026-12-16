@@ -141,6 +141,11 @@
                         stageType: "remedial-extension",
                         activityType: "remedial-extension",
                         assessmentId: input.assessmentId || null,
+                        activityId: activityId,
+                        level: config.level,
+                        subjectId: config.subjectId,
+                        term: config.term,
+                        dayNumber: config.dayNumber,
                         teacherConfirmed: input.teacherConfirmed === true,
                         notes: "Automatic remedial trigger: score " + assessmentScore + "% below passing score " + passingScore + "%",
                         date: input.date || new Date().toISOString().slice(0, 10)
