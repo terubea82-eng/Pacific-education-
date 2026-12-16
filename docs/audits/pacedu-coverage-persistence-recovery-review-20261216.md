@@ -115,3 +115,17 @@ These are confirmed source-level defects on main, not merely test failures. PR #
 5. Integrate behind a staging-only feature gate; preserve legacy keys until inventory, migration, rollback and Android force-stop/restart acceptance pass.
 
 No runtime files, live learner records, Firebase data, APK or deployment settings were changed by this review update.
+
+
+## Failure-detail extraction from PR #441 regression logs
+
+The failed test names and assertion values were extracted from the workflow job logs for PR #441 head `835df6085a54d2063fa2b92b512acd9e90a8cb0f` (workflow merge ref `8dc8c40242b475d25eb158cbca4c86ed6df1f6b5`). The regression suite reported 261 passing and 6 failing tests. The six failures were:
+
+1. **Archive retention over 5,000:** expected 5,001 visible/retained records; actual active-history result was 5,000.
+2. **Malformed coverage history:** expected recording to fail closed (`false`); actual result was `true`.
+3. **Coverage quota failure:** expected unsuccessful record (`false`); actual result was `true`.
+4. **Daily progress after evidence write 1 fails:** expected no completion/success (`false`); actual result was `true`.
+5. **Daily progress after evidence write 2 fails:** expected no completion/success (`false`); actual result was `true`.
+6. **Assessment result when evidence persistence fails:** expected unsuccessful persistence outcome (`false`); actual result was `true`.
+
+The Cross-Device Browser and Guardian Main Control jobs stopped at their prerequisite `npm test` failure, so their browser viewport/security-preflight steps did not run. These failures substantiate the previously documented archive-read, malformed-data, quota-error and false-completion risks. They are not evidence that the PR #442 candidate itself failed; PR #442's separately reported exact-head workflows were green. Keep the branches distinct and rerun the complete suite after any repair on the new exact candidate head.
