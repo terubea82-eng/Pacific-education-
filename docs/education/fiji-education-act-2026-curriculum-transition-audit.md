@@ -24,6 +24,12 @@ A secondary legal-research page, Homeschool Map's Fiji summary (https://homescho
 
 **Gate:** do not change the legal commencement status or activate a new curriculum framework until the official Gazette copy of Legal Notice 133 of 2026 is obtained and its title, date, scope and effective date are checked directly. If confirmed, record 1 January 2027 as the Act commencement date; do not treat commencement itself as approval of a replacement curriculum or syllabus.
 
+
+### 6. 2027 school-calendar lead — not an approved PacEdu teaching-day conversion
+A Fiji Times report dated 18 November 2026 says the Ministry confirmed 2027 school dates through Circular No. 105/2026: the school year is described as 41 weeks, with Term 1 from 25 January to 30 April, Term 2 from 17 May to 20 August, and Term 3 from 6 September to 3 December. The report also says teachers report on 25 January for a Student Free Day. Source: https://www.fijitimes.com.fj/2027-school-year-to-begin-on-january-25/ . The actual Ministry circular has not yet been retrieved and checked in this audit, so the dates remain a secondary-source lead.
+
+**PacEdu planning control:** do not convert the reported 41-week school calendar into the user's 115 teaching-day sequence, or assume the two are equivalent. Keep the 115-day model as a separate PacEdu planning requirement (45 + 45 + 25) and mark calendar-to-day mapping `PENDING_SCHOOL_CALENDAR` until the Ministry circular, school-specific calendar, public holidays, student-free days and actual instructional days are verified. No worksheet week/date assignment should be activated from the secondary report alone.
+
 ## Findings and interpretation for PacEdu
 
 ### 1. The 2013 framework should remain a working baseline, not be silently replaced
