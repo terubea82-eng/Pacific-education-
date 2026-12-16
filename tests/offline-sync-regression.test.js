@@ -58,9 +58,20 @@ test("offline runtime rejects invalid day numbers", () => {
   assert.equal(result.reason, "INVALID_PROTOTYPE_QUEUE_ITEM");
 });
 
+test("offline runtime requires a durable event ID at capture", () => {
+  const { window, storage } = loadPrototype();
+  const result = window.PacificEducationOfflineRuntime.queueProgress({
+    type: "progress", lessonId: "math-missing-id", dayNumber: 9, completed: true
+  });
+  assert.equal(result.success, false);
+  assert.equal(result.reason, "DURABLE_EVENT_ID_REQUIRED");
+  assert.equal(result.queuePreserved, true);
+  assert.equal(storage.has("pacificEducationOfflineProgressQueue"), false);
+});
+
 test("offline runtime suppresses exact duplicate progress events", () => {
   const { window } = loadPrototype();
-  const item = { type: "progress", lessonId: "math-1", dayNumber: 1, completed: true };
+  const item = { type: "progress", lessonId: "math-1", dayNumber: 1, completed: true, eventId: "duplicate-event-001" };
   const first = window.PacificEducationOfflineRuntime.queueProgress(item);
   const second = window.PacificEducationOfflineRuntime.queueProgress(item);
   assert.equal(first.success, true);
@@ -71,8 +82,8 @@ test("offline runtime suppresses exact duplicate progress events", () => {
 test("conflicting completion states require manual review before retry", () => {
   const { window } = loadPrototype();
   const runtime = window.PacificEducationOfflineRuntime;
-  runtime.queueProgress({ type: "progress", lessonId: "math-1", dayNumber: 2, completed: false });
-  runtime.queueProgress({ type: "progress", lessonId: "math-1", dayNumber: 2, completed: true });
+  runtime.queueProgress({ type: "progress", lessonId: "math-1", dayNumber: 2, completed: false, eventId: "conflict-event-001" });
+  runtime.queueProgress({ type: "progress", lessonId: "math-1", dayNumber: 2, completed: true, eventId: "conflict-event-002" });
 
   const summary = window.PacificEducationOfflineSyncController.conflictSummary();
   assert.equal(summary.count, 1);
@@ -99,8 +110,8 @@ test("conflicting completion states require manual review before retry", () => {
 test("requiring review again restores the retry gate without changing queued data", () => {
   const { window } = loadPrototype();
   const runtime = window.PacificEducationOfflineRuntime;
-  runtime.queueProgress({ type: "progress", lessonId: "math-2", dayNumber: 3, completed: false });
-  runtime.queueProgress({ type: "progress", lessonId: "math-2", dayNumber: 3, completed: true });
+  runtime.queueProgress({ type: "progress", lessonId: "math-2", dayNumber: 3, completed: false, eventId: "conflict-event-003" });
+  runtime.queueProgress({ type: "progress", lessonId: "math-2", dayNumber: 3, completed: true, eventId: "conflict-event-004" });
 
   const summary = window.PacificEducationOfflineSyncController.conflictSummary();
   const key = summary.conflicts[0].key;
@@ -332,16 +343,16 @@ test("prototype reset fails closed when authorization is false", async () => {
 
 
 test("sync batch refuses to invent an event ID for legacy queued evidence", () => {
-  const { window } = loadPrototype();
+  const { window, storage } = loadPrototype();
   const runtime = window.PacificEducationOfflineRuntime;
-  const queued = runtime.queueProgress({
+  storage.set("pacificEducationOfflineProgressQueue", JSON.stringify([{
     type: "progress",
     lessonId: "math-legacy",
     dayNumber: 5,
     completed: true,
-    learnerId: "synthetic-learner"
-  });
-  assert.equal(queued.success, true);
+    learnerId: "synthetic-learner",
+    queuedAt: "2026-12-16T00:00:00.000Z"
+  }]));
   const batch = window.PacificEducationOfflineSyncController.buildSyncBatch();
   assert.equal(batch.success, false);
   assert.equal(batch.reason, "DURABLE_EVENT_ID_REQUIRED");
@@ -372,7 +383,8 @@ test("offline runtime accepts the lesson-completed event emitted by the dashboar
     type: "lesson-completed",
     lessonId: "day-12",
     dayNumber: 12,
-    completed: true
+    completed: true,
+    eventId: "dashboard-event-012"
   });
   assert.equal(result.success, true);
   assert.equal(result.queued.type, "lesson-completed");

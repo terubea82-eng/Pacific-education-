@@ -28,7 +28,7 @@ Read-only source inspection of PR #456 branch `repair/pacedu-unified-evidence-st
 ## Verified identity and durability gaps
 1. The dashboard lesson-completion UUID is generated at capture time, which is preferable to inventing a retry ID, but the queue call omits the scope fields required to distinguish learner/class/subject/term/year/calendar/activity records.
 2. Other evidence paths (activity responses, photo evidence, teacher review, coverage, assessments) do not all emit a common durable event envelope or write through one shared repository.
-3. The offline queue API accepts a missing event ID, while sync batch creation refuses it with `DURABLE_EVENT_ID_REQUIRED`. The capture and sync contracts therefore disagree.
+3. The offline queue API now rejects new captures without a persisted event ID with `DURABLE_EVENT_ID_REQUIRED`, matching the sync controller's requirement. Previously stored legacy queue rows without event IDs remain readable but cannot be batched for sync; they need an explicit, reviewed recovery path rather than an invented retry ID.
 4. Coverage-engine persistence swallows localStorage write errors; a successful return from the recorder is not sufficient proof that every coverage record was durably saved.
 5. Learner response, camera/photo, home-submission, coverage, assessment, and role-activity records are distinct domains. They require typed adapters and preservation of review/media semantics, not a generic array copy.
 6. The offline sync controller has no authenticated server endpoint, server-side ownership validation, durable receipt, or selective acknowledgement protocol. Queue deletion must remain disabled.

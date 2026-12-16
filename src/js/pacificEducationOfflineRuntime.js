@@ -114,6 +114,10 @@
     if (!ALLOWED_TYPES[type] || !lessonId || dayNumber === null) {
       return { success: false, reason: "INVALID_PROTOTYPE_QUEUE_ITEM", prototype: true };
     }
+    var eventId = safeString(input.eventId, 128);
+    if (!eventId) {
+      return { success: false, reason: "DURABLE_EVENT_ID_REQUIRED", queuePreserved: true, prototype: true };
+    }
 
     var safe = {
       type: type,

@@ -33,7 +33,7 @@ The migration coordinator and activity adapter are explicit-call helpers. They d
 
 ## Offline event identity boundary
 
-The offline runtime accepts `eventId` as one of its optional context fields when provided. Its queue append path does not require the caller to supply one. The sync controller separately refuses to build a sync batch if any queued item lacks a persisted event ID, returning `DURABLE_EVENT_ID_REQUIRED` and preserving the queue.
+The dashboard lesson-completion producer generates a UUID at capture time. The offline runtime now requires a valid caller-supplied `eventId` for every new queue append and rejects missing IDs with `DURABLE_EVENT_ID_REQUIRED`; it does not invent IDs during retry. Previously stored legacy queue rows may remain readable, but the sync controller refuses to batch any row without a persisted event ID and preserves the queue.
 
 This is an intentional fail-closed sync boundary, but it means current queue capture can still create records that cannot be synced. The repair must add origin-generated stable IDs at the capture point and verify all producers pass them; it must not manufacture an ID later during retry.
 
