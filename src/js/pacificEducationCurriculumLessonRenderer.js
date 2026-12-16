@@ -245,10 +245,13 @@
             var indicatorId=x.indicatorId||x.id;
             var existingRecords=[];
             var coverage=window.PacificEducationCurriculumCoverageEngine;
-            if(coverage&&typeof coverage.list==="function"){var coreUser=window.PacificEducationCore&&typeof window.PacificEducationCore.getCurrentUser==="function" ? window.PacificEducationCore.getCurrentUser() : null;existingRecords=coverage.list({studentId:coreUser&&coreUser.userId});}
-            var priorComplete=stageOrder.slice(0,currentIndex).every(function(s){return existingRecords.some(function(r){return r&&r.evidenceType==="indicator-stage"&&r.indicatorId===indicatorId&&(r.stageType===s||r.activityType===s);});});
-            if(currentIndex>0&&!priorComplete){var locked=document.createElement("p");locked.textContent="Complete the previous stage first.";locked.setAttribute("aria-live","polite");card.appendChild(locked);}
+            var coverageReadable=!!(coverage&&typeof coverage.readStatus==="function"&&coverage.readStatus().readable===true);
+            if(coverageReadable&&typeof coverage.list==="function"){var coreUser=window.PacificEducationCore&&typeof window.PacificEducationCore.getCurrentUser==="function" ? window.PacificEducationCore.getCurrentUser() : null;existingRecords=coverage.list({studentId:coreUser&&coreUser.userId});}
+            if(!coverageReadable){var storageWarning=document.createElement("p");storageWarning.textContent="Learning evidence storage cannot be read. This activity is paused to protect your saved progress.";storageWarning.setAttribute("role","alert");storageWarning.setAttribute("aria-live","assertive");card.appendChild(storageWarning);}
+            var priorComplete=coverageReadable&&stageOrder.slice(0,currentIndex).every(function(s){return existingRecords.some(function(r){return r&&r.evidenceType==="indicator-stage"&&r.indicatorId===indicatorId&&(r.stageType===s||r.activityType===s);});});
+            if(coverageReadable&&currentIndex>0&&!priorComplete){var locked=document.createElement("p");locked.textContent="Complete the previous stage first.";locked.setAttribute("aria-live","polite");card.appendChild(locked);}
             var startStage=document.createElement("button");
+            if(!coverageReadable){startStage.disabled=true;startStage.setAttribute("aria-disabled","true");}
             startStage.type="button";
             startStage.textContent="Start "+(labels[type]||"Stage")+" Activity";
             startStage.setAttribute("data-pacific-action", "start-stage-"+String(type));
