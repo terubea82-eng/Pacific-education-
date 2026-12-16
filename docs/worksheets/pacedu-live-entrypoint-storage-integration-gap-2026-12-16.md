@@ -35,13 +35,13 @@ The migration coordinator and activity adapter are explicit-call helpers. They d
 
 The dashboard lesson-completion producer generates a UUID at capture time. The offline runtime now requires a valid caller-supplied `eventId` for every new queue append and rejects missing IDs with `DURABLE_EVENT_ID_REQUIRED`; it does not invent IDs during retry. Previously stored legacy queue rows may remain readable, but the sync controller refuses to batch any row without a persisted event ID and preserves the queue.
 
-This is an intentional fail-closed sync boundary, but it means current queue capture can still create records that cannot be synced. The repair must add origin-generated stable IDs at the capture point and verify all producers pass them; it must not manufacture an ID later during retry.
+This is an intentional fail-closed sync boundary. The follow-on repair now rejects new queue captures without a caller-supplied event ID, matching the sync controller. Pre-existing legacy rows without event IDs remain readable but cannot be batched; they must be handled through an explicit, reviewed recovery path, never by inventing IDs during retry.
 
 ## Required next implementation gates
 
 1. Define and approve the final database schema and version-upgrade policy before changing live consumers.
 2. Add a tested entry-point dependency graph and explicit asynchronous startup barrier.
-3. Make every queue producer generate and persist a stable event ID at origin; reject missing IDs at capture once compatibility is safely staged.
+3. Confirm every queue producer generates and persists a stable event ID at origin. The offline queue now rejects missing IDs at capture; legacy persisted rows remain preserved and blocked from sync pending reviewed recovery.
 4. Convert all evidence writers and readers together, preserving legacy semantics and pending records.
 5. Implement restartable migration, raw-source preservation, quarantine/export recovery, transaction-level atomicity and scoped indexes.
 6. Add real-browser IndexedDB transaction, multi-tab, quota, interruption and Android force-stop/restart tests.
