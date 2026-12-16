@@ -24,7 +24,7 @@ The proposed `get()` returns `null` and `list()` returns `[]` when `load()` fail
 
 ### 3. Multi-indicator writes are not atomic
 
-The daily recorder writes evidence one item at a time. If a later indicator/stage write fails, earlier writes remain persisted. The revised recorder correctly avoids announcing full completion, but a partial set of evidence remains. Add a batch/transaction contract with stable idempotency keys and interruption/retry tests, or explicitly expose and reconcile partial progress without presenting it as a completed lesson.
+The daily recorder writes evidence one item at a time. If a later indicator/stage write fails, earlier writes remain persisted. A fresh comparison of current `main` (`389c82395c3c5d1321a235d87f975ee78ce5002a`) and PR #442 (`56faec4b906cdd8935d939e6827507b0fb88099c`) confirms that neither recorder checks the returned write results before dispatching `pacificEducationDailyProgressRecorded` and `pacificEducationCoverageRefresh`. The earlier wording in this audit that said the revised recorder suppresses completion on failure was incorrect and is superseded by this verification. The coverage engine's single-record `save()` also swallows localStorage write failures, so a returned `success: true` is not proof of persistence. Require a batch/transaction contract, explicit storage-write/readback outcomes, stable idempotency keys and interruption/retry tests; completion events and Firebase sync must occur only after the complete evidence batch has been confirmed.
 
 ### 4. Test does not actually prove Firebase is never called
 
