@@ -114,3 +114,18 @@ test("batch storage quota failure reports no successful persistence", () => {
   assert.equal(getWriteCount(), 1);
   assert.equal(data.size, 0);
 });
+
+
+test("malformed array entries are unreadable and preserved without writes", () => {
+  for (const malformed of [null, "not-a-record", [], 7]) {
+    const { engine, data, getWriteCount } = createEngine();
+    const raw = JSON.stringify([validInput, malformed]);
+    data.set("pacificEducationCurriculumCoverage", raw);
+    assert.equal(engine.readStatus().readable, false);
+    assert.equal(engine.record({ ...validInput, indicatorId: "new-indicator" }).error, "COVERAGE_STORAGE_UNREADABLE");
+    assert.equal(engine.validate().valid, false);
+    assert.deepEqual(engine.list({ classId: "class-1" }), []);
+    assert.equal(data.get("pacificEducationCurriculumCoverage"), raw);
+    assert.equal(getWriteCount(), 0);
+  }
+});
