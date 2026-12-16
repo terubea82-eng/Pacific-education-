@@ -342,6 +342,7 @@ test("prototype reset fails closed when authorization is false", async () => {
 });
 
 
+// Seed a pre-existing legacy row directly: new queueProgress() calls now require eventId.
 test("sync batch refuses to invent an event ID for legacy queued evidence", () => {
   const { window, storage } = loadPrototype();
   const runtime = window.PacificEducationOfflineRuntime;
