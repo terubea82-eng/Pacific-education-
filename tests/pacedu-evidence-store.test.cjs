@@ -492,3 +492,28 @@ test("migration coordinator accepts an explicitly checked empty legacy inventory
   await store.close();
   await deleteDatabase(name);
 });
+
+
+test("migration coordinator compares each stored payload with the preserved source", { skip: !hasIndexedDB }, async () => {
+  const name = "PacEduEvidenceCoordinatorPayloadMismatchTest";
+  await deleteDatabase(name);
+  const actualStore = loadStore(name);
+  const raw = JSON.stringify([{ learnerId: "learner-1", score: 4 }]);
+  const storage = { getItem(key) { return key === "legacy-payload" ? raw : null; } };
+  const store = {
+    migrateLegacy: actualStore.migrateLegacy,
+    list() {
+      return Promise.resolve({
+        success: true,
+        items: [{ eventId: "legacy-event", legacySourceKey: "legacy-payload", legacyIndex: 0, payload: { learnerId: "learner-1", score: 99 } }]
+      });
+    }
+  };
+  const coordinator = loadMigrationCoordinator().create({ store, storage, keys: ["legacy-payload"] });
+  const result = await coordinator.prepare();
+  assert.equal(result.status, "BLOCKED");
+  assert.equal(result.error, "LEGACY_MIGRATION_PAYLOAD_MISMATCH");
+  assert.equal(result.ready, false);
+  await actualStore.close();
+  await deleteDatabase(name);
+});
