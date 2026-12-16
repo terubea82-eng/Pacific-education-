@@ -201,3 +201,46 @@ test("stage event without an explicit date gets a stable same-day retry identity
   assert.equal(retry.record.eventId, first.record.eventId);
   assert.equal(JSON.parse(data.get("pacificEducationCurriculumCoverage")).length, 1);
 });
+
+
+function loadPilotReadiness(coverageReadable) {
+  const target = { innerHTML: "" };
+  const window = {
+    PacificEducationCore: {},
+    PacificEducationDailyCurriculumEngine: {},
+    PacificEducationCurriculumAlignmentRegistry: {},
+    PacificEducationAchievementIndicatorActivityMapper: {},
+    PacificEducationCurriculumLessonRenderer: {},
+    PacificEducationDailyProgressRecorder: {},
+    PacificEducationCurriculumCoverageEngine: {
+      readStatus() {
+        return { readable: coverageReadable, error: coverageReadable ? null : "COVERAGE_STORAGE_UNREADABLE" };
+      }
+    },
+    PacificEducationStudentProgressDashboardUI: {},
+    PacificEducationTeacherClassDashboardUI: {},
+    PacificEducationAssessmentBridge: {},
+    PacificEducationHomeSubmission: {},
+    PacificEducationPilotUserWorkspaces: {}
+  };
+  const document = { readyState: "complete", getElementById() { return target; } };
+  vm.runInNewContext(
+    fs.readFileSync("src/js/pacificEducationPilotConnectionReadiness.js", "utf8"),
+    { window, document },
+    { filename: "pacificEducationPilotConnectionReadiness.js" }
+  );
+  return { readiness: window.PacificEducationPilotConnectionReadiness.check(), target };
+}
+
+test("pilot connection readiness blocks when curriculum coverage storage is unreadable", () => {
+  const { readiness, target } = loadPilotReadiness(false);
+  assert.equal(readiness.ready, false);
+  assert.equal(readiness.coverageStorageStatus.readable, false);
+  assert.match(target.innerHTML, /Curriculum evidence storage is not readable/);
+});
+
+test("pilot connection readiness passes its storage gate only for a readable store", () => {
+  const { readiness } = loadPilotReadiness(true);
+  assert.equal(readiness.coverageStorageStatus.readable, true);
+  assert.equal(readiness.ready, true);
+});
