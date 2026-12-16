@@ -73,3 +73,14 @@ The implementation should not claim evidence-retention safety until all of these
 8. **Migration and rollback:** keep legacy keys unchanged until full inventory, migration counts/digests, interruption recovery, rollback and physical-device acceptance pass.
 
 These are acceptance criteria, not claims that the current prototype already meets them.
+
+
+## Exact-head CI cross-check — 2026-12-16
+
+The two related implementation/test branches have different current automated results and must not be described as one combined green change:
+
+- PR #441 current head `835df6085a54d2063fa2b92b512acd9e90a8cb0f`: Offline Sync Regression failed, Cross-Device Browser Tests failed, and Guardian Main Control failed because the regression suite failed. The logged test run reported 261 passing and 6 failing tests. The failures include the archive-retention assertion and assertions expecting malformed-storage/quota failures to be returned as unsuccessful writes and to suppress completion events. The workflow steps after the failing regression step were skipped. PR #441 is not green.
+- PR #442 current head `a854248eecda1d549b3e46324129f46b328d9ca4`: all 10 returned workflows completed successfully, including Offline Sync Regression, Cross-Device Browser Tests, Guardian Main Control, CodeQL, dependency audit, feature preservation, protected voice, traceability and prototype validation.
+- PR #460 is this documentation-only review branch; its exact-head workflows were separately checked and completed successfully at the reviewed commit.
+
+The passing PR #442 checks do not erase the six failures on PR #441's separate head, and neither branch is merge-authorized. The source-level blockers and required independent/device acceptance above remain in force.
