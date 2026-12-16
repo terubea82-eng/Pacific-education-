@@ -13,6 +13,7 @@
     var MAX_RECORDS = 5000;
     var STATES = ["not-started", "taught", "practised", "assessed", "covered"];
     var STAGE_TYPES = ["teach", "guided-practice", "independent-practice", "application", "check-assessment", "remedial-extension"];
+    var activeBatchRecords = null;
 
     function getClassId(input) {
         if (input && input.classId) return String(input.classId).trim();
@@ -74,7 +75,7 @@
         var state = STATES.indexOf(input.status) >= 0 ?
             input.status : "taught";
 
-        var records = load();
+        var records = activeBatchRecords || load();
         if (!Array.isArray(records)) {
             return { success: false, error: "COVERAGE_STORAGE_UNREADABLE", persisted: false, prototype: true };
         }
@@ -115,10 +116,10 @@
                 updatedAt: now
             };
             records.push(stageRecord);
-            if (!save(records)) {
+            if (!activeBatchRecords && !save(records)) {
                 return { success: false, error: "COVERAGE_STORAGE_WRITE_FAILED", persisted: false, prototype: true };
             }
-            return { success: true, record: copy(stageRecord), persisted: true, prototype: true };
+            return { success: true, record: copy(stageRecord), persisted: !activeBatchRecords, prototype: true };
         }
 
         var item = existing || {
@@ -150,11 +151,53 @@
         }
 
         if (!existing) records.push(item);
-        if (!save(records)) {
+        if (!activeBatchRecords && !save(records)) {
             return { success: false, error: "COVERAGE_STORAGE_WRITE_FAILED", persisted: false, record: copy(item), prototype: true };
         }
 
-        return { success: true, record: copy(item), persisted: true, prototype: true };
+        return { success: true, record: copy(item), persisted: !activeBatchRecords, prototype: true };
+    }
+
+    /*
+     * Synchronous localStorage batch: all mutations are prepared in memory,
+     * then committed by one setItem call. This is not a cross-tab transaction
+     * and is retained only as a prototype compatibility step before IndexedDB.
+     */
+    function recordBatch(inputs) {
+        if (!Array.isArray(inputs) || !inputs.length) {
+            return { success: false, error: "COVERAGE_BATCH_INPUT_REQUIRED", persisted: false, records: [], prototype: true };
+        }
+        if (activeBatchRecords) {
+            return { success: false, error: "COVERAGE_BATCH_ALREADY_ACTIVE", persisted: false, records: [], prototype: true };
+        }
+        var records = load();
+        if (!Array.isArray(records)) {
+            return { success: false, error: "COVERAGE_STORAGE_UNREADABLE", persisted: false, records: [], prototype: true };
+        }
+        var results = [];
+        activeBatchRecords = records;
+        try {
+            for (var i = 0; i < inputs.length; i++) {
+                var result = record(inputs[i]);
+                results.push(result);
+                if (!result || result.success !== true) {
+                    return {
+                        success: false,
+                        error: result && result.error ? result.error : "COVERAGE_BATCH_RECORD_FAILED",
+                        failedIndex: i,
+                        persisted: false,
+                        records: results,
+                        prototype: true
+                    };
+                }
+            }
+        } finally {
+            activeBatchRecords = null;
+        }
+        if (!save(records)) {
+            return { success: false, error: "COVERAGE_STORAGE_WRITE_FAILED", persisted: false, records: results, prototype: true };
+        }
+        return { success: true, persisted: true, records: results, recordCount: results.length, prototype: true };
     }
 
     function get(indicatorId, studentId, classId) {
@@ -272,6 +315,7 @@
             version: VERSION,
             states: STATES,
             record: record,
+            recordBatch: recordBatch,
             readStatus: readStatus,
             get: get,
             list: list,
