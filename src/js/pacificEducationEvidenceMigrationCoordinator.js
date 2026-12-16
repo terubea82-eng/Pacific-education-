@@ -9,6 +9,19 @@
     return JSON.parse(JSON.stringify(value));
   }
 
+  function stableStringify(value) {
+    function normalize(item) {
+      if (Array.isArray(item)) return item.map(normalize);
+      if (item && typeof item === "object") {
+        var sorted = {};
+        Object.keys(item).sort().forEach(function (key) { sorted[key] = normalize(item[key]); });
+        return sorted;
+      }
+      return item;
+    }
+    return JSON.stringify(normalize(value));
+  }
+
   function create(options) {
     options = options || {};
     var store = options.store;
@@ -82,10 +95,19 @@
               actual: migratedRecords.length
             };
           }
-          var indexes = migratedRecords.map(function (item) { return item.legacyIndex; }).sort(function (a, b) { return a - b; });
-          for (var i = 0; i < indexes.length; i++) {
-            if (indexes[i] !== i) {
+          var sourceRecords;
+          try { sourceRecords = JSON.parse(rawBefore); }
+          catch (error) { return { success: false, reason: "LEGACY_SOURCE_PARSE_FAILED", key: key }; }
+          if (!Array.isArray(sourceRecords) || sourceRecords.length !== expected) {
+            return { success: false, reason: "LEGACY_SOURCE_SHAPE_MISMATCH", key: key };
+          }
+          migratedRecords.sort(function (a, b) { return a.legacyIndex - b.legacyIndex; });
+          for (var i = 0; i < expected; i++) {
+            if (migratedRecords[i].legacyIndex !== i) {
               return { success: false, reason: "LEGACY_MIGRATION_INDEX_GAP", key: key };
+            }
+            if (stableStringify(migratedRecords[i].payload) !== stableStringify(sourceRecords[i])) {
+              return { success: false, reason: "LEGACY_MIGRATION_PAYLOAD_MISMATCH", key: key, index: i };
             }
           }
           state.checkedKeys.push({ key: key, status: migration.status, migrated: expected, verified: true });
