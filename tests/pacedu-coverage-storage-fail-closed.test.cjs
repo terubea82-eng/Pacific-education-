@@ -187,3 +187,17 @@ test("summary exposes unreadable storage instead of zero progress", () => {
   assert.equal(summary.taught, null);
   assert.equal(summary.covered, null);
 });
+
+
+test("stage event without an explicit date gets a stable same-day retry identity", () => {
+  const { engine, data } = createEngine();
+  const input = { ...stageInput };
+  delete input.date;
+  const first = engine.record(input);
+  const retry = engine.record({ ...input });
+  assert.equal(first.success, true);
+  assert.equal(retry.success, true);
+  assert.equal(retry.duplicate, true);
+  assert.equal(retry.record.eventId, first.record.eventId);
+  assert.equal(JSON.parse(data.get("pacificEducationCurriculumCoverage")).length, 1);
+});
