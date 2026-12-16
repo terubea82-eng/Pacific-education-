@@ -55,6 +55,12 @@
         var roster = rosterContext();
         var classCtx = roster && typeof roster.getContext === "function" ? roster.getContext() : null;
         if (!classCtx || !classCtx.classId) { target.innerHTML = "<p>Select an existing Class Reference before entering curriculum evidence.</p>"; return { success:false, error:"Class Reference required" }; }
+        var coverageEngine = coverage();
+        var storageStatus = coverageEngine && typeof coverageEngine.readStatus === "function" ? coverageEngine.readStatus() : { readable:false, error:"COVERAGE_STORAGE_STATUS_UNAVAILABLE" };
+        if (!storageStatus.readable) {
+            target.innerHTML = '<div class="pacific-education-evidence-card"><h2>CURRICULUM EVIDENCE — TEACHER CONFIRMATION</h2><p role="alert">Existing evidence cannot currently be read. New evidence entry is blocked to protect the stored history.</p><p><strong>Storage status:</strong> ' + escapeHtml(storageStatus.error || "COVERAGE_STORAGE_UNREADABLE") + '</p></div>';
+            return { success:false, error:storageStatus.error || "COVERAGE_STORAGE_UNREADABLE", prototype:true };
+        }
         var items = indicators();
 
         target.innerHTML =
