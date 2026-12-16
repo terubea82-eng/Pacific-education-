@@ -76,3 +76,30 @@ The current-head source still confirms the blocking integration boundary: `pacif
 ### Updated disposition
 
 PR #456 is a useful, green-CI prototype foundation, but not a completed evidence-storage repair. Keep it draft until the full producer/consumer startup barrier and migration are implemented, event IDs are issued at trusted event origins, per-record queue validation/quarantine is complete, acknowledgement is bound to authenticated server receipts and exact event IDs, and Android force-stop/restart plus recovery tests pass. Do not merge or release based on CI alone.
+
+
+## Additional queue identity and concurrency findings — current source inspection
+
+The current candidate runtime `src/js/pacificEducationOfflineRuntime.js` was inspected at blob `daebdc8a215fb914059f7f37944d55dbb465d45a`, alongside controller blob `12910ec00e1f60dfbb923d5e2457ddc4a54ad31c`.
+
+### 8. Queue accepts events without an origin event ID or full scope
+
+`queueProgress` validates the event type, lesson ID and day, but does not require `eventId`, learner ID, class ID, subject, term, academic year, calendar version or activity ID. When `eventId` is absent, `eventIdentity` falls back to the scope fields plus only the Boolean completion state. Therefore two distinct real attempts with the same supplied/omitted scope, lesson, day and completion state can be treated as one duplicate and the second event is not stored. This is data-loss-by-deduplication, not merely a collision-risk statement. Legacy records with incomplete scope must be explicitly marked unknown and retained for review; new events must carry an origin-issued stable unique ID and validated scope.
+
+### 9. localStorage read-modify-write is not multi-tab atomic
+
+`queueProgress` reads the entire localStorage queue, appends in memory and writes the replacement array. Two tabs can both read the same old array and then each write its own appended version; the later write can overwrite the earlier tab's new item. Read-back verifies only the value written by that tab and does not detect a concurrent lost update reliably. The current prototype therefore needs a single transactional IndexedDB write path or another cross-tab serialization mechanism before multi-tab use. Add a deterministic two-writer race test and prove both distinct event IDs survive.
+
+### 10. Acknowledgement clearing reports cleared even on failure
+
+The controller's `clearAfterServerAcknowledgement(true)` returns an object containing `cleared: true` regardless of whether `r.clearQueue().success` is false. Thus callers can be told the queue was cleared even when the underlying storage operation failed. This is separate from the already documented unsafe bare-Boolean acknowledgement and whole-queue clearing. The replacement must return the actual transaction result, delete only receipt-acknowledged event IDs, and never report cleared/committed on a failed transaction.
+
+### Required regression additions
+
+- Same learner/scope/lesson/day/completion but different origin event IDs: preserve both events.
+- Missing event ID or missing learner/scope on a new event: reject or quarantine explicitly; never silently deduplicate.
+- Two concurrent tabs enqueue distinct events: both survive.
+- Queue-clear storage failure: response must say failure and must not report `cleared: true`.
+- Receipt acknowledges only a subset: only those exact IDs are removed; unacknowledged and uncertain events remain.
+
+These are source-level findings on the candidate branch. No runtime code, learner data, Firebase records or deployment settings were changed by this audit addition.
