@@ -1,7 +1,7 @@
 # Fiji Education Act 2026 — curriculum authority and transition audit
 
 **Audit date:** 16 December 2026  
-**Status:** Official legal source located; commencement notice and Authority operational status not verified in this review.  
+**Status:** Primary Act text verified. A secondary source identifies a commencement notice and effective date, but the official notice itself has not yet been retrieved and checked; Authority operational status remains unverified.  
 **Scope:** Curriculum authority, framework transition, syllabus verification and PacEdu release controls. This is a source review, not legal advice.
 
 ## Official sources reviewed
@@ -18,6 +18,11 @@
    - Describes the pre-primary year for five-year-old children and links PPE curriculum to the National Curriculum Framework; policy context is not a subject syllabus or a complete ECE indicator set.
 4. **Policy in National Curriculum Assessment and Reporting (Ministry of Education)**: https://www.education.gov.fj/wp-content/uploads/2022/11/POLICY-IN-NATIONAL-CURRICULUM-ASSESSMENT-AND-REPORTING.pdf
    - Requires reporting against outcomes from appropriate syllabuses and describes developmentally appropriate assessment principles. It is assessment policy, not a replacement subject syllabus.
+
+### 5. Commencement-notice lead — not yet primary-source verified
+A secondary legal-research page, Homeschool Map's Fiji summary (https://homeschoolmap.org/places/fiji), identifies **Legal Notice 133 of 2026**, says it was published on 21 October 2026, and reports that the Education Act 2026 commences on **1 January 2027**. This is a useful lead, not sufficient primary-source evidence for PacEdu's legal register. The official Parliament Act text confirms section 1(2)'s Gazette-notice requirement, while the Parliament Acts index still displays the generic “date or dates appointed by the Minister by notice in the Gazette” wording for Act 5. The Parliament Gazette page reviewed did not expose the Education Act commencement notice. These index/search limitations do not prove the notice is absent.
+
+**Gate:** do not change the legal commencement status or activate a new curriculum framework until the official Gazette copy of Legal Notice 133 of 2026 is obtained and its title, date, scope and effective date are checked directly. If confirmed, record 1 January 2027 as the Act commencement date; do not treat commencement itself as approval of a replacement curriculum or syllabus.
 
 ## Findings and interpretation for PacEdu
 
