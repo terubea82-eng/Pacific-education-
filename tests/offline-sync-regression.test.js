@@ -313,3 +313,17 @@ test("sync batch preserves a persisted event ID without deriving a replacement",
   assert.equal(batch.success, true);
   assert.equal(batch.items[0].eventId, "stable-event-006");
 });
+
+
+test("offline runtime accepts the lesson-completed event emitted by the dashboard", () => {
+  const { window } = loadPrototype();
+  const result = window.PacificEducationOfflineRuntime.queueProgress({
+    type: "lesson-completed",
+    lessonId: "day-12",
+    dayNumber: 12,
+    completed: true
+  });
+  assert.equal(result.success, true);
+  assert.equal(result.queued.type, "lesson-completed");
+  assert.equal(window.PacificEducationOfflineRuntime.getQueueStatus().count, 1);
+});
