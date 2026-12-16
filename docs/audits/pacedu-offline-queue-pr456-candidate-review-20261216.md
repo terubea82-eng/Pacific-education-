@@ -65,3 +65,14 @@ Node/fake-IndexedDB tests do not prove Android WebView persistence, force-stop/r
 - Exact-head CI: the five core workflows and additional PR workflows were reported successful for this candidate head at review time; this does not replace the remaining tests listed above.
 - Real learner data accessed: no.
 - Firebase, production deployment, Pages publication, APK replacement or merge performed: no.
+
+
+## Exact current-head recheck — 16 December 2026
+
+The PR was rechecked at its current head `d049bb47a50771aeff2c2bd311f950782e0e96a1` (not the earlier reviewed snapshot SHA above). The current head has 11/11 returned GitHub Actions workflows completed successfully: Cross-Device Browser Tests, Prototype Validation, CodeQL, Voice Regression, Dependency Audit, 115-day Compatibility, Guardian Traceability, Protected Voice Lock, Guardian Main Control, Offline Sync Regression and Feature Preservation. PR #456 remains draft, open, unmerged and mergeable. These CI results are evidence for this exact candidate head only; they are not a merge or release approval.
+
+The current-head source still confirms the blocking integration boundary: `pacificEducationEvidenceStore.js` is an isolated IndexedDB helper and `pacificEducationLearnerActivityEvidenceAdapter.js` is explicit-call only; neither automatically switches the live localStorage producers/readers. The offline sync controller still accepts a bare boolean acknowledgement in `clearAfterServerAcknowledgement(true)` and clears the entire queue. It also derives missing event IDs from a 32-bit FNV-style hash. The IndexedDB migration's legacy event IDs are deterministic hashes of key/raw content/index, and the helper's checksum is likewise a non-cryptographic integrity check, not authenticity. These must not be described as secure identities or authenticated server receipts.
+
+### Updated disposition
+
+PR #456 is a useful, green-CI prototype foundation, but not a completed evidence-storage repair. Keep it draft until the full producer/consumer startup barrier and migration are implemented, event IDs are issued at trusted event origins, per-record queue validation/quarantine is complete, acknowledgement is bound to authenticated server receipts and exact event IDs, and Android force-stop/restart plus recovery tests pass. Do not merge or release based on CI alone.
