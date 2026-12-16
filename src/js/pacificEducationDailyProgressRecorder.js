@@ -149,6 +149,21 @@
             }
         });
 
+        /* Never announce completion or start server sync when any evidence write failed. */
+        var failedWrite = records.find(function(result) { return !result || result.success !== true; });
+        if (failedWrite) {
+            return {
+                success: false,
+                status: "evidence-write-failed",
+                error: failedWrite.error || "COVERAGE_EVIDENCE_WRITE_FAILED",
+                studentId: config.studentId,
+                dayNumber: config.dayNumber,
+                records: records,
+                productionEligible: false,
+                prototype: true
+            };
+        }
+
         document.dispatchEvent(new CustomEvent("pacificEducationDailyProgressRecorded", { detail: { classId: config.classId, studentId: config.studentId, dayNumber: config.dayNumber, activityId: activityId, subjectId: config.subjectId, term: config.term } }));
         document.dispatchEvent(new CustomEvent("pacificEducationCoverageRefresh"));
         try {
