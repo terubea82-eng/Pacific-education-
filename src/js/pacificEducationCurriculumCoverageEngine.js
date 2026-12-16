@@ -284,6 +284,20 @@
             prototype: true
         };
 
+        var storageStatus = readStatus();
+        out.storageReadable = storageStatus.readable;
+        out.storageError = storageStatus.error;
+        if (!storageStatus.readable) {
+            out.totalIndicators = null;
+            out.notStarted = null;
+            out.taught = null;
+            out.practised = null;
+            out.assessed = null;
+            out.covered = null;
+            out.remaining = null;
+            return out;
+        }
+
         var reg = window.PacificEducationCurriculumAlignmentRegistry;
         var indicators = reg && typeof reg.list === "function" ?
             reg.list(filters || {}) : [];
