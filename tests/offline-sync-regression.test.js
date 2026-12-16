@@ -214,3 +214,67 @@ test("bare acknowledgement cannot clear queued evidence while server sync is unc
   assert.equal(result.queuePreserved, true);
   assert.equal(runtime.getQueueStatus().count, before);
 });
+
+
+function loadPrototypeReset(core) {
+  const document = {
+    readyState: "loading",
+    addEventListener() {}
+  };
+  const window = {
+    PacificEducationCore: core,
+    addEventListener() {},
+    dispatchEvent() { return true; }
+  };
+  const context = {
+    window,
+    document,
+    navigator: {},
+    localStorage: {
+      removeItem() {},
+      getItem() { return null; },
+      setItem() {}
+    },
+    Promise,
+    CustomEvent: function(type, init) { this.type = type; this.detail = init && init.detail; }
+  };
+  context.globalThis = context;
+  const code = fs.readFileSync("src/js/pacificEducationPrototypeTestSessionReset.js", "utf8");
+  vm.runInNewContext(code, context, { filename: "pacificEducationPrototypeTestSessionReset.js" });
+  return window.PacificEducationPrototypeTestSessionReset;
+}
+
+test("prototype reset fails closed when authorization capability is missing", async () => {
+  let resetCalls = 0;
+  const reset = loadPrototypeReset({
+    resetPrototypeProgress() { resetCalls += 1; return true; }
+  });
+  const result = await reset.reset();
+  assert.equal(result.success, false);
+  assert.equal(result.reason, "PROTOTYPE_AUTHORIZATION_UNAVAILABLE");
+  assert.equal(resetCalls, 0);
+});
+
+test("prototype reset fails closed when authorization check throws", async () => {
+  let resetCalls = 0;
+  const reset = loadPrototypeReset({
+    isAuthorized() { throw new Error("authorization unavailable"); },
+    resetPrototypeProgress() { resetCalls += 1; return true; }
+  });
+  const result = await reset.reset();
+  assert.equal(result.success, false);
+  assert.equal(result.reason, "PROTOTYPE_AUTHORIZATION_CHECK_FAILED");
+  assert.equal(resetCalls, 0);
+});
+
+test("prototype reset fails closed when authorization is false", async () => {
+  let resetCalls = 0;
+  const reset = loadPrototypeReset({
+    isAuthorized() { return false; },
+    resetPrototypeProgress() { resetCalls += 1; return true; }
+  });
+  const result = await reset.reset();
+  assert.equal(result.success, false);
+  assert.equal(result.reason, "PROTOTYPE_AUTHORIZATION_REQUIRED");
+  assert.equal(resetCalls, 0);
+});
