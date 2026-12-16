@@ -31,6 +31,13 @@
             if (raw === null) return [];
             var data = JSON.parse(raw);
             if (!Array.isArray(data)) return null;
+            /* Preserve malformed legacy data and fail closed instead of allowing
+               find/list/validate consumers to throw or treat it as empty. */
+            for (var i = 0; i < data.length; i++) {
+                if (!data[i] || typeof data[i] !== "object" || Array.isArray(data[i])) return null;
+                if (data[i].classId !== undefined && data[i].classId !== null && typeof data[i].classId !== "string") return null;
+                if (data[i].indicatorId !== undefined && data[i].indicatorId !== null && typeof data[i].indicatorId !== "string") return null;
+            }
             return data;
         } catch (e) {
             return null;
@@ -59,7 +66,8 @@
 
     function find(records, indicatorId, studentId, classId) {
         return records.find(function(r) {
-            return r.evidenceType !== "indicator-stage" && r.classId === String(classId || "") && r.indicatorId === indicatorId &&
+            return r && typeof r === "object" && !Array.isArray(r) &&
+                r.evidenceType !== "indicator-stage" && r.classId === String(classId || "") && r.indicatorId === indicatorId &&
                 (r.studentId || null) === (studentId || null);
         });
     }
@@ -213,7 +221,7 @@
         var records = load();
         if (!Array.isArray(records)) return [];
         return records.filter(function(r) {
-            return classId && r.classId === String(classId) &&
+            return r && typeof r === "object" && !Array.isArray(r) && classId && r.classId === String(classId) &&
                 (!filters.indicatorId || r.indicatorId === filters.indicatorId) &&
                 (!filters.studentId || r.studentId === filters.studentId) &&
                 (!filters.level || r.level === filters.level) &&
@@ -282,6 +290,10 @@
             return { valid: false, errors: ["COVERAGE_STORAGE_UNREADABLE"], recordCount: null, prototype: true };
         }
         storedRecords.forEach(function(r) {
+            if (!r || typeof r !== "object" || Array.isArray(r)) {
+                errors.push("Coverage record has invalid shape");
+                return;
+            }
             if (!r.classId) errors.push(r.indicatorId + ": Coverage record missing Class Reference");
             if (!r.indicatorId) errors.push("Coverage record missing indicatorId");
             if (STATES.indexOf(r.status) < 0) {
