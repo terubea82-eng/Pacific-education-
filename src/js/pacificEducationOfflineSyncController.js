@@ -53,8 +53,16 @@ function hasConflictFor(item,items){var key=conflictKey(item);return(items||[]).
 function buildSyncBatch(){
  var r=runtime();if(!r||typeof r.getQueue!=="function")return{success:false,reason:"OFFLINE_RUNTIME_UNAVAILABLE",prototype:true};
  var q=r.getQueue();if(!q||q.success===false)return{success:false,reason:q&&q.reason||"OFFLINE_QUEUE_UNREADABLE",prototype:true};var raw=q.items||[],conflicts=detectConflicts(raw),pending=conflicts.filter(function(c){return !c.reviewed;});
+ /*
+  * A sync idempotency key must be created at event capture and persisted with
+  * the event. A short hash of mutable context is not a durable event identity.
+  * Refuse the batch rather than inventing IDs during retry/export.
+  */
+ if(raw.some(function(item){return !item||typeof item.eventId!=="string"||!item.eventId.trim();})){
+  return{success:false,reason:"DURABLE_EVENT_ID_REQUIRED",queuePreserved:true,prototype:true};
+ }
  var items=raw.map(function(item){var conflicted=hasConflictFor(item,raw),reviewed=false;if(conflicted){var key=conflictKey(item);reviewed=conflicts.some(function(c){return c.key===key&&c.reviewed;});}
-  return{eventId:item.eventId||eventId(item),type:item.type,lessonId:item.lessonId,dayNumber:item.dayNumber,completed:Boolean(item.completed),learnerId:item.learnerId||null,classId:item.classId||null,subjectId:item.subjectId||null,term:item.term||null,academicYear:item.academicYear||null,calendarVersion:item.calendarVersion||null,activityId:item.activityId||null,queuedAt:item.queuedAt||null,retry:retryPlan(0),requiresManualReview:conflicted&&!reviewed,reviewedConflict:conflicted&&reviewed};
+  return{eventId:item.eventId,type:item.type,lessonId:item.lessonId,dayNumber:item.dayNumber,completed:Boolean(item.completed),learnerId:item.learnerId||null,classId:item.classId||null,subjectId:item.subjectId||null,term:item.term||null,academicYear:item.academicYear||null,calendarVersion:item.calendarVersion||null,activityId:item.activityId||null,queuedAt:item.queuedAt||null,retry:retryPlan(0),requiresManualReview:conflicted&&!reviewed,reviewedConflict:conflicted&&reviewed};
  });
  return{success:true,items:items,count:items.length,conflictCount:conflicts.length,pendingConflictCount:pending.length,requiresManualReview:pending.length>0,containsSensitiveFields:false,idempotencyKeysIncluded:true,retryPolicy:{maxAttempts:MAX_RETRIES,baseDelayMs:BASE_DELAY_MS},prototype:true};
 }
