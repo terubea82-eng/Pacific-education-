@@ -18,6 +18,7 @@ on:
       - "src/js/pacificEducationUniversalButtonVoice.js"
       - "tests/offline-sync-regression.test.js"
       - "tests/pacedu-evidence-store.test.cjs"
+      - "tests/pacedu-evidence-store-browser.test.cjs"
       - "tests/pacedu-learner-activity-evidence-adapter.test.cjs"
       - "tests/offline-sync-ui-regression.test.js"
       - "tests/service-worker-regression.test.js"
@@ -35,6 +36,7 @@ on:
       - "service-worker.js"
       - "src/js/pacificEducationOfflineRuntime.js"
       - "src/js/pacificEducationEvidenceStore.js"
+      - "src/js/pacificEducationEvidenceMigrationCoordinator.js"
       - "src/js/pacificEducationLearnerActivityEvidenceAdapter.js"
       - "src/js/pacificEducationOfflineSyncController.js"
       - "src/js/pacificEducationPWAInstall.js"
@@ -43,8 +45,6 @@ on:
       - "tests/offline-sync-regression.test.js"
       - "tests/pacedu-evidence-store.test.cjs"
       - "tests/pacedu-evidence-store-browser.test.cjs"
-      - "tests/pacedu-learner-activity-evidence-adapter.test.cjs"
-      - "tests/pacedu-evidence-store.test.cjs"
       - "tests/pacedu-learner-activity-evidence-adapter.test.cjs"
       - "tests/offline-sync-ui-regression.test.js"
       - "tests/service-worker-regression.test.js"
@@ -73,7 +73,7 @@ jobs:
           node-version: "24"
 
       - name: Install isolated IndexedDB test implementation
-        run: npm install --no-save --package-lock=false fake-indexeddb@6.2.4
+        run: npm install --prefix "$RUNNER_TEMP/pacedu-test-deps" --no-save --package-lock=false fake-indexeddb@6.2.4
 
       - name: Run offline sync regression tests
-        run: npm test
+        run: NODE_PATH="$RUNNER_TEMP/pacedu-test-deps/node_modules" npm test
