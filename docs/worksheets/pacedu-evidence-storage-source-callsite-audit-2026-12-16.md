@@ -55,3 +55,21 @@ The script-order observation is from the fetched `src/index.html` in the same cu
 ## Release gate
 
 Do not enable progression, assessment, marking, certificates, cloud sync, or production use on the strength of this source audit. Require integrated implementation, passing regression evidence, independent review, and explicit Owner authorization.
+
+## Supplemental exact-key search — 16 December 2026
+
+A repository-wide GitHub code search was run for the four exact legacy keys below. Search results are useful for locating direct references, but GitHub code search is not a complete static-analysis proof: generated content, dynamically constructed keys, indirect accessors and unindexed files may not appear. The following additional call sites were confirmed and must be included in the final integration inventory:
+
+- `pacificEducationActivityResponses`: `src/js/pacificEducationDashboardRepair.js` listens for the key in the browser `storage` event and refreshes dependent dashboard UI. This is a notification consumer, not a record reader, but its refresh behavior must be preserved when the repository becomes IndexedDB-backed (which does not emit a native localStorage storage event).
+- `pacificEducationActivityResponses`: `js/dashboards.js` directly reads the response array for teacher review context. This remains a direct reader and must move to the shared async repository or a tested compatibility projection.
+- `pacificEducationOfflineProgressQueue`: `src/js/pacificEducationPrototypeTestSessionReset.js` directly removes the queue key in its prototype reset path, in addition to calling the offline runtime clear API. This is a destructive legacy access path; it must be restricted to synthetic test-only data and must never be reused as migration/recovery behavior.
+- `pacificEducationCoreState`: `src/js/pacificEducationCurriculumAutoSwitch.js` reads registration/country context from Core state. The Core state migration must preserve this lookup or provide a compatible async readiness-aware accessor.
+- `pacificEducationCoreState`: `owner/lesson-progress-test.html` and `owner/assessment-gate-test.html` include the key in owner test/reset key lists. These test utilities require review so that their reset behavior cannot clear real learner records.
+
+Exact-key search returned the expected primary response writers/readers, the offline queue runtime, assessment audio submissions, teacher review queue, and Core state module already discussed above. It did not identify further direct references to `pacificEducationHomeSubmissions` beyond the learner activity runtime, formal assessment writer, and teacher review queue in the indexed results. This is not a guarantee that no indirect or dynamically constructed access exists.
+
+### Integration consequence
+
+Before runtime conversion, add explicit repository change notifications for dashboard consumers; remove direct destructive localStorage reset paths from any non-synthetic workflow; and gate curriculum auto-switch and owner test utilities on the repository's readiness state. Keep the full direct-key inventory open until source-level static analysis of all localStorage/sessionStorage access and dynamic key construction is completed.
+
+No runtime source was changed by this supplemental audit. No live browser data, Firebase data, deployment, APK, or learner record was read or modified. This remains documentation-only and does not authorize migration or production use.
