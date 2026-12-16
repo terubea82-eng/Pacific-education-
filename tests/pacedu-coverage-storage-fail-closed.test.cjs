@@ -176,3 +176,14 @@ test("deterministic stage identity is stable when no explicit event ID is suppli
   const second = engine.record({ ...stageInput });
   assert.equal(first.record.eventId, second.record.eventId);
 });
+
+
+test("summary exposes unreadable storage instead of zero progress", () => {
+  const { engine } = createEngine({ readThrows: true });
+  const summary = engine.summarize({ classId: "class-1" });
+  assert.equal(summary.storageReadable, false);
+  assert.equal(summary.storageError, "COVERAGE_STORAGE_UNREADABLE");
+  assert.equal(summary.totalIndicators, null);
+  assert.equal(summary.taught, null);
+  assert.equal(summary.covered, null);
+});
