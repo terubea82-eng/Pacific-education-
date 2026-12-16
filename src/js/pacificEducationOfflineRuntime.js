@@ -39,6 +39,24 @@
       if (!Array.isArray(value)) {
         return { success: false, reason: "STORAGE_DATA_INVALID", items: [] };
       }
+      for (var i = 0; i < value.length; i++) {
+        var item = value[i];
+        if (!item || typeof item !== "object" || Array.isArray(item) ||
+            !ALLOWED_TYPES[item.type] ||
+            safeString(item.lessonId, 128) !== item.lessonId ||
+            safeDay(item.dayNumber) !== item.dayNumber ||
+            typeof item.completed !== "boolean" ||
+            typeof item.queuedAt !== "string" || !item.queuedAt || item.queuedAt.length > 64) {
+          return { success: false, reason: "STORAGE_RECORD_INVALID", index: i, items: [] };
+        }
+        for (var j = 0; j < CONTEXT_FIELDS.length; j++) {
+          var field = CONTEXT_FIELDS[j];
+          if (item[field] !== undefined && item[field] !== null && item[field] !== "" &&
+              safeString(item[field], 128) !== item[field]) {
+            return { success: false, reason: "STORAGE_RECORD_INVALID", index: i, field: field, items: [] };
+          }
+        }
+      }
       return { success: true, items: value };
     } catch (error) {
       return { success: false, reason: "STORAGE_DATA_INVALID", items: [] };
