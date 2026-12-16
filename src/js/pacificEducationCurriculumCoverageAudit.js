@@ -64,6 +64,8 @@
     if(!reg||typeof reg.list!=="function") return {rows:[],counts:{total:0,verified:0,pending:0,mapped:0,assessed:0,covered:0}};
     var filters=currentFilters();
     if(!filters) return {rows:[],counts:{total:0,verified:0,pending:0,mapped:0,assessed:0,covered:0},blocked:true,error:"Class Reference required"};
+    var storageStatus=cov&&typeof cov.readStatus==="function"?cov.readStatus():{readable:false,error:"COVERAGE_STORAGE_STATUS_UNAVAILABLE"};
+    if(!storageStatus.readable) return {rows:[],counts:{total:0,verified:0,pending:0,mapped:0,assessed:0,covered:0},blocked:true,error:storageStatus.error||"COVERAGE_STORAGE_UNREADABLE"};
     var indicators=reg.list(filters);
     var records=cov&&typeof cov.list==="function"?cov.list({studentId:studentId(),classId:filters.classId}):[];
     var rows=indicators.map(function(ind){
@@ -128,6 +130,10 @@
     var root=document.getElementById(ROOT_ID);
     if(!root) return;
     var data=build();
+    if(data.blocked){
+      root.innerHTML="<section class=\"pe-curriculum-audit\"><h2>Curriculum Coverage / Audit</h2><p role=\"alert\">Coverage history cannot currently be read. Audit totals and learner evidence are withheld until storage recovery.</p><p><strong>Storage status:</strong> "+esc(data.error)+"</p></section>";
+      return;
+    }
     var c=data.counts;
     var html=[];
     html.push("<section class=\"pe-curriculum-audit\">");
