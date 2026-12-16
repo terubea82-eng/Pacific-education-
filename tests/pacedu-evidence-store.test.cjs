@@ -452,3 +452,43 @@ test("migration coordinator blocks readiness when IndexedDB verification count i
   await actualStore.close();
   await deleteDatabase(name);
 });
+
+
+test("migration coordinator fails closed when the legacy key inventory is absent or duplicated", () => {
+  const factory = loadMigrationCoordinator();
+  const noKeys = factory.create({ store: {}, storage: { getItem() { return null; } }, keys: [] });
+  const duplicateKeys = factory.create({ store: {}, storage: { getItem() { return null; } }, keys: ["legacy-a", "legacy-a"] });
+  return Promise.all([noKeys.prepare(), duplicateKeys.prepare()]).then(([empty, duplicate]) => {
+    assert.equal(empty.error, "LEGACY_KEYS_REQUIRED");
+    assert.equal(empty.ready, false);
+    assert.equal(duplicate.error, "DUPLICATE_LEGACY_KEY");
+    assert.equal(duplicate.ready, false);
+  });
+});
+
+test("migration coordinator blocks when legacy storage cannot be read", () => {
+  const coordinator = loadMigrationCoordinator().create({
+    store: { migrateLegacy() { throw new Error("must not be reached"); }, list() { return Promise.resolve({ success: true, items: [] }); } },
+    storage: { getItem() { throw new Error("storage unavailable"); } },
+    keys: ["legacy-unreadable"]
+  });
+  return coordinator.prepare().then(result => {
+    assert.equal(result.status, "BLOCKED");
+    assert.equal(result.error, "LEGACY_READ_FAILED");
+    assert.equal(coordinator.isReady(), false);
+  });
+});
+
+test("migration coordinator accepts an explicitly checked empty legacy inventory", { skip: !hasIndexedDB }, async () => {
+  const name = "PacEduEvidenceCoordinatorEmptyInventoryTest";
+  await deleteDatabase(name);
+  const store = loadStore(name);
+  const storage = { getItem() { return null; } };
+  const coordinator = loadMigrationCoordinator().create({ store, storage, keys: ["legacy-progress", "legacy-assessments"] });
+  const result = await coordinator.prepare();
+  assert.equal(result.status, "READY");
+  assert.equal(result.ready, true);
+  assert.equal(result.checkedKeys.every(item => item.status === "NO_LEGACY_DATA" && item.verified), true);
+  await store.close();
+  await deleteDatabase(name);
+});
