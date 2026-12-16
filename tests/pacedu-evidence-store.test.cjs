@@ -132,6 +132,30 @@ test("IndexedDB evidence store rejects an event ID reused for different content"
   await deleteDatabase(name);
 });
 
+test("separate IndexedDB store instances reject a concurrent event-ID payload race", { skip: !hasIndexedDB }, async () => {
+  const name = "PacEduEvidenceCrossInstanceRaceTest";
+  await deleteDatabase(name);
+  const firstStore = loadStore(name);
+  const secondStore = loadStore(name);
+
+  const results = await Promise.all([
+    firstStore.append({ eventId: "racing-event", learnerId: "learner-1", score: 11 }),
+    secondStore.append({ eventId: "racing-event", learnerId: "learner-1", score: 22 })
+  ]);
+
+  assert.equal(results.filter(result => result.success === true).length, 1);
+  assert.equal(results.filter(result => result.reason === "EVENT_ID_COLLISION").length, 1);
+
+  const saved = await firstStore.list();
+  assert.equal(saved.success, true);
+  assert.equal(saved.items.length, 1);
+  assert.equal([11, 22].includes(saved.items[0].score), true);
+
+  await firstStore.close();
+  await secondStore.close();
+  await deleteDatabase(name);
+});
+
 test("wrong-shape legacy data is quarantined without changing the source", { skip: !hasIndexedDB }, async () => {
   const name = "PacEduEvidenceWrongShapeTest";
   await deleteDatabase(name);
