@@ -82,6 +82,7 @@
   }
 
   function eventIdentity(item) {
+    if (item.eventId) return JSON.stringify(["event", item.eventId]);
     var context = [
       item.type || "",
       item.learnerId || "",
@@ -94,8 +95,15 @@
       item.lessonId || "",
       item.dayNumber
     ];
-    if (item.eventId) return JSON.stringify(["event", context, item.eventId]);
     return JSON.stringify(["legacy", context, Boolean(item.completed)]);
+  }
+
+  function eventPayloadIdentity(item) {
+    var copy = {};
+    Object.keys(item || {}).sort().forEach(function (key) {
+      if (key !== "queuedAt") copy[key] = item[key];
+    });
+    return JSON.stringify(copy);
   }
 
   function queueProgress(input) {
@@ -131,12 +139,23 @@
       return { success: false, reason: loaded.reason, prototype: true };
     }
 
-    var duplicate = loaded.items.some(function (item) {
-      return item && eventIdentity(item) === eventIdentity(safe);
-    });
+    var duplicate = null;
+    for (var q = 0; q < loaded.items.length; q++) {
+      var existing = loaded.items[q];
+      if (existing && eventIdentity(existing) === eventIdentity(safe)) {
+        duplicate = existing;
+        break;
+      }
+    }
     if (duplicate) {
+      if (safe.eventId && eventPayloadIdentity(duplicate) !== eventPayloadIdentity(safe)) {
+        return {
+          success: false, reason: "EVENT_ID_CONFLICT",
+          eventId: safe.eventId, queuePreserved: true, prototype: true
+        };
+      }
       return {
-        success: true, queued: safe, duplicate: true,
+        success: true, queued: duplicate, duplicate: true,
         count: loaded.items.length, prototype: true
       };
     }
