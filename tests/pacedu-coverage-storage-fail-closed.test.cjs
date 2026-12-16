@@ -124,7 +124,7 @@ test("malformed array entries are unreadable and preserved without writes", () =
     assert.equal(engine.readStatus().readable, false);
     assert.equal(engine.record({ ...validInput, indicatorId: "new-indicator" }).error, "COVERAGE_STORAGE_UNREADABLE");
     assert.equal(engine.validate().valid, false);
-    assert.deepEqual(engine.list({ classId: "class-1" }), []);
+    assert.equal(engine.list({ classId: "class-1" }).length, 0);
     assert.equal(data.get("pacificEducationCurriculumCoverage"), raw);
     assert.equal(getWriteCount(), 0);
   }
