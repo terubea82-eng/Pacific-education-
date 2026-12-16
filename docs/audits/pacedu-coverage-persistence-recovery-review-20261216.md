@@ -84,3 +84,12 @@ The two related implementation/test branches have different current automated re
 - PR #460 is this documentation-only review branch; its exact-head workflows were separately checked and completed successfully at the reviewed commit.
 
 The passing PR #442 checks do not erase the six failures on PR #441's separate head, and neither branch is merge-authorized. The source-level blockers and required independent/device acceptance above remain in force.
+
+
+## Additional retry-idempotency finding — PR #442 source review
+
+The exact PR #442 coverage-engine and daily-recorder patches were inspected. In the proposed coverage engine, every `indicator-stage` call constructs a new stage record with a fresh `firstRecordedAt`/ `updatedAt` timestamp and unconditionally appends it to the records array. There is no stable event ID, uniqueness constraint, or lookup by learner/class/subject/term/day/activity/stage before append. The daily recorder derives a repeatable `activityId` (daily day + subject) but does not pass a stable event ID into the coverage engine or use that activity ID to deduplicate stage records.
+
+Consequently, retrying a lesson completion after an uncertain outcome can append duplicate stage evidence even when the same logical activity is retried. The current archive retry test checks duplicate prevention for an overflowed old record, not duplicate prevention for a repeated logical stage event. Add a regression that submits the same daily activity twice and proves the same stable evidence IDs are updated/recognized rather than appended; also test retry after a partial multi-indicator write and after a force-stop/reload.
+
+**Disposition:** PR #442 remains a useful fail-closed improvement, but it is not safe to accept as a complete evidence-persistence repair. This finding is documentation-only and does not change runtime code or learner data.
