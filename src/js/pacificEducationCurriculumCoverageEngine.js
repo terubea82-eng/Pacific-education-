@@ -27,19 +27,33 @@
     function load() {
         try {
             var raw = window.localStorage.getItem(STORAGE_KEY);
-            var data = raw ? JSON.parse(raw) : [];
-            return Array.isArray(data) ? data : [];
+            if (raw === null) return [];
+            var data = JSON.parse(raw);
+            if (!Array.isArray(data)) return null;
+            return data;
         } catch (e) {
-            return [];
+            return null;
         }
     }
 
     function save(records) {
         try {
-            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(records.slice(-MAX_RECORDS)));
+            /* Keep the complete history; never silently discard older evidence. */
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+            return true;
         } catch (e) {
-            /* Prototype fallback: memory is not a security boundary. */
+            return false;
         }
+    }
+
+    function readStatus() {
+        var records = load();
+        return {
+            readable: Array.isArray(records),
+            recordCount: Array.isArray(records) ? records.length : null,
+            error: Array.isArray(records) ? null : "COVERAGE_STORAGE_UNREADABLE",
+            prototype: true
+        };
     }
 
     function find(records, indicatorId, studentId, classId) {
@@ -61,6 +75,9 @@
             input.status : "taught";
 
         var records = load();
+        if (!Array.isArray(records)) {
+            return { success: false, error: "COVERAGE_STORAGE_UNREADABLE", persisted: false, prototype: true };
+        }
         var existing = find(records, input.indicatorId, input.studentId, classId);
         var isStage = input.evidenceType === "indicator-stage";
         var stageType = input.stageType || input.activityType || null;
@@ -98,8 +115,10 @@
                 updatedAt: now
             };
             records.push(stageRecord);
-            save(records);
-            return { success: true, record: copy(stageRecord), prototype: true };
+            if (!save(records)) {
+                return { success: false, error: "COVERAGE_STORAGE_WRITE_FAILED", persisted: false, prototype: true };
+            }
+            return { success: true, record: copy(stageRecord), persisted: true, prototype: true };
         }
 
         var item = existing || {
@@ -131,20 +150,26 @@
         }
 
         if (!existing) records.push(item);
-        save(records);
+        if (!save(records)) {
+            return { success: false, error: "COVERAGE_STORAGE_WRITE_FAILED", persisted: false, record: copy(item), prototype: true };
+        }
 
-        return { success: true, record: copy(item), prototype: true };
+        return { success: true, record: copy(item), persisted: true, prototype: true };
     }
 
     function get(indicatorId, studentId, classId) {
-        var item = find(load(), indicatorId, studentId, arguments[2]);
+        var records = load();
+        if (!Array.isArray(records)) return null;
+        var item = find(records, indicatorId, studentId, arguments[2]);
         return item ? copy(item) : null;
     }
 
     function list(filters) {
         filters = filters || {};
         var classId = getClassId(filters);
-        return load().filter(function(r) {
+        var records = load();
+        if (!Array.isArray(records)) return [];
+        return records.filter(function(r) {
             return classId && r.classId === String(classId) &&
                 (!filters.indicatorId || r.indicatorId === filters.indicatorId) &&
                 (!filters.studentId || r.studentId === filters.studentId) &&
@@ -209,7 +234,11 @@
 
     function validate() {
         var errors = [];
-        load().forEach(function(r) {
+        var storedRecords = load();
+        if (!Array.isArray(storedRecords)) {
+            return { valid: false, errors: ["COVERAGE_STORAGE_UNREADABLE"], recordCount: null, prototype: true };
+        }
+        storedRecords.forEach(function(r) {
             if (!r.classId) errors.push(r.indicatorId + ": Coverage record missing Class Reference");
             if (!r.indicatorId) errors.push("Coverage record missing indicatorId");
             if (STATES.indexOf(r.status) < 0) {
@@ -226,7 +255,7 @@
         return {
             valid: errors.length === 0,
             errors: errors,
-            recordCount: load().length,
+            recordCount: storedRecords.length,
             prototype: true
         };
     }
@@ -243,6 +272,7 @@
             version: VERSION,
             states: STATES,
             record: record,
+            readStatus: readStatus,
             get: get,
             list: list,
             summarize: summarize,
