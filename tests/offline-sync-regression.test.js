@@ -162,6 +162,23 @@ test("offline queue refuses malformed stored JSON without overwriting the origin
   assert.equal(storage.get("pacificEducationOfflineProgressQueue"), malformed);
 });
 
+test("offline queue rejects malformed array entries without overwriting original evidence", () => {
+  const malformedEntries = [null, 7, "legacy-string", { type: "unknown", lessonId: "math-1", dayNumber: 1, completed: true, queuedAt: "2026-12-16T00:00:00.000Z" }];
+  for (const entry of malformedEntries) {
+    const { window, storage } = loadPrototype();
+    const raw = JSON.stringify([entry]);
+    storage.set("pacificEducationOfflineProgressQueue", raw);
+    const result = window.PacificEducationOfflineRuntime.queueProgress({
+      type: "progress", lessonId: "math-1", dayNumber: 1, completed: true,
+      learnerId: "synthetic-learner", eventId: "synthetic-new-event"
+    });
+    assert.equal(result.success, false);
+    assert.equal(result.reason, "STORAGE_RECORD_INVALID");
+    assert.equal(window.PacificEducationOfflineRuntime.getQueueStatus().success, false);
+    assert.equal(storage.get("pacificEducationOfflineProgressQueue"), raw);
+  }
+});
+
 test("offline queue reports a storage write failure without claiming persistence", () => {
   const { window } = loadPrototype();
   window.localStorage.setItem = function() { throw new Error("quota exceeded"); };
