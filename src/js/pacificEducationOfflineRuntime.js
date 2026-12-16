@@ -8,7 +8,7 @@
 
   var VERSION = "1.4.0";
   var QUEUE_KEY = "pacificEducationOfflineProgressQueue";
-  var ALLOWED_TYPES = { progress: true, lesson_completion: true };
+  var ALLOWED_TYPES = { progress: true, lesson_completion: true, "lesson-completed": true };
   var CONTEXT_FIELDS = [
     "learnerId", "classId", "subjectId", "term",
     "academicYear", "calendarVersion", "activityId", "eventId"
