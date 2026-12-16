@@ -278,3 +278,38 @@ test("prototype reset fails closed when authorization is false", async () => {
   assert.equal(result.reason, "PROTOTYPE_AUTHORIZATION_REQUIRED");
   assert.equal(resetCalls, 0);
 });
+
+
+test("sync batch refuses to invent an event ID for legacy queued evidence", () => {
+  const { window } = loadPrototype();
+  const runtime = window.PacificEducationOfflineRuntime;
+  const queued = runtime.queueProgress({
+    type: "progress",
+    lessonId: "math-legacy",
+    dayNumber: 5,
+    completed: true,
+    learnerId: "synthetic-learner"
+  });
+  assert.equal(queued.success, true);
+  const batch = window.PacificEducationOfflineSyncController.buildSyncBatch();
+  assert.equal(batch.success, false);
+  assert.equal(batch.reason, "DURABLE_EVENT_ID_REQUIRED");
+  assert.equal(batch.queuePreserved, true);
+  assert.equal(runtime.getQueueStatus().count, 1);
+});
+
+test("sync batch preserves a persisted event ID without deriving a replacement", () => {
+  const { window } = loadPrototype();
+  const runtime = window.PacificEducationOfflineRuntime;
+  runtime.queueProgress({
+    type: "progress",
+    lessonId: "math-stable",
+    dayNumber: 6,
+    completed: true,
+    learnerId: "synthetic-learner",
+    eventId: "stable-event-006"
+  });
+  const batch = window.PacificEducationOfflineSyncController.buildSyncBatch();
+  assert.equal(batch.success, true);
+  assert.equal(batch.items[0].eventId, "stable-event-006");
+});
