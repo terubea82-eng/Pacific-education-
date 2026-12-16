@@ -93,3 +93,25 @@ The exact PR #442 coverage-engine and daily-recorder patches were inspected. In 
 Consequently, retrying a lesson completion after an uncertain outcome can append duplicate stage evidence even when the same logical activity is retried. The current archive retry test checks duplicate prevention for an overflowed old record, not duplicate prevention for a repeated logical stage event. Add a regression that submits the same daily activity twice and proves the same stable evidence IDs are updated/recognized rather than appended; also test retry after a partial multi-indicator write and after a force-stop/reload.
 
 **Disposition:** PR #442 remains a useful fail-closed improvement, but it is not safe to accept as a complete evidence-persistence repair. This finding is documentation-only and does not change runtime code or learner data.
+
+
+## Main-branch recorder findings — exact source inspection
+
+The current default-branch versions of `src/js/pacificEducationCurriculumCoverageEngine.js` (blob `615e8bf2f571e1f03e3b4d597b0203612173e788`) and `src/js/pacificEducationDailyProgressRecorder.js` (blob `389c82395c3c5d1321a235d87f975ee78ce5002a`) were fetched and reviewed directly.
+
+- The main-branch engine's `load()` maps malformed JSON, storage read exceptions, and wrong-shaped data to an empty array. `save()` catches and ignores write errors. `record()` then returns success without verifying persistence.
+- The main-branch recorder emits the daily-completion and coverage-refresh events before it knows whether the evidence writes succeeded. It also attempts the Firebase progress call after those writes without checking their results.
+- The recorder writes each indicator and each automatic stage as separate calls. If one later write fails, the preceding writes are not rolled back. The stage writer appends a new record each time; it has no stable event identifier or deduplication contract.
+- The remedial-extension stage created after a failed assessment omits some identifying context supplied for the normal stage (including the daily activity ID, level, subject, term and day number), which weakens reliable retrieval and idempotency.
+
+These are confirmed source-level defects on main, not merely test failures. PR #442 adds useful error reporting and event suppression for failed calls, but its stage append remains non-idempotent and its multi-call recording remains non-atomic. Its archive remains invisible to normal read APIs. Therefore PR #442 is not a complete repair.
+
+## Immediate repair sequence
+
+1. Specify a versioned evidence schema with stable event IDs and an idempotency key derived from stable academic/activity context; include the same context on remedial stages.
+2. Replace per-record mutation with a batch API that validates every item, persists one transaction, verifies the commit, and returns an explicit committed/failed/partial result. Do not emit completion or invoke Firebase unless the complete batch is committed.
+3. Make all read APIs return explicit success/error envelopes and include archive history through a bounded, paginated interface. Do not let corrupt or unavailable storage masquerade as an empty history.
+4. Instrument Firebase/network entry points in tests; test duplicate submission, failure after the first item, retry after reload, archive paging, quota exhaustion, and concurrent tabs.
+5. Integrate behind a staging-only feature gate; preserve legacy keys until inventory, migration, rollback and Android force-stop/restart acceptance pass.
+
+No runtime files, live learner records, Firebase data, APK or deployment settings were changed by this review update.
