@@ -129,3 +129,50 @@ test("malformed array entries are unreadable and preserved without writes", () =
     assert.equal(getWriteCount(), 0);
   }
 });
+
+
+const stageInput = {
+  classId: "class-1",
+  studentId: "student-1",
+  indicatorId: "indicator-stage-1",
+  status: "taught",
+  evidenceType: "indicator-stage",
+  stageType: "teach",
+  activityId: "daily-lesson-1",
+  subjectId: "math",
+  term: "term-1",
+  dayNumber: 1,
+  date: "2026-12-16"
+};
+
+test("replaying the same stage event is idempotent and preserves one record", () => {
+  const { engine, data, getWriteCount } = createEngine();
+  const first = engine.record(stageInput);
+  const writesAfterFirst = getWriteCount();
+  const retry = engine.record(stageInput);
+  assert.equal(first.success, true);
+  assert.equal(retry.success, true);
+  assert.equal(retry.duplicate, true);
+  assert.equal(retry.record.eventId, first.record.eventId);
+  assert.equal(getWriteCount(), writesAfterFirst);
+  assert.equal(JSON.parse(data.get("pacificEducationCurriculumCoverage")).length, 1);
+});
+
+test("reusing a stage event ID with a different payload is rejected", () => {
+  const { engine, data, getWriteCount } = createEngine();
+  const first = engine.record({ ...stageInput, eventId: "event-fixed-1" });
+  const writesAfterFirst = getWriteCount();
+  const conflict = engine.record({ ...stageInput, eventId: "event-fixed-1", notes: "different evidence payload" });
+  assert.equal(first.success, true);
+  assert.equal(conflict.success, false);
+  assert.equal(conflict.error, "COVERAGE_EVENT_ID_CONFLICT");
+  assert.equal(getWriteCount(), writesAfterFirst);
+  assert.equal(JSON.parse(data.get("pacificEducationCurriculumCoverage")).length, 1);
+});
+
+test("deterministic stage identity is stable when no explicit event ID is supplied", () => {
+  const { engine } = createEngine();
+  const first = engine.record(stageInput);
+  const second = engine.record({ ...stageInput });
+  assert.equal(first.record.eventId, second.record.eventId);
+});
