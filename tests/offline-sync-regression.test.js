@@ -149,6 +149,40 @@ test("offline queue keeps the same lesson event separate for different learners 
   );
 });
 
+test("offline queue treats a repeated durable event ID with identical payload as an idempotent retry", () => {
+  const { window } = loadPrototype();
+  const runtime = window.PacificEducationOfflineRuntime;
+  const item = {
+    type: "progress", lessonId: "math-idempotent", dayNumber: 7, completed: true,
+    learnerId: "synthetic-learner", eventId: "stable-global-event-007"
+  };
+  const first = runtime.queueProgress(item);
+  const retry = runtime.queueProgress(item);
+  assert.equal(first.success, true);
+  assert.equal(retry.success, true);
+  assert.equal(retry.duplicate, true);
+  assert.equal(runtime.getQueueStatus().count, 1);
+});
+
+test("offline queue rejects reuse of a durable event ID with a different payload", () => {
+  const { window } = loadPrototype();
+  const runtime = window.PacificEducationOfflineRuntime;
+  const first = runtime.queueProgress({
+    type: "progress", lessonId: "math-id-conflict", dayNumber: 8, completed: true,
+    learnerId: "synthetic-learner", eventId: "stable-global-event-008"
+  });
+  const before = runtime.getQueueStatus().items;
+  const conflict = runtime.queueProgress({
+    type: "progress", lessonId: "math-id-conflict", dayNumber: 8, completed: false,
+    learnerId: "synthetic-learner", eventId: "stable-global-event-008"
+  });
+  assert.equal(first.success, true);
+  assert.equal(conflict.success, false);
+  assert.equal(conflict.reason, "EVENT_ID_CONFLICT");
+  assert.equal(conflict.queuePreserved, true);
+  assert.deepEqual(runtime.getQueueStatus().items, before);
+});
+
 test("offline queue refuses malformed stored JSON without overwriting the original evidence", () => {
   const { window, storage } = loadPrototype();
   const malformed = '{"unfinished":';
