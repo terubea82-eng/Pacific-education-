@@ -456,8 +456,9 @@ test("migration coordinator blocks readiness when IndexedDB verification count i
 
 test("migration coordinator fails closed when the legacy key inventory is absent or duplicated", () => {
   const factory = loadMigrationCoordinator();
-  const noKeys = factory.create({ store: {}, storage: { getItem() { return null; } }, keys: [] });
-  const duplicateKeys = factory.create({ store: {}, storage: { getItem() { return null; } }, keys: ["legacy-a", "legacy-a"] });
+  const validStoreStub = { migrateLegacy() { return Promise.resolve({ success: true, status: "NO_LEGACY_DATA", migrated: 0 }); }, list() { return Promise.resolve({ success: true, items: [] }); } };
+  const noKeys = factory.create({ store: validStoreStub, storage: { getItem() { return null; } }, keys: [] });
+  const duplicateKeys = factory.create({ store: validStoreStub, storage: { getItem() { return null; } }, keys: ["legacy-a", "legacy-a"] });
   return Promise.all([noKeys.prepare(), duplicateKeys.prepare()]).then(([empty, duplicate]) => {
     assert.equal(empty.error, "LEGACY_KEYS_REQUIRED");
     assert.equal(empty.ready, false);
