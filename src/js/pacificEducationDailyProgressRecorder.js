@@ -70,7 +70,7 @@
         }
 
         var coverage = window.PacificEducationCurriculumCoverageEngine;
-        if (!coverage || typeof coverage.record !== "function") {
+        if (!coverage || typeof coverage.recordBatch !== "function") {
             return { success: false, error: "Curriculum Coverage Engine unavailable" };
         }
 
@@ -85,7 +85,7 @@
             };
         }
 
-        var records = [];
+        var evidenceInputs = [];
         var activityId = input.activityId || ("daily-"+String(config.dayNumber)+"-"+String(config.subjectId));
         var automaticStage = null;
         var assessmentPassed = true;
@@ -102,7 +102,7 @@
             var indicator = item.indicator || item;
             if (!indicator || !indicator.id) return;
 
-            records.push(coverage.record({
+            evidenceInputs.push({
                 indicatorId: indicator.id,
                 classId: config.classId,
                 studentId: config.studentId,
@@ -111,9 +111,9 @@
                 teacherConfirmed: input.teacherConfirmed === true,
                 notes: input.notes || ("Daily lesson completed — Day " + config.dayNumber),
                 date: input.date || new Date().toISOString().slice(0, 10)
-            }));
+            });
             if (automaticStage) {
-                records.push(coverage.record({
+                evidenceInputs.push({
                     indicatorId: indicator.id,
                     classId: config.classId,
                     studentId: config.studentId,
@@ -130,9 +130,9 @@
                     teacherConfirmed: input.teacherConfirmed === true,
                     notes: "Automatic stage evidence from " + String(input.evidenceType) + " — Day " + config.dayNumber + (Number.isFinite(assessmentScore) ? " — Score " + assessmentScore + "% / Pass " + passingScore + "%" : ""),
                     date: input.date || new Date().toISOString().slice(0, 10)
-                }));
+                });
                 if (input.evidenceType === "daily-assessment" && Number.isFinite(assessmentScore) && !assessmentPassed) {
-                    records.push(coverage.record({
+                    evidenceInputs.push({
                         indicatorId: indicator.id,
                         classId: config.classId,
                         studentId: config.studentId,
@@ -144,10 +144,27 @@
                         teacherConfirmed: input.teacherConfirmed === true,
                         notes: "Automatic remedial trigger: score " + assessmentScore + "% below passing score " + passingScore + "%",
                         date: input.date || new Date().toISOString().slice(0, 10)
-                    }));
+                    });
                 }
             }
         });
+
+        /* Commit the full daily evidence set with one storage write. */
+        var batchResult = coverage.recordBatch(evidenceInputs);
+        var records = batchResult && Array.isArray(batchResult.records) ? batchResult.records : [];
+        if (!batchResult || batchResult.success !== true) {
+            return {
+                success: false,
+                status: "evidence-write-failed",
+                error: batchResult && batchResult.error ? batchResult.error : "COVERAGE_BATCH_WRITE_FAILED",
+                failedIndex: batchResult ? batchResult.failedIndex : null,
+                studentId: config.studentId,
+                dayNumber: config.dayNumber,
+                records: records,
+                productionEligible: false,
+                prototype: true
+            };
+        }
 
         /* Never announce completion or start server sync when any evidence write failed. */
         var failedWrite = records.find(function(result) { return !result || result.success !== true; });
