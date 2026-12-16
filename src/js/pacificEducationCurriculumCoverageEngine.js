@@ -72,6 +72,35 @@
         });
     }
 
+    function buildStageEventId(input, classId, stageType) {
+        if (input.eventId !== undefined && input.eventId !== null && String(input.eventId).trim()) {
+            return String(input.eventId).trim();
+        }
+        /* Deterministic identity: retries of the same activity/day reuse the
+           same ID. A distinct attempt must supply a distinct assessmentId or activityId. */
+        return "pacedu-stage:" + JSON.stringify([
+            String(classId || ""),
+            String(input.studentId || ""),
+            String(input.subjectId || ""),
+            String(input.term || ""),
+            String(input.dayNumber || ""),
+            String(input.activityId || ""),
+            String(input.assessmentId || ""),
+            String(input.indicatorId || ""),
+            String(stageType || ""),
+            String(input.date || "")
+        ]);
+    }
+
+    function stagePayloadIdentity(record) {
+        var payload = {};
+        Object.keys(record || {}).sort().forEach(function(key) {
+            if (key === "firstRecordedAt" || key === "updatedAt") return;
+            payload[key] = record[key];
+        });
+        return JSON.stringify(payload);
+    }
+
     function record(input) {
         input = input || {};
         var classId = getClassId(input);
@@ -96,7 +125,9 @@
         var now = new Date().toISOString();
 
         if (isStage) {
+            var stageEventId = buildStageEventId(input, classId, stageType);
             var stageRecord = {
+                eventId: stageEventId,
                 indicatorId: input.indicatorId,
                 classId: classId,
                 studentId: input.studentId || null,
@@ -123,6 +154,15 @@
                 productionEligible: false,
                 updatedAt: now
             };
+            var existingStage = records.find(function(item) {
+                return item && item.evidenceType === "indicator-stage" && item.eventId === stageEventId;
+            });
+            if (existingStage) {
+                if (stagePayloadIdentity(existingStage) !== stagePayloadIdentity(stageRecord)) {
+                    return { success: false, error: "COVERAGE_EVENT_ID_CONFLICT", eventId: stageEventId, persisted: false, prototype: true };
+                }
+                return { success: true, record: copy(existingStage), duplicate: true, persisted: true, prototype: true };
+            }
             records.push(stageRecord);
             if (!activeBatchRecords && !save(records)) {
                 return { success: false, error: "COVERAGE_STORAGE_WRITE_FAILED", persisted: false, prototype: true };
