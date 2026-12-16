@@ -30,6 +30,14 @@ A Fiji Times report dated 18 November 2026 says the Ministry confirmed 2027 scho
 
 **PacEdu planning control:** do not convert the reported 41-week school calendar into the user's 115 teaching-day sequence, or assume the two are equivalent. Keep the 115-day model as a separate PacEdu planning requirement (45 + 45 + 25) and mark calendar-to-day mapping `PENDING_SCHOOL_CALENDAR` until the Ministry circular, school-specific calendar, public holidays, student-free days and actual instructional days are verified. No worksheet week/date assignment should be activated from the secondary report alone.
 
+
+### 7. Official-index cross-check (16 December 2026)
+A further check of the Parliament's public **Acts** index (https://www.parliament.gov.fj/acts/) and **Gazette** index (https://www.parliament.gov.fj/gazette/) did not surface a downloadable copy or listing for Legal Notice 133 of 2026 in the material returned during this audit. The Acts index lists Act 5 of 2026 and several Gazette notices, including Gazette Notice 108 dated 13 November 2026; the Gazette index page reviewed displays selected notices but not the cited Education Act commencement notice. This is a bounded website/index search result only: it is **not evidence that Legal Notice 133 does not exist**, and it does not disprove the secondary legal-research lead.
+
+The secondary source remains the only source located in this audit that states the notice number, publication date and 1 January 2027 commencement date. Until an official notice copy is obtained (for example directly from the Government Gazette or Ministry/Attorney-General legal publications), PacEdu must retain `COMMENCEMENT_NOTICE_PRIMARY_COPY_PENDING` and must not automatically update its legal register or curriculum activation state.
+
+The Fiji Times calendar report (18 November 2026) is likewise secondary evidence for Circular No. 105/2026. Until the actual Ministry circular is checked, retain `PENDING_SCHOOL_CALENDAR`; no term dates, instructional-day counts or worksheet week/date mappings should be marked officially verified.
+
 ## Findings and interpretation for PacEdu
 
 ### 1. The 2013 framework should remain a working baseline, not be silently replaced
