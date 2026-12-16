@@ -51,6 +51,12 @@
 
         function approvedHomeForStudent(studentId) { var records=[]; try { records=JSON.parse(localStorage.getItem('pacificEducationApprovedHomeAssessments') || '[]'); } catch(e) { records=[]; } return records.filter(function(x){ return String(x.studentId||'')===String(studentId) && x.status==='teacher-approved'; }); }
 
+        var storageStatus = typeof e.readStatus === "function" ? e.readStatus() : { readable: false, error: "COVERAGE_STORAGE_STATUS_UNAVAILABLE" };
+        if (!storageStatus.readable) {
+            target.innerHTML = '<div class="pacific-education-teacher-class-dashboard"><h2>Teacher Class Dashboard</h2><p role="alert">Class evidence history cannot currently be read. Learner progress totals are withheld; no learner evidence has been deleted.</p><p><strong>Storage status:</strong> ' + escapeHtml(storageStatus.error || "COVERAGE_STORAGE_UNREADABLE") + '</p></div>';
+            return { success: false, error: storageStatus.error || "COVERAGE_STORAGE_UNREADABLE", prototype: true };
+        }
+
         var rows = students.map(function(studentRef) {
             var summary = e.summarize({ studentId: studentRef, classId: classId });
             var stageRecords = e.list({ studentId: studentRef, classId: classId }).filter(function(item) { return item && item.evidenceType === "indicator-stage" && String(item.classId || "") === String(classId); });
