@@ -125,7 +125,9 @@
         var now = new Date().toISOString();
 
         if (isStage) {
-            var stageEventId = buildStageEventId(input, classId, stageType);
+            var stageEventDate = input.date || now.slice(0, 10);
+            var stageEventInput = Object.assign({}, input, { date: stageEventDate });
+            var stageEventId = buildStageEventId(stageEventInput, classId, stageType);
             var stageRecord = {
                 eventId: stageEventId,
                 indicatorId: input.indicatorId,
@@ -134,7 +136,7 @@
                 firstRecordedAt: now,
                 prototype: true,
                 status: state,
-                date: input.date || now,
+                date: stageEventDate,
                 assessmentId: input.assessmentId || null,
                 level: input.level || null,
                 subjectId: input.subjectId || null,
