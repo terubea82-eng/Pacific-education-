@@ -137,15 +137,18 @@
       return store.append("pacificEducationHomeSubmissions", homeRecord);
     }).then(function () {
       var recorder = window.PacificEducationDailyProgressRecorder;
-      if (recorder && typeof recorder.record === "function") recorder.record({
+      if (!recorder || typeof recorder.record !== "function") throw new Error("Daily progress recorder unavailable");
+      return recorder.record({
         status: outcome.assessed ? "assessed" : "practised",
         evidenceType: outcome.evidenceType, score: outcome.score, passingScore: 60,
         activityId: "daily-activity-" + type + "-day-" + ctx.dayNumber,
-        classId: ctx.classId, assessmentId: "daily-activity-" + type,
+        classId: ctx.classId, studentId: ctx.studentId, assessmentId: "daily-activity-" + type,
         level: ctx.level, subjectId: ctx.subjectId, term: ctx.term,
         dayNumber: ctx.dayNumber, notes: "Pilot learner response. Review status: " + outcome.status
+      }).then(function(progress) {
+        if (!progress || progress.success !== true) throw new Error(progress && progress.error || "Daily progress evidence was not persisted");
+        return outcome;
       });
-      return outcome;
     });
   }
 
