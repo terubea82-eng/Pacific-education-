@@ -274,7 +274,9 @@
     readObject: readObject,
     update: update,
     updateObject: updateObject,
-    append: append,\n    exportEvidence: exportEvidence,\n    restoreEvidence: restoreEvidence,
+    append: append,
+    exportEvidence: exportEvidence,
+    restoreEvidence: restoreEvidence,
     prototypeOnly: true,
     productionEligible: false
   });
