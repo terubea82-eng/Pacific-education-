@@ -12,10 +12,9 @@
   var MAX_PENDING_PHOTOS = 5;
 
   function readItems() {
-    try {
-      var value = JSON.parse(window.localStorage.getItem(RESPONSE_KEY) || "[]");
-      return Array.isArray(value) ? value : [];
-    } catch (e) { return []; }
+    var store = window.PacEduEvidenceStore;
+    if (!store || typeof store.read !== "function") throw new Error("EVIDENCE_STORE_NOT_INITIALIZED");
+    return store.read(RESPONSE_KEY);
   }
   function learnerContext() {
     var c = null, roster = window.PacificEducationTeacherClassRosterContext;
@@ -134,65 +133,59 @@
         status.textContent = "Cannot submit for assessment yet: learner and class must match the pilot class roster.";
         return;
       }
-      var pendingPhotos = readItems().filter(function(x) {
-        return x && x.photoDataUrl && x.reviewStatus === "pending-teacher-review" &&
-          x.studentId === learner.studentId && x.classId === learner.classId;
-      }).length;
-      if (pendingPhotos >= MAX_PENDING_PHOTOS) {
-        status.textContent = "There are already five photo submissions awaiting review on this device. Ask the teacher to review them before adding another.";
+      var store = window.PacEduEvidenceStore;
+      if (!store || typeof store.update !== "function") {
+        status.textContent = "Evidence storage is not ready. The photo has not been submitted.";
         return;
       }
-      var items = readItems();
       var activityType = String(ctx.type || "daily-activity");
       var day = Number(ctx.dayNumber) || 1;
       var activityId = String(ctx.activityId || ("daily-activity-" + activityType + "-day-" + day));
       var record = {
         responseId: "photo-evidence-" + Date.now(),
-        type: activityType,
-        activityId: activityId,
-        studentId: learner.studentId,
-        studentReference: learner.studentReference,
-        studentName: learner.studentName,
-        identityStatus: "roster-matched-prototype",
-        classId: learner.classId,
-        classLevel: learner.classLevel,
+        type: activityType, activityId: activityId,
+        studentId: learner.studentId, studentReference: learner.studentReference,
+        studentName: learner.studentName, identityStatus: "roster-matched-prototype",
+        classId: learner.classId, classLevel: learner.classLevel,
         subject: String(ctx.subjectId || window.localStorage.getItem("pacificEducationSubject") || "English"),
         term: String(ctx.term || window.localStorage.getItem("pacificEducationTerm") || "Term 1"),
         day: day,
         questionText: String(ctx.questionText || panel.querySelector("p") && panel.querySelector("p").textContent || "Daily activity"),
         response: "Photo evidence submitted; teacher marking required.",
-        photoDataUrl: photoData,
-        responseMode: "photo-evidence",
-        reviewStatus: "pending-teacher-review",
-        autoMarkStatus: "not-auto-marked",
-        teacherGuidance: "",
-        date: new Date().toISOString()
+        photoDataUrl: photoData, responseMode: "photo-evidence",
+        reviewStatus: "pending-teacher-review", autoMarkStatus: "not-auto-marked",
+        teacherGuidance: "", date: new Date().toISOString()
       };
-      items.push(record);
-      try {
-        window.localStorage.setItem(RESPONSE_KEY, JSON.stringify(items));
-      } catch (e) {
-        status.textContent = "PacEdu could not save this photo on the device. Free storage and try a smaller photo. It has not been submitted.";
-        return;
-      }
-      document.dispatchEvent(new CustomEvent("pacificEducationDailyProgressRecorded", { detail: {
-        status: "practised", evidenceType: "photo-evidence", activityId: activityId,
-        classId: learner.classId, subjectId: record.subject, term: record.term, dayNumber: day,
-        notes: "Photo evidence pending teacher review; not auto-marked."
-      }}));
-      document.dispatchEvent(new CustomEvent("pacificEducationCameraEvidenceSubmitted", { detail: {
-        responseId: record.responseId, studentId: record.studentId, classId: record.classId,
-        subject: record.subject, term: record.term, day: day, status: record.reviewStatus
-      }}));
-      photoData = "";
-      input.value = "";
-      preview.removeAttribute("src");
-      preview.hidden = true;
-      submit.disabled = true;
-      status.textContent = "Photo saved to this device's teacher review queue. It remains unmarked until a teacher reviews it. This pilot does not sync the photo to another device.";
-      if (window.PacificEducationTeacherReview && typeof window.PacificEducationTeacherReview.render === "function") {
-        window.PacificEducationTeacherReview.render();
-      }
+      store.update(RESPONSE_KEY, function(items) {
+        var pendingPhotos = items.filter(function(x) {
+          return x && x.photoDataUrl && x.reviewStatus === "pending-teacher-review" &&
+            x.studentId === learner.studentId && x.classId === learner.classId;
+        }).length;
+        if (pendingPhotos >= MAX_PENDING_PHOTOS) throw new Error("PHOTO_REVIEW_LIMIT_REACHED");
+        items.push(record);
+        return items;
+      }).then(function () {
+        document.dispatchEvent(new CustomEvent("pacificEducationDailyProgressRecorded", { detail: {
+          status: "practised", evidenceType: "photo-evidence", activityId: activityId,
+          classId: learner.classId, subjectId: record.subject, term: record.term, dayNumber: day,
+          notes: "Photo evidence pending teacher review; not auto-marked."
+        }}));
+        document.dispatchEvent(new CustomEvent("pacificEducationCameraEvidenceSubmitted", { detail: {
+          responseId: record.responseId, studentId: record.studentId, classId: record.classId,
+          subject: record.subject, term: record.term, day: day, status: record.reviewStatus
+        }}));
+        photoData = "";
+        input.value = "";
+        preview.removeAttribute("src");
+        preview.hidden = true;
+        submit.disabled = true;
+        status.textContent = "Photo saved to this device's teacher review queue. It remains unmarked until a teacher reviews it. This pilot does not sync the photo to another device.";
+        if (window.PacificEducationTeacherReview && typeof window.PacificEducationTeacherReview.render === "function") window.PacificEducationTeacherReview.render();
+      }).catch(function (error) {
+        status.textContent = error && error.message === "PHOTO_REVIEW_LIMIT_REACHED"
+          ? "There are already five photo submissions awaiting review on this device. Ask the teacher to review them before adding another."
+          : "PacEdu could not safely save this photo. It has not been submitted; keep the original and ask the pilot coordinator for help.";
+      });
     });
     panel.appendChild(section);
   }
