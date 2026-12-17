@@ -58,35 +58,22 @@
     }
 
     function record(input) {
+        input = input || {};
         var config = getConfig(input);
-        if (!config.classId) {
-            return { success: false, error: "Select an existing class before recording daily progress" };
-        }
-        if (!config.studentId) {
-            return {
-                success: false,
-                error: "Select a student before recording daily progress"
-            };
-        }
+        if (!config.classId) return Promise.resolve({ success: false, error: "Select an existing class before recording daily progress" });
+        if (!config.studentId) return Promise.resolve({ success: false, error: "Select a student before recording daily progress" });
 
         var coverage = window.PacificEducationCurriculumCoverageEngine;
-        if (!coverage || typeof coverage.record !== "function") {
-            return { success: false, error: "Curriculum Coverage Engine unavailable" };
+        if (!coverage || typeof coverage.recordMany !== "function") {
+            return Promise.resolve({ success: false, error: "Atomic Curriculum Coverage Engine unavailable" });
         }
-
         var plan = generatePlan(config);
-        if (!plan.success) return plan;
-
-        var indicators = plan.lesson.learningAreas || [];
-        if (!indicators.length) {
-            return {
-                success: false,
-                error: "No curriculum indicator is assigned to this daily plan"
-            };
-        }
+        if (!plan || !plan.success) return Promise.resolve(plan || { success: false, error: "Daily lesson plan unavailable" });
+        var indicators = plan.lesson && plan.lesson.learningAreas || [];
+        if (!indicators.length) return Promise.resolve({ success: false, error: "No curriculum indicator is assigned to this daily plan" });
 
         var records = [];
-        var activityId = input.activityId || ("daily-"+String(config.dayNumber)+"-"+String(config.subjectId));
+        var activityId = input.activityId || ("daily-" + String(config.dayNumber) + "-" + String(config.subjectId));
         var automaticStage = null;
         var assessmentPassed = true;
         var assessmentScore = Number(input.score);
@@ -98,91 +85,80 @@
             automaticStage = "check-assessment";
             if (Number.isFinite(assessmentScore)) assessmentPassed = assessmentScore >= passingScore;
         }
-        indicators.forEach(function(item) {
-            var indicator = item.indicator || item;
-            if (!indicator || !indicator.id) return;
 
-            records.push(coverage.record({
-                indicatorId: indicator.id,
-                classId: config.classId,
-                studentId: config.studentId,
-                status: input.status || "taught",
-                evidenceType: input.evidenceType || "daily-lesson",
+        indicators.forEach(function(item) {
+            var indicator = item && (item.indicator || item);
+            if (!indicator || !indicator.id) return;
+            records.push({
+                indicatorId: indicator.id, classId: config.classId, studentId: config.studentId,
+                status: input.status || "taught", evidenceType: input.evidenceType || "daily-lesson",
                 teacherConfirmed: input.teacherConfirmed === true,
                 notes: input.notes || ("Daily lesson completed — Day " + config.dayNumber),
                 date: input.date || new Date().toISOString().slice(0, 10)
-            }));
+            });
             if (automaticStage) {
-                records.push(coverage.record({
-                    indicatorId: indicator.id,
-                    classId: config.classId,
-                    studentId: config.studentId,
-                    status: input.status || "taught",
-                    evidenceType: "indicator-stage",
-                    activityId: activityId,
-                    level: config.level,
-                    subjectId: config.subjectId,
-                    term: config.term,
-                    dayNumber: config.dayNumber,
-                    stageType: automaticStage,
-                    activityType: automaticStage,
-                    assessmentId: input.assessmentId || null,
+                records.push({
+                    indicatorId: indicator.id, classId: config.classId, studentId: config.studentId,
+                    status: input.status || "taught", evidenceType: "indicator-stage",
+                    activityId: activityId, level: config.level, subjectId: config.subjectId,
+                    term: config.term, dayNumber: config.dayNumber, stageType: automaticStage,
+                    activityType: automaticStage, assessmentId: input.assessmentId || null,
                     teacherConfirmed: input.teacherConfirmed === true,
-                    notes: "Automatic stage evidence from " + String(input.evidenceType) + " — Day " + config.dayNumber + (Number.isFinite(assessmentScore) ? " — Score " + assessmentScore + "% / Pass " + passingScore + "%" : ""),
+                    score: Number.isFinite(assessmentScore) ? assessmentScore : null,
+                    passingScore: passingScore,
+                    notes: "Automatic stage evidence from " + String(input.evidenceType) + " — Day " + config.dayNumber +
+                        (Number.isFinite(assessmentScore) ? " — Score " + assessmentScore + "% / Pass " + passingScore + "%" : ""),
                     date: input.date || new Date().toISOString().slice(0, 10)
-                }));
+                });
                 if (input.evidenceType === "daily-assessment" && Number.isFinite(assessmentScore) && !assessmentPassed) {
-                    records.push(coverage.record({
-                        indicatorId: indicator.id,
-                        classId: config.classId,
-                        studentId: config.studentId,
-                        status: "practised",
-                        evidenceType: "indicator-stage",
-                        stageType: "remedial-extension",
-                        activityType: "remedial-extension",
-                        assessmentId: input.assessmentId || null,
-                        teacherConfirmed: input.teacherConfirmed === true,
+                    records.push({
+                        indicatorId: indicator.id, classId: config.classId, studentId: config.studentId,
+                        status: "practised", evidenceType: "indicator-stage",
+                        stageType: "remedial-extension", activityType: "remedial-extension",
+                        assessmentId: input.assessmentId || null, teacherConfirmed: input.teacherConfirmed === true,
                         notes: "Automatic remedial trigger: score " + assessmentScore + "% below passing score " + passingScore + "%",
                         date: input.date || new Date().toISOString().slice(0, 10)
-                    }));
+                    });
                 }
             }
         });
+        if (!records.length) return Promise.resolve({ success: false, error: "No valid curriculum indicators were found" });
 
-        document.dispatchEvent(new CustomEvent("pacificEducationDailyProgressRecorded", { detail: { classId: config.classId, studentId: config.studentId, dayNumber: config.dayNumber, activityId: activityId, subjectId: config.subjectId, term: config.term } }));
-        document.dispatchEvent(new CustomEvent("pacificEducationCoverageRefresh"));
-        try {
-            var firebaseService = window.PacificEducationFirebase;
-            if (firebaseService && typeof firebaseService.saveProgress === "function" && config.studentId) {
-                firebaseService.saveProgress({
-                    progressId: String(config.studentId) + "-day-" + String(config.dayNumber),
-                    activityId: "daily-lesson-day-" + String(config.dayNumber),
-                    status: input.status || "taught",
-                    score: Number.isFinite(input.score) ? input.score : null
-                }).catch(function(error) {
-                    console.warn("Firebase progress sync deferred:", error);
-                });
-            }
-        } catch (firebaseError) {
-            console.warn("Firebase progress sync unavailable:", firebaseError);
-        }
-
-        return {
-            success: true,
-            status: "recorded",
-            studentId: config.studentId,
-            dayNumber: config.dayNumber,
-            indicatorCount: records.length,
-            records: records,
-            assessment: input.evidenceType === "daily-assessment" ? {
-                score: Number.isFinite(assessmentScore) ? assessmentScore : null,
-                passingScore: passingScore,
-                passed: Number.isFinite(assessmentScore) ? assessmentPassed : null,
-                remedialTriggered: Number.isFinite(assessmentScore) ? !assessmentPassed : false
-            } : null,
-            productionEligible: false,
-            prototype: true
-        };
+        // Events and visible success are emitted only after the atomic write is verified.
+        return coverage.recordMany(records).then(function(saved) {
+            if (!saved || saved.success !== true) return { success: false, error: saved && saved.error || "Coverage evidence was not saved" };
+            document.dispatchEvent(new CustomEvent("pacificEducationDailyProgressRecorded", { detail: {
+                classId: config.classId, studentId: config.studentId, dayNumber: config.dayNumber,
+                activityId: activityId, subjectId: config.subjectId, term: config.term
+            }}));
+            document.dispatchEvent(new CustomEvent("pacificEducationCoverageRefresh"));
+            try {
+                var firebaseService = window.PacificEducationFirebase;
+                if (firebaseService && typeof firebaseService.saveProgress === "function") {
+                    Promise.resolve(firebaseService.saveProgress({
+                        progressId: String(config.studentId) + "-day-" + String(config.dayNumber),
+                        activityId: "daily-lesson-day-" + String(config.dayNumber),
+                        status: input.status || "taught",
+                        score: Number.isFinite(assessmentScore) ? assessmentScore : null
+                    })).catch(function(error) { console.warn("Firebase progress sync deferred:", error); });
+                }
+            } catch (firebaseError) { console.warn("Firebase progress sync unavailable:", firebaseError); }
+            return {
+                success: true, status: "recorded", studentId: config.studentId,
+                dayNumber: config.dayNumber, indicatorCount: saved.records.length,
+                records: saved.records,
+                assessment: input.evidenceType === "daily-assessment" ? {
+                    score: Number.isFinite(assessmentScore) ? assessmentScore : null,
+                    passingScore: passingScore,
+                    passed: Number.isFinite(assessmentScore) ? assessmentPassed : null,
+                    remedialTriggered: Number.isFinite(assessmentScore) ? !assessmentPassed : false
+                } : null,
+                productionEligible: false, prototype: true
+            };
+        }).catch(function(error) {
+            console.error("PacEdu daily progress evidence was not persisted:", error);
+            return { success: false, error: error && error.message || "Evidence persistence failed", persisted: false };
+        });
     }
 
     function completeDailyLesson(input) {
