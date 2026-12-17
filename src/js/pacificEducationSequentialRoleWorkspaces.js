@@ -670,10 +670,15 @@
     }
     function studentDailyActivitySaved(day){
       try {
-        var progress=JSON.parse(window.localStorage.getItem("pacificEducationStudentDailyActivityProgressV1") || "{}") || {};
+        var store=window.PacEduEvidenceStore;
+        if(!store||typeof store.readObject!=="function")throw new Error("EVIDENCE_STORE_NOT_INITIALIZED");
+        var progress=store.readObject("pacificEducationStudentDailyActivityProgressV1");
         var record=progress[String(day)+":"+studentDailySubject()];
         return !!(record && record.completed === true);
-      } catch(e) { return false; }
+      } catch(e) {
+        if(status)status.textContent="Saved daily progress is unavailable or corrupt. Original records are preserved; ask your teacher or pilot coordinator for recovery before continuing.";
+        return false;
+      }
     }
     function updateStudentDailyGate(){
       if((role==="student" || role==="blind-learner" || role==="deaf-learner") &&
@@ -848,7 +853,7 @@
         "<label for=\"peStudentDailyResponse\"><strong>Your answer or work (required)</strong></label>"+
         "<textarea id=\"peStudentDailyResponse\" rows=\"4\" style=\"display:block;width:100%;max-width:100%;box-sizing:border-box;padding:10px;margin:8px 0;font:inherit\" aria-label=\"Your answer or work for today's activity\"></textarea>"+
         "<button type=\"button\" id=\"peStudentDailyComplete\" style=\"padding:12px 16px;font-weight:700\">✓ Save Work & Mark Activity Complete</button>"+
-        "<p id=\"peStudentDailyStatus\" role=\"status\" aria-live=\"polite\">Your completion is saved on this device.</p>";
+        "<p id=\"peStudentDailyStatus\" role=\"status\" aria-live=\"polite\">Complete the activity to save progress on this device.</p>";
       host.appendChild(panel);
       var select=panel.querySelector("#peStudentDailySubject");
       var goal=panel.querySelector("#peStudentDailyGoal");
@@ -861,26 +866,45 @@
         Mathematics:{goal:"Count objects and compare small numbers.",task:"Count five safe objects near you. Say or write the numbers 1, 2, 3, 4, 5.",check:"Which number is greater: 3 or 5? Answer: 5."},
         Phonics:{goal:"Recognise a letter and its starting sound.",task:"Look at the letter A. Practise its name and the beginning sound in apple. Blind learners may listen to a teacher or approved screen reader; deaf learners may use the written word and letter card.",check:"Which word begins with A: apple or sun? Answer: apple."}
       };
-      function readProgress(){try{return JSON.parse(localStorage.getItem(key)||"{}")||{};}catch(e){return {};}}
+      var completeButton=panel.querySelector("#peStudentDailyComplete");
+      function readProgress(){
+        var store=window.PacEduEvidenceStore;
+        if(!store||typeof store.readObject!=="function")throw new Error("EVIDENCE_STORE_NOT_INITIALIZED");
+        return store.readObject(key);
+      }
       function entryKey(){return String(day)+":"+select.value;}
       function paint(){
         var data=activities[select.value]||activities.English;
         goal.textContent=data.goal;task.textContent=data.task;check.textContent=data.check;
-        status.textContent=readProgress()[entryKey()] ? "✓ "+select.value+" Day "+day+" activity already completed on this device." : "Complete the activity, then mark it complete. Progress is stored on this device.";
+        try {
+          if(completeButton)completeButton.disabled=false;
+          status.textContent=readProgress()[entryKey()] ? "✓ "+select.value+" Day "+day+" activity already completed on this device." : "Complete the activity, then mark it complete. Progress is stored on this device.";
+        } catch(error) {
+          if(completeButton)completeButton.disabled=true;
+          status.textContent="Saved progress is unavailable or corrupt. Original records are preserved; ask your teacher or pilot coordinator for recovery. Do not treat this as an empty record.";
+        }
       }
       select.addEventListener("change",function(){ paint(); updateStudentDailyGate(); });
-      panel.querySelector("#peStudentDailyComplete").addEventListener("click",function(){
+      completeButton.addEventListener("click",function(){
         var response=String(panel.querySelector("#peStudentDailyResponse").value||"").trim();
         if(!response){status.textContent="Write, type, sign/describe, or dictate a short answer or work note before marking this activity complete.";panel.querySelector("#peStudentDailyResponse").focus();return;}
-        var saved=readProgress();saved[entryKey()]={completed:true,day:day,subject:select.value,response:response,activityId:"pacedu-fallback-day-"+day+"-"+select.value};
-        try{
-          localStorage.setItem(key,JSON.stringify(saved));
+        var store=window.PacEduEvidenceStore;
+        if(!store||typeof store.updateObject!=="function"){status.textContent="Protected progress storage is unavailable. Your work has not been marked complete.";return;}
+        completeButton.disabled=true;
+        store.updateObject(key,function(saved){
+          saved[entryKey()]={completed:true,day:day,subject:select.value,response:response,activityId:"pacedu-fallback-day-"+day+"-"+select.value};
+          return saved;
+        }).then(function(){
           status.textContent="✓ Saved: "+select.value+" Day "+day+" work completed on this device.";
           speak("Daily activity response saved. Your progress is saved on this device.");
           if(typeof window.dispatchEvent==="function" && typeof window.CustomEvent==="function"){
             window.dispatchEvent(new window.CustomEvent("pacificEducationDailyActivitySaved",{detail:{day:day,subject:select.value}}));
           }
-        }catch(e){status.textContent="Could not save the activity on this device. Keep your response and tell your teacher before leaving this page.";}
+          completeButton.disabled=false;
+        }).catch(function(){
+          status.textContent="Could not safely save progress on this device. Your response has not been marked complete. Keep your work and tell your teacher before leaving this page.";
+          completeButton.disabled=false;
+        });
       });
       paint();
     }
