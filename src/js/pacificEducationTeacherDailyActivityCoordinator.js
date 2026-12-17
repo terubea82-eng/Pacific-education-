@@ -232,7 +232,16 @@ return {countryCode:countryCode,country:country,school:school,schoolId:schoolId,
 
   /* Teacher approval gate: students cannot view or attempt today's activity until release. */
   var APPROVAL_KEY="pacificEducationTeacherDailyApprovalsV1";
-  function approvalRead(){try{return JSON.parse(localStorage.getItem(APPROVAL_KEY)||"{}")||{};}catch(e){return {};}}
+  function approvalRead(){
+    try {
+      var evidenceStore=window.PacEduEvidenceStore;
+      if(!evidenceStore||typeof evidenceStore.readObject!=="function")return null;
+      return evidenceStore.readObject(APPROVAL_KEY);
+    } catch(error) {
+      // Corrupt or unavailable approval data must keep learners locked.
+      return null;
+    }
+  }
   function approvalContext(){
     var c=context();
     c.day=String(localStorage.getItem("currentDayNumber")||c.day||"1");
@@ -240,7 +249,9 @@ return {countryCode:countryCode,country:country,school:school,schoolId:schoolId,
   }
   function approvalKey(c){return [c.classId||"unassigned",c.subject||"subject-not-set",c.term||"term-not-set",c.day||"1"].join("|");}
   function isTeacherApproved(c){
-    var record=approvalRead()[approvalKey(c||approvalContext())];
+    var approvals=approvalRead();
+    if(!approvals)return false;
+    var record=approvals[approvalKey(c||approvalContext())];
     return !!(record && record.approved === true);
   }
   /* Shared pilot gate for every student-facing activity renderer. Fail closed
@@ -312,12 +323,29 @@ return {countryCode:countryCode,country:country,school:school,schoolId:schoolId,
         refreshApprovalUI();
         return;
       }
-      var all=approvalRead();all[approvalKey(c)]={approved:true,approvedAt:new Date().toISOString(),approvedBy:"pilot-teacher",context:c};write(APPROVAL_KEY,all);
-      refreshApprovalUI();announceApproval("Today's Daily Activity has been approved and released for the selected class and subject.");
+      var evidenceStore=window.PacEduEvidenceStore;
+      if(!evidenceStore||typeof evidenceStore.updateObject!=="function"){
+        announceApproval("Approval storage is unavailable. Students remain locked.");return;
+      }
+      approve.disabled=true;
+      evidenceStore.updateObject(APPROVAL_KEY,function(all){
+        all[approvalKey(c)]={approved:true,approvedAt:new Date().toISOString(),approvedBy:"pilot-teacher",context:c};
+        return all;
+      }).then(function(){
+        refreshApprovalUI();announceApproval("Today's Daily Activity has been approved and released for the selected class and subject.");
+      }).catch(function(){
+        refreshApprovalUI();announceApproval("Approval was not safely saved. Students remain locked; please retry after storage recovery.");
+      });
     };}
     if(revoke&&revoke.getAttribute("data-bound")!=="true"){revoke.setAttribute("data-bound","true");revoke.onclick=function(){
-      var c=approvalContext(),all=approvalRead();delete all[approvalKey(c)];write(APPROVAL_KEY,all);
-      refreshApprovalUI();announceApproval("Student access to today's Daily Activity has been revoked.");
+      var c=approvalContext(),evidenceStore=window.PacEduEvidenceStore;
+      if(!evidenceStore||typeof evidenceStore.updateObject!=="function"){
+        announceApproval("Approval storage is unavailable. Existing access state has not been changed.");return;
+      }
+      revoke.disabled=true;
+      evidenceStore.updateObject(APPROVAL_KEY,function(all){delete all[approvalKey(c)];return all;})
+        .then(function(){refreshApprovalUI();announceApproval("Student access to today's Daily Activity has been revoked.");})
+        .catch(function(){refreshApprovalUI();announceApproval("Revocation was not safely saved. Please retry after storage recovery.");});
     };}
     function refreshApprovalUI(){
       var c=approvalContext(),ok=isTeacherApproved(c),ready=!!(c.classId&&c.subject),s=document.getElementById("pacificEducationDailyApprovalStatus");
