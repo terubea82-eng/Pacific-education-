@@ -94,3 +94,10 @@ test("repeated corruption reads never overwrite an earlier quarantine copy", () 
   assert.equal(copies.length, 2);
   assert.ok(copies.every(([, value]) => value === raw));
 });
+
+test("special education dashboard does not display corrupt learner evidence as an empty queue", () => {
+  const dashboard = require("node:fs").readFileSync("js/dashboards.js", "utf8");
+  assert.match(dashboard, /evidenceStore\.read\("pacificEducationActivityResponses"\)/);
+  assert.match(dashboard, /Evidence unavailable\. Do not treat this as an empty review queue/);
+  assert.doesNotMatch(dashboard, /JSON\.parse\(localStorage\.getItem\("pacificEducationActivityResponses"/);
+});
