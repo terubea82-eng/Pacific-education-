@@ -5,7 +5,7 @@
  */
 (function(window){
 "use strict";
-var VERSION="1.3.0",QUEUE_KEY="pacificEducationOfflineProgressQueue";
+var VERSION="1.4.0",QUEUE_KEY="pacificEducationOfflineProgressQueue";
 var ALLOWED_TYPES={progress:true,lesson_completion:true};
 function evidenceStore(){var store=window.PacEduEvidenceStore;if(!store||typeof store.read!=="function"||typeof store.update!=="function")throw new Error("EVIDENCE_STORE_NOT_INITIALIZED");return store;}
 function q(){return evidenceStore().read(QUEUE_KEY);}
