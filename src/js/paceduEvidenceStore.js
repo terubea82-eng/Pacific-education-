@@ -305,7 +305,8 @@
     updateObject: updateObject,
     append: append,
     exportEvidence: exportEvidence,
-    restoreEvidence: restoreEvidence,\n    migrateEvidenceKey: migrateEvidenceKey,
+    restoreEvidence: restoreEvidence,
+    migrateEvidenceKey: migrateEvidenceKey,
     prototypeOnly: true,
     productionEligible: false
   });
