@@ -9,11 +9,15 @@
   var REQUEST_KEY = "pacificEducationTeacherDailyActivityRequestsV1";
   var COORD_KEY = "pacificEducationSchoolConceptCoordinationV2";
 
-  function read(key, fallback){
-    try { var v = JSON.parse(localStorage.getItem(key)); return v == null ? fallback : v; }
-    catch(e){ return fallback; }
+  function evidenceStore(){
+    var store=window.PacEduEvidenceStore;
+    if(!store||typeof store.update!=="function"||typeof store.read!=="function")
+      throw new Error("EVIDENCE_STORE_UNAVAILABLE");
+    return store;
   }
-  function write(key, value){ try { localStorage.setItem(key, JSON.stringify(value)); } catch(e){} }
+  function updateEvidenceArray(key,mutator){
+    return evidenceStore().update(key,mutator);
+  }
   function esc(v){ return String(v == null ? "" : v).replace(/[&<>"]/g,function(c){return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c];}); }
 
   function context(){
@@ -143,52 +147,70 @@ return {countryCode:countryCode,country:country,school:school,schoolId:schoolId,
   function coordinate(item){
     var classes=applicableClasses(item);
     var key=[item.countryCode,item.schoolId||item.regionId,item.subject,item.term,item.day,item.teachingConcept].join("|");
-    var all=read(COORD_KEY,[]),group=all.filter(function(x){return x.key===key;})[0];
-    if(!group){group={key:key,countryCode:item.countryCode,country:item.country,schoolId:item.schoolId,school:item.school,regionId:item.regionId,region:item.region,subject:item.subject,term:item.term,day:item.day,teachingConcept:item.teachingConcept,classIds:[],classPlans:[],requests:[],updatedAt:new Date().toISOString()};all.push(group);}
-    classes.forEach(function(x){
-      if(group.classIds.indexOf(x.classId)<0)group.classIds.push(x.classId);
-      var plan=differentiatedPlan(item,x);
-      var existing=group.classPlans.filter(function(p){return p.classId===x.classId;})[0];
-      if(existing)Object.assign(existing,plan);else group.classPlans.push(plan);
-      try{
-        var cfg=window.PacificEducationCountryConfig;
-        if(cfg&&typeof cfg.upsertDailyActivity==="function")cfg.upsertDailyActivity({
-          id:"TDA-"+item.id+"-"+x.classId,countryCode:item.countryCode,country:item.country,
-          classReference:x.classId,level:x.level,subject:item.subject,term:item.term,day:item.day,
-          teachingConcept:item.teachingConcept,achievementIndicator:item.achievementIndicator||item.teachingConcept,
-          sourceType:plan.currentAffairsId?"EDUCATIONAL_CURRENT_AFFAIRS":"PACEDU_DAILY_LIFE_ACTIVITY",
-          currentAffairsId:plan.currentAffairsId,currentAffairsTitle:plan.currentAffairsTitle,
-          currentAffairsUrl:plan.currentAffairsUrl,abilityActivities:plan.abilityActivities,
-          activity:plan.activity,performance:plan.performanceTask,assessment:plan.assessment,
-          status:"PENDING_TEACHER_REVIEW",coordinationGroup:key,
-          verification:"AI Generated → Curriculum Mapped → Pending Teacher/Reviewer Verification"
-        });
-      }catch(e){}
+    var group=null;
+    return updateEvidenceArray(COORD_KEY,function(all){
+      group=all.filter(function(x){return x.key===key;})[0];
+      if(!group){group={key:key,countryCode:item.countryCode,country:item.country,schoolId:item.schoolId,school:item.school,regionId:item.regionId,region:item.region,subject:item.subject,term:item.term,day:item.day,teachingConcept:item.teachingConcept,classIds:[],classPlans:[],requests:[],updatedAt:new Date().toISOString()};all.push(group);}
+      classes.forEach(function(x){
+        if(group.classIds.indexOf(x.classId)<0)group.classIds.push(x.classId);
+        var plan=differentiatedPlan(item,x);
+        var existing=group.classPlans.filter(function(p){return p.classId===x.classId;})[0];
+        if(existing)Object.assign(existing,plan);else group.classPlans.push(plan);
+      });
+      if(group.requests.indexOf(item.id)<0)group.requests.push(item.id);
+      group.updatedAt=new Date().toISOString();
+      return all;
+    }).then(function(){
+      item.coordinationGroup=key;
+      item.applicableClassCount=group.classIds.length;
+      item.applicableClassIds=group.classIds.slice();
+      item.classPlans=group.classPlans.slice();
+      classes.forEach(function(x){
+        var plan=group.classPlans.filter(function(p){return p.classId===x.classId;})[0];
+        try{
+          var cfg=window.PacificEducationCountryConfig;
+          if(cfg&&typeof cfg.upsertDailyActivity==="function")cfg.upsertDailyActivity({
+            id:"TDA-"+item.id+"-"+x.classId,countryCode:item.countryCode,country:item.country,
+            classReference:x.classId,level:x.level,subject:item.subject,term:item.term,day:item.day,
+            teachingConcept:item.teachingConcept,achievementIndicator:item.achievementIndicator||item.teachingConcept,
+            sourceType:plan.currentAffairsId?"EDUCATIONAL_CURRENT_AFFAIRS":"PACEDU_DAILY_LIFE_ACTIVITY",
+            currentAffairsId:plan.currentAffairsId,currentAffairsTitle:plan.currentAffairsTitle,
+            currentAffairsUrl:plan.currentAffairsUrl,abilityActivities:plan.abilityActivities,
+            activity:plan.activity,performance:plan.performanceTask,assessment:plan.assessment,
+            status:"PENDING_TEACHER_REVIEW",coordinationGroup:key,
+            verification:"AI Generated → Curriculum Mapped → Pending Teacher/Reviewer Verification"
+          });
+        }catch(e){}
+      });
+      return item;
     });
-    group.requests.push(item.id);group.updatedAt=new Date().toISOString();write(COORD_KEY,all);
-    item.coordinationGroup=key;item.applicableClassCount=group.classIds.length;item.applicableClassIds=group.classIds.slice();item.classPlans=group.classPlans.slice();return item;
   }
 
   function request(){
     var ctx=context();
-    if(!ctx.countryCode) return {success:false,reason:"Registered country curriculum link required."};
-    if(!ctx.schoolId) return {success:false,reason:"Authorized school context required."};
-    var item=coordinate(generate(ctx));
-    var requests=read(REQUEST_KEY,[]);
-    requests.push(item);
-    if(requests.length>200) requests=requests.slice(-200);
-    write(REQUEST_KEY,requests);
-    try {
-      if(window.PacificEducationCountryConfig && typeof window.PacificEducationCountryConfig.upsertDailyActivity==="function"){
-        window.PacificEducationCountryConfig.upsertDailyActivity({
-          id:item.id,countryCode:item.countryCode,classReference:item.classId,level:item.level,
-          subject:item.subject,term:item.term,day:item.day,teachingConcept:item.teachingConcept,
-          sourceType:item.sourceType,activity:item.teacherActivity,performance:item.performanceTask,
-          status:item.status,coordinationGroup:item.coordinationGroup
-        });
-      }
-    } catch(e){}
-    return {success:true,item:item};
+    if(!ctx.countryCode) return Promise.resolve({success:false,reason:"Registered country curriculum link required."});
+    if(!ctx.schoolId) return Promise.resolve({success:false,reason:"Authorized school context required."});
+    var item=generate(ctx);
+    return coordinate(item).then(function(){
+      return updateEvidenceArray(REQUEST_KEY,function(requests){
+        if(!requests.some(function(record){return record.id===item.id;}))requests.push(item);
+        return requests;
+      });
+    }).then(function(){
+      try {
+        if(window.PacificEducationCountryConfig && typeof window.PacificEducationCountryConfig.upsertDailyActivity==="function"){
+          window.PacificEducationCountryConfig.upsertDailyActivity({
+            id:item.id,countryCode:item.countryCode,classReference:item.classId,level:item.level,
+            subject:item.subject,term:item.term,day:item.day,teachingConcept:item.teachingConcept,
+            sourceType:item.sourceType,activity:item.teacherActivity,performance:item.performanceTask,
+            status:item.status,coordinationGroup:item.coordinationGroup
+          });
+        }
+      } catch(e){}
+      return {success:true,item:item};
+    }).catch(function(error){
+      return {success:false,reason:error&&error.message?error.message:"Evidence could not be safely saved."};
+    });
   }
 
   function render(){
@@ -205,8 +227,11 @@ return {countryCode:countryCode,country:country,school:school,schoolId:schoolId,
     host.insertBefore(section,host.firstChild);
     document.getElementById("pacificEducationRequestCoordinatedDailyActivity").addEventListener("click",function(){
       var status=document.getElementById("pacificEducationCoordinatedDailyActivityStatus");
-      var result=request();
-      if(!result.success){status.textContent="Request not completed: "+result.reason; return;}
+      var button=document.getElementById("pacificEducationRequestCoordinatedDailyActivity");
+      if(button)button.disabled=true;
+      status.textContent="Saving teacher request and coordination evidence…";
+      request().then(function(result){
+      if(!result.success){status.textContent="Request not completed; evidence was not confirmed as saved: "+result.reason; return;}
       var i=result.item;
       var plans=Array.isArray(i.classPlans)?i.classPlans:[];
       var planHtml=plans.map(function(plan){
@@ -226,6 +251,9 @@ return {countryCode:countryCode,country:country,school:school,schoolId:schoolId,
         planHtml+"<br><em>"+esc(i.verification)+"</em>";
       if(window.PacificEducationAccessibilityRuntime && window.PacificEducationAccessibilityRuntime.announce)
         window.PacificEducationAccessibilityRuntime.announce("Today's coordinated teacher activity has been prepared for review.");
+      }).catch(function(error){
+        status.textContent="Request not completed; evidence could not be verified: "+(error&&error.message?error.message:"storage error");
+      }).finally(function(){if(button)button.disabled=false;});
     });
   }
 
