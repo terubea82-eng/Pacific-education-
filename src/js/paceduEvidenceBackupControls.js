@@ -62,6 +62,7 @@
       return !!fresh && fresh.authorized === true &&
         Array.isArray(fresh.scopes) && fresh.scopes.indexOf("evidence:backup") >= 0 &&
         Array.isArray(fresh.keys) && fresh.keys.length === keys.length &&
+        new Set(fresh.keys).size === keys.length &&
         fresh.keys.every(function (key) { return keys.indexOf(key) >= 0; });
     }
     container.replaceChildren();
