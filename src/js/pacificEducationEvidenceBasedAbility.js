@@ -22,6 +22,11 @@
     {id:"extension",label:"Extension / challenge"}
   ];
   function read(key, fallback) {
+    if (key === RESPONSE_KEY) {
+      var evidenceStore = window.PacEduEvidenceStore;
+      if (!evidenceStore || typeof evidenceStore.read !== "function") throw new Error("EVIDENCE_STORE_NOT_INITIALIZED");
+      return evidenceStore.read(key);
+    }
     try { var v=JSON.parse(window.localStorage.getItem(key)||"null"); return v==null?fallback:v; }
     catch(e) { return fallback; }
   }
