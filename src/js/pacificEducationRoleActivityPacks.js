@@ -45,12 +45,9 @@
   };
 
   function readAll() {
-    try { var value = JSON.parse(global.localStorage.getItem(STORAGE_KEY) || "{}"); return value && typeof value === "object" ? value : {}; }
-    catch (_) { return {}; }
-  }
-  function writeAll(value) {
-    try { global.localStorage.setItem(STORAGE_KEY, JSON.stringify(value)); return true; }
-    catch (_) { return false; }
+    var store = global.PacEduEvidenceStore;
+    if (!store || typeof store.readObject !== "function") throw new Error("EVIDENCE_STORE_NOT_INITIALIZED");
+    return store.readObject(STORAGE_KEY);
   }
   function escapeText(value) {
     return String(value == null ? "" : value).replace(/[&<>"]/g, function (c) { return ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" })[c]; });
@@ -720,7 +717,7 @@
       prior = all[legacyKey];
       all[key] = prior;
       delete all[legacyKey];
-      writeAll(all);
+      /* Legacy key remains readable; migration is committed with the next protected save. */
     }
     if (prior) { input.value = prior.response || ""; done.checked = !!prior.completed; live.textContent = "Saved on this device. Review status: " + (prior.reviewStatus || activity.verificationStatus) + "."; }
     save.addEventListener("click", function () {
@@ -752,7 +749,9 @@
         evidenceType:activity.evidence, reviewStatus:activity.verificationStatus,
         savedAt:new Date().toISOString(), storage:"local-device-pilot"
       };
-      if (writeAll(records)) {
+      var roleStore = global.PacEduEvidenceStore;
+      if (!roleStore || typeof roleStore.updateObject !== "function") { live.textContent = "Safe evidence storage is unavailable. Your response was not saved; keep it and tell the pilot coordinator."; return; }
+      roleStore.updateObject(STORAGE_KEY, function (latest) { latest[key] = records[key]; return latest; }).then(function () {
         var reviewLinked = false;
         var reviewStore = global.PacEduEvidenceStore;
         var reviewRecord = {
@@ -794,7 +793,9 @@
         }).catch(function () {
           live.textContent = "The response remains saved in the local workspace, but its teacher evidence record could not be safely saved. Daily progress was not marked complete. Keep your response and tell the pilot coordinator.";
         });
-      } else live.textContent = "Could not save on this device. Keep your response and tell your teacher or pilot coordinator.";
+      }).catch(function () {
+        live.textContent = "Could not safely save role activity evidence. Daily progress was not marked complete. Keep your response and tell your teacher or pilot coordinator.";
+      });
     });
     host.appendChild(card);
     return true;
