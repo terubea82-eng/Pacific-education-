@@ -92,11 +92,23 @@ function review(index,status){
  }).then(function(){
   if(!updatedItem)return;
   applyAdaptiveReview(updatedItem,status);
+  var progressPromise=Promise.resolve({success:true});
   if(window.PacificEducationDailyProgressRecorder&&status==="approved"&&!updatedItem.teacherEnteredAnswer){
-   try{window.PacificEducationDailyProgressRecorder.recordPractised({activityId:"reviewed-"+String(updatedItem.type||"activity")+"-day-"+String(updatedItem.day||0),dayNumber:Number(updatedItem.day)||1,notes:"Teacher-approved learner response: "+String(updatedItem.questionText||"")+" Guidance: "+String(updatedItem.teacherGuidance||"")});}catch(e){}
+   if(typeof window.PacificEducationDailyProgressRecorder.recordPractised!=="function") throw new Error("Daily progress recorder unavailable");
+   progressPromise=window.PacificEducationDailyProgressRecorder.recordPractised({
+    activityId:"reviewed-"+String(updatedItem.type||"activity")+"-day-"+String(updatedItem.day||0),
+    classId:updatedItem.classId||null,studentId:updatedItem.studentId||null,
+    subjectId:updatedItem.subject||"",term:updatedItem.term||"",dayNumber:Number(updatedItem.day)||1,
+    notes:"Teacher-approved learner response: "+String(updatedItem.questionText||"")+" Guidance: "+String(updatedItem.teacherGuidance||"")
+   }).then(function(result){
+    if(!result||result.success!==true)throw new Error(result&&result.error||"Progress evidence was not persisted");
+    return result;
+   });
   }
-  document.dispatchEvent(new CustomEvent("pacificEducationTeacherReviewCompleted",{detail:{status:status,index:index,responseId:updatedItem.responseId||null,teacherEnteredAnswer:!!updatedItem.teacherEnteredAnswer,learnerNameOrReference:updatedItem.learnerNameOrReference||"",classId:updatedItem.classId||null,subject:updatedItem.subject||"",term:updatedItem.term||"",day:Number(updatedItem.day)||0}}));
-  render();
+  return progressPromise.then(function(){
+   document.dispatchEvent(new CustomEvent("pacificEducationTeacherReviewCompleted",{detail:{status:status,index:index,responseId:updatedItem.responseId||null,teacherEnteredAnswer:!!updatedItem.teacherEnteredAnswer,learnerNameOrReference:updatedItem.learnerNameOrReference||"",classId:updatedItem.classId||null,subject:updatedItem.subject||"",term:updatedItem.term||"",day:Number(updatedItem.day)||0}}));
+   render();
+  });
  }).catch(function(){
   var root=document.getElementById("pacificEducationTeacherSubmissionQueue");
   if(root){root.textContent="Your review was not saved safely. No success has been recorded; please retry after storage recovery.";root.setAttribute("role","alert");}
