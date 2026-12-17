@@ -101,3 +101,33 @@ test("special education dashboard does not display corrupt learner evidence as a
   assert.match(dashboard, /Evidence unavailable\. Do not treat this as an empty review queue/);
   assert.doesNotMatch(dashboard, /JSON\.parse\(localStorage\.getItem\("pacificEducationActivityResponses"/);
 });
+
+test("quota failure rejects an update and leaves the original evidence bytes intact", async () => {
+  const values = new Map([["evidence", JSON.stringify([{ id: "original" }])]]);
+  const queues = new Map();
+  const localStorage = {
+    getItem(key) { return values.has(key) ? values.get(key) : null; },
+    setItem(key, value) {
+      if (key === "evidence") {
+        const error = new Error("QuotaExceededError");
+        error.name = "QuotaExceededError";
+        throw error;
+      }
+      values.set(key, String(value));
+    }
+  };
+  const window = {
+    localStorage,
+    navigator: { locks: { request(name, options, callback) {
+      const previous = queues.get(name) || Promise.resolve();
+      const next = previous.then(callback);
+      queues.set(name, next.catch(() => {}));
+      return next;
+    } } }
+  };
+  vm.runInNewContext(source, { window, JSON, Date, Error, Promise, encodeURIComponent, Array, Object, String });
+  const original = values.get("evidence");
+  await assert.rejects(window.PacEduEvidenceStore.append("evidence", { id: "new" }), /QuotaExceededError/);
+  assert.equal(values.get("evidence"), original);
+  assert.deepEqual(JSON.parse(values.get("evidence")), [{ id: "original" }]);
+});
