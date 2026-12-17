@@ -175,7 +175,10 @@ test("versioned export restores exact evidence bytes into an empty store", async
   const backup = await sourceStore.api.exportEvidence(["evidence", "roleEvidence"]);
   const targetStore = harness();
   const result = await targetStore.api.restoreEvidence(backup);
-  assert.deepEqual(result, { restored: 2, unchanged: 0, conflicts: [], quarantined: 0 });
+  assert.equal(result.restored, 2);
+  assert.equal(result.unchanged, 0);
+  assert.equal(Array.from(result.conflicts).length, 0);
+  assert.equal(result.quarantined, 0);
   assert.equal(targetStore.values.get("evidence"), sourceStore.values.get("evidence"));
   assert.equal(targetStore.values.get("roleEvidence"), sourceStore.values.get("roleEvidence"));
 });
@@ -185,7 +188,7 @@ test("restore never overwrites newer local evidence and reports a conflict", asy
   const backup = await sourceStore.api.exportEvidence(["evidence"]);
   const targetStore = harness({ evidence: JSON.stringify([{ id: "newer-local" }]) });
   const result = await targetStore.api.restoreEvidence(backup);
-  assert.deepEqual(result.conflicts, ["evidence"]);
+  assert.deepEqual(Array.from(result.conflicts), ["evidence"]);
   assert.equal(JSON.parse(targetStore.values.get("evidence"))[0].id, "newer-local");
 });
 
