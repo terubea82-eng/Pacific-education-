@@ -64,3 +64,33 @@ test("update fails closed when cross-tab locking is unavailable", async () => {
   vm.runInNewContext(source, { window, JSON, Date, Error, Promise, encodeURIComponent, Array, Object, String });
   await assert.rejects(window.PacEduEvidenceStore.update("evidence", (rows) => rows), /EVIDENCE_CONCURRENCY_UNAVAILABLE/);
 });
+
+test("object evidence updates serialize without dropping unrelated role records", async () => {
+  const h = harness({ roleEvidence: JSON.stringify({ "role:student|a": { response: "old" } }) });
+  await Promise.all([
+    h.api.updateObject("roleEvidence", (records) => { records["role:teacher|b"] = { response: "one" }; return records; }),
+    h.api.updateObject("roleEvidence", (records) => { records["role:parent|c"] = { response: "two" }; return records; })
+  ]);
+  const result = h.api.readObject("roleEvidence");
+  assert.deepEqual(Object.keys(result).sort(), ["role:parent|c", "role:student|a", "role:teacher|b"]);
+  assert.equal(result["role:student|a"].response, "old");
+});
+
+test("object store rejects arrays and quarantines invalid source bytes", () => {
+  const raw = JSON.stringify([{ response: "wrong shape" }]);
+  const h = harness({ roleEvidence: raw });
+  assert.throws(() => h.api.readObject("roleEvidence"), /EVIDENCE_STORE_INVALID_SHAPE/);
+  assert.equal(h.values.get("roleEvidence"), raw);
+  const quarantine = [...h.values.keys()].find((key) => key.startsWith("paceduEvidenceQuarantineV1:"));
+  assert.equal(h.values.get(quarantine), raw);
+});
+
+test("repeated corruption reads never overwrite an earlier quarantine copy", () => {
+  const raw = "{preserve this exactly";
+  const h = harness({ evidence: raw });
+  assert.throws(() => h.api.read("evidence"), /EVIDENCE_STORE_CORRUPT/);
+  assert.throws(() => h.api.read("evidence"), /EVIDENCE_STORE_CORRUPT/);
+  const copies = [...h.values.entries()].filter(([key]) => key.startsWith("paceduEvidenceQuarantineV1:"));
+  assert.equal(copies.length, 2);
+  assert.ok(copies.every(([, value]) => value === raw));
+});
