@@ -80,7 +80,10 @@
     var jKey = journalKey(key);
     store.setItem(jKey, JSON.stringify({ before: before, after: serialized }));
     try {
-      journaledWrite(key, before, serialized);
+      store.setItem(key, serialized);
+      if (store.getItem(key) !== serialized) {
+        throw new Error("EVIDENCE_WRITE_VERIFICATION_FAILED");
+      }
     } catch (error) {
       // A failed data write leaves the original bytes intact; clear the intent
       // record when possible. If cleanup itself fails, recover() resolves it.
@@ -129,10 +132,7 @@
       var next = mutator(current.slice());
       if (!Array.isArray(next)) throw new Error("EVIDENCE_UPDATE_MUST_RETURN_ARRAY");
       var serialized = JSON.stringify(next);
-      store.setItem(key, serialized);
-      if (store.getItem(key) !== serialized) {
-        throw new Error("EVIDENCE_WRITE_VERIFICATION_FAILED");
-      }
+      journaledWrite(key, before, serialized);
       return next.length;
     });
   }
