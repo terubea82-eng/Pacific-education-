@@ -91,3 +91,9 @@ The run's successful conclusion therefore means the workflow completed its no-op
 ## Result
 
 This audit records the legal and curriculum transition evidence found and the missing evidence. It does not change the active framework manifest, activate a curriculum, publish Pages, create learner worksheets, alter learner data, or authorize merge, pilot release or production release.
+
+
+### 9. Registry/workflow status inconsistency requiring correction
+The current `automation/education-change-sources.json` on main says `monitoringStatus` is a scheduled monitor and review-gated activation proposal "not live until merge". That description is now stale/inaccurate for the activation workflow: `.github/workflows/pacedu-curriculum-framework-auto-activation.yml` is already on main, enabled, and has completed scheduled run `49945448153`. The workflow has a daily schedule and write/deploy permissions described above. The source monitor's own live state and its last run should be independently checked; do not infer its status from the registry description.
+
+This discrepancy must be resolved in a separately reviewed change. Until then, release reviewers must treat automated activation as an existing live capability, not a future proposal. The current workflow run was a no-op because no release records were present, but that is not a permanent safety guarantee. Recommended fail-closed control: scheduled and push-triggered runs should validate/report only; a distinct protected, manually approved release action should be required for any manifest write or Pages deployment. Environment protection must be verified in GitHub settings rather than assumed from the workflow's `environment: github-pages` declaration alone.
