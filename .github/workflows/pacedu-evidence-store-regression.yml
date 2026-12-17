@@ -1,0 +1,25 @@
+name: PacEdu Evidence Store Regression
+
+on:
+  push:
+    paths:
+      - "src/js/paceduEvidenceStore.js"
+      - "tests/pacedu-evidence-store.test.cjs"
+      - ".github/workflows/pacedu-evidence-store-regression.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evidence-store:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Run evidence store regression tests
+        run: node --test tests/pacedu-evidence-store.test.cjs
