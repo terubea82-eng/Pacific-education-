@@ -27,6 +27,6 @@ jobs:
       - name: Install Playwright and Chromium
         run: |
           npm install --no-save --package-lock=false playwright
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
       - name: Run real multi-tab browser concurrency test
         run: node --test tests/pacedu-evidence-store-browser-concurrency.test.cjs
