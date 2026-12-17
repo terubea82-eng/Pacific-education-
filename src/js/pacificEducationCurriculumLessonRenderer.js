@@ -266,11 +266,12 @@
             action.addEventListener("click",function(){
                 var recorder=window.PacificEducationDailyProgressRecorder;
                 if(!recorder||typeof recorder.record!=="function"){action.textContent="Recorder unavailable";return;}
-                var result=recorder.record({
+                action.disabled=true;action.textContent="Saving evidence…";
+                Promise.resolve(recorder.record({
                     status:type==="teach"?"taught":"practised",evidenceType:"indicator-stage",stageType:type,activityType:type,activityId:"daily-"+String(day)+"-"+String(getSubject()),
                     level:getLevel(),subjectId:getSubject(),term:getTerm(),dayNumber:day,
                     notes:"Pilot completion: "+(labels[type]||type)
-                });
+                })).then(function(result){
                 if(result&&result.success){
                     action.disabled=true;action.textContent="Stage Recorded";
                     if(type==="check-assessment" && !assessmentPassed){
@@ -286,7 +287,8 @@
                     nextNotice.textContent=nextType?"Next: "+(labels[nextType]||"Next Stage"):"All six stages completed for this activity.";
                     card.appendChild(nextNotice);
                     document.dispatchEvent(new CustomEvent("pacificEducationCoverageRefresh"));
-                }else{action.textContent="Try Again";}
+                }else{action.disabled=false;action.textContent="Try Again";}
+                }).catch(function(){action.disabled=false;action.textContent="Save failed — retry";});
             });
             card.appendChild(action);section.appendChild(card);
         });
