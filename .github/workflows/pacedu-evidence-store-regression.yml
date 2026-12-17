@@ -5,6 +5,9 @@ on:
     paths:
       - "src/js/paceduEvidenceStore.js"
       - "src/js/paceduEvidenceBackupControls.js"
+      - "functions/**"
+      - "firebase.json"
+      - "tests/pacedu-backup-authorization.test.cjs"
       - "src/pacedu-evidence-backup.html"
       - "tests/pacedu-evidence-store.test.cjs"
       - "tests/pacedu-evidence-store-browser-concurrency.test.cjs"
@@ -27,6 +30,10 @@ jobs:
           node-version: "24"
       - name: Run evidence store regression tests
         run: node --test tests/pacedu-evidence-store.test.cjs
+      - name: Run server backup authorization policy tests
+        run: node --test tests/pacedu-backup-authorization.test.cjs
+      - name: Check Cloud Function JavaScript syntax
+        run: node --check functions/index.js
       - name: Install Playwright and Chromium
         run: |
           npm install --no-save --package-lock=false playwright
