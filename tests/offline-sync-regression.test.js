@@ -159,5 +159,5 @@ test("concurrent offline progress updates preserve both independent queue entrie
   const queue = runtime.getQueueStatus();
   assert.equal(queue.available, true);
   assert.equal(queue.count, 2);
-  assert.deepEqual(queue.items.map((item) => item.lessonId).sort(), ["math-a", "math-b"]);
+  assert.deepEqual(Array.from(queue.items, (item) => item.lessonId).sort(), ["math-a", "math-b"]);
 });
