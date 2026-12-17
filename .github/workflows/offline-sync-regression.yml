@@ -32,6 +32,7 @@ on:
       - "tests/pacedu-curriculum-coverage-atomic.test.cjs"
       - "src/js/pacificEducationTeacherDailyActivityCoordinator.js"
       - "tests/pacedu-teacher-daily-approval-evidence-store.test.cjs"
+      - "tests/pacedu-teacher-coordination-evidence-store.test.cjs"
       - "tests/pacedu-teacher-review-isolation.test.cjs"
       - ".github/workflows/offline-sync-regression.yml"
   pull_request:
