@@ -272,7 +272,10 @@
         message: "Select a class before assigning subject ability. Evidence must be reviewed within that class."
       };
     }
-    var records = readAll(), matches = [], approved = {
+    var records;
+    try { records = readAll(); }
+    catch (error) { return { status:"EVIDENCE_UNAVAILABLE", level:"Evidence unavailable", evidenceCount:0, message:"Saved role evidence is corrupt or safe storage is unavailable. No ability recommendation can be made until it is recovered." }; }
+    var matches = [], approved = {
       "APPROVED": true, "TEACHER_APPROVED": true, "TEACHER_REVIEWED": true, "REVIEWED": true
     };
     Object.keys(records).forEach(function (key) {
@@ -712,7 +715,15 @@
        or appear as another role's saved work. Migrate only a legacy record whose
        stored role exactly matches the current role. */
     var key = ["role:" + role, legacyKey].join("|");
-    var all = readAll(); var prior = all[key];
+    var all;
+    try { all = readAll(); }
+    catch (error) {
+      live.textContent = "Saved role evidence cannot be read safely. Nothing was overwritten. Keep this page open and tell the pilot coordinator.";
+      save.disabled = true;
+      host.appendChild(card);
+      return false;
+    }
+    var prior = all[key];
     if (!prior && all[legacyKey] && all[legacyKey].role === role) {
       prior = all[legacyKey];
       all[key] = prior;
@@ -724,7 +735,9 @@
       var response = String(input.value || "").trim();
       if (!response) { live.textContent = "Please enter your response or work note before saving."; input.focus(); return; }
       if (!done.checked) { live.textContent = "Please confirm that you attempted or completed the task before saving."; done.focus(); return; }
-      var records = readAll();
+      var records;
+      try { records = readAll(); }
+      catch (error) { live.textContent = "Saved role evidence cannot be read safely. Nothing was overwritten. Keep your response and tell the pilot coordinator."; return; }
       var learnerRegistration = null;
       try { learnerRegistration = JSON.parse(global.sessionStorage.getItem("pacificEducationPilotRegistration") || "null"); } catch (_) {}
       var preparedAt = new Date().toISOString();
