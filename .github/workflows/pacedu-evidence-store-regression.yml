@@ -5,6 +5,7 @@ on:
     paths:
       - "src/js/paceduEvidenceStore.js"
       - "tests/pacedu-evidence-store.test.cjs"
+      - "tests/pacedu-evidence-store-browser-concurrency.test.cjs"
       - ".github/workflows/pacedu-evidence-store-regression.yml"
   workflow_dispatch:
 
@@ -23,3 +24,9 @@ jobs:
           node-version: "24"
       - name: Run evidence store regression tests
         run: node --test tests/pacedu-evidence-store.test.cjs
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Run real multi-tab browser concurrency test
+        run: node --test tests/pacedu-evidence-store-browser-concurrency.test.cjs
