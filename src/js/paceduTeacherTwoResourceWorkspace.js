@@ -19,10 +19,9 @@
     return el;
   }
   function readResponses() {
-    try {
-      var value = JSON.parse(window.localStorage.getItem(RESPONSE_KEY) || "[]");
-      return Array.isArray(value) ? value : [];
-    } catch (_) { return []; }
+    var store = window.PacEduEvidenceStore;
+    if (!store || typeof store.read !== "function") throw new Error("EVIDENCE_STORE_NOT_INITIALIZED");
+    return store.read(RESPONSE_KEY);
   }
   function priorReviewedEvidence(studentRef, classId, subject) {
     var rows = readResponses();
