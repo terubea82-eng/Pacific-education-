@@ -109,71 +109,44 @@
   }
 
   function save(type, response, audio, ctx, verifiedVoice) {
+    var store = window.PacEduEvidenceStore;
+    if (!store || typeof store.append !== "function") return Promise.reject(new Error("EVIDENCE_STORE_NOT_INITIALIZED"));
     var outcome = assessmentPolicy(type, response, ctx, verifiedVoice);
     var key = "pacificEducationActivityResponses";
-    var items = [];
-    try { items = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
-    items.push({
-      type: type,
-      activityId: "daily-activity-" + type + "-day-" + ctx.dayNumber,
+    var record = {
+      type: type, activityId: "daily-activity-" + type + "-day-" + ctx.dayNumber,
       studentId: ctx.studentId || null,
       identityStatus: ctx.identityStatus || "awaiting-verified-learner-and-class",
-      day: ctx.dayNumber,
-      response: response || "",
-      questionText: ctx.questionText,
-      audioDataUrl: audio || "",
-      classId: ctx.classId,
-      classLevel: ctx.level,
-      subject: ctx.subjectId,
-      term: ctx.term,
-      curriculumContext: ctx,
-      reviewStatus: outcome.status,
-      date: new Date().toISOString()
-    });
-    localStorage.setItem(key, JSON.stringify(items.slice(-500)));
-
-    var recorder = window.PacificEducationDailyProgressRecorder;
-    if (recorder && typeof recorder.record === "function") {
-      try {
-        recorder.record({
-          status: outcome.assessed ? "assessed" : "practised",
-          evidenceType: outcome.evidenceType,
-          score: outcome.score,
-          passingScore: 60,
-          activityId: "daily-activity-" + type + "-day-" + ctx.dayNumber,
-          classId: ctx.classId,
-          assessmentId: "daily-activity-" + type,
-          level: ctx.level,
-          subjectId: ctx.subjectId,
-          term: ctx.term,
-          dayNumber: ctx.dayNumber,
-          notes: "Pilot learner response. Review status: " + outcome.status
-        });
-      } catch (e) {}
-    }
-
-    if (audio) {
-      var homeKey = "pacificEducationHomeSubmissions";
-      var home = [];
-      try { home = JSON.parse(localStorage.getItem(homeKey) || "[]"); } catch (e) {}
-      home.push({
-        submissionId: "audio-activity-" + Date.now(),
-        classId: ctx.classId,
+      day: ctx.dayNumber, response: response || "", questionText: ctx.questionText,
+      audioDataUrl: audio || "", classId: ctx.classId, classLevel: ctx.level,
+      subject: ctx.subjectId, term: ctx.term, curriculumContext: ctx,
+      reviewStatus: outcome.status, date: new Date().toISOString()
+    };
+    return store.append(key, record).then(function () {
+      if (!audio) return;
+      var homeRecord = {
+        submissionId: "audio-activity-" + Date.now(), classId: ctx.classId,
         studentId: ctx.studentId || null,
         studentName: (function(){try{var c=JSON.parse(sessionStorage.getItem("paceduActiveStudentContextV1")||"null");return c&&c.identityVerified===true?String(c.displayName||"Student"):"Student";}catch(e){return "Student";}})(),
-        classLevel: ctx.level,
-        subject: ctx.subjectId,
-        term: ctx.term,
-        type: "daily-activity-audio",
-        activityType: type,
-        day: ctx.dayNumber,
+        classLevel: ctx.level, subject: ctx.subjectId, term: ctx.term,
+        type: "daily-activity-audio", activityType: type, day: ctx.dayNumber,
         answers: [{ questionNumber: 1, question: ctx.questionText, answer: response || "" }],
-        audioDataUrl: audio,
-        status: "pending-special-education-review",
+        audioDataUrl: audio, status: "pending-special-education-review",
         submittedAt: new Date().toISOString()
+      };
+      return store.append("pacificEducationHomeSubmissions", homeRecord);
+    }).then(function () {
+      var recorder = window.PacificEducationDailyProgressRecorder;
+      if (recorder && typeof recorder.record === "function") recorder.record({
+        status: outcome.assessed ? "assessed" : "practised",
+        evidenceType: outcome.evidenceType, score: outcome.score, passingScore: 60,
+        activityId: "daily-activity-" + type + "-day-" + ctx.dayNumber,
+        classId: ctx.classId, assessmentId: "daily-activity-" + type,
+        level: ctx.level, subjectId: ctx.subjectId, term: ctx.term,
+        dayNumber: ctx.dayNumber, notes: "Pilot learner response. Review status: " + outcome.status
       });
-      localStorage.setItem(homeKey, JSON.stringify(home.slice(-100)));
-    }
+      return outcome;
+    });
   }
 
   function resetTemporaryAnswerState() {
@@ -187,7 +160,7 @@
     var verifiedVoice = !!window.__pacificEducationVerifiedVoiceAttempt;
     readAudio(function(audio) {
       if (verifiedVoice) { try { window.__pacificEducationVerifiedVoiceAttempt = false; } catch (e) {} }
-      save(type, response, audio, ctx, verifiedVoice);
+      save(type, response, audio, ctx, verifiedVoice).then(function () {
       resetTemporaryAnswerState();
       var status = assessmentPolicy(type, response, ctx, verifiedVoice).status;
       var panel = ctx.renderTargetId ? document.getElementById(ctx.renderTargetId) : document.getElementById("dailyLessonActivity");
@@ -208,6 +181,11 @@
       } else if (typeof window.showLesson === "function") {
         window.showLesson(LABELS[type] + " — Complete", completion);
       }
+      }).catch(function () {
+        resetTemporaryAnswerState();
+        var target = ctx.renderTargetId ? document.getElementById(ctx.renderTargetId) : document.getElementById("dailyLessonActivity");
+        if (target) { target.textContent = "Your response could not be safely saved. Keep this page open and ask your teacher for help; do not submit the same evidence repeatedly."; target.hidden = false; target.setAttribute("role", "alert"); }
+      });
     });
   }
 
