@@ -135,6 +135,13 @@ test("learner workspace attempts remain separate from formal assessment submissi
 
   assert.ok(harness.storage.has("pacificEducationRoleActivityEvidenceV1"));
   assert.ok(harness.storage.has("pacificEducationStudentDailyActivityProgressV1"));
+  const progress = JSON.parse(harness.storage.get("pacificEducationStudentDailyActivityProgressV1"));
+  assert.equal(progress["1:English"].completed, true);
+  assert.equal(progress["1:English"].reviewStatus, "pending-teacher-review");
+  const roleSource = fs.readFileSync("src/js/pacificEducationRoleActivityPacks.js", "utf8");
+  assert.match(roleSource, /reviewStore\.updateObject\(progressKey/);
+  assert.doesNotMatch(roleSource, /localStorage\.getItem\(progressKey\)/);
+  assert.doesNotMatch(roleSource, /localStorage\.setItem\(progressKey/);
   assert.equal(harness.storage.has("pacificEducationAssessmentSubmissions"), false);
   const reviewRows = JSON.parse(harness.storage.get("pacificEducationActivityResponses") || "[]");
   assert.equal(reviewRows.length, 1);
