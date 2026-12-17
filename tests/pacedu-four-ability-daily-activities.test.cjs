@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const vm = require("node:vm");
 
 const source = require("node:fs").readFileSync("src/js/pacificEducationRoleActivityPacks.js", "utf8");
+const evidenceStoreSource = require("node:fs").readFileSync("src/js/paceduEvidenceStore.js", "utf8");
 const STORAGE_KEY = "pacificEducationRoleActivityEvidenceV1";
 const BANDS = ["Foundation", "Developing", "Expected", "Advanced"];
 
@@ -36,7 +37,7 @@ function loadPacks(records = {}) {
     setItem(key, value) { store.set(key, String(value)); }
   };
   const window = { localStorage };
-  vm.runInNewContext(source, {
+  const context = {
     window,
     document: {},
     localStorage,
@@ -47,8 +48,12 @@ function loadPacks(records = {}) {
     Number,
     Array,
     Object,
-    RegExp
-  });
+    RegExp,
+    Promise,
+    encodeURIComponent
+  };
+  vm.runInNewContext(evidenceStoreSource, context);
+  vm.runInNewContext(source, context);
   return window.PacificEducationRoleActivityPacks;
 }
 
