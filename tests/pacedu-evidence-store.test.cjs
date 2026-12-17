@@ -5,7 +5,7 @@ const fs = require("node:fs");
 
 const source = fs.readFileSync("src/js/paceduEvidenceStore.js", "utf8");
 
-function harness(initial = {}) {
+function harness(initial = {}) {\n  const queues = new Map();
   const values = new Map(Object.entries(initial));
   const localStorage = {
     getItem(key) { return values.has(key) ? values.get(key) : null; },
@@ -14,7 +14,7 @@ function harness(initial = {}) {
   };
   const window = {
     localStorage,
-    navigator: { locks: { request(name, options, callback) { return Promise.resolve().then(callback); } } }
+    navigator: { locks: { request(name, options, callback) {\n      const previous = queues.get(name) || Promise.resolve();\n      const next = previous.then(callback);\n      queues.set(name, next.catch(() => {}));\n      return next;\n    } } }
   };
   vm.runInNewContext(source, { window, JSON, Date, Error, Promise, encodeURIComponent, Array, Object, String });
   return { api: window.PacEduEvidenceStore, values };
