@@ -4,6 +4,7 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 
 const source = fs.readFileSync("src/js/pacificEducationRoleActivityPacks.js", "utf8");
+const evidenceStoreSource = fs.readFileSync("src/js/paceduEvidenceStore.js", "utf8");
 
 class FakeElement {
   constructor(tag) {
@@ -49,7 +50,13 @@ function createHarness() {
     getItem(key) { return storage.has(key) ? storage.get(key) : null; },
     setItem(key, value) { storage.set(key, String(value)); }
   };
-  const window = { localStorage };
+  const queues = new Map();
+  const window = { localStorage, navigator: { locks: { request(name, options, callback) {
+    const previous = queues.get(name) || Promise.resolve();
+    const next = previous.then(callback);
+    queues.set(name, next.catch(() => {}));
+    return next;
+  } } } };
   const document = {
     createElement(tag) { return new FakeElement(tag); },
     createTextNode(value) {
@@ -59,11 +66,13 @@ function createHarness() {
     },
     getElementById() { return null; }
   };
-  vm.runInNewContext(source, { window, document, Date, Math, JSON, String, Object, Array, Number, RegExp });
+  const context = { window, document, Date, Math, JSON, String, Object, Array, Number, RegExp, Promise, encodeURIComponent };
+  vm.runInNewContext(evidenceStoreSource, context);
+  vm.runInNewContext(source, context);
   return { packs: window.PacificEducationRoleActivityPacks, storage };
 }
 
-test("every learner and non-learner role can render, attempt, and save its workspace activity", () => {
+test("every learner and non-learner role can render, attempt, and save its workspace activity", async () => {
   const roles = [
     ["student", "dailyLesson"],
     ["blind-learner", "dailyLesson"],
@@ -98,6 +107,7 @@ test("every learner and non-learner role can render, attempt, and save its works
     response.value = "Test-only response for " + role;
     attempted.checked = true;
     save.click();
+    await new Promise((resolve) => setTimeout(resolve, 0));
 
     const saved = JSON.parse(harness.storage.get("pacificEducationRoleActivityEvidenceV1") || "{}");
     const records = Object.values(saved);
@@ -110,7 +120,7 @@ test("every learner and non-learner role can render, attempt, and save its works
   }
 });
 
-test("learner workspace attempts remain separate from formal assessment submissions", () => {
+test("learner workspace attempts remain separate from formal assessment submissions", async () => {
   const harness = createHarness();
   const host = new FakeElement("div");
   assert.equal(harness.packs.render("student", "dailyLesson", host, 1), true);
@@ -121,6 +131,7 @@ test("learner workspace attempts remain separate from formal assessment submissi
   response.value = "I attempted the daily learning task.";
   attempted.checked = true;
   save.click();
+  await new Promise((resolve) => setTimeout(resolve, 0));
 
   assert.ok(harness.storage.has("pacificEducationRoleActivityEvidenceV1"));
   assert.ok(harness.storage.has("pacificEducationStudentDailyActivityProgressV1"));
