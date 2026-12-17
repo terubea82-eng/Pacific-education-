@@ -7,7 +7,7 @@ const persistence = source.slice(source.indexOf("function evidenceStore()"), sou
 const coordinator = source.slice(source.indexOf("function coordinate(item)"), source.indexOf("function render()"));
 
 test("teacher request and coordination persistence use the protected evidence store", () => {
-  assert.match(persistence, /store\.update\(key,mutator\)/);
+  assert.match(persistence, /evidenceStore\(\)\.update\(key,mutator\)/);
   assert.match(coordinator, /updateEvidenceArray\(COORD_KEY/);
   assert.match(coordinator, /updateEvidenceArray\(REQUEST_KEY/);
   assert.doesNotMatch(source, /JSON\.parse\(localStorage\.getItem\((REQUEST_KEY|COORD_KEY)/);
@@ -31,7 +31,7 @@ test("teacher coordination preserves history without a fixed 200-record truncati
 
 test("teacher evidence corruption and unavailable locking fail closed through EvidenceStore", () => {
   assert.match(persistence, /EVIDENCE_STORE_UNAVAILABLE/);
-  assert.match(persistence, /store\.update\(key,mutator\)/);
+  assert.match(persistence, /evidenceStore\(\)\.update\(key,mutator\)/);
   assert.doesNotMatch(source, /catch\(e\)\{\s*return fallback/);
   assert.doesNotMatch(source, /function write\(key, value\)/);
 });
