@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#073b4c">
+  <title>PacEdu Evidence Backup</title>
+  <style>
+    body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 42rem; margin: 0 auto; padding: 1rem; color: #17212b; }
+    main { border: 1px solid #c7d0d8; border-radius: .75rem; padding: 1rem; }
+    button, input { font: inherit; margin: .5rem 0; max-width: 100%; }
+    button { padding: .7rem 1rem; }
+    [role="status"] { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main id="paceduEvidenceBackupPanel" aria-live="polite">
+    <h1>PacEdu evidence backup</h1>
+    <p>Checking secure authorization…</p>
+  </main>
+  <script src="./js/paceduEvidenceStore.js"></script>
+  <script src="./js/paceduEvidenceBackupControls.js"></script>
+  <script>
+    (function () {
+      var panel = document.getElementById("paceduEvidenceBackupPanel");
+      window.PacEduEvidenceBackupControls.mount(panel).catch(function () {
+        panel.textContent = "Secure backup authorization is unavailable. Backup and restore are disabled.";
+      });
+    })();
+  </script>
+</body>
+</html>
