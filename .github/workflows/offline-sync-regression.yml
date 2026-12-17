@@ -24,6 +24,13 @@ on:
       - "tests/universal-button-voice-regression.test.js"
       - "docs/LOW-CONNECTIVITY-TESTING.md"
       - "package.json"
+      - "src/js/pacificEducationCurriculumCoverageEngine.js"
+      - "src/js/pacificEducationDailyProgressRecorder.js"
+      - "src/js/pacificEducationLearnerActivityRuntime.js"
+      - "src/js/pacificEducationTeacherReviewQueue.js"
+      - "src/js/pacificEducationCurriculumLessonRenderer.js"
+      - "tests/pacedu-curriculum-coverage-atomic.test.cjs"
+      - "tests/pacedu-teacher-review-isolation.test.cjs"
       - ".github/workflows/offline-sync-regression.yml"
   pull_request:
     paths:
@@ -45,6 +52,13 @@ on:
       - "tests/universal-button-voice-regression.test.js"
       - "docs/LOW-CONNECTIVITY-TESTING.md"
       - "package.json"
+      - "src/js/pacificEducationCurriculumCoverageEngine.js"
+      - "src/js/pacificEducationDailyProgressRecorder.js"
+      - "src/js/pacificEducationLearnerActivityRuntime.js"
+      - "src/js/pacificEducationTeacherReviewQueue.js"
+      - "src/js/pacificEducationCurriculumLessonRenderer.js"
+      - "tests/pacedu-curriculum-coverage-atomic.test.cjs"
+      - "tests/pacedu-teacher-review-isolation.test.cjs"
       - ".github/workflows/offline-sync-regression.yml"
 
 permissions:
