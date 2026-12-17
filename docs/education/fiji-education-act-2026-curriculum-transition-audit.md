@@ -76,7 +76,17 @@ Each proposed subject mapping still needs an authorized current document copy, e
 3. Check for Authority-approved replacement framework, syllabuses, learning standards, and effective dates; do not infer them from draft consultations.
 4. Refresh the official syllabus inventory for ECE, Classes 1–8 and Forms 3–7, subject by subject, using authorized copies.
 5. Preserve the existing fail-closed worksheet eligibility gate until each mapping passes source verification, separate educator review and school applicability review.
-6. Keep automated curriculum activation and Pages publication under explicit Owner review. Do not merge or enable the scheduled auto-activation workflow as a substitute for source verification or release approval.
+6. Keep automated curriculum activation and Pages publication under explicit Owner review. The scheduled auto-activation workflow is already present and active on `main`; its permissions and triggers require governance review before any approved curriculum release can be added. Do not treat the workflow's existence or successful run as source verification or release approval.
+
+
+### 8. Existing scheduled auto-activation workflow on main — governance risk
+A live check of `main` on 17 December 2026 found `.github/workflows/pacedu-curriculum-framework-auto-activation.yml` is **active** (workflow ID 403936532). It has a daily schedule, `workflow_dispatch`, and push triggers for curriculum release records, the activation script, generated curriculum data and the active-framework manifest. Its declared token permissions include `contents: write`, `pages: write` and `id-token: write`; the job uses the `github-pages` environment.
+
+The scheduled run **49945448153** on main commit `a030635ab293adb27c9a5caf9172f29dd02fb4b5` completed successfully. The retrieved job log records 14 registry tests passing, then reports `{"changed": false, "reason": "no curriculum release records", "countriesChanged": []}`. The activation step also reported no curriculum release records; the manifest diff check found no change; the Pages configuration, artifact upload and deployment steps were skipped. The current Fiji manifest still identifies the 2013 Fiji National Curriculum Framework as the working baseline, with outcome mapping pending.
+
+The run's successful conclusion therefore means the workflow completed its no-op path; it does **not** mean that a curriculum was verified or activated. The `automation/curriculum-releases` directory was not present in the current main tree when checked. The activation script returns a successful no-op when that directory is absent. This is a material governance limitation: the workflow has write/deployment permissions and can automatically commit an active-framework manifest and deploy Pages if qualifying release records are later introduced.
+
+**Required control before pilot/production:** obtain Owner review of this workflow and its repository/environment permissions; require an independently verified official notice, separately approved student-ready pack, distinct reviewer and approver, and a protected manual approval step before any automatic manifest write or Pages deployment. Do not disable or alter the workflow as part of this documentation-only audit; no workflow setting or production file was changed here.
 
 ## Result
 
