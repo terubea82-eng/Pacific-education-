@@ -565,23 +565,29 @@
     }
     function refreshSpecialEducationDashboard() {
         var path = "No teacher-reviewed pathway recorded yet.";
-        var queue = [];
+        var queue = null;
         try {
             var review = JSON.parse(localStorage.getItem("pacificEducationAdaptiveLastReview") || "null");
             if (review) path = review.status === "approved" ? "Teacher-approved — continue learning" : "Needs more practice / re-teaching";
-            var responses = JSON.parse(localStorage.getItem("pacificEducationActivityResponses") || "[]");
+            var evidenceStore = window.PacEduEvidenceStore;
+            if (!evidenceStore || typeof evidenceStore.read !== "function") throw new Error("EVIDENCE_STORE_NOT_INITIALIZED");
+            var responses = evidenceStore.read("pacificEducationActivityResponses");
             var classId = getCurrentClassId();
             queue = classId ? responses.filter(function(r){ return r && String(r.classId || "") === String(classId) && (r.reviewStatus === "pending-teacher-review" || r.status === "pending-special-education-review"); }) : [];
-        } catch(e) {}
+        } catch(e) { queue = null; }
         setText("specialEducationLearningPathway", path);
-        setText("specialEducationReviewQueueStatus", queue.length ? String(queue.length) + " item(s) require authorized review." : "No pending mandatory review items.");
+        setText("specialEducationReviewQueueStatus", queue === null ? "Learner evidence is unavailable or corrupt. Original records have been preserved; ask the administrator to recover them." : queue.length ? String(queue.length) + " item(s) require authorized review." : "No pending mandatory review items.");
         var host = document.getElementById("specialEducationReviewEvidence");
         if (host) {
             /* Build evidence rows with text nodes so stored/user-provided
                values can never be interpreted as executable HTML. */
             host.replaceChildren();
-            var evidenceItems = queue.slice(-10).reverse();
-            if (!evidenceItems.length) {
+            var evidenceItems = queue === null ? [] : queue.slice(-10).reverse();
+            if (queue === null) {
+                var unavailableMessage = document.createElement("p");
+                unavailableMessage.textContent = "Evidence unavailable. Do not treat this as an empty review queue.";
+                host.appendChild(unavailableMessage);
+            } else if (!evidenceItems.length) {
                 var emptyMessage = document.createElement("p");
                 emptyMessage.textContent = "No pending audio/home evidence requires Special Education review.";
                 host.appendChild(emptyMessage);
