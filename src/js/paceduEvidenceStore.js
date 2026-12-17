@@ -80,10 +80,7 @@
     var jKey = journalKey(key);
     store.setItem(jKey, JSON.stringify({ before: before, after: serialized }));
     try {
-      store.setItem(key, serialized);
-      if (store.getItem(key) !== serialized) {
-        throw new Error("EVIDENCE_WRITE_VERIFICATION_FAILED");
-      }
+      journaledWrite(key, before, serialized);
     } catch (error) {
       // A failed data write leaves the original bytes intact; clear the intent
       // record when possible. If cleanup itself fails, recover() resolves it.
@@ -107,12 +104,14 @@
 
   function read(key) {
     if (!key || typeof key !== "string") throw new Error("EVIDENCE_KEY_REQUIRED");
-    recover(key);\n    return parse(storage().getItem(key), key, "array");
+    recover(key);
+    return parse(storage().getItem(key), key, "array");
   }
 
   function readObject(key) {
     if (!key || typeof key !== "string") throw new Error("EVIDENCE_KEY_REQUIRED");
-    recover(key);\n    return parse(storage().getItem(key), key, "object");
+    recover(key);
+    return parse(storage().getItem(key), key, "object");
   }
 
   function update(key, mutator) {
@@ -123,6 +122,7 @@
 
     return locks.request("pacedu-evidence:" + key, { mode: "exclusive" }, function () {
       var store = storage();
+      recover(key);
       var before = store.getItem(key);
       var current = parse(before, key, "array");
       // Mutators receive a detached copy; they must return the complete next array.
@@ -144,13 +144,13 @@
     try { locks = lockManager(); } catch (error) { return Promise.reject(error); }
     return locks.request("pacedu-evidence:" + key, { mode: "exclusive" }, function () {
       var store = storage();
+      recover(key);
       var before = store.getItem(key);
       var current = parse(before, key, "object");
       var next = mutator(Object.assign({}, current));
       if (!next || typeof next !== "object" || Array.isArray(next)) throw new Error("EVIDENCE_UPDATE_MUST_RETURN_OBJECT");
       var serialized = JSON.stringify(next);
-      store.setItem(key, serialized);
-      if (store.getItem(key) !== serialized) throw new Error("EVIDENCE_WRITE_VERIFICATION_FAILED");
+      journaledWrite(key, before, serialized);
       return Object.keys(next).length;
     });
   }
