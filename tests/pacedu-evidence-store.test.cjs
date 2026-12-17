@@ -131,3 +131,37 @@ test("quota failure rejects an update and leaves the original evidence bytes int
   assert.equal(values.get("evidence"), original);
   assert.deepEqual(JSON.parse(values.get("evidence")), [{ id: "original" }]);
 });
+
+
+test("interrupted journal cleanup is recovered on the next read without replaying the append", async () => {
+  const values = new Map([["evidence", JSON.stringify([{ id: "before" }])]]);
+  const queues = new Map();
+  let interruptCleanup = true;
+  const localStorage = {
+    getItem(key) { return values.has(key) ? values.get(key) : null; },
+    setItem(key, value) { values.set(key, String(value)); },
+    removeItem(key) {
+      if (key.startsWith("paceduEvidenceWriteJournalV1:") && interruptCleanup) {
+        interruptCleanup = false;
+        throw new Error("SIMULATED_INTERRUPTED_CLEANUP");
+      }
+      values.delete(key);
+    }
+  };
+  const window = {
+    localStorage,
+    navigator: { locks: { request(name, options, callback) {
+      const previous = queues.get(name) || Promise.resolve();
+      const next = previous.then(callback);
+      queues.set(name, next.catch(() => {}));
+      return next;
+    } } }
+  };
+  vm.runInNewContext(source, { window, JSON, Date, Error, Promise, encodeURIComponent, Array, Object, String });
+  await assert.rejects(window.PacEduEvidenceStore.append("evidence", { id: "after" }), /SIMULATED_INTERRUPTED_CLEANUP/);
+  assert.equal(JSON.parse(values.get("evidence")).length, 2);
+  assert.equal([...values.keys()].filter((key) => key.startsWith("paceduEvidenceWriteJournalV1:")).length, 1);
+  const recovered = window.PacEduEvidenceStore.read("evidence");
+  assert.deepEqual(Array.from(recovered, (record) => record.id), ["before", "after"]);
+  assert.equal([...values.keys()].filter((key) => key.startsWith("paceduEvidenceWriteJournalV1:")).length, 0);
+});
