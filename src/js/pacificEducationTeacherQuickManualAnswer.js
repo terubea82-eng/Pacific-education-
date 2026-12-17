@@ -159,59 +159,43 @@
         return;
       }
 
-      var responses = read(RESPONSES_KEY, []);
-      if (!Array.isArray(responses)) responses = [];
+      var store = window.PacEduEvidenceStore;
+      if (!store || typeof store.append !== "function") {
+        status.textContent = "Evidence storage is not ready. Your answer has not been saved.";
+        return;
+      }
       var now = new Date().toISOString();
       var assignment = resolveAssignment(classValue, learnerName);
-      responses.push({
+      var record = {
         responseId: "teacher-manual-" + Date.now(),
-        type: "short_answer",
-        day: dayValue,
-        response: answerValue,
-        originalResponse: "",
-        questionText: questionValue,
+        type: "short_answer", day: dayValue, response: answerValue,
+        originalResponse: "", questionText: questionValue,
         responseSource: "teacher-entered-on-behalf-of-learner",
-        teacherEnteredAnswer: true,
-        teacherEnteredAt: now,
-        learnerNameOrReference: learnerName,
-        classId: classValue,
+        teacherEnteredAnswer: true, teacherEnteredAt: now,
+        learnerNameOrReference: learnerName, classId: classValue,
         classLevel: classLevel || classValue,
         assignmentStatus: assignment.assignmentStatus,
         verifiedClassId: assignment.verifiedClassId,
         verifiedStudentRef: assignment.verifiedStudentRef,
-        subject: subjectValue,
-        term: termValue,
-        curriculumContext: {
-          classId: classValue,
-          level: classLevel || classValue,
-          subjectId: subjectValue,
-          term: termValue,
-          dayNumber: dayValue,
-          questionText: questionValue,
-          responseMode: "teacher-manual-entry"
-        },
-        reviewStatus: "pending-teacher-review",
-        date: now,
-        productionEligible: false,
-        prototype: true
+        subject: subjectValue, term: termValue,
+        curriculumContext: { classId: classValue, level: classLevel || classValue,
+          subjectId: subjectValue, term: termValue, dayNumber: dayValue,
+          questionText: questionValue, responseMode: "teacher-manual-entry" },
+        reviewStatus: "pending-teacher-review", date: now,
+        productionEligible: false, prototype: true
+      };
+      store.append(RESPONSES_KEY, record).then(function () {
+        status.textContent = "Answer saved to the local Teacher Review Queue as pending teacher review. No automatic mark was awarded.";
+        question.control.value = "";
+        answer.control.value = "";
+        question.control.focus();
+        if (window.PacificEducationTeacherReview && typeof window.PacificEducationTeacherReview.render === "function") window.PacificEducationTeacherReview.render();
+        document.dispatchEvent(new CustomEvent("pacificEducationTeacherManualAnswerSaved", {
+          detail: { responseSource: "teacher-entered-on-behalf-of-learner", reviewStatus: "pending-teacher-review", prototype: true }
+        }));
+      }).catch(function () {
+        status.textContent = "Could not safely save this answer. Keep the original answer and ask the pilot coordinator for help.";
       });
-      try {
-        window.localStorage.setItem(RESPONSES_KEY, JSON.stringify(responses.slice(-500)));
-      } catch (_) {
-        status.textContent = "Could not save on this device. Check available storage and try again.";
-        return;
-      }
-
-      status.textContent = "Answer saved to the local Teacher Review Queue as pending teacher review. No automatic mark was awarded.";
-      question.control.value = "";
-      answer.control.value = "";
-      question.control.focus();
-      if (window.PacificEducationTeacherReview && typeof window.PacificEducationTeacherReview.render === "function") {
-        window.PacificEducationTeacherReview.render();
-      }
-      document.dispatchEvent(new CustomEvent("pacificEducationTeacherManualAnswerSaved", {
-        detail: { responseSource: "teacher-entered-on-behalf-of-learner", reviewStatus: "pending-teacher-review", prototype: true }
-      }));
     });
   }
 
