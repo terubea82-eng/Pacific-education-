@@ -4,6 +4,7 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 
 const source = fs.readFileSync("src/js/pacificEducationRoleActivityPacks.js", "utf8");
+const evidenceStoreSource = fs.readFileSync("src/js/paceduEvidenceStore.js", "utf8");
 const local = new Map();
 const window = {
   localStorage: {
@@ -11,7 +12,9 @@ const window = {
     setItem(key, value) { local.set(key, String(value)); }
   }
 };
-vm.runInNewContext(source, { window, document: {}, Date, Math, JSON, String, Object });
+const context = { window, document: {}, Date, Math, JSON, String, Object, Promise, encodeURIComponent };
+vm.runInNewContext(evidenceStoreSource, context);
+vm.runInNewContext(source, context);
 
 const packs = window.PacificEducationRoleActivityPacks;
 
