@@ -35,9 +35,7 @@ test("restore rejects a backup containing keys outside the authorized allowlist"
   const page = await openPage({
     productionIntegrationEnabled: true,
     prototypeOnly: false,
-    authorizeEvidenceBackup: async () => ({
-      authorized: true, scopes: ["evidence:backup"], keys: ["allowedEvidence"]
-    })
+    authorization: { authorized: true, scopes: ["evidence:backup"], keys: ["allowedEvidence"] }
   });
   try {
     page.on("dialog", (dialog) => dialog.accept());
