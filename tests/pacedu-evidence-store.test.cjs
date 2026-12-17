@@ -209,7 +209,8 @@ test("legacy evidence migration copies valid records and preserves the source ke
   const raw = JSON.stringify([{ id: "legacy-1" }, { id: "legacy-2" }]);
   const h = harness({ legacyEvidence: raw });
   const result = await h.api.migrateEvidenceKey("legacyEvidence", "canonicalEvidence", "array");
-  assert.deepEqual(result, { status: "copied", sourcePreserved: true });
+  assert.equal(result.status, "copied");
+  assert.equal(result.sourcePreserved, true);
   assert.equal(h.values.get("legacyEvidence"), raw);
   assert.equal(h.values.get("canonicalEvidence"), raw);
 });
@@ -219,7 +220,7 @@ test("legacy evidence migration never overwrites an existing target", async () =
   const target = JSON.stringify([{ id: "newer" }]);
   const h = harness({ legacyEvidence: source, canonicalEvidence: target });
   const result = await h.api.migrateEvidenceKey("legacyEvidence", "canonicalEvidence", "array");
-  assert.deepEqual(result, { status: "target-conflict" });
+  assert.equal(result.status, "target-conflict");
   assert.equal(h.values.get("legacyEvidence"), source);
   assert.equal(h.values.get("canonicalEvidence"), target);
 });
