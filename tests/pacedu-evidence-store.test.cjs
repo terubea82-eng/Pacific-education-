@@ -234,3 +234,34 @@ test("legacy evidence migration quarantines malformed source bytes without repla
   const quarantine = [...h.values.keys()].find((key) => key.startsWith("paceduEvidenceQuarantineV1:"));
   assert.equal(h.values.get(quarantine), raw);
 });
+
+
+test("restore rejects unsupported backup schema versions before touching storage", async () => {
+  const h = harness();
+  await assert.rejects(h.api.restoreEvidence(JSON.stringify({
+    format: "pacedu-evidence-backup", version: 99, records: []
+  })), /EVIDENCE_BACKUP_UNSUPPORTED/);
+  assert.equal(h.values.size, 0);
+});
+
+test("restore quarantines duplicate backup keys and preserves the first valid copy", async () => {
+  const source = harness({ evidence: JSON.stringify([{ id: "original" }]) });
+  const backup = JSON.parse(await source.api.exportEvidence(["evidence"]));
+  backup.records.push({ ...backup.records[0], raw: JSON.stringify([{ id: "duplicate" }]) });
+  // Recompute the second checksum so the duplicate-key guard, not checksum validation, is exercised.
+  backup.records[1].checksum = backup.records[0].checksum;
+  const target = harness();
+  const result = await target.api.restoreEvidence(JSON.stringify(backup));
+  assert.equal(result.restored, 1);
+  assert.equal(result.quarantined, 1);
+  assert.equal(JSON.parse(target.values.get("evidence"))[0].id, "original");
+});
+
+test("re-running an already completed legacy migration is idempotent", async () => {
+  const raw = JSON.stringify({ "role:teacher|x": { approved: true } });
+  const h = harness({ legacyRoles: raw, canonicalRoles: raw });
+  const result = await h.api.migrateEvidenceKey("legacyRoles", "canonicalRoles", "object");
+  assert.equal(result.status, "already-migrated");
+  assert.equal(h.values.get("legacyRoles"), raw);
+  assert.equal(h.values.get("canonicalRoles"), raw);
+});
