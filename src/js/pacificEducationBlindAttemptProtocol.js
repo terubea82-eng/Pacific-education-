@@ -27,12 +27,10 @@
       return String(p&&p.role||"").toLowerCase();
     }catch(e){return "";}
   }
-  function readAudit(){
-    try{return JSON.parse(localStorage.getItem(AUDIT_KEY)||"[]")||[];}catch(e){return [];}
-  }
   function writeAudit(item){
-    var a=readAudit(); a.push(item); if(a.length>500)a=a.slice(-500);
-    try{localStorage.setItem(AUDIT_KEY,JSON.stringify(a));}catch(e){}
+    var store=window.PacEduEvidenceStore;
+    if(!store||typeof store.append!=="function")return Promise.reject(new Error("EVIDENCE_STORE_NOT_INITIALIZED"));
+    return store.append(AUDIT_KEY,item);
   }
   function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]);});}
   function status(text){
@@ -123,7 +121,7 @@
     try{rec.start();}catch(e){active.awaiting=false;setBusy(false);announce("Voice listening could not start. No answer was submitted. Please try again.");}
   }
   function saveAudit(transcript,confirmed,audioDataUrl){
-    writeAudit({
+    return writeAudit({
       attemptId:"BLIND-"+Date.now()+"-"+Math.random().toString(36).slice(2,8),
       question:active.question, type:active.type, day:active.day, contextKey:contextKey(),
       exactSpokenText:String(transcript||""), confirmed:!!confirmed,
@@ -151,34 +149,45 @@
   }
   function confirmSpelling(){
     if(!active.spelling||isAssessment())return;
-    active.transcript=active.spelling.toLowerCase(); active.awaiting=true; active.spelling="";
-    saveAudit(active.transcript,true,"");
-    guidanceMessage("Confirmed. I will keep your spelling as your answer. I will not change it to match a right answer.");
-    guidanceMessage("Guidance: if you want help, I can give neutral feedback about clarity, spelling, pronunciation, grammar, or whether your response is complete. I will not reveal or force the expected answer.");
+    var transcript=active.spelling.toLowerCase();
+    saveAudit(transcript,true,"").then(function(){
+      active.transcript=transcript; active.awaiting=true; active.spelling="";
+      guidanceMessage("Confirmed. I will keep your spelling as your answer. I will not change it to match a right answer.");
+      guidanceMessage("Guidance: if you want help, I can give neutral feedback about clarity, spelling, pronunciation, grammar, or whether your response is complete. I will not reveal or force the expected answer.");
+    }).catch(function(){
+      active.awaiting=false;
+      announce("I could not safely preserve this spelling record. It has not been submitted. Keep this page open and ask your teacher for help.");
+    });
   }
   function submitConfirmed(){
     if(!active.awaiting||!String(active.transcript||"").trim())return;
     var transcript=String(active.transcript), audio=String(active.audioDataUrl||"");
     active.awaiting=false; setBusy(true);
-    saveAudit(transcript,true,audio);
-    window.__pacificEducationVerifiedVoiceAttempt=true;
-    announce("Confirmed. Your exact spoken answer has been recorded. Submitting it for teacher review.");
-    try{
-      if(window.PacificEducationActivity&&typeof window.PacificEducationActivity.answer==="function"){
-        window.PacificEducationActivity.answer(active.type,active.day,transcript);
-      }else{
+    saveAudit(transcript,true,audio).then(function(){
+      window.__pacificEducationVerifiedVoiceAttempt=true;
+      announce("Your exact spoken answer is safely preserved. Sending it to the teacher-review activity page now.");
+      try{
+        if(window.PacificEducationActivity&&typeof window.PacificEducationActivity.answer==="function"){
+          window.PacificEducationActivity.answer(active.type,active.day,transcript);
+          setTimeout(function(){
+            announce("Check the activity page for its save confirmation before leaving. Teacher review is required before your answer is treated as verified.");
+          },500);
+        }else{
+          window.__pacificEducationVerifiedVoiceAttempt=false;
+          announce("The activity submission service is not ready. Your exact answer remains in the protected blind-attempt record; it was not submitted to the teacher queue.");
+          setBusy(false);
+        }
+      }catch(e){
         window.__pacificEducationVerifiedVoiceAttempt=false;
-        announce("The activity submission service is not ready. Your answer was not submitted.");
-        setBusy(false); return;
+        announce("The activity submission could not be completed. Your exact answer remains in the protected blind-attempt record.");
+        setBusy(false);
       }
-    }catch(e){
+    }).catch(function(){
       window.__pacificEducationVerifiedVoiceAttempt=false;
-      announce("The submission could not be completed. Your confirmed answer remains in the blind-attempt audit record.");
-      setBusy(false); return;
-    }
-    setTimeout(function(){
-      announce("Your answer has been submitted. Teacher review is required before it is treated as verified.");
-    },500);
+      active.awaiting=true;
+      setBusy(false);
+      announce("I could not safely preserve your exact spoken answer. It has not been submitted. Keep this page open and retry or ask your teacher for help.");
+    });
   }
   function changeAnswer(){
     active.awaiting=false; active.transcript=""; active.audioDataUrl="";
