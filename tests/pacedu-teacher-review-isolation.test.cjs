@@ -39,7 +39,7 @@ function createHarness(initialResponses) {
     } } },
     addEventListener() {},
     PacificEducationDailyProgressRecorder: {
-      recordPractised() { progressCalls += 1; }
+      recordPractised() { progressCalls += 1; return Promise.resolve({ success: true }); }
     }
   };
   const context = {
