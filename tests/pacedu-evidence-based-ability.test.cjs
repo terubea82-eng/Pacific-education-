@@ -4,6 +4,7 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 
 const source = fs.readFileSync("src/js/pacificEducationEvidenceBasedAbility.js", "utf8");
+const evidenceStoreSource = fs.readFileSync("src/js/paceduEvidenceStore.js", "utf8");
 
 function harness() {
   const values = new Map();
@@ -25,7 +26,9 @@ function harness() {
     addEventListener() {},
     PacificEducationTeacherClassRosterContext: null
   };
-  vm.runInNewContext(source, { window, document, localStorage: storage, sessionStorage: storage, CustomEvent });
+  const context = { window, document, localStorage: storage, sessionStorage: storage, CustomEvent, Promise, encodeURIComponent };
+  vm.runInNewContext(evidenceStoreSource, context);
+  vm.runInNewContext(source, context);
   return { api: window.PacificEducationEvidenceBasedAbility, storage };
 }
 
