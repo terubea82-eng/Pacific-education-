@@ -5,7 +5,7 @@
  */
 (function(window){
 "use strict";
-var VERSION="1.7.0";
+var VERSION="1.8.0";
 var MAX_RETRIES=5;
 var BASE_DELAY_MS=2000;
 var REVIEW_KEY="pacificEducationOfflineSyncConflictReviews";
