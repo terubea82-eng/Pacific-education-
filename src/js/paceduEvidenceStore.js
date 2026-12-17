@@ -162,13 +162,119 @@
     });
   }
 
+
+  function checksum(value) {
+    // FNV-1a is an accidental-corruption check, not a cryptographic signature.
+    var hash = 2166136261;
+    for (var i = 0; i < value.length; i += 1) {
+      hash ^= value.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+    return (hash >>> 0).toString(16).padStart(8, "0");
+  }
+
+  function withLocks(keys, callback) {
+    var locks = lockManager();
+    var ordered = keys.slice().sort();
+    function acquire(index) {
+      if (index >= ordered.length) return callback();
+      return locks.request("pacedu-evidence:" + ordered[index], { mode: "exclusive" }, function () {
+        return acquire(index + 1);
+      });
+    }
+    return acquire(0);
+  }
+
+  function evidenceKind(raw) {
+    if (raw === null) return "missing";
+    try {
+      var value = JSON.parse(raw);
+      if (Array.isArray(value)) return "array";
+      if (value && typeof value === "object") return "object";
+    } catch (error) {}
+    return "corrupt";
+  }
+
+  function exportEvidence(keys) {
+    if (!Array.isArray(keys) || keys.length === 0 ||
+        keys.some(function (key) { return typeof key !== "string" || !key; }) ||
+        new Set(keys).size !== keys.length) {
+      return Promise.reject(new Error("EVIDENCE_EXPORT_KEYS_INVALID"));
+    }
+    return withLocks(keys, function () {
+      var store = storage();
+      var records = keys.slice().sort().map(function (key) {
+        recover(key);
+        var raw = store.getItem(key);
+        return { key: key, kind: evidenceKind(raw), raw: raw,
+          checksum: checksum(raw === null ? "" : raw) };
+      });
+      return JSON.stringify({ format: "pacedu-evidence-backup", version: 1,
+        exportedAt: new Date().toISOString(), records: records });
+    });
+  }
+
+  function restoreEvidence(backupText) {
+    if (typeof backupText !== "string") return Promise.reject(new Error("EVIDENCE_BACKUP_REQUIRED"));
+    var backup;
+    try { backup = JSON.parse(backupText); }
+    catch (error) { return Promise.reject(new Error("EVIDENCE_BACKUP_INVALID_JSON")); }
+    if (!backup || backup.format !== "pacedu-evidence-backup" || backup.version !== 1 ||
+        !Array.isArray(backup.records)) {
+      return Promise.reject(new Error("EVIDENCE_BACKUP_UNSUPPORTED"));
+    }
+    var seen = new Set();
+    var restored = 0;
+    var unchanged = 0;
+    var conflicts = [];
+    var quarantined = 0;
+    var records = backup.records.slice().sort(function (a, b) {
+      return String(a && a.key).localeCompare(String(b && b.key));
+    });
+    return records.reduce(function (chain, record) {
+      return chain.then(function () {
+        if (!record || typeof record.key !== "string" || !record.key ||
+            seen.has(record.key) || !(record.raw === null || typeof record.raw === "string")) {
+          quarantine(JSON.stringify(record), "restore-record", "EVIDENCE_BACKUP_RECORD_INVALID");
+        }
+        seen.add(record.key);
+        var raw = record.raw;
+        if (record.checksum !== checksum(raw === null ? "" : raw) ||
+            record.kind !== evidenceKind(raw)) {
+          quarantine(JSON.stringify(record), record.key, "EVIDENCE_BACKUP_CHECKSUM_OR_SHAPE_INVALID");
+          quarantined += 1;
+          return;
+        }
+        if (record.kind === "corrupt") {
+          quarantine(raw, record.key, "EVIDENCE_BACKUP_CONTAINS_CORRUPT_RECORD");
+          quarantined += 1;
+          return;
+        }
+        return withLocks([record.key], function () {
+          var store = storage();
+          recover(record.key);
+          var current = store.getItem(record.key);
+          if (current === raw) { unchanged += 1; return; }
+          if (current !== null) { conflicts.push(record.key); return; }
+          if (raw !== null) {
+            journaledWrite(record.key, null, raw);
+            restored += 1;
+          }
+        });
+      });
+    }, Promise.resolve()).then(function () {
+      return { restored: restored, unchanged: unchanged, conflicts: conflicts,
+        quarantined: quarantined };
+    });
+  }
+
   window.PacEduEvidenceStore = Object.freeze({
     version: VERSION,
     read: read,
     readObject: readObject,
     update: update,
     updateObject: updateObject,
-    append: append,
+    append: append,\n    exportEvidence: exportEvidence,\n    restoreEvidence: restoreEvidence,
     prototypeOnly: true,
     productionEligible: false
   });
