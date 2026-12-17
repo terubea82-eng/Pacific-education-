@@ -1,4 +1,4 @@
-/* PacEdu shared evidence store — Stage 815 foundation.\n * Stage 818 adds opt-in versioned export and non-overwriting restore.
+/* PacEdu shared evidence store — Stage 815 foundation.\n * Stage 818 backup checksums detect accidental corruption; they are not signatures.
  * Prototype/pilot compatibility layer; not a production backend.
  *
  * Safety contract:
