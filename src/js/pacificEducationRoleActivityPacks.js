@@ -775,24 +775,25 @@
           : Promise.reject(new Error("EVIDENCE_STORE_NOT_INITIALIZED"));
         reviewSave.then(function () {
           reviewLinked = true;
-          live.textContent = "Saved on this device and added to the teacher review queue. Learner identity remains subject to verification; this is not teacher approval or an official curriculum result.";
-          if (global.PacificEducationTeacherReview && typeof global.PacificEducationTeacherReview.render === "function") global.PacificEducationTeacherReview.render();
-        }).catch(function () {
-          live.textContent = "The activity was saved to the local workspace, but its teacher evidence record could not be safely saved. Do not assume the teacher received it; keep your response and tell the pilot coordinator.";
-        });
-        try {
-          var progressKey = "pacificEducationStudentDailyActivityProgressV1";
-          if (role === "student" || role === "blind-learner" || role === "deaf-learner") {
-            var progress = JSON.parse(global.localStorage.getItem(progressKey) || "{}") || {};
-            progress[String(day)+":"+context.subject] = {completed:true,day:Number(day)||1,subject:context.subject,activityId:activity.id,reviewStatus:activity.verificationStatus};
-            global.localStorage.setItem(progressKey, JSON.stringify(progress));
-          }
           try {
+            var progressKey = "pacificEducationStudentDailyActivityProgressV1";
+            if (role === "student" || role === "blind-learner" || role === "deaf-learner") {
+              var progress = JSON.parse(global.localStorage.getItem(progressKey) || "{}") || {};
+              progress[String(day)+":"+context.subject] = {completed:true,day:Number(day)||1,subject:context.subject,activityId:activity.id,reviewStatus:"pending-teacher-review"};
+              global.localStorage.setItem(progressKey, JSON.stringify(progress));
+            }
             if (typeof global.dispatchEvent === "function" && typeof global.CustomEvent === "function") {
               global.dispatchEvent(new global.CustomEvent("pacificEducationDailyActivitySaved", { detail: { day: Number(day) || 1, subject: context.subject } }));
             }
-          } catch (_) {}
-        } catch (_) {}
+          } catch (_) {
+            live.textContent = "The teacher evidence record was saved, but daily progress could not be updated. Keep this page open and tell the pilot coordinator.";
+            return;
+          }
+          live.textContent = "Saved on this device and added to the teacher review queue. Learner identity remains subject to verification; this is not teacher approval or an official curriculum result.";
+          if (global.PacificEducationTeacherReview && typeof global.PacificEducationTeacherReview.render === "function") global.PacificEducationTeacherReview.render();
+        }).catch(function () {
+          live.textContent = "The response remains saved in the local workspace, but its teacher evidence record could not be safely saved. Daily progress was not marked complete. Keep your response and tell the pilot coordinator.";
+        });
       } else live.textContent = "Could not save on this device. Keep your response and tell your teacher or pilot coordinator.";
     });
     host.appendChild(card);
