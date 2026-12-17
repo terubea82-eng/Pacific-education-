@@ -56,6 +56,14 @@
     }
 
     var keys = authorization.keys.slice();
+    if (keys.length > 50) return showUnavailable(container);
+    async function reauthorize() {
+      var fresh = await firebase.authorizeEvidenceBackup();
+      return !!fresh && fresh.authorized === true &&
+        Array.isArray(fresh.scopes) && fresh.scopes.indexOf("evidence:backup") >= 0 &&
+        Array.isArray(fresh.keys) && fresh.keys.length === keys.length &&
+        fresh.keys.every(function (key) { return keys.indexOf(key) >= 0; });
+    }
     container.replaceChildren();
     container.hidden = false;
     var heading = element("h2", "PacEdu evidence backup");
@@ -78,6 +86,7 @@
     exportButton.addEventListener("click", async function () {
       exportButton.disabled = true;
       try {
+        if (!await reauthorize()) throw new Error("PACEDU_BACKUP_AUTHORIZATION_EXPIRED");
         var backupText = await store.exportEvidence(keys);
         var blob = new Blob([backupText], { type: "application/json" });
         var url = URL.createObjectURL(blob);
@@ -87,7 +96,7 @@
         container.appendChild(link);
         link.click();
         link.remove();
-        URL.revokeObjectURL(url);
+        window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
         status.textContent = "Backup prepared. Keep the downloaded file private and verify that it is stored safely.";
       } catch (error) {
         status.textContent = "Backup could not be created. Your stored evidence was not intentionally changed.";
@@ -110,7 +119,17 @@
         return;
       }
       try {
-        var result = await store.restoreEvidence(await file.text());
+        if (!await reauthorize()) throw new Error("PACEDU_BACKUP_AUTHORIZATION_EXPIRED");
+        var backupText = await file.text();
+        var parsedBackup = JSON.parse(backupText);
+        if (!parsedBackup || parsedBackup.format !== "pacedu-evidence-backup" ||
+            parsedBackup.version !== 1 || !Array.isArray(parsedBackup.records) ||
+            parsedBackup.records.some(function (record) {
+              return !record || typeof record.key !== "string" || keys.indexOf(record.key) < 0;
+            })) {
+          throw new Error("EVIDENCE_BACKUP_CONTAINS_UNAUTHORIZED_KEYS");
+        }
+        var result = await store.restoreEvidence(backupText);
         status.textContent = "Restore finished. Restored: " + result.restored +
           "; already present: " + result.unchanged +
           "; conflicts left unchanged: " + result.conflicts.length +
