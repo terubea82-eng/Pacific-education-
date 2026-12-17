@@ -235,18 +235,23 @@
       return chain.then(function () {
         if (!record || typeof record.key !== "string" || !record.key ||
             seen.has(record.key) || !(record.raw === null || typeof record.raw === "string")) {
-          quarantine(JSON.stringify(record), "restore-record", "EVIDENCE_BACKUP_RECORD_INVALID");
+          try { quarantine(JSON.stringify(record), "restore-record", "EVIDENCE_BACKUP_RECORD_INVALID"); }
+          catch (error) { if (!error.quarantineKey) throw error; }
+          quarantined += 1;
+          return;
         }
         seen.add(record.key);
         var raw = record.raw;
         if (record.checksum !== checksum(raw === null ? "" : raw) ||
             record.kind !== evidenceKind(raw)) {
-          quarantine(JSON.stringify(record), record.key, "EVIDENCE_BACKUP_CHECKSUM_OR_SHAPE_INVALID");
+          try { quarantine(JSON.stringify(record), record.key, "EVIDENCE_BACKUP_CHECKSUM_OR_SHAPE_INVALID"); }
+          catch (error) { if (!error.quarantineKey) throw error; }
           quarantined += 1;
           return;
         }
         if (record.kind === "corrupt") {
-          quarantine(raw, record.key, "EVIDENCE_BACKUP_CONTAINS_CORRUPT_RECORD");
+          try { quarantine(raw, record.key, "EVIDENCE_BACKUP_CONTAINS_CORRUPT_RECORD"); }
+          catch (error) { if (!error.quarantineKey) throw error; }
           quarantined += 1;
           return;
         }
