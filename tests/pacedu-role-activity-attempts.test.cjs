@@ -51,7 +51,7 @@ function createHarness() {
     setItem(key, value) { storage.set(key, String(value)); }
   };
   const queues = new Map();
-  const window = { localStorage, navigator: { locks: { request(name, options, callback) {
+  const window = { localStorage, PacificEducationTeacherDailyActivityCoordinator: { isTeacherApprovedForStudent() { return true; } }, navigator: { locks: { request(name, options, callback) {
     const previous = queues.get(name) || Promise.resolve();
     const next = previous.then(callback);
     queues.set(name, next.catch(() => {}));
