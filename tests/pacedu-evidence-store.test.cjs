@@ -5,7 +5,8 @@ const fs = require("node:fs");
 
 const source = fs.readFileSync("src/js/paceduEvidenceStore.js", "utf8");
 
-function harness(initial = {}) {\n  const queues = new Map();
+function harness(initial = {}) {
+  const queues = new Map();
   const values = new Map(Object.entries(initial));
   const localStorage = {
     getItem(key) { return values.has(key) ? values.get(key) : null; },
@@ -14,7 +15,12 @@ function harness(initial = {}) {\n  const queues = new Map();
   };
   const window = {
     localStorage,
-    navigator: { locks: { request(name, options, callback) {\n      const previous = queues.get(name) || Promise.resolve();\n      const next = previous.then(callback);\n      queues.set(name, next.catch(() => {}));\n      return next;\n    } } }
+    navigator: { locks: { request(name, options, callback) {
+      const previous = queues.get(name) || Promise.resolve();
+      const next = previous.then(callback);
+      queues.set(name, next.catch(() => {}));
+      return next;
+    } } }
   };
   vm.runInNewContext(source, { window, JSON, Date, Error, Promise, encodeURIComponent, Array, Object, String });
   return { api: window.PacEduEvidenceStore, values };
@@ -44,7 +50,7 @@ test("updates serialize and retain the complete record list", async () => {
     h.api.append("evidence", { id: "two" })
   ]);
   const ids = h.api.read("evidence").map((record) => record.id);
-  assert.deepEqual(ids, ["oldest", "one", "two"]);
+  assert.deepEqual(Array.from(ids), ["oldest", "one", "two"]);
 });
 
 test("update fails closed when cross-tab locking is unavailable", async () => {
