@@ -71,8 +71,11 @@
     }
 
     function getApprovedHomeAssessments(studentId, classId) {
-        var records=[];
-        try { records=JSON.parse(localStorage.getItem("pacificEducationApprovedHomeAssessments") || "[]"); } catch(e) { records=[]; }
+        var store = window.PacEduEvidenceStore;
+        if (!store || typeof store.read !== "function") {
+            throw new Error("EVIDENCE_STORE_UNAVAILABLE");
+        }
+        var records = store.read("pacificEducationApprovedHomeAssessments");
         return records.filter(function(r){ return r && String(r.classId || "")===String(classId || "") && (!studentId || String(r.studentId)===String(studentId)); });
     }
 
@@ -120,7 +123,13 @@
         var summary = e.summarize(filters);
         var records = e.list(filters);
         var remaining = e.getRemaining(filters);
-        var approvedHomeRecords = getApprovedHomeAssessments(studentId, classContext.classId);
+        var approvedHomeRecords;
+        try {
+            approvedHomeRecords = getApprovedHomeAssessments(studentId, classContext.classId);
+        } catch (evidenceError) {
+            target.innerHTML = '<div class="pacific-education-student-progress-card"><h2>Student Progress</h2><p>Teacher-approved home evidence is unavailable or corrupt. Original evidence has been preserved for recovery. Progress has not been reported as complete.</p></div>';
+            return { success: false, error: "Approved home evidence unavailable" };
+        }
 
         var adaptiveCapability = "expected";
         var adaptiveStatus = "No assessment-based ability update recorded yet";
