@@ -4,6 +4,7 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 
 const source = fs.readFileSync("src/js/pacificEducationTeacherReviewQueue.js", "utf8");
+const evidenceStoreSource = fs.readFileSync("src/js/paceduEvidenceStore.js", "utf8");
 
 function createHarness(initialResponses) {
   const values = new Map([
@@ -27,17 +28,26 @@ function createHarness(initialResponses) {
   class FakeCustomEvent {
     constructor(type, options) { this.type = type; this.detail = options && options.detail; }
   }
+  const queues = new Map();
   const window = {
     localStorage,
+    navigator: { locks: { request(name, options, callback) {
+      const previous = queues.get(name) || Promise.resolve();
+      const next = previous.then(callback);
+      queues.set(name, next.catch(() => {}));
+      return next;
+    } } },
     addEventListener() {},
     PacificEducationDailyProgressRecorder: {
       recordPractised() { progressCalls += 1; }
     }
   };
-  vm.runInNewContext(source, {
+  const context = {
     window, document, localStorage, CustomEvent: FakeCustomEvent,
-    Date, Number, String, JSON, Math, Array, Object
-  });
+    Date, Number, String, JSON, Math, Array, Object, Promise, encodeURIComponent
+  };
+  vm.runInNewContext(evidenceStoreSource, context);
+  vm.runInNewContext(source, context);
   return {
     api: window.PacificEducationTeacherReview,
     values, events,
@@ -45,7 +55,7 @@ function createHarness(initialResponses) {
   };
 }
 
-test("reviewing a teacher-entered answer records the individual decision without changing shared adaptive state", () => {
+test("reviewing a teacher-entered answer records the individual decision without changing shared adaptive state", async () => {
   const harness = createHarness([{
     responseId: "teacher-manual-123",
     teacherEnteredAnswer: true,
@@ -60,6 +70,7 @@ test("reviewing a teacher-entered answer records the individual decision without
   }]);
 
   harness.api.review(0, "approved");
+  await new Promise((resolve) => setTimeout(resolve, 0));
 
   const responses = JSON.parse(harness.values.get("pacificEducationActivityResponses"));
   assert.equal(responses[0].reviewStatus, "teacher-approved");
@@ -78,7 +89,7 @@ test("reviewing a teacher-entered answer records the individual decision without
   assert.equal(manualEvent.detail.status, "approved");
 });
 
-test("reviewing one normal learner response does not assign a shared ability level", () => {
+test("reviewing one normal learner response does not assign a shared ability level", async () => {
   const harness = createHarness([{
     type: "short_answer",
     studentId: "STU-001",
@@ -92,6 +103,7 @@ test("reviewing one normal learner response does not assign a shared ability lev
   }]);
 
   harness.api.review(0, "needs-practice");
+  await new Promise((resolve) => setTimeout(resolve, 0));
 
   assert.equal(harness.values.get("pacificEducationCapability"), "existing-learner-capability");
   assert.equal(harness.values.get("pacificEducationAdaptiveLearningStatus"), "existing-learner-status");
