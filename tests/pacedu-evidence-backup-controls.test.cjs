@@ -17,9 +17,7 @@ test("authorized backup control exports only the server-authorized evidence keys
   const page = await openPage({
     productionIntegrationEnabled: true,
     prototypeOnly: false,
-    authorizeEvidenceBackup: async () => ({
-      authorized: true, scopes: ["evidence:backup"], keys: ["allowedEvidence"]
-    })
+    authorization: { authorized: true, scopes: ["evidence:backup"], keys: ["allowedEvidence"] }
   });
   try {
     await page.evaluate(() => localStorage.setItem("allowedEvidence", JSON.stringify([{ id: "approved-record" }])));
@@ -60,12 +58,7 @@ test("backup export rechecks authorization at the moment of use", async () => {
   const page = await openPage({
     productionIntegrationEnabled: true,
     prototypeOnly: false,
-    authorizeEvidenceBackup: async () => {
-      window.__authCalls = (window.__authCalls || 0) + 1;
-      return window.__authCalls === 1
-        ? { authorized: true, scopes: ["evidence:backup"], keys: ["allowedEvidence"] }
-        : { authorized: false, scopes: [], keys: [] };
-    }
+    authorization: { authorized: true, scopes: ["evidence:backup"], keys: ["allowedEvidence"] }, recheckDenies: true
   });
   try {
     await page.getByRole("button", { name: "Export evidence backup" }).click();
@@ -90,7 +83,18 @@ async function openPage(firebaseConfig) {
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
   const page = await browser.newPage({ acceptDownloads: true });
-  await page.addInitScript((config) => { window.PacificEducationFirebase = config; }, firebaseConfig);
+  await page.addInitScript((config) => {
+    window.__authCalls = 0;
+    window.PacificEducationFirebase = {
+      productionIntegrationEnabled: config.productionIntegrationEnabled,
+      prototypeOnly: config.prototypeOnly,
+      authorizeEvidenceBackup: async () => {
+        window.__authCalls += 1;
+        if (config.recheckDenies && window.__authCalls > 1) return { authorized: false, scopes: [], keys: [] };
+        return config.authorization || { authorized: false, scopes: [], keys: [] };
+      }
+    };
+  }, firebaseConfig);
   page.once("close", () => server.close());
   page.__testBrowser = browser;
   // Close the context browser through the page's owning browser in test cleanup.
