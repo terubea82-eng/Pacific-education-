@@ -214,6 +214,30 @@
     });
   }
 
+
+  // Copy a legacy localStorage evidence key into a canonical key without
+  // deleting the source. Conflicts are reported; existing target bytes win.
+  function migrateEvidenceKey(sourceKey, targetKey, expectedKind) {
+    if (typeof sourceKey !== "string" || !sourceKey ||
+        typeof targetKey !== "string" || !targetKey || sourceKey === targetKey ||
+        (expectedKind !== "array" && expectedKind !== "object")) {
+      return Promise.reject(new Error("EVIDENCE_MIGRATION_ARGUMENTS_INVALID"));
+    }
+    return withLocks([sourceKey, targetKey], function () {
+      var store = storage();
+      recover(sourceKey);
+      recover(targetKey);
+      var sourceRaw = store.getItem(sourceKey);
+      if (sourceRaw === null) return { status: "source-missing" };
+      parse(sourceRaw, sourceKey, expectedKind);
+      var targetRaw = store.getItem(targetKey);
+      if (targetRaw === sourceRaw) return { status: "already-migrated" };
+      if (targetRaw !== null) return { status: "target-conflict" };
+      journaledWrite(targetKey, null, sourceRaw);
+      return { status: "copied", sourcePreserved: true };
+    });
+  }
+
   function restoreEvidence(backupText) {
     if (typeof backupText !== "string") return Promise.reject(new Error("EVIDENCE_BACKUP_REQUIRED"));
     var backup;
@@ -281,7 +305,7 @@
     updateObject: updateObject,
     append: append,
     exportEvidence: exportEvidence,
-    restoreEvidence: restoreEvidence,
+    restoreEvidence: restoreEvidence,\n    migrateEvidenceKey: migrateEvidenceKey,
     prototypeOnly: true,
     productionEligible: false
   });
