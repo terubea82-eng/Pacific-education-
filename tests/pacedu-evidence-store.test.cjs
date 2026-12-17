@@ -203,3 +203,33 @@ test("restore quarantines a backup record whose checksum no longer matches", asy
   const quarantine = [...targetStore.values.keys()].find((key) => key.startsWith("paceduEvidenceQuarantineV1:"));
   assert.ok(quarantine);
 });
+
+
+test("legacy evidence migration copies valid records and preserves the source key", async () => {
+  const raw = JSON.stringify([{ id: "legacy-1" }, { id: "legacy-2" }]);
+  const h = harness({ legacyEvidence: raw });
+  const result = await h.api.migrateEvidenceKey("legacyEvidence", "canonicalEvidence", "array");
+  assert.deepEqual(result, { status: "copied", sourcePreserved: true });
+  assert.equal(h.values.get("legacyEvidence"), raw);
+  assert.equal(h.values.get("canonicalEvidence"), raw);
+});
+
+test("legacy evidence migration never overwrites an existing target", async () => {
+  const source = JSON.stringify([{ id: "legacy" }]);
+  const target = JSON.stringify([{ id: "newer" }]);
+  const h = harness({ legacyEvidence: source, canonicalEvidence: target });
+  const result = await h.api.migrateEvidenceKey("legacyEvidence", "canonicalEvidence", "array");
+  assert.deepEqual(result, { status: "target-conflict" });
+  assert.equal(h.values.get("legacyEvidence"), source);
+  assert.equal(h.values.get("canonicalEvidence"), target);
+});
+
+test("legacy evidence migration quarantines malformed source bytes without replacing them", async () => {
+  const raw = "{legacy-corrupt";
+  const h = harness({ legacyEvidence: raw });
+  await assert.rejects(h.api.migrateEvidenceKey("legacyEvidence", "canonicalEvidence", "array"), /EVIDENCE_STORE_CORRUPT/);
+  assert.equal(h.values.get("legacyEvidence"), raw);
+  assert.equal(h.values.has("canonicalEvidence"), false);
+  const quarantine = [...h.values.keys()].find((key) => key.startsWith("paceduEvidenceQuarantineV1:"));
+  assert.equal(h.values.get(quarantine), raw);
+});
