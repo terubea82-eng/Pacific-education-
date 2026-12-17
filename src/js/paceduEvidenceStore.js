@@ -74,7 +74,7 @@
     return locks.request("pacedu-evidence:" + key, { mode: "exclusive" }, function () {
       var store = storage();
       var before = store.getItem(key);
-      var current = parse(before, key);
+      var current = parse(before, key, "array");
       // Mutators receive a detached copy; they must return the complete next array.
       var next = mutator(current.slice());
       if (!Array.isArray(next)) throw new Error("EVIDENCE_UPDATE_MUST_RETURN_ARRAY");
