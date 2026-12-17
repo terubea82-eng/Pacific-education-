@@ -4,8 +4,11 @@ on:
   push:
     paths:
       - "src/js/paceduEvidenceStore.js"
+      - "src/js/paceduEvidenceBackupControls.js"
+      - "src/pacedu-evidence-backup.html"
       - "tests/pacedu-evidence-store.test.cjs"
       - "tests/pacedu-evidence-store-browser-concurrency.test.cjs"
+      - "tests/pacedu-evidence-backup-controls.test.cjs"
       - ".github/workflows/pacedu-evidence-store-regression.yml"
   workflow_dispatch:
 
@@ -30,3 +33,5 @@ jobs:
           npx playwright install chromium
       - name: Run real multi-tab browser concurrency test
         run: node --test tests/pacedu-evidence-store-browser-concurrency.test.cjs
+      - name: Run evidence backup controls browser tests
+        run: node --test tests/pacedu-evidence-backup-controls.test.cjs
