@@ -36,13 +36,16 @@ function saveFormalAssessmentEvidence(type, questionNumber, questionText, select
     if(!audioDataUrl) return;
     var classId=getAssessmentClassId();
     if(!classId) return;
-    var key="pacificEducationHomeSubmissions", items=[];
-    try{items=JSON.parse(localStorage.getItem(key)||"[]");}catch(e){items=[];}
+    var key="pacificEducationHomeSubmissions", store=window.PacEduEvidenceStore;
+    if(!store) return;
+    var snapshot=store.read(key,[]);
+    if(!snapshot.ok||!Array.isArray(snapshot.value)) return;
+    var items=snapshot.value;
     var state=window.PacificEducationCore&&typeof window.PacificEducationCore.getState==="function"?window.PacificEducationCore.getState():{};
     var student=state&&state.student?state.student:{};
     var item={submissionId:"formal-audio-"+type+"-"+Date.now()+"-"+questionNumber,studentId:student.studentId||student.id||"pilot-student-demo",studentName:student.name||"Student",classId:classId,classLevel:(function(){var rr=window.PacificEducationTeacherClassRosterContext;var cc=rr&&typeof rr.getClass==="function"?rr.getClass(getAssessmentClassId()):null;return cc&&cc.level?String(cc.level):"";})(),subject:localStorage.getItem("pacificEducationSubject")||"",term:localStorage.getItem("pacificEducationTerm")||"",type:"formal-assessment-audio",activityType:type,day:type==="alphabet"?30:60,answers:[{questionNumber:questionNumber,question:questionText,answer:selectedAnswer||""}],audioDataUrl:audioDataUrl,imageDataUrl:"",status:"pending-special-education-review",mark:null,specialEducationMark:null,specialEducationComment:"",specialEducationReviewedAt:null,teacherGuidance:"",teacherAuthorizationComment:"",teacherAuthorizedAt:null,submittedAt:new Date().toISOString(),reviewedAt:null};
     items.push(item);
-    localStorage.setItem(key,JSON.stringify(items.slice(-100)));
+    if(!store.write(key,items,snapshot.raw).ok) return;
     var f=window.PacificEducationFirebase;
     if(f&&typeof f.submitHomeSubmission==="function")f.submitHomeSubmission(item).catch(function(e){console.warn("Formal assessment audio sync deferred:",e);});
 }

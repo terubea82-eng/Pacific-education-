@@ -153,7 +153,7 @@ test("role workspace content is forced visible and has a recoverable blank-conte
   assert.match(sequential, /Open the final Sign Out page/);
   assert.match(sequential, /index=sequence\.length-1;\s*renderPage\(\);/);
   assert.match(sequential, /enforceWorkspaceVisibility\(\);/);
-  assert.match(html, /pacificEducationSequentialRoleWorkspaces\.js\?v=20261025-child-workspace-simple-v5/);
+  assert.match(html, /pacificEducationSequentialRoleWorkspaces\.js\?v=20261219-evidence-storage-v3/);
   assert.match(html, /pacificEducationSingleNavigationController\.js\?v=[^"']+/);
 });
 
@@ -219,7 +219,7 @@ test("student daily activities use the curriculum-aware role activity pack", () 
   assert.match(activityPacks, /Preparing a Family Feast/);
   assert.match(activityPacks, /Mathematics/);
   assert.match(activityPacks, /Phonics/);
-  assert.match(activityPacks, /pacificEducationStudentDailyActivityProgressV1/);
+  assert.match(activityPacks, /pacificEducationStudentDailyActivityProgressV2/);
   assert.match(activityPacks, /Save Activity on This Device/);
   assert.match(activityPacks, /REQUIRES_CURRENT_MINISTRY_VALIDATION/);
 });
@@ -253,7 +253,7 @@ test("final Sign Out page is locked until the user explicitly confirms sign out"
 test("Sign Out preserves saved registration and daily progress while clearing active session state", () => {
   const sequential = fs.readFileSync("src/js/pacificEducationSequentialRoleWorkspaces.js", "utf8");
   assert.match(sequential, /pacificEducationPilotSavedRegistrationV1/);
-  assert.match(sequential, /pacificEducationStudentDailyActivityProgressV1/);
+  assert.match(sequential, /pacificEducationStudentDailyActivityProgressV2/);
   assert.doesNotMatch(sequential, /LOCAL_SESSION_KEYS\.forEach\(function\(key\)\{try\{localStorage\.removeItem\(key\)/);
   assert.match(sequential, /registration and sign-in entry is ready/);
 });
@@ -290,7 +290,7 @@ test("blank role workspace pages render role-specific recovery tools without cre
   assert.match(sequential, /Your saved registration and activity progress are not cleared by this recovery menu/);
   assert.match(sequential, /technician mode remains pilot-only/i);
   assert.match(sequential, /protected #856 speech controller/);
-  assert.match(sequential, /var key="pacificEducationStudentDailyActivityProgressV1"/);
+  assert.match(sequential, /var key="pacificEducationStudentDailyActivityProgressV2"/);
 });
 
 test("automatic feature activation reuses an existing workspace for the same role", () => {
