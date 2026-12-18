@@ -169,7 +169,7 @@ test("offline queue retains more than the former evidence limits", () => {
 
 test("application entry loads evidence storage, offline runtime, and sync controller before consumers", () => {
   const entry = fs.readFileSync("src/index.html", "utf8");
-  const scriptSources = Array.from(entry.matchAll(/<script\\b[^>]*\\bsrc=["']([^"']+)["'][^>]*>/gi), match => match[1]);
+  const scriptSources = Array.from(entry.matchAll(/<script[^>]+src=["']([^"']+)["'][^>]*>/gi), match => match[1]);
   const position = source => scriptSources.indexOf(source);
   const evidence = position("js/paceduEvidenceStorage.js?v=20261219-evidence-storage-v2");
   const runtime = position("js/pacificEducationOfflineRuntime.js?v=20261219-evidence-storage-v2");
