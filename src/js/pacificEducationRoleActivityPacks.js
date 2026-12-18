@@ -44,6 +44,52 @@
     technician: { host:"pacificEducationPrivilegedAccessNotice", title:"Technician — Read-only Diagnostics", goal:"Collect safe diagnostics without changing user data or privileged settings.", task:"Check connection status, app version/build, whether the relevant screen opens, and whether the issue can be reproduced. Record only non-sensitive technical details. Do not clear user storage, change roles, enable production, or collect passwords.", prompt:"Build/version, screen tested, expected versus actual result, reproducible steps, and non-sensitive error text.", evidence:"Read-only diagnostic report", status:"PENDING_TECHNICAL_REVIEW" }
   };
 
+  function stableResponseId(value) {
+    var input = String(value || ""), hash = 2166136261;
+    for (var i = 0; i < input.length; i++) { hash ^= input.charCodeAt(i); hash = Math.imul(hash, 16777619); }
+    return "pe-response-" + (hash >>> 0).toString(36);
+  }
+  function reconcilePendingReviewLinks() {
+    var store = global.PacEduEvidenceStore;
+    if (!store) return false;
+    var roleSnapshot = store.read(STORAGE_KEY, {});
+    if (!roleSnapshot.ok || !roleSnapshot.value || typeof roleSnapshot.value !== "object") return false;
+    var records = roleSnapshot.value, pendingKeys = Object.keys(records).filter(function (key) {
+      return records[key] && records[key].reviewLinkStatus === "pending-recovery";
+    });
+    if (!pendingKeys.length) return true;
+    var reviewKey = "pacificEducationActivityResponses";
+    var reviewSnapshot = store.read(reviewKey, []);
+    if (!reviewSnapshot.ok || !Array.isArray(reviewSnapshot.value)) return false;
+    var reviewRows = reviewSnapshot.value, reviewChanged = false;
+    pendingKeys.forEach(function (key) {
+      var record = records[key] || {};
+      var responseId = record.responseId || stableResponseId(record.assignmentId || key);
+      record.responseId = responseId;
+      var exists = reviewRows.some(function (row) { return row && row.responseId === responseId; });
+      if (!exists) {
+        reviewRows.push({
+          responseId: responseId, assignmentId: record.assignmentId || "",
+          activityId: record.activityId || "", title: record.title || "",
+          studentName: record.studentName || "", learnerNameOrReference: record.studentName || "",
+          learnerReference: record.learnerReference || "",
+          learnerIdentityStatus: record.learnerIdentityStatus || "identity-not-available",
+          learnerIdentityPending: !!record.learnerIdentityPending,
+          classReference: record.classReference || "", classLevel: record.level || "",
+          subject: record.subject || "", term: record.term || "", capability: record.capability || "",
+          day: Number(record.day) || 1, type: "daily-activity",
+          questionText: record.title || "Daily activity", response: record.response || "",
+          preparedDate: record.preparedDate || "", savedAt: record.savedAt || "",
+          reviewStatus: "pending-teacher-review", evidenceType: record.evidenceType || "",
+          source: "PacEdu learner workspace; local pilot"
+        });
+        reviewChanged = true;
+      }
+      record.reviewLinkStatus = "linked";
+    });
+    if (reviewChanged && !store.write(reviewKey, reviewRows, reviewSnapshot.raw).ok) return false;
+    return store.write(STORAGE_KEY, records, roleSnapshot.raw).ok;
+  }
   function readAllSnapshot() {
     var store = global.PacEduEvidenceStore;
     if (!store) return null;
@@ -746,7 +792,9 @@
       var preparedAt = new Date().toISOString();
       var assignmentId = [context.classReference || "class-pending", context.level || "level-pending", context.subject || "subject-pending", context.term || "term-pending", "day-" + (Math.max(1,Number(day)||1)), preparedAt.slice(0,10)].join(":");
       records[key] = {
+        responseId:stableResponseId(assignmentId), reviewLinkStatus:"pending-recovery",
         activityId:activity.id, assignmentId:assignmentId, preparedDate:preparedAt.slice(0,10),
+        studentName:learnerRegistration && learnerRegistration.name || "",
         learnerReference:learnerRegistration && learnerRegistration.learnerReference || "",
         learnerIdentityStatus:learnerRegistration && learnerRegistration.identityStatus || "identity-not-available",
         learnerIdentityPending:!!(learnerRegistration && learnerRegistration.identityPending),
@@ -766,33 +814,13 @@
         savedAt:new Date().toISOString(), storage:"local-device-pilot"
       };
       if (writeAll(records, recordsSnapshot.raw)) {
-        var reviewLinked = false;
-        try {
-          var reviewKey = "pacificEducationActivityResponses";
-          var evidenceStore = global.PacEduEvidenceStore;
-          var reviewSnapshot = evidenceStore && evidenceStore.read(reviewKey, []);
-          if (!reviewSnapshot || !reviewSnapshot.ok || !Array.isArray(reviewSnapshot.value)) throw new Error("Evidence read failed; original data preserved");
-          var reviewRows = reviewSnapshot.value;
-          reviewRows.push({
-            responseId:"pe-response-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,8),
-            assignmentId:assignmentId, activityId:activity.id, title:activity.title,
-            studentName:learnerRegistration && learnerRegistration.name || "",
-            learnerNameOrReference:learnerRegistration && learnerRegistration.name || "",
-            learnerReference:learnerRegistration && learnerRegistration.learnerReference || "",
-            learnerIdentityStatus:learnerRegistration && learnerRegistration.identityStatus || "identity-not-available",
-            learnerIdentityPending:!!(learnerRegistration && learnerRegistration.identityPending),
-            classReference:context.classReference, classLevel:context.level, subject:context.subject,
-            term:context.term, capability:context.capability, day:Math.max(1,Number(day)||1),
-            type:"daily-activity", questionText:activity.title, response:response,
-            preparedDate:preparedAt.slice(0,10), savedAt:preparedAt,
-            reviewStatus:"pending-teacher-review", evidenceType:activity.evidence,
-            source:"PacEdu learner workspace; local pilot"
-          });
-          reviewLinked = evidenceStore.write(reviewKey, reviewRows, reviewSnapshot.raw).ok;
-        } catch (_) {}
+        reconcilePendingReviewLinks();
+        var latestRoleSnapshot = readAllSnapshot();
+        var savedRoleRecord = latestRoleSnapshot && latestRoleSnapshot.value[key];
+        var reviewLinked = !!(savedRoleRecord && savedRoleRecord.reviewLinkStatus === "linked");
         live.textContent = reviewLinked
-          ? "Saved on this device and added to the teacher review queue. Learner identity remains subject to verification; this is not teacher approval or an official curriculum result."
-          : "Saved on this device, but the teacher review queue could not be updated. Tell your teacher or pilot coordinator; do not assume the submission was received.";
+          ? "Saved on this device and linked to the teacher review queue. Learner identity remains subject to verification; this is not teacher approval or an official curriculum result."
+          : "Saved on this device, but the teacher review link is awaiting recovery. Keep the device data intact; do not assume the submission was received.";
         try {
           var progressKey = "pacificEducationStudentDailyActivityProgressV1";
           if (role === "student" || role === "blind-learner" || role === "deaf-learner") {
@@ -815,6 +843,7 @@
     return true;
   }
 
+  reconcilePendingReviewLinks();
   global.PacificEducationRoleActivityPacks = Object.freeze({
     version:"1.0.0",
     getActivity:getActivity,
