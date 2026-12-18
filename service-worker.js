@@ -1,7 +1,7 @@
 /* PACIFIC EDUCATION — PERFORMANCE/OFFLINE SERVICE WORKER */
 "use strict";
 
-const CACHE_NAME="pacific-education-shell-v40";
+const CACHE_NAME="pacific-education-shell-v41";
 const ENTRY="/Pacific-education-/src/index.html";
 const CACHE_STATUS_MESSAGE="PACIFIC_CACHE_STATUS";
 const NAVIGATION_TIMEOUT_MS=6000;
@@ -15,9 +15,11 @@ const CORE_ASSETS=[
   "/Pacific-education-/src/js/pacificEducationVoiceNextDirective.js",
   "/Pacific-education-/src/js/pacificEducationUniversalButtonVoice.js",
   "/Pacific-education-/src/js/pacificEducationAccessibilityRuntime.js",
-  "/Pacific-education-/src/js/pacificEducationOfflineRuntime.js",
+  "/Pacific-education-/src/js/pacificEducationOfflineRuntime.js?v=20261219-evidence-storage-v2",
   "/Pacific-education-/src/js/paceduEvidenceStorage.js?v=20261219-evidence-storage-v2",
-  "/Pacific-education-/src/js/pacificEducationOfflineSyncController.js",
+  "/Pacific-education-/src/js/pacificEducationOfflineSyncController.js?v=20261219-evidence-storage-v2",
+  "/Pacific-education-/src/js/pacificEducationLearnerActivityRuntime.js?v=20261219-evidence-storage-v3",
+  "/Pacific-education-/src/js/pacificEducationCameraEvidence.js?v=20261219-evidence-storage-v3",
   "/Pacific-education-/src/js/pacificEducationConnectivity.js",
   "/Pacific-education-/src/js/pacificEducationPerformanceMonitor.js",
   "/Pacific-education-/src/js/pacificEducationPilotRuntimeRepair.js",
