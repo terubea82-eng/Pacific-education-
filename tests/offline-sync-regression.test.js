@@ -165,3 +165,25 @@ test("offline queue retains more than the former evidence limits", () => {
   }
   assert.equal(window.PacificEducationOfflineRuntime.getQueueStatus().count, 501);
 });
+
+
+test("application entry loads evidence storage, offline runtime, and sync controller before consumers", () => {
+  const entry = fs.readFileSync("src/index.html", "utf8");
+  const scriptSources = Array.from(entry.matchAll(/<script\\b[^>]*\\bsrc=["']([^"']+)["'][^>]*>/gi), match => match[1]);
+  const position = source => scriptSources.indexOf(source);
+  const evidence = position("js/paceduEvidenceStorage.js?v=20261219-evidence-storage-v2");
+  const runtime = position("js/pacificEducationOfflineRuntime.js?v=20261219-evidence-storage-v2");
+  const controller = position("js/pacificEducationOfflineSyncController.js?v=20261219-evidence-storage-v2");
+  const learner = scriptSources.findIndex(source => source.startsWith("js/pacificEducationLearnerActivityRuntime.js"));
+  const camera = scriptSources.findIndex(source => source.startsWith("js/pacificEducationCameraEvidence.js"));
+  assert.notEqual(evidence, -1, "shared evidence storage must be loaded");
+  assert.notEqual(runtime, -1, "offline runtime must be loaded by the application entry");
+  assert.notEqual(controller, -1, "offline sync controller must be loaded by the application entry");
+  assert.ok(evidence < runtime, "evidence storage must load before the offline runtime");
+  assert.ok(runtime < controller, "offline runtime must load before its controller");
+  assert.ok(controller < learner, "offline controller must load before learner activity consumers");
+  assert.ok(controller < camera, "offline controller must load before camera evidence consumers");
+  assert.ok(position("js/pacificEducationSingleNarratorVoiceGuard.js?v=20261012-single-narrator") <
+    position("js/pacificEducationMandatoryVoiceNavigation.js?v=20261005-userbox-nextvoice"),
+    "protected voice guard/navigation order must remain intact");
+});
