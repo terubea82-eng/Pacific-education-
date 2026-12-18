@@ -201,3 +201,32 @@ test("failed review-link recovery leaves the role record pending and preserves t
   assert.equal(values.get(reviewKey), "[]");
   assert.equal(store.read(roleKey, {}).value["role:student|english-day-2"].reviewLinkStatus, "pending-recovery");
 });
+
+test("raw export preserves damaged bytes without changing the source", () => {
+  const raw = "{unreadable original bytes";
+  const { store, values } = loadStore({ evidence: raw });
+  const result = store.exportRaw("evidence");
+  assert.equal(result.ok, true);
+  assert.equal(result.raw, raw);
+  assert.equal(result.parsed, false);
+  assert.equal(values.get("evidence"), raw);
+});
+
+test("restore accepts valid JSON only and refuses an occupied target without an expected snapshot", () => {
+  const { store, values } = loadStore({ backup: '[{"id":"safe"}]', evidence: '[{"id":"current"}]' });
+  const backup = store.exportRaw("backup");
+  assert.equal(store.restore("restored", backup.raw).ok, true);
+  assert.equal(values.get("restored"), backup.raw);
+  assert.equal(store.restore("evidence", backup.raw).reason, "RESTORE_TARGET_NOT_EMPTY");
+  assert.equal(store.restore("evidence", "{bad json", values.get("evidence")).reason, "RESTORE_DATA_CORRUPT");
+  assert.equal(store.restore("evidence", backup.raw, '[{"id":"stale"}]').reason, "WRITE_CONFLICT");
+  assert.equal(values.get("evidence"), '[{"id":"current"}]');
+});
+
+test("restore can replace an occupied target only when the exact current snapshot is supplied", () => {
+  const { store, values } = loadStore({ backup: '{"version":2}', evidence: '{"version":1}' });
+  const raw = store.exportRaw("backup").raw;
+  const result = store.restore("evidence", raw, '{"version":1}');
+  assert.equal(result.ok, true);
+  assert.equal(values.get("evidence"), raw);
+});
