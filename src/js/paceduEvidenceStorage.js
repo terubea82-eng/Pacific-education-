@@ -8,7 +8,7 @@
   function storage() { return global.localStorage; }
   function rawValue(key) { return storage().getItem(key); }
   function decode(raw, fallback) {
-    if (raw === null || raw === "") return { ok: true, value: fallback, empty: true };
+    if (raw === null) return { ok: true, value: fallback, empty: true };
     try { return { ok: true, value: JSON.parse(raw), empty: false }; }
     catch (_) { return { ok: false, value: null, empty: false, reason: "CORRUPT_JSON" }; }
   }
