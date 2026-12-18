@@ -11,7 +11,7 @@ test("teacher quick manual answer entry saves a pending response and clears fiel
       sessionStorage.clear();
     } catch (_) {}
   });
-  await page.addScriptTag({ url: "./js/pacificEducationTeacherQuickManualAnswer.js?v=20261021-quick-manual-answer-v1" });
+  await page.addScriptTag({ url: "./js/pacificEducationTeacherQuickManualAnswer.js?v=20261219-evidence-storage-v2" });
   await page.evaluate(() => window.PacificEducationTeacherQuickAnswer.build());
 
   const panel = page.locator("#pacificEducationTeacherQuickAnswer");
