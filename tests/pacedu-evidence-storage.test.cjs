@@ -143,6 +143,7 @@ test("daily learner progress is scoped to verified learner class term and academ
   const sequential = fs.readFileSync("src/js/pacificEducationSequentialRoleWorkspaces.js", "utf8");
   assert.match(rolePacks, /pacificEducationStudentDailyActivityProgressV2/);
   assert.match(rolePacks, /verifiedProgressContext\(context\.term\)/);
+  assert.match(rolePacks, /\["student","blind-learner","deaf-learner"\]\.indexOf\(context\.role\) === -1/);
   assert.match(rolePacks, /context\.assignmentStatus !== "roster-matched-prototype"/);
   assert.match(rolePacks, /studentReference:learnerProgressContext\.studentReference/);
   assert.match(sequential, /pacificEducationStudentDailyActivityProgressV2/);
