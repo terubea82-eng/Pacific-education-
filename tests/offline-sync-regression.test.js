@@ -167,6 +167,29 @@ test("offline queue retains more than the former evidence limits", () => {
 });
 
 
+
+test("service worker precaches the exact versioned evidence scripts used by the entry page", () => {
+  const entry = fs.readFileSync("src/index.html", "utf8");
+  const worker = fs.readFileSync("service-worker.js", "utf8");
+  const scriptSources = Array.from(entry.matchAll(/<script[^>]+src=["']([^"']+)["'][^>]*>/gi), match => match[1]);
+  const coreAssets = worker.match(/const CORE_ASSETS=\[([\s\S]*?)\];/);
+  assert.ok(coreAssets, "service worker core asset manifest must exist");
+  const precached = Array.from(coreAssets[1].matchAll(/["']([^"']+)["']/g), match => match[1]);
+  const required = [
+    "js/paceduEvidenceStorage.js?v=20261219-evidence-storage-v2",
+    "js/pacificEducationOfflineRuntime.js?v=20261219-evidence-storage-v2",
+    "js/pacificEducationOfflineSyncController.js?v=20261219-evidence-storage-v2",
+    "js/pacificEducationLearnerActivityRuntime.js?v=20261219-evidence-storage-v3",
+    "js/pacificEducationCameraEvidence.js?v=20261219-evidence-storage-v3"
+  ];
+  for (const source of required) {
+    assert.ok(scriptSources.includes(source), "entry page must load " + source);
+    const expectedUrl = "/Pacific-education-/src/" + source;
+    assert.ok(precached.includes(expectedUrl), "service worker must precache exact URL " + expectedUrl);
+  }
+  assert.match(worker, /const CACHE_NAME="pacific-education-shell-v41";/, "cache version must change when core assets change");
+});
+
 test("application entry loads evidence storage, offline runtime, and sync controller before consumers", () => {
   const entry = fs.readFileSync("src/index.html", "utf8");
   const scriptSources = Array.from(entry.matchAll(/<script[^>]+src=["']([^"']+)["'][^>]*>/gi), match => match[1]);
