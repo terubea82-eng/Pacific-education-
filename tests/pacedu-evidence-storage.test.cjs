@@ -78,3 +78,35 @@ test("empty stored strings are treated as damaged data and preserved", () => {
   assert.equal(result.reason, "CORRUPT_DATA_PRESERVED");
   assert.equal(values.get("evidence"), "");
 });
+
+test("all shared evidence writers use the safety layer and no longer truncate records", () => {
+  const writers = [
+    "src/js/pacificEducationLearnerActivityRuntime.js",
+    "src/js/pacificEducationCameraEvidence.js",
+    "src/js/pacificEducationTeacherReviewQueue.js",
+    "src/js/pacificEducationTeacherQuickManualAnswer.js",
+    "src/js/pacificEducationRoleActivityPacks.js",
+    "src/js/assessments.js",
+    "src/js/pacificEducationOfflineRuntime.js",
+    "src/js/pacificEducationSequentialRoleWorkspaces.js"
+  ];
+  for (const path of writers) {
+    const source = fs.readFileSync(path, "utf8");
+    assert.match(source, /PacEduEvidenceStore/, path + " must use the shared safety layer");
+    assert.doesNotMatch(source, /slice\(-(?:500|100)\)/, path + " must not silently evict stored evidence");
+  }
+});
+
+test("evidence storage loads before all migrated app consumers", () => {
+  const index = fs.readFileSync("src/index.html", "utf8");
+  const storageIndex = index.indexOf("paceduEvidenceStorage.js");
+  assert.ok(storageIndex >= 0);
+  for (const name of [
+    "pacificEducationLearnerActivityRuntime.js",
+    "pacificEducationCameraEvidence.js",
+    "pacificEducationSequentialRoleWorkspaces.js",
+    "pacificEducationRoleActivityPacks.js",
+    "pacificEducationTeacherReviewQueue.js",
+    "pacificEducationTeacherQuickManualAnswer.js"
+  ]) assert.ok(storageIndex < index.indexOf(name), name + " must load after the storage layer");
+});
