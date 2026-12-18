@@ -840,7 +840,7 @@
         var savedRoleRecord = latestRoleSnapshot && latestRoleSnapshot.value[key];
         var reviewLinked = !!(savedRoleRecord && savedRoleRecord.reviewLinkStatus === "linked");
         live.textContent = reviewLinked
-          ? "Saved on this device and linked to the teacher review queue. Learner identity remains subject to verification; this is not teacher approval or an official curriculum result."
+          ? "Saved on this device and added to the teacher review queue (link verified). Learner identity remains subject to verification; this is not teacher approval or an official curriculum result."
           : "Saved on this device, but the teacher review link is awaiting recovery. Keep the device data intact; do not assume the submission was received.";
         try {
           if (role === "student" || role === "blind-learner" || role === "deaf-learner") {
