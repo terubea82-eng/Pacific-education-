@@ -669,11 +669,12 @@
       catch(e) { return "English"; }
     }
     function studentDailyActivitySaved(day){
-      try {
-        var progress=JSON.parse(window.localStorage.getItem("pacificEducationStudentDailyActivityProgressV1") || "{}") || {};
-        var record=progress[String(day)+":"+studentDailySubject()];
-        return !!(record && record.completed === true);
-      } catch(e) { return false; }
+      var store=window.PacEduEvidenceStore;
+      if(!store)return false;
+      var result=store.read("pacificEducationStudentDailyActivityProgressV1",{});
+      if(!result.ok||!result.value||typeof result.value!=="object")return false;
+      var record=result.value[String(day)+":"+studentDailySubject()];
+      return !!(record&&record.completed===true);
     }
     function updateStudentDailyGate(){
       if((role==="student" || role==="blind-learner" || role==="deaf-learner") &&
@@ -861,20 +862,25 @@
         Mathematics:{goal:"Count objects and compare small numbers.",task:"Count five safe objects near you. Say or write the numbers 1, 2, 3, 4, 5.",check:"Which number is greater: 3 or 5? Answer: 5."},
         Phonics:{goal:"Recognise a letter and its starting sound.",task:"Look at the letter A. Practise its name and the beginning sound in apple. Blind learners may listen to a teacher or approved screen reader; deaf learners may use the written word and letter card.",check:"Which word begins with A: apple or sun? Answer: apple."}
       };
-      function readProgress(){try{return JSON.parse(localStorage.getItem(key)||"{}")||{};}catch(e){return {};}}
+      function readProgress(){var store=window.PacEduEvidenceStore;if(!store)return null;var result=store.read(key,{});return result.ok&&result.value&&typeof result.value==="object"?result.value:null;}
       function entryKey(){return String(day)+":"+select.value;}
       function paint(){
         var data=activities[select.value]||activities.English;
         goal.textContent=data.goal;task.textContent=data.task;check.textContent=data.check;
-        status.textContent=readProgress()[entryKey()] ? "✓ "+select.value+" Day "+day+" activity already completed on this device." : "Complete the activity, then mark it complete. Progress is stored on this device.";
+        var progress=readProgress();
+        status.textContent=progress===null ? "Saved progress cannot be read safely. Existing data has been preserved; ask the teacher to recover it." : progress[entryKey()] ? "✓ "+select.value+" Day "+day+" activity already completed on this device." : "Complete the activity, then mark it complete. Progress is stored on this device.";
       }
       select.addEventListener("change",function(){ paint(); updateStudentDailyGate(); });
       panel.querySelector("#peStudentDailyComplete").addEventListener("click",function(){
         var response=String(panel.querySelector("#peStudentDailyResponse").value||"").trim();
         if(!response){status.textContent="Write, type, sign/describe, or dictate a short answer or work note before marking this activity complete.";panel.querySelector("#peStudentDailyResponse").focus();return;}
-        var saved=readProgress();saved[entryKey()]={completed:true,day:day,subject:select.value,response:response,activityId:"pacedu-fallback-day-"+day+"-"+select.value};
+        var store=window.PacEduEvidenceStore;
+        var snapshot=store&&store.read(key,{});
+        if(!snapshot||!snapshot.ok||!snapshot.value||typeof snapshot.value!=="object"){status.textContent="Saved progress cannot be read safely. Existing data has been preserved; ask the teacher to recover it.";return;}
+        var saved=snapshot.value;saved[entryKey()]={completed:true,day:day,subject:select.value,response:response,activityId:"pacedu-fallback-day-"+day+"-"+select.value};
         try{
-          localStorage.setItem(key,JSON.stringify(saved));
+          var writeResult=store.write(key,saved,snapshot.raw);
+          if(!writeResult.ok){status.textContent="Progress changed or storage was unavailable. Refresh and retry; existing records were preserved.";return;}
           status.textContent="✓ Saved: "+select.value+" Day "+day+" work completed on this device.";
           speak("Daily activity response saved. Your progress is saved on this device.");
           if(typeof window.dispatchEvent==="function" && typeof window.CustomEvent==="function"){
