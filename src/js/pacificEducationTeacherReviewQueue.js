@@ -4,16 +4,18 @@
 (function(window, document){
 "use strict";
 var KEY="pacificEducationActivityResponses", HOME="pacificEducationHomeSubmissions";
-function read(k){try{var v=JSON.parse(window.localStorage.getItem(k)||"[]");return Array.isArray(v)?v:[];}catch(e){return[];}}
-function write(k,v){try{window.localStorage.setItem(k,JSON.stringify(v.slice(-500)));return true;}catch(e){return false;}}
+function read(k){var s=window.PacEduEvidenceStore;if(!s)return null;var r=s.read(k,[]);return r.ok&&Array.isArray(r.value)?r.value:null;}
+function write(k,v){var s=window.PacEduEvidenceStore;if(!s)return false;var r=s.read(k,[]);return r.ok&&Array.isArray(r.value)?s.write(k,v,r.raw).ok:false;}
 function safePhoto(v){return typeof v==="string"&&v.length<=900000&&/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v)?v:"";}
 function node(tag,text){var n=document.createElement(tag);if(text!==undefined&&text!==null)n.textContent=String(text);return n;}
 function appendText(parent,tag,label,value){var p=node(tag);p.appendChild(node("strong",label));p.appendChild(document.createTextNode(" "+String(value==null?"":value)));parent.appendChild(p);return p;}
 function render(){
  var root=document.getElementById("pacificEducationTeacherSubmissionQueue"); if(!root)return;
- var activities=read(KEY).map(function(x,i){return Object.assign({},x,{__index:i});});
+ var storedActivities=read(KEY), storedHome=read(HOME);
+ if(!storedActivities||!storedHome){root.replaceChildren(node("p","PacEdu cannot safely read the saved evidence. Existing records are preserved; recovery is required before review."));return;}
+ var activities=storedActivities.map(function(x,i){return Object.assign({},x,{__index:i});});
  var pending=activities.filter(function(x){return x.reviewStatus==="pending-teacher-review"||!x.reviewStatus;});
- var audio=read(HOME).filter(function(x){return x.type==="daily-activity-audio"||x.status==="pending-special-education-review";});
+ var audio=storedHome.filter(function(x){return x.type==="daily-activity-audio"||x.status==="pending-special-education-review";});
  var wrap=node("div");wrap.className="activity";
  wrap.appendChild(node("h3","Teacher Review Queue"));
  var count=node("p");count.appendChild(node("strong","Pending learner responses: "+pending.length));wrap.appendChild(count);
