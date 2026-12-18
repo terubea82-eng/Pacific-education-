@@ -129,6 +129,8 @@ test("quarantine detects a changed original after copying and preserves the newe
 test("role activity review links have stable IDs and retryable reconciliation", () => {
   const source = fs.readFileSync("src/js/pacificEducationRoleActivityPacks.js", "utf8");
   assert.match(source, /function stableResponseId\(/);
+  assert.match(source, /var assignmentId = \[role, activity\.id/);
+  assert.match(source, /preparedAt\]\.join\(\":\"\)/);
   assert.match(source, /reviewLinkStatus:"pending-recovery"/);
   assert.match(source, /function reconcilePendingReviewLinks\(/);
   assert.match(source, /row\.responseId === responseId/);
