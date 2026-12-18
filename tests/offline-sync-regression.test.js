@@ -40,8 +40,10 @@ function loadPrototype() {
   };
   const context = { window, document, navigator: window.navigator, localStorage: window.localStorage, console, setTimeout, clearTimeout };
   context.globalThis = context;
+  const storageCode = fs.readFileSync("src/js/paceduEvidenceStorage.js", "utf8");
   const runtimeCode = fs.readFileSync("src/js/pacificEducationOfflineRuntime.js", "utf8");
   const controllerCode = fs.readFileSync("src/js/pacificEducationOfflineSyncController.js", "utf8");
+  vm.runInNewContext(storageCode, context, { filename: "paceduEvidenceStorage.js" });
   vm.runInNewContext(runtimeCode, context, { filename: "pacificEducationOfflineRuntime.js" });
   vm.runInNewContext(controllerCode, context, { filename: "pacificEducationOfflineSyncController.js" });
   return { window, storage };
