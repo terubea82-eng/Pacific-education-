@@ -44,17 +44,21 @@
     technician: { host:"pacificEducationPrivilegedAccessNotice", title:"Technician — Read-only Diagnostics", goal:"Collect safe diagnostics without changing user data or privileged settings.", task:"Check connection status, app version/build, whether the relevant screen opens, and whether the issue can be reproduced. Record only non-sensitive technical details. Do not clear user storage, change roles, enable production, or collect passwords.", prompt:"Build/version, screen tested, expected versus actual result, reproducible steps, and non-sensitive error text.", evidence:"Read-only diagnostic report", status:"PENDING_TECHNICAL_REVIEW" }
   };
 
-  function readAll() {
+  function readAllSnapshot() {
     var store = global.PacEduEvidenceStore;
-    if (!store) return {};
+    if (!store) return null;
     var result = store.read(STORAGE_KEY, {});
-    return result.ok && result.value && typeof result.value === "object" ? result.value : {};
+    return result.ok && result.value && typeof result.value === "object" ? result : null;
   }
-  function writeAll(value) {
+  function readAll() {
+    var snapshot = readAllSnapshot();
+    return snapshot ? snapshot.value : {};
+  }
+  function writeAll(value, expectedRaw) {
     var store = global.PacEduEvidenceStore;
     if (!store) return false;
-    var snapshot = store.read(STORAGE_KEY, {});
-    if (!snapshot.ok || !snapshot.value || typeof snapshot.value !== "object") return false;
+    var snapshot = arguments.length > 1 ? { ok: true, raw: expectedRaw } : readAllSnapshot();
+    if (!snapshot || !snapshot.ok) return false;
     return store.write(STORAGE_KEY, value, snapshot.raw).ok;
   }
   function escapeText(value) {
@@ -720,19 +724,23 @@
        or appear as another role's saved work. Migrate only a legacy record whose
        stored role exactly matches the current role. */
     var key = ["role:" + role, legacyKey].join("|");
-    var all = readAll(); var prior = all[key];
+    var allSnapshot = readAllSnapshot();
+    if (!allSnapshot) { live.textContent = "Saved role evidence cannot be read safely. Existing data has been preserved; recovery is required."; return false; }
+    var all = allSnapshot.value; var prior = all[key];
     if (!prior && all[legacyKey] && all[legacyKey].role === role) {
       prior = all[legacyKey];
       all[key] = prior;
       delete all[legacyKey];
-      writeAll(all);
+      writeAll(all, allSnapshot.raw);
     }
     if (prior) { input.value = prior.response || ""; done.checked = !!prior.completed; live.textContent = "Saved on this device. Review status: " + (prior.reviewStatus || activity.verificationStatus) + "."; }
     save.addEventListener("click", function () {
       var response = String(input.value || "").trim();
       if (!response) { live.textContent = "Please enter your response or work note before saving."; input.focus(); return; }
       if (!done.checked) { live.textContent = "Please confirm that you attempted or completed the task before saving."; done.focus(); return; }
-      var records = readAll();
+      var recordsSnapshot = readAllSnapshot();
+      if (!recordsSnapshot) { live.textContent = "Saved role evidence cannot be read safely. Existing data has been preserved; recovery is required."; return; }
+      var records = recordsSnapshot.value;
       var learnerRegistration = null;
       try { learnerRegistration = JSON.parse(global.sessionStorage.getItem("pacificEducationPilotRegistration") || "null"); } catch (_) {}
       var preparedAt = new Date().toISOString();
@@ -757,7 +765,7 @@
         evidenceType:activity.evidence, reviewStatus:activity.verificationStatus,
         savedAt:new Date().toISOString(), storage:"local-device-pilot"
       };
-      if (writeAll(records)) {
+      if (writeAll(records, recordsSnapshot.raw)) {
         var reviewLinked = false;
         try {
           var reviewKey = "pacificEducationActivityResponses";
