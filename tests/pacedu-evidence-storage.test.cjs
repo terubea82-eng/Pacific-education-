@@ -14,7 +14,7 @@ function loadStore(initial) {
   const window = { localStorage };
   const context = { window, globalThis: window, Date, JSON };
   vm.runInNewContext(fs.readFileSync("src/js/paceduEvidenceStorage.js", "utf8"), context);
-  return { store: window.PacEduEvidenceStore, values, localStorage, setFailWrites(value) { failWrites = value; } };
+  return { store: window.PacEduEvidenceStore, values, localStorage, window, setFailWrites(value) { failWrites = value; } };
 }
 
 test("malformed evidence is preserved and normal writes fail closed", () => {
@@ -151,4 +151,33 @@ test("daily learner progress is scoped to verified learner class term and academ
   assert.match(sequential, /academicYear:String\(localStorage\.getItem\("pacificEducationAcademicYear"\)/);
   assert.doesNotMatch(rolePacks, /pacificEducationStudentDailyActivityProgressV1/);
   assert.doesNotMatch(sequential, /pacificEducationStudentDailyActivityProgressV1/);
+});
+
+test("pending role review links recover on startup without duplicating queue rows", () => {
+  const roleKey = "pacificEducationRoleActivityEvidenceV1";
+  const reviewKey = "pacificEducationActivityResponses";
+  const record = {
+    responseId: "pe-response-recovery-1", reviewLinkStatus: "pending-recovery",
+    assignmentId: "student:english:class-a:day-1:attempt-1", activityId: "english-day-1",
+    title: "Daily English", response: "Good morning", role: "student",
+    classReference: "class-a", level: "Class 1", subject: "English", term: "Term 1",
+    day: 1, learnerReference: "learner-1", learnerIdentityStatus: "verified",
+    preparedDate: "2026-12-19", savedAt: "2026-12-19T00:00:00.000Z",
+    evidenceType: "learner response"
+  };
+  const initial = {};
+  initial[roleKey] = JSON.stringify({ "role:student|english": record });
+  initial[reviewKey] = "[]";
+  const { store, window } = loadStore(initial);
+  const source = fs.readFileSync("src/js/pacificEducationRoleActivityPacks.js", "utf8");
+  const context = { window, document: {}, Date, Math, JSON, String, Object, Array, Number, RegExp, encodeURIComponent };
+  vm.runInNewContext(source, context);
+  const linked = store.read(roleKey, {});
+  const rows = store.read(reviewKey, []);
+  assert.equal(linked.ok, true);
+  assert.equal(linked.value["role:student|english"].reviewLinkStatus, "linked");
+  assert.equal(rows.value.length, 1);
+  assert.equal(rows.value[0].responseId, record.responseId);
+  vm.runInNewContext(source, context);
+  assert.equal(store.read(reviewKey, []).value.length, 1);
 });
