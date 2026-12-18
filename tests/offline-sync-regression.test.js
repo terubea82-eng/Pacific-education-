@@ -137,6 +137,12 @@ test("malformed offline queue is preserved and new queue writes fail closed", ()
   assert.equal(result.reason, "QUEUE_READ_FAILED_PRESERVED");
   assert.equal(storage.get("pacificEducationOfflineProgressQueue"), raw);
   assert.equal(window.PacificEducationOfflineRuntime.getQueue().available, false);
+  const controller = window.PacificEducationOfflineSyncController;
+  assert.equal(controller.inspect().ready, false);
+  assert.equal(controller.inspect().reason, "QUEUE_READ_FAILED_PRESERVED");
+  assert.equal(controller.buildSyncBatch().success, false);
+  assert.equal(controller.canRetrySync(0).allowed, false);
+  assert.equal(controller.attemptSync().queuePreserved, true);
 });
 
 test("offline queue storage quota failure does not claim that progress was queued", () => {
