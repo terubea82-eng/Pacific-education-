@@ -57,10 +57,10 @@
     } catch (_) { return null; }
   }
   function scopedProgressKey(context, day, subject) {
-    var value = [context.studentId, context.studentReference, context.classId, context.term,
-      context.academicYear, String(day), String(subject)].join("|"), hash = 2166136261;
-    for (var i = 0; i < value.length; i++) { hash ^= value.charCodeAt(i); hash = Math.imul(hash, 16777619); }
-    return "learner:" + (hash >>> 0).toString(36);
+    return "learner:" + [
+      context.studentId, context.studentReference, context.classId, context.term,
+      context.academicYear, String(day), String(subject)
+    ].map(function (value) { return encodeURIComponent(String(value)); }).join("|");
   }
   function stableResponseId(value) {
     var input = String(value || ""), hash = 2166136261;
