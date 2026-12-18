@@ -47,7 +47,7 @@
   function verifiedProgressContext(termOverride) {
     try {
       var context = JSON.parse(global.sessionStorage.getItem("paceduActiveStudentContextV1") || "null");
-      if (!context || context.identityVerified !== true || !context.studentId || !context.studentReference || !context.classId) return null;
+      if (!context || context.identityVerified !== true || context.assignmentStatus !== "roster-matched-prototype" || !context.studentId || !context.studentReference || !context.classId) return null;
       return {
         studentId: String(context.studentId), studentReference: String(context.studentReference),
         classId: String(context.classId), classLevel: String(context.classLevel || context.level || ""),
