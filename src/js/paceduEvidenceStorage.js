@@ -35,6 +35,26 @@
     if (after !== serialized) return { ok: false, reason: "WRITE_VERIFY_FAILED" };
     return { ok: true, key: key, raw: after };
   }
+  function exportRaw(key) {
+    if (!key || typeof key !== "string") return { ok: false, reason: "INVALID_KEY" };
+    var raw;
+    try { raw = rawValue(key); } catch (_) { return { ok: false, reason: "STORAGE_READ_FAILED" }; }
+    if (raw === null) return { ok: false, reason: "KEY_NOT_FOUND", key: key };
+    return { ok: true, key: key, raw: raw, parsed: decode(raw, null).ok, version: VERSION };
+  }
+  function restore(key, raw, expectedCurrentRaw) {
+    if (!key || typeof key !== "string" || typeof raw !== "string") return { ok: false, reason: "INVALID_RESTORE_INPUT" };
+    if (!decode(raw, null).ok) return { ok: false, reason: "RESTORE_DATA_CORRUPT" };
+    var current;
+    try { current = rawValue(key); } catch (_) { return { ok: false, reason: "STORAGE_READ_FAILED" }; }
+    if (arguments.length < 3 && current !== null) return { ok: false, reason: "RESTORE_TARGET_NOT_EMPTY" };
+    if (arguments.length >= 3 && current !== expectedCurrentRaw) return { ok: false, reason: "WRITE_CONFLICT" };
+    try { storage().setItem(key, raw); } catch (_) { return { ok: false, reason: "STORAGE_WRITE_FAILED" }; }
+    try {
+      if (rawValue(key) !== raw) return { ok: false, reason: "RESTORE_VERIFY_FAILED" };
+    } catch (_) { return { ok: false, reason: "RESTORE_VERIFY_FAILED" }; }
+    return { ok: true, key: key, restored: true };
+  }
   function update(key, fallback, mutator) {
     if (typeof mutator !== "function") return { ok: false, reason: "INVALID_MUTATOR" };
     var snapshot = read(key, fallback);
@@ -67,6 +87,8 @@
     read: read,
     write: write,
     update: update,
+    exportRaw: exportRaw,
+    restore: restore,
     quarantine: quarantine
   });
 })(typeof window !== "undefined" ? window : globalThis);
