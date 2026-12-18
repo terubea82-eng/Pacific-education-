@@ -14,7 +14,7 @@ function loadStore(initial) {
   const window = { localStorage };
   const context = { window, globalThis: window, Date, JSON };
   vm.runInNewContext(fs.readFileSync("src/js/paceduEvidenceStorage.js", "utf8"), context);
-  return { store: window.PacEduEvidenceStore, values, setFailWrites(value) { failWrites = value; } };
+  return { store: window.PacEduEvidenceStore, values, localStorage, setFailWrites(value) { failWrites = value; } };
 }
 
 test("malformed evidence is preserved and normal writes fail closed", () => {
@@ -109,4 +109,19 @@ test("evidence storage loads before all migrated app consumers", () => {
     "pacificEducationTeacherReviewQueue.js",
     "pacificEducationTeacherQuickManualAnswer.js"
   ]) assert.ok(storageIndex < index.indexOf(name), name + " must load after the storage layer");
+});
+
+test("quarantine detects a changed original after copying and preserves the newer value", () => {
+  const raw = "{original damaged bytes";
+  const { store, values, localStorage } = loadStore({ evidence: raw });
+  const originalSet = localStorage.setItem;
+  localStorage.setItem = function (key, value) {
+    originalSet.call(localStorage, key, value);
+    if (key.indexOf("evidence::quarantine::") === 0) values.set("evidence", "{newer concurrent value");
+  };
+  const result = store.quarantine("evidence", []);
+  assert.equal(result.ok, false);
+  assert.equal(result.reason, "WRITE_CONFLICT");
+  assert.equal(values.get(result.backupKey), raw);
+  assert.equal(values.get("evidence"), "{newer concurrent value");
 });
