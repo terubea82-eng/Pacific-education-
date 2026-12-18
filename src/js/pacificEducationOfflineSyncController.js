@@ -75,7 +75,7 @@ function renderConflictControls(){
  if(!box){box=document.createElement("div");box.setAttribute("data-pacific-conflict-review","");box.setAttribute("role","region");box.setAttribute("aria-label","Offline sync conflict review");host.appendChild(box);}
  box.innerHTML="";
  var summary=conflictSummary();if(summary.queueAvailable&& !summary.count){box.hidden=true;return;}box.hidden=false;
- var heading=document.createElement("h3");heading.textContent=summary.queueAvailable?"Sync conflict review":"Offline queue recovery required";box.appendChild(heading);
+ var heading=document.createElement("h3");heading.textContent="Sync conflict review";if(!summary.queueAvailable)heading.textContent="Offline queue recovery required";box.appendChild(heading);
  var note=document.createElement("div");note.setAttribute("data-pacific-conflict-summary","");note.setAttribute("role","status");note.setAttribute("aria-live","polite");note.textContent=!summary.queueAvailable?"PacEdu cannot safely read the saved offline queue. The original data is preserved; do not clear storage. Recovery is required before retrying sync.":summary.pendingCount?summary.pendingCount+" conflict(s) need review before sync retry. Reviewing does not delete or change queued data.":"All queued conflicts have been reviewed. Queued data remains preserved.";box.appendChild(note);
  if(!summary.queueAvailable)return;
  var list=document.createElement("ul");list.setAttribute("data-pacific-conflict-list","");list.setAttribute("aria-label","Queued sync conflicts");box.appendChild(list);
