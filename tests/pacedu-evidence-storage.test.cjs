@@ -181,3 +181,23 @@ test("pending role review links recover on startup without duplicating queue row
   vm.runInNewContext(source, context);
   assert.equal(store.read(reviewKey, []).value.length, 1);
 });
+
+test("failed review-link recovery leaves the role record pending and preserves the queue", () => {
+  const roleKey = "pacificEducationRoleActivityEvidenceV1";
+  const reviewKey = "pacificEducationActivityResponses";
+  const record = {
+    responseId: "pe-response-recovery-failure", reviewLinkStatus: "pending-recovery",
+    assignmentId: "student:english:class-b:day-2:attempt-2", activityId: "english-day-2",
+    title: "Daily English", response: "I can read", role: "student", day: 2
+  };
+  const initial = {};
+  initial[roleKey] = JSON.stringify({ "role:student|english-day-2": record });
+  initial[reviewKey] = "[]";
+  const { store, window, setFailWrites, values } = loadStore(initial);
+  setFailWrites(true);
+  const source = fs.readFileSync("src/js/pacificEducationRoleActivityPacks.js", "utf8");
+  const context = { window, document: {}, Date, Math, JSON, String, Object, Array, Number, RegExp, encodeURIComponent };
+  vm.runInNewContext(source, context);
+  assert.equal(values.get(reviewKey), "[]");
+  assert.equal(store.read(roleKey, {}).value["role:student|english-day-2"].reviewLinkStatus, "pending-recovery");
+});
