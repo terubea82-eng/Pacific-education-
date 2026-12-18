@@ -5,6 +5,7 @@ const vm = require("node:vm");
 
 function loadPrototype() {
   const storage = new Map();
+  let failWrites = false;
   const listeners = {};
   const document = {
     readyState: "complete",
@@ -26,7 +27,7 @@ function loadPrototype() {
     navigator: { onLine: true },
     localStorage: {
       getItem(key) { return storage.has(key) ? storage.get(key) : null; },
-      setItem(key, value) { storage.set(key, String(value)); },
+      setItem(key, value) { if (failWrites) throw new Error("quota"); storage.set(key, String(value)); },
       removeItem(key) { storage.delete(key); }
     },
     addEventListener(type, fn) {
@@ -46,7 +47,7 @@ function loadPrototype() {
   vm.runInNewContext(storageCode, context, { filename: "paceduEvidenceStorage.js" });
   vm.runInNewContext(runtimeCode, context, { filename: "pacificEducationOfflineRuntime.js" });
   vm.runInNewContext(controllerCode, context, { filename: "pacificEducationOfflineSyncController.js" });
-  return { window, storage };
+  return { window, storage, setFailWrites(value) { failWrites = value; } };
 }
 
 test("offline runtime rejects invalid day numbers", () => {
@@ -123,4 +124,38 @@ test("offline state blocks retry even after conflicts are reviewed", () => {
   const result = window.PacificEducationOfflineSyncController.canRetrySync(0);
   assert.equal(result.allowed, false);
   assert.equal(result.reason, "OFFLINE");
+});
+
+test("malformed offline queue is preserved and new queue writes fail closed", () => {
+  const { window, storage } = loadPrototype();
+  const raw = "{damaged offline queue";
+  storage.set("pacificEducationOfflineProgressQueue", raw);
+  const result = window.PacificEducationOfflineRuntime.queueProgress({
+    type: "progress", lessonId: "math-corrupt", dayNumber: 4, completed: true
+  });
+  assert.equal(result.success, false);
+  assert.equal(result.reason, "QUEUE_READ_FAILED_PRESERVED");
+  assert.equal(storage.get("pacificEducationOfflineProgressQueue"), raw);
+  assert.equal(window.PacificEducationOfflineRuntime.getQueue().available, false);
+});
+
+test("offline queue storage quota failure does not claim that progress was queued", () => {
+  const { window, storage, setFailWrites } = loadPrototype();
+  setFailWrites(true);
+  const result = window.PacificEducationOfflineRuntime.queueProgress({
+    type: "progress", lessonId: "math-quota", dayNumber: 5, completed: true
+  });
+  assert.equal(result.success, false);
+  assert.equal(storage.has("pacificEducationOfflineProgressQueue"), false);
+});
+
+test("offline queue retains more than the former evidence limits", () => {
+  const { window } = loadPrototype();
+  for (let index = 0; index < 501; index += 1) {
+    const result = window.PacificEducationOfflineRuntime.queueProgress({
+      type: "progress", lessonId: "math-" + index, dayNumber: (index % 365) + 1, completed: true
+    });
+    assert.equal(result.success, true);
+  }
+  assert.equal(window.PacificEducationOfflineRuntime.getQueueStatus().count, 501);
 });
