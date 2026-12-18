@@ -44,6 +44,24 @@
     technician: { host:"pacificEducationPrivilegedAccessNotice", title:"Technician — Read-only Diagnostics", goal:"Collect safe diagnostics without changing user data or privileged settings.", task:"Check connection status, app version/build, whether the relevant screen opens, and whether the issue can be reproduced. Record only non-sensitive technical details. Do not clear user storage, change roles, enable production, or collect passwords.", prompt:"Build/version, screen tested, expected versus actual result, reproducible steps, and non-sensitive error text.", evidence:"Read-only diagnostic report", status:"PENDING_TECHNICAL_REVIEW" }
   };
 
+  function verifiedProgressContext(termOverride) {
+    try {
+      var context = JSON.parse(global.sessionStorage.getItem("paceduActiveStudentContextV1") || "null");
+      if (!context || context.identityVerified !== true || !context.studentId || !context.studentReference || !context.classId) return null;
+      return {
+        studentId: String(context.studentId), studentReference: String(context.studentReference),
+        classId: String(context.classId), classLevel: String(context.classLevel || context.level || ""),
+        term: String(termOverride || global.localStorage.getItem("pacificEducationTerm") || "Term 1"),
+        academicYear: String(global.localStorage.getItem("pacificEducationAcademicYear") || "year-pending")
+      };
+    } catch (_) { return null; }
+  }
+  function scopedProgressKey(context, day, subject) {
+    var value = [context.studentId, context.studentReference, context.classId, context.term,
+      context.academicYear, String(day), String(subject)].join("|"), hash = 2166136261;
+    for (var i = 0; i < value.length; i++) { hash ^= value.charCodeAt(i); hash = Math.imul(hash, 16777619); }
+    return "learner:" + (hash >>> 0).toString(36);
+  }
   function stableResponseId(value) {
     var input = String(value || ""), hash = 2166136261;
     for (var i = 0; i < input.length; i++) { hash ^= input.charCodeAt(i); hash = Math.imul(hash, 16777619); }
@@ -795,6 +813,9 @@
         responseId:stableResponseId(assignmentId), reviewLinkStatus:"pending-recovery",
         activityId:activity.id, assignmentId:assignmentId, preparedDate:preparedAt.slice(0,10),
         studentName:learnerRegistration && learnerRegistration.name || "",
+        studentId:(verifiedProgressContext(context.term)||{}).studentId || null,
+        classId:(verifiedProgressContext(context.term)||{}).classId || null,
+        studentReference:(verifiedProgressContext(context.term)||{}).studentReference || learnerRegistration && learnerRegistration.learnerReference || "",
         learnerReference:learnerRegistration && learnerRegistration.learnerReference || "",
         learnerIdentityStatus:learnerRegistration && learnerRegistration.identityStatus || "identity-not-available",
         learnerIdentityPending:!!(learnerRegistration && learnerRegistration.identityPending),
@@ -822,14 +843,25 @@
           ? "Saved on this device and linked to the teacher review queue. Learner identity remains subject to verification; this is not teacher approval or an official curriculum result."
           : "Saved on this device, but the teacher review link is awaiting recovery. Keep the device data intact; do not assume the submission was received.";
         try {
-          var progressKey = "pacificEducationStudentDailyActivityProgressV1";
           if (role === "student" || role === "blind-learner" || role === "deaf-learner") {
-            var evidenceStore = global.PacEduEvidenceStore;
-            var progressSnapshot = evidenceStore && evidenceStore.read(progressKey, {});
-            if (!progressSnapshot || !progressSnapshot.ok || !progressSnapshot.value || typeof progressSnapshot.value !== "object") throw new Error("Progress data unavailable; original data preserved");
-            var progress = progressSnapshot.value;
-            progress[String(day)+":"+context.subject] = {completed:true,day:Number(day)||1,subject:context.subject,activityId:activity.id,reviewStatus:activity.verificationStatus};
-            if (!evidenceStore.write(progressKey, progress, progressSnapshot.raw).ok) throw new Error("Progress write conflict; original data preserved");
+            var learnerProgressContext = verifiedProgressContext(context.term);
+            if (learnerProgressContext) {
+              var progressKey = "pacificEducationStudentDailyActivityProgressV2";
+              var evidenceStore = global.PacEduEvidenceStore;
+              var progressSnapshot = evidenceStore && evidenceStore.read(progressKey, {});
+              if (!progressSnapshot || !progressSnapshot.ok || !progressSnapshot.value || typeof progressSnapshot.value !== "object") throw new Error("Scoped learner progress unavailable; original data preserved");
+              var progress = progressSnapshot.value;
+              var progressEntryKey = scopedProgressKey(learnerProgressContext, day, context.subject);
+              progress[progressEntryKey] = {
+                completed:true, day:Number(day)||1, subject:context.subject, activityId:activity.id,
+                studentId:learnerProgressContext.studentId, studentReference:learnerProgressContext.studentReference,
+                classId:learnerProgressContext.classId, term:learnerProgressContext.term,
+                academicYear:learnerProgressContext.academicYear, reviewStatus:activity.verificationStatus
+              };
+              if (!evidenceStore.write(progressKey, progress, progressSnapshot.raw).ok) throw new Error("Scoped progress write conflict; original data preserved");
+            } else {
+              live.textContent += " Individual progress will not be marked until the learner and class identity are verified.";
+            }
           }
           try {
             if (typeof global.dispatchEvent === "function" && typeof global.CustomEvent === "function") {
