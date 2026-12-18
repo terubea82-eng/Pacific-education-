@@ -30,6 +30,6 @@ test("cache status correctly reports versioned core assets", () => {
 });
 
 test("service worker precaches the shared evidence safety layer for offline startup", () => {
-  assert.match(serviceWorker, /pacific-education-shell-v40/);
+  assert.match(serviceWorker, /pacific-education-shell-v41/);
   assert.match(serviceWorker, /paceduEvidenceStorage\.js\?v=20261219-evidence-storage-v2/);
 });
