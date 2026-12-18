@@ -64,6 +64,11 @@
             term: getValue("pacificEducationCoverageTerm", "pacificEducationTerm", "")
         };
 
+        var storageStatus = typeof e.readStatus === "function" ? e.readStatus() : { readable: false, error: "COVERAGE_STORAGE_STATUS_UNAVAILABLE" };
+        if (!storageStatus.readable) {
+            target.innerHTML = '<div class="pacific-education-coverage-card"><h2>Curriculum Coverage</h2><p role="alert">Coverage history cannot currently be read. No progress totals are being displayed. Preserve the device data and retry after storage recovery.</p><p><strong>Storage status:</strong> ' + escapeHtml(storageStatus.error || "COVERAGE_STORAGE_UNREADABLE") + '</p></div>';
+            return { success: false, error: storageStatus.error || "COVERAGE_STORAGE_UNREADABLE", prototype: true };
+        }
         var summary = e.summarize(filters);
         var remaining = e.getRemaining(filters);
 

@@ -13,6 +13,7 @@
     var MAX_RECORDS = 5000;
     var STATES = ["not-started", "taught", "practised", "assessed", "covered"];
     var STAGE_TYPES = ["teach", "guided-practice", "independent-practice", "application", "check-assessment", "remedial-extension"];
+    var activeBatchRecords = null;
 
     function getClassId(input) {
         if (input && input.classId) return String(input.classId).trim();
@@ -27,26 +28,77 @@
     function load() {
         try {
             var raw = window.localStorage.getItem(STORAGE_KEY);
-            var data = raw ? JSON.parse(raw) : [];
-            return Array.isArray(data) ? data : [];
+            if (raw === null) return [];
+            var data = JSON.parse(raw);
+            if (!Array.isArray(data)) return null;
+            /* Preserve malformed legacy data and fail closed instead of allowing
+               find/list/validate consumers to throw or treat it as empty. */
+            for (var i = 0; i < data.length; i++) {
+                if (!data[i] || typeof data[i] !== "object" || Array.isArray(data[i])) return null;
+                if (data[i].classId !== undefined && data[i].classId !== null && typeof data[i].classId !== "string") return null;
+                if (data[i].indicatorId !== undefined && data[i].indicatorId !== null && typeof data[i].indicatorId !== "string") return null;
+            }
+            return data;
         } catch (e) {
-            return [];
+            return null;
         }
     }
 
     function save(records) {
         try {
-            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(records.slice(-MAX_RECORDS)));
+            /* Keep the complete history; never silently discard older evidence. */
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+            return true;
         } catch (e) {
-            /* Prototype fallback: memory is not a security boundary. */
+            return false;
         }
+    }
+
+    function readStatus() {
+        var records = load();
+        return {
+            readable: Array.isArray(records),
+            recordCount: Array.isArray(records) ? records.length : null,
+            error: Array.isArray(records) ? null : "COVERAGE_STORAGE_UNREADABLE",
+            prototype: true
+        };
     }
 
     function find(records, indicatorId, studentId, classId) {
         return records.find(function(r) {
-            return r.evidenceType !== "indicator-stage" && r.classId === String(classId || "") && r.indicatorId === indicatorId &&
+            return r && typeof r === "object" && !Array.isArray(r) &&
+                r.evidenceType !== "indicator-stage" && r.classId === String(classId || "") && r.indicatorId === indicatorId &&
                 (r.studentId || null) === (studentId || null);
         });
+    }
+
+    function buildStageEventId(input, classId, stageType) {
+        if (input.eventId !== undefined && input.eventId !== null && String(input.eventId).trim()) {
+            return String(input.eventId).trim();
+        }
+        /* Deterministic identity: retries of the same activity/day reuse the
+           same ID. A distinct attempt must supply a distinct assessmentId or activityId. */
+        return "pacedu-stage:" + JSON.stringify([
+            String(classId || ""),
+            String(input.studentId || ""),
+            String(input.subjectId || ""),
+            String(input.term || ""),
+            String(input.dayNumber || ""),
+            String(input.activityId || ""),
+            String(input.assessmentId || ""),
+            String(input.indicatorId || ""),
+            String(stageType || ""),
+            String(input.date || "")
+        ]);
+    }
+
+    function stagePayloadIdentity(record) {
+        var payload = {};
+        Object.keys(record || {}).sort().forEach(function(key) {
+            if (key === "firstRecordedAt" || key === "updatedAt") return;
+            payload[key] = record[key];
+        });
+        return JSON.stringify(payload);
     }
 
     function record(input) {
@@ -60,7 +112,10 @@
         var state = STATES.indexOf(input.status) >= 0 ?
             input.status : "taught";
 
-        var records = load();
+        var records = activeBatchRecords || load();
+        if (!Array.isArray(records)) {
+            return { success: false, error: "COVERAGE_STORAGE_UNREADABLE", persisted: false, prototype: true };
+        }
         var existing = find(records, input.indicatorId, input.studentId, classId);
         var isStage = input.evidenceType === "indicator-stage";
         var stageType = input.stageType || input.activityType || null;
@@ -70,14 +125,18 @@
         var now = new Date().toISOString();
 
         if (isStage) {
+            var stageEventDate = input.date || now.slice(0, 10);
+            var stageEventInput = Object.assign({}, input, { date: stageEventDate });
+            var stageEventId = buildStageEventId(stageEventInput, classId, stageType);
             var stageRecord = {
+                eventId: stageEventId,
                 indicatorId: input.indicatorId,
                 classId: classId,
                 studentId: input.studentId || null,
                 firstRecordedAt: now,
                 prototype: true,
                 status: state,
-                date: input.date || now,
+                date: stageEventDate,
                 assessmentId: input.assessmentId || null,
                 level: input.level || null,
                 subjectId: input.subjectId || null,
@@ -97,9 +156,20 @@
                 productionEligible: false,
                 updatedAt: now
             };
+            var existingStage = records.find(function(item) {
+                return item && item.evidenceType === "indicator-stage" && item.eventId === stageEventId;
+            });
+            if (existingStage) {
+                if (stagePayloadIdentity(existingStage) !== stagePayloadIdentity(stageRecord)) {
+                    return { success: false, error: "COVERAGE_EVENT_ID_CONFLICT", eventId: stageEventId, persisted: false, prototype: true };
+                }
+                return { success: true, record: copy(existingStage), duplicate: true, persisted: true, prototype: true };
+            }
             records.push(stageRecord);
-            save(records);
-            return { success: true, record: copy(stageRecord), prototype: true };
+            if (!activeBatchRecords && !save(records)) {
+                return { success: false, error: "COVERAGE_STORAGE_WRITE_FAILED", persisted: false, prototype: true };
+            }
+            return { success: true, record: copy(stageRecord), persisted: !activeBatchRecords, prototype: true };
         }
 
         var item = existing || {
@@ -131,21 +201,69 @@
         }
 
         if (!existing) records.push(item);
-        save(records);
+        if (!activeBatchRecords && !save(records)) {
+            return { success: false, error: "COVERAGE_STORAGE_WRITE_FAILED", persisted: false, record: copy(item), prototype: true };
+        }
 
-        return { success: true, record: copy(item), prototype: true };
+        return { success: true, record: copy(item), persisted: !activeBatchRecords, prototype: true };
+    }
+
+    /*
+     * Synchronous localStorage batch: all mutations are prepared in memory,
+     * then committed by one setItem call. This is not a cross-tab transaction
+     * and is retained only as a prototype compatibility step before IndexedDB.
+     */
+    function recordBatch(inputs) {
+        if (!Array.isArray(inputs) || !inputs.length) {
+            return { success: false, error: "COVERAGE_BATCH_INPUT_REQUIRED", persisted: false, records: [], prototype: true };
+        }
+        if (activeBatchRecords) {
+            return { success: false, error: "COVERAGE_BATCH_ALREADY_ACTIVE", persisted: false, records: [], prototype: true };
+        }
+        var records = load();
+        if (!Array.isArray(records)) {
+            return { success: false, error: "COVERAGE_STORAGE_UNREADABLE", persisted: false, records: [], prototype: true };
+        }
+        var results = [];
+        activeBatchRecords = records;
+        try {
+            for (var i = 0; i < inputs.length; i++) {
+                var result = record(inputs[i]);
+                results.push(result);
+                if (!result || result.success !== true) {
+                    return {
+                        success: false,
+                        error: result && result.error ? result.error : "COVERAGE_BATCH_RECORD_FAILED",
+                        failedIndex: i,
+                        persisted: false,
+                        records: results,
+                        prototype: true
+                    };
+                }
+            }
+        } finally {
+            activeBatchRecords = null;
+        }
+        if (!save(records)) {
+            return { success: false, error: "COVERAGE_STORAGE_WRITE_FAILED", persisted: false, records: results, prototype: true };
+        }
+        return { success: true, persisted: true, records: results, recordCount: results.length, prototype: true };
     }
 
     function get(indicatorId, studentId, classId) {
-        var item = find(load(), indicatorId, studentId, arguments[2]);
+        var records = load();
+        if (!Array.isArray(records)) return null;
+        var item = find(records, indicatorId, studentId, arguments[2]);
         return item ? copy(item) : null;
     }
 
     function list(filters) {
         filters = filters || {};
         var classId = getClassId(filters);
-        return load().filter(function(r) {
-            return classId && r.classId === String(classId) &&
+        var records = load();
+        if (!Array.isArray(records)) return [];
+        return records.filter(function(r) {
+            return r && typeof r === "object" && !Array.isArray(r) && classId && r.classId === String(classId) &&
                 (!filters.indicatorId || r.indicatorId === filters.indicatorId) &&
                 (!filters.studentId || r.studentId === filters.studentId) &&
                 (!filters.level || r.level === filters.level) &&
@@ -167,6 +285,20 @@
             remaining: 0,
             prototype: true
         };
+
+        var storageStatus = readStatus();
+        out.storageReadable = storageStatus.readable;
+        out.storageError = storageStatus.error;
+        if (!storageStatus.readable) {
+            out.totalIndicators = null;
+            out.notStarted = null;
+            out.taught = null;
+            out.practised = null;
+            out.assessed = null;
+            out.covered = null;
+            out.remaining = null;
+            return out;
+        }
 
         var reg = window.PacificEducationCurriculumAlignmentRegistry;
         var indicators = reg && typeof reg.list === "function" ?
@@ -209,7 +341,15 @@
 
     function validate() {
         var errors = [];
-        load().forEach(function(r) {
+        var storedRecords = load();
+        if (!Array.isArray(storedRecords)) {
+            return { valid: false, errors: ["COVERAGE_STORAGE_UNREADABLE"], recordCount: null, prototype: true };
+        }
+        storedRecords.forEach(function(r) {
+            if (!r || typeof r !== "object" || Array.isArray(r)) {
+                errors.push("Coverage record has invalid shape");
+                return;
+            }
             if (!r.classId) errors.push(r.indicatorId + ": Coverage record missing Class Reference");
             if (!r.indicatorId) errors.push("Coverage record missing indicatorId");
             if (STATES.indexOf(r.status) < 0) {
@@ -226,7 +366,7 @@
         return {
             valid: errors.length === 0,
             errors: errors,
-            recordCount: load().length,
+            recordCount: storedRecords.length,
             prototype: true
         };
     }
@@ -243,6 +383,8 @@
             version: VERSION,
             states: STATES,
             record: record,
+            recordBatch: recordBatch,
+            readStatus: readStatus,
             get: get,
             list: list,
             summarize: summarize,

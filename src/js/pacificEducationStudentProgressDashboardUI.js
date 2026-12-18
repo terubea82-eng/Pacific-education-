@@ -117,6 +117,11 @@
         }
 
         var filters = { studentId: studentId, classId: classContext.classId };
+        var storageStatus = typeof e.readStatus === "function" ? e.readStatus() : { readable: false, error: "COVERAGE_STORAGE_STATUS_UNAVAILABLE" };
+        if (!storageStatus.readable) {
+            target.innerHTML = '<div class="pacific-education-student-progress-card"><h2>Student Progress Dashboard</h2><p role="alert">Student progress history cannot currently be read. Progress totals and completion status are withheld to avoid showing an incorrect empty history.</p><p><strong>Storage status:</strong> ' + escapeHtml(storageStatus.error || "COVERAGE_STORAGE_UNREADABLE") + '</p></div>';
+            return { success: false, error: storageStatus.error || "COVERAGE_STORAGE_UNREADABLE", prototype: true };
+        }
         var summary = e.summarize(filters);
         var records = e.list(filters);
         var remaining = e.getRemaining(filters);
