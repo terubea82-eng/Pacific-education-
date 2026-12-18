@@ -809,8 +809,12 @@
       try { learnerRegistration = JSON.parse(global.sessionStorage.getItem("pacificEducationPilotRegistration") || "null"); } catch (_) {}
       var preparedAt = new Date().toISOString();
       var assignmentId = [role, activity.id, context.classReference || "class-pending", context.level || "level-pending", context.subject || "subject-pending", context.term || "term-pending", "day-" + (Math.max(1,Number(day)||1)), preparedAt].join(":");
+      var responseId = stableResponseId(assignmentId);
+      if (records[key] && records[key].responseId && records[key].responseId !== responseId) {
+        records[key + "|attempt:" + records[key].responseId] = records[key];
+      }
       records[key] = {
-        responseId:stableResponseId(assignmentId), reviewLinkStatus:"pending-recovery",
+        responseId:responseId, reviewLinkStatus:"pending-recovery",
         activityId:activity.id, assignmentId:assignmentId, preparedDate:preparedAt.slice(0,10),
         studentName:learnerRegistration && learnerRegistration.name || "",
         studentId:(verifiedProgressContext(context.term)||{}).studentId || null,
