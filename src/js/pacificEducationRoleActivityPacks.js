@@ -51,7 +51,7 @@
       return {
         studentId: String(context.studentId), studentReference: String(context.studentReference),
         classId: String(context.classId), classLevel: String(context.classLevel || context.level || ""),
-        term: String(termOverride || global.localStorage.getItem("pacificEducationTerm") || "Term 1"),
+        term: String(global.localStorage.getItem("pacificEducationTerm") || termOverride || "Term 1"),
         academicYear: String(global.localStorage.getItem("pacificEducationAcademicYear") || "year-pending")
       };
     } catch (_) { return null; }
