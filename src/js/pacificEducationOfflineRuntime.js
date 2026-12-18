@@ -36,7 +36,7 @@ function getQueueConflictCandidates(){
 function getQueueStatus(){
  var result=getQueue();
  var items=result&&Array.isArray(result.items)?result.items:[];
- return {count:items.length,items:items.slice(),prototype:true};
+ return {count:items.length,items:items.slice(),available:!result||result.available!==false,reason:result&&result.reason||null,prototype:true};
 }
 function getQueue(){var items=q();return{items:items||[],count:items?items.length:0,available:Array.isArray(items),reason:items?null:"QUEUE_READ_FAILED_PRESERVED",prototype:true};}
 function clearQueue(){return{success:save([]),prototype:true};}
