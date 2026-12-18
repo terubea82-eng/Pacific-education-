@@ -24,6 +24,8 @@ The script is loaded before the affected application modules and is included in 
 - Valid legacy JSON is returned without changing its shape.
 - Malformed JSON, including an empty stored string, is reported as corrupt. Normal writes refuse to replace it.
 - `write(key, value, expectedRaw)` checks that the current raw value still matches the caller's original snapshot before writing, verifies the stored result, and reports conflicts or quota failures.
+- `exportRaw(key)` returns the exact stored bytes and whether they parse, without changing the source or logging its contents.
+- `restore(key, raw, expectedCurrentRaw)` accepts valid JSON only. It writes to an empty target by default; replacing an occupied target requires the exact current snapshot, followed by write verification.
 - `quarantine(key, fallback)` copies the exact raw bytes to a separate quarantine key, verifies that copy, rechecks the original, and only then replaces the active key with the fallback. It is not called automatically by startup or normal writes.
 - No arbitrary 500/100 record truncation is performed by the migrated evidence writers.
 
