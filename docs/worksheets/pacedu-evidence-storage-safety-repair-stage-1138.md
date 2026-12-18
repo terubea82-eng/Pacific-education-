@@ -13,7 +13,7 @@ Migrated callers:
 - teacher-entered manual responses;
 - role activity evidence, linked review rows and daily progress;
 - formal assessment audio submissions;
-- offline progress queue;
+- offline progress queue and its sync/retry controller;
 - sequential learner daily progress.
 
 The script is loaded before the affected application modules and is included in the root service worker's core precache list. Cache versions for the changed runtime modules were refreshed.
@@ -31,7 +31,7 @@ The script is loaded before the affected application modules and is included in 
 
 1. Browser localStorage has no atomic compare-and-swap or multi-key transaction. Snapshot comparison catches many stale writes, but it cannot prove that two separate browser processes/tabs cannot race between the final read and write. A transactional IndexedDB or authenticated server-side transaction layer is still required for a strong concurrent-write guarantee.
 2. Quarantine needs enough remaining storage to preserve the original bytes. If quota prevents the copy, the active corrupt value is left untouched and the operation fails closed. Large photo/audio records may require a separate durable archive.
-3. Role activity evidence and its teacher-review queue row are still separate keys. A partial failure can leave one without the other; stable-ID reconciliation/recovery is still required.
+3. Role activity evidence and its teacher-review queue row are still separate keys. A stable response ID and retryable reconciliation now recover a pending link on the next module startup, but the two writes are not one atomic transaction and must still be verified under interrupted-write and cross-tab tests.
 4. Existing daily progress records keyed only by day and subject remain compatible, but learner/class/term/year collisions are not yet fully repaired. A scoped additive identity migration with compatibility tests is still required.
 5. Local device storage is not a secure server backup, cross-device sync, trusted audit log, or production source of truth. Firebase production integration remains a separate release blocker.
 6. Physical Android WebView force-stop/reboot, storage quota, offline recovery and two-device tests have not been performed by this source-only repair.
