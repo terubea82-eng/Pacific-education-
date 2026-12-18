@@ -70,3 +70,11 @@ test("legacy arrays and objects remain readable without envelope conversion", ()
   assert.equal(store.read("array", []).value[0].id, "legacy");
   assert.equal(store.read("object", {}).value["day:English"], 4);
 });
+
+test("empty stored strings are treated as damaged data and preserved", () => {
+  const { store, values } = loadStore({ evidence: "" });
+  const result = store.write("evidence", []);
+  assert.equal(result.ok, false);
+  assert.equal(result.reason, "CORRUPT_DATA_PRESERVED");
+  assert.equal(values.get("evidence"), "");
+});
