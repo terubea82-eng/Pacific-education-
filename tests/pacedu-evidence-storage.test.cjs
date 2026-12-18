@@ -135,3 +135,17 @@ test("role activity review links have stable IDs and retryable reconciliation", 
   assert.match(source, /record\.reviewLinkStatus = "linked"/);
   assert.match(source, /reconcilePendingReviewLinks\(\);/);
 });
+
+test("daily learner progress is scoped to verified learner class term and academic year", () => {
+  const rolePacks = fs.readFileSync("src/js/pacificEducationRoleActivityPacks.js", "utf8");
+  const sequential = fs.readFileSync("src/js/pacificEducationSequentialRoleWorkspaces.js", "utf8");
+  assert.match(rolePacks, /pacificEducationStudentDailyActivityProgressV2/);
+  assert.match(rolePacks, /verifiedProgressContext\(context\.term\)/);
+  assert.match(rolePacks, /studentReference:learnerProgressContext\.studentReference/);
+  assert.match(sequential, /pacificEducationStudentDailyActivityProgressV2/);
+  assert.match(sequential, /context\.identityVerified !== true/);
+  assert.match(sequential, /studentReference:String\(context\.studentReference\)/);
+  assert.match(sequential, /academicYear:String\(localStorage\.getItem\("pacificEducationAcademicYear"\)/);
+  assert.doesNotMatch(rolePacks, /pacificEducationStudentDailyActivityProgressV1/);
+  assert.doesNotMatch(sequential, /pacificEducationStudentDailyActivityProgressV1/);
+});
