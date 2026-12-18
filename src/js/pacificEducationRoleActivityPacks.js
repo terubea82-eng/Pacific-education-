@@ -45,12 +45,17 @@
   };
 
   function readAll() {
-    try { var value = JSON.parse(global.localStorage.getItem(STORAGE_KEY) || "{}"); return value && typeof value === "object" ? value : {}; }
-    catch (_) { return {}; }
+    var store = global.PacEduEvidenceStore;
+    if (!store) return {};
+    var result = store.read(STORAGE_KEY, {});
+    return result.ok && result.value && typeof result.value === "object" ? result.value : {};
   }
   function writeAll(value) {
-    try { global.localStorage.setItem(STORAGE_KEY, JSON.stringify(value)); return true; }
-    catch (_) { return false; }
+    var store = global.PacEduEvidenceStore;
+    if (!store) return false;
+    var snapshot = store.read(STORAGE_KEY, {});
+    if (!snapshot.ok || !snapshot.value || typeof snapshot.value !== "object") return false;
+    return store.write(STORAGE_KEY, value, snapshot.raw).ok;
   }
   function escapeText(value) {
     return String(value == null ? "" : value).replace(/[&<>"]/g, function (c) { return ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" })[c]; });
@@ -756,8 +761,10 @@
         var reviewLinked = false;
         try {
           var reviewKey = "pacificEducationActivityResponses";
-          var reviewRows = JSON.parse(global.localStorage.getItem(reviewKey) || "[]");
-          if (!Array.isArray(reviewRows)) reviewRows = [];
+          var evidenceStore = global.PacEduEvidenceStore;
+          var reviewSnapshot = evidenceStore && evidenceStore.read(reviewKey, []);
+          if (!reviewSnapshot || !reviewSnapshot.ok || !Array.isArray(reviewSnapshot.value)) throw new Error("Evidence read failed; original data preserved");
+          var reviewRows = reviewSnapshot.value;
           reviewRows.push({
             responseId:"pe-response-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,8),
             assignmentId:assignmentId, activityId:activity.id, title:activity.title,
@@ -773,8 +780,7 @@
             reviewStatus:"pending-teacher-review", evidenceType:activity.evidence,
             source:"PacEdu learner workspace; local pilot"
           });
-          global.localStorage.setItem(reviewKey, JSON.stringify(reviewRows.slice(-500)));
-          reviewLinked = true;
+          reviewLinked = evidenceStore.write(reviewKey, reviewRows, reviewSnapshot.raw).ok;
         } catch (_) {}
         live.textContent = reviewLinked
           ? "Saved on this device and added to the teacher review queue. Learner identity remains subject to verification; this is not teacher approval or an official curriculum result."
@@ -782,9 +788,12 @@
         try {
           var progressKey = "pacificEducationStudentDailyActivityProgressV1";
           if (role === "student" || role === "blind-learner" || role === "deaf-learner") {
-            var progress = JSON.parse(global.localStorage.getItem(progressKey) || "{}") || {};
+            var evidenceStore = global.PacEduEvidenceStore;
+            var progressSnapshot = evidenceStore && evidenceStore.read(progressKey, {});
+            if (!progressSnapshot || !progressSnapshot.ok || !progressSnapshot.value || typeof progressSnapshot.value !== "object") throw new Error("Progress data unavailable; original data preserved");
+            var progress = progressSnapshot.value;
             progress[String(day)+":"+context.subject] = {completed:true,day:Number(day)||1,subject:context.subject,activityId:activity.id,reviewStatus:activity.verificationStatus};
-            global.localStorage.setItem(progressKey, JSON.stringify(progress));
+            if (!evidenceStore.write(progressKey, progress, progressSnapshot.raw).ok) throw new Error("Progress write conflict; original data preserved");
           }
           try {
             if (typeof global.dispatchEvent === "function" && typeof global.CustomEvent === "function") {
