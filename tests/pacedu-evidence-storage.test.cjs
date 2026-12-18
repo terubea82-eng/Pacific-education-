@@ -131,6 +131,7 @@ test("role activity review links have stable IDs and retryable reconciliation", 
   assert.match(source, /function stableResponseId\(/);
   assert.match(source, /var assignmentId = \[role, activity\.id/);
   assert.match(source, /preparedAt\]\.join\(\":\"\)/);
+  assert.match(source, /records\[key \+ "\\|attempt:" \+ records\[key\]\.responseId\] = records\[key\]/);
   assert.match(source, /reviewLinkStatus:"pending-recovery"/);
   assert.match(source, /function reconcilePendingReviewLinks\(/);
   assert.match(source, /row\.responseId === responseId/);
