@@ -4,6 +4,7 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 
 const source = fs.readFileSync("src/js/pacificEducationTeacherReviewQueue.js", "utf8");
+const storageSource = fs.readFileSync("src/js/paceduEvidenceStorage.js", "utf8");
 
 function createHarness(initialResponses) {
   const values = new Map([
@@ -34,6 +35,7 @@ function createHarness(initialResponses) {
       recordPractised() { progressCalls += 1; }
     }
   };
+  vm.runInNewContext(storageSource, { window, Date, JSON });
   vm.runInNewContext(source, {
     window, document, localStorage, CustomEvent: FakeCustomEvent,
     Date, Number, String, JSON, Math, Array, Object
