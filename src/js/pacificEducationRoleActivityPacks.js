@@ -808,7 +808,7 @@
       var learnerRegistration = null;
       try { learnerRegistration = JSON.parse(global.sessionStorage.getItem("pacificEducationPilotRegistration") || "null"); } catch (_) {}
       var preparedAt = new Date().toISOString();
-      var assignmentId = [context.classReference || "class-pending", context.level || "level-pending", context.subject || "subject-pending", context.term || "term-pending", "day-" + (Math.max(1,Number(day)||1)), preparedAt.slice(0,10)].join(":");
+      var assignmentId = [role, activity.id, context.classReference || "class-pending", context.level || "level-pending", context.subject || "subject-pending", context.term || "term-pending", "day-" + (Math.max(1,Number(day)||1)), preparedAt].join(":");
       records[key] = {
         responseId:stableResponseId(assignmentId), reviewLinkStatus:"pending-recovery",
         activityId:activity.id, assignmentId:assignmentId, preparedDate:preparedAt.slice(0,10),
