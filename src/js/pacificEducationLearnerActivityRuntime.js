@@ -111,8 +111,11 @@
   function save(type, response, audio, ctx, verifiedVoice) {
     var outcome = assessmentPolicy(type, response, ctx, verifiedVoice);
     var key = "pacificEducationActivityResponses";
-    var items = [];
-    try { items = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
+    var store = window.PacEduEvidenceStore;
+    if (!store) return false;
+    var snapshot = store.read(key, []);
+    if (!snapshot.ok || !Array.isArray(snapshot.value)) return false;
+    var items = snapshot.value;
     items.push({
       type: type,
       activityId: "daily-activity-" + type + "-day-" + ctx.dayNumber,
@@ -130,7 +133,7 @@
       reviewStatus: outcome.status,
       date: new Date().toISOString()
     });
-    localStorage.setItem(key, JSON.stringify(items.slice(-500)));
+    if (!store.write(key, items, snapshot.raw).ok) return false;
 
     var recorder = window.PacificEducationDailyProgressRecorder;
     if (recorder && typeof recorder.record === "function") {
@@ -154,8 +157,9 @@
 
     if (audio) {
       var homeKey = "pacificEducationHomeSubmissions";
-      var home = [];
-      try { home = JSON.parse(localStorage.getItem(homeKey) || "[]"); } catch (e) {}
+      var homeSnapshot = store.read(homeKey, []);
+      if (!homeSnapshot.ok || !Array.isArray(homeSnapshot.value)) return false;
+      var home = homeSnapshot.value;
       home.push({
         submissionId: "audio-activity-" + Date.now(),
         classId: ctx.classId,
@@ -172,8 +176,9 @@
         status: "pending-special-education-review",
         submittedAt: new Date().toISOString()
       });
-      localStorage.setItem(homeKey, JSON.stringify(home.slice(-100)));
+      if (!store.write(homeKey, home, homeSnapshot.raw).ok) return false;
     }
+    return true;
   }
 
   function resetTemporaryAnswerState() {
