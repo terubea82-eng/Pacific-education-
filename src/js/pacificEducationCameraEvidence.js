@@ -12,10 +12,10 @@
   var MAX_PENDING_PHOTOS = 5;
 
   function readItems() {
-    try {
-      var value = JSON.parse(window.localStorage.getItem(RESPONSE_KEY) || "[]");
-      return Array.isArray(value) ? value : [];
-    } catch (e) { return []; }
+    var store = window.PacEduEvidenceStore;
+    if (!store) return null;
+    var result = store.read(RESPONSE_KEY, []);
+    return result.ok && Array.isArray(result.value) ? { items: result.value, raw: result.raw } : null;
   }
   function learnerContext() {
     var c = null, roster = window.PacificEducationTeacherClassRosterContext;
@@ -142,7 +142,12 @@
         status.textContent = "There are already five photo submissions awaiting review on this device. Ask the teacher to review them before adding another.";
         return;
       }
-      var items = readItems();
+      var snapshot = readItems();
+      if (!snapshot) {
+        status.textContent = "PacEdu cannot safely read the saved learner evidence. The existing data has been preserved; ask the teacher to recover it before trying again.";
+        return;
+      }
+      var items = snapshot.items;
       var activityType = String(ctx.type || "daily-activity");
       var day = Number(ctx.dayNumber) || 1;
       var activityId = String(ctx.activityId || ("daily-activity-" + activityType + "-day-" + day));
@@ -169,10 +174,11 @@
         date: new Date().toISOString()
       };
       items.push(record);
-      try {
-        window.localStorage.setItem(RESPONSE_KEY, JSON.stringify(items));
-      } catch (e) {
-        status.textContent = "PacEdu could not save this photo on the device. Free storage and try a smaller photo. It has not been submitted.";
+      var saved = window.PacEduEvidenceStore.write(RESPONSE_KEY, items, snapshot.raw);
+      if (!saved.ok) {
+        status.textContent = saved.reason === "WRITE_CONFLICT"
+          ? "Another update changed the learner evidence. Your photo was not saved; refresh the queue and try again."
+          : "PacEdu could not safely save this photo. The existing learner evidence has been preserved.";
         return;
       }
       document.dispatchEvent(new CustomEvent("pacificEducationDailyProgressRecorded", { detail: {
