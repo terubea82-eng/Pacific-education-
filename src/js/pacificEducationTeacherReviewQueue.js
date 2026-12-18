@@ -77,11 +77,13 @@ function applyAdaptiveReview(item,status){
 }
 function review(index,status){
  if(status!=="approved"&&status!=="needs-practice")return;
- var a=read(KEY);if(!a[index])return;
+ var store=window.PacEduEvidenceStore, snapshot=store&&store.read(KEY,[]);
+ if(!snapshot||!snapshot.ok||!Array.isArray(snapshot.value))return;
+ var a=snapshot.value;if(!a[index])return;
  var note=document.getElementById("trq-"+index);
  a[index].reviewStatus=status==="approved"?"teacher-approved":"teacher-needs-practice";
  a[index].teacherGuidance=note?note.value:"";a[index].teacherReviewedAt=new Date().toISOString();
- if(!write(KEY,a))return;
+ if(!store.write(KEY,a,snapshot.raw).ok)return;
  applyAdaptiveReview(a[index],status);
  if(window.PacificEducationDailyProgressRecorder&&status==="approved"&&!a[index].teacherEnteredAnswer){
   try{window.PacificEducationDailyProgressRecorder.recordPractised({activityId:"reviewed-"+String(a[index].type||"activity")+"-day-"+String(a[index].day||0),dayNumber:Number(a[index].day)||1,notes:"Teacher-approved learner response: "+String(a[index].questionText||"")+" Guidance: "+String(a[index].teacherGuidance||"")});}catch(e){}
