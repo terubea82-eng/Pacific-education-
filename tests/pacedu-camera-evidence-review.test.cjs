@@ -54,7 +54,7 @@ test("teacher queue renders submitted text as text and avoids HTML injection sin
 });
 
 test("camera evidence module is loaded after the learner activity runtime", () => {
-  assert.match(index, /pacificEducationLearnerActivityRuntime\.js[^<]*<\/script><script src="js\/pacificEducationCameraEvidence\.js\?v=20261219-evidence-storage-v2"/);
+  assert.match(index, /pacificEducationLearnerActivityRuntime\.js[^<]*<\/script><script src="js\/pacificEducationCameraEvidence\.js\?v=20261219-evidence-storage-v3"/);
 });
 
 
