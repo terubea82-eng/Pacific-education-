@@ -70,3 +70,11 @@ test("registration save message discloses session-only storage and no cross-devi
   assert.match(index, /Registration is saved for this open app session only/);
   assert.match(index, /does not sync to another device/);
 });
+
+
+test("camera evidence fails closed before counting photos when saved evidence is unreadable", () => {
+  assert.match(camera, /var raw = window\.localStorage\.getItem\(RESPONSE_KEY\)/);
+  assert.match(camera, /if \(!Array\.isArray\(value\)\) return null/);
+  assert.match(camera, /var snapshot = readItems\(\);[\s\S]*?if \(!snapshot\) \{[\s\S]*?return;[\s\S]*?var pendingPhotos = snapshot\.items\.filter/);
+  assert.match(camera, /var items = snapshot\.items\.slice\(\)/);
+});
