@@ -35,6 +35,15 @@
     return new TextEncoder().encode(canonical(value)).byteLength;
   }
 
+  async function checksumBlob(blob) {
+    const cryptoApi = typeof crypto !== "undefined" ? crypto : null;
+    if (!cryptoApi || !cryptoApi.subtle || typeof blob.arrayBuffer !== "function") {
+      throw fail("CRYPTO_UNAVAILABLE", "SHA-256 media verification is unavailable; media cannot be safely committed.");
+    }
+    const digest = await cryptoApi.subtle.digest("SHA-256", await blob.arrayBuffer());
+    return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+  }
+
   function validateRecord(record) {
     if (!record || typeof record !== "object" || Array.isArray(record)) {
       throw fail("INVALID_RECORD", "Evidence record must be an object.");
@@ -141,16 +150,16 @@
     async function appendEvidence(record, media) {
       validateRecord(record);
       validateMedia(media || [], record.recordId);
-      const mediaRows = (media || []).map(item => ({
+      const mediaRows = await Promise.all((media || []).map(async item => ({
         mediaId: item.mediaId,
         recordId: record.recordId,
         mediaType: item.mediaType,
         blob: item.blob,
         mimeType: item.mimeType || item.blob.type || "application/octet-stream",
         byteLength: item.blob.size,
-        checksum: item.checksum || null,
+        checksum: await checksumBlob(item.blob),
         createdAt: item.createdAt || record.createdAt || new Date().toISOString()
-      }));
+      })));
       const row = Object.assign({}, record, {
         schemaVersion: 1,
         revision: 1,
@@ -168,11 +177,35 @@
             const comparableIncoming = Object.assign({}, row);
             delete comparableExisting.revision;
             delete comparableIncoming.revision;
-            if (canonical(comparableExisting) === canonical(comparableIncoming)) {
+            if (canonical(comparableExisting) !== canonical(comparableIncoming)) {
+              abort(fail("EVENT_ID_COLLISION", "eventId already exists with different evidence."));
+              return;
+            }
+            const existingIds = Array.isArray(existing.mediaIds) ? existing.mediaIds : [];
+            if (existingIds.length !== mediaRows.length || existingIds.some((id, index) => id !== mediaRows[index].mediaId)) {
+              abort(fail("EVENT_ID_COLLISION", "eventId retry contains a different media manifest."));
+              return;
+            }
+            if (!mediaRows.length) {
               setValue({ status: "already_committed", recordId: row.recordId, revision: existing.revision });
               return;
             }
-            abort(fail("EVENT_ID_COLLISION", "eventId already exists with different evidence."));
+            let remaining = mediaRows.length;
+            let mismatch = null;
+            mediaRows.forEach((incoming, index) => {
+              const mediaRequest = tx.objectStore("evidenceMedia").get(existingIds[index]);
+              mediaRequest.onsuccess = () => {
+                const stored = mediaRequest.result;
+                if (!stored || !stored.checksum) mismatch = mismatch || fail("MEDIA_INTEGRITY_UNVERIFIABLE", "Stored media has no verified checksum; retry is refused.");
+                else if (stored.recordId !== incoming.recordId || stored.mediaType !== incoming.mediaType || stored.mimeType !== incoming.mimeType || stored.byteLength !== incoming.byteLength || stored.checksum !== incoming.checksum) mismatch = mismatch || fail("EVENT_ID_COLLISION", "eventId retry media content does not match the committed media.");
+                remaining -= 1;
+                if (remaining === 0) {
+                  if (mismatch) abort(mismatch);
+                  else setValue({ status: "already_committed", recordId: row.recordId, revision: existing.revision });
+                }
+              };
+              mediaRequest.onerror = () => abort(mediaRequest.error || fail("MEDIA_READ_FAILED", "Could not verify committed media."));
+            });
             return;
           }
           records.add(row);
