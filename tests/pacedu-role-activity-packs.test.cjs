@@ -190,6 +190,9 @@ test("saved learner work carries dated assignment context into the teacher revie
   const renderer = fs.readFileSync("src/js/pacificEducationRoleActivityPacks.js", "utf8");
   const queue = fs.readFileSync("src/js/pacificEducationTeacherReviewQueue.js", "utf8");
   assert.match(renderer, /var reviewKey = "pacificEducationActivityResponses"/);
+  assert.match(renderer, /var reviewRaw = global\.localStorage\.getItem\(reviewKey\)/);
+  assert.match(renderer, /reviewRaw === null \? \[\] : JSON\.parse\(reviewRaw\)/);
+  assert.match(renderer, /if \(!Array\.isArray\(reviewRows\)\) throw new Error/);
   assert.match(renderer, /assignmentId:assignmentId/);
   assert.match(renderer, /learnerIdentityStatus:/);
   assert.match(renderer, /reviewStatus:"pending-teacher-review"/);
