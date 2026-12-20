@@ -393,3 +393,45 @@ test("interrupted metadata-media transaction rolls back, reopens cleanly, and re
     mediaCount: 1
   });
 });
+
+
+test("oversized legacy quarantine refusal preserves the original source and creates no partial quarantine row", async ({ page }) => {
+  await resetDatabase(page);
+  const result = await page.evaluate(async () => {
+    const sourceValue = "x".repeat(window.PacificEducationEvidenceStore.constants.MAX_QUARANTINE_BYTES + 1);
+    localStorage.setItem("pacificEducationActivityResponses", sourceValue);
+    const store = window.PacificEducationEvidenceStore.create();
+    let errorCode = null;
+    try {
+      await store.quarantineLegacySource(
+        "pacificEducationActivityResponses",
+        sourceValue,
+        "OVERSIZED_LEGACY_PAYLOAD",
+        "quarantine-oversized-1"
+      );
+    } catch (error) {
+      errorCode = error.code;
+    }
+    const db = await window.PacificEducationEvidenceStore.openDatabase();
+    const tx = db.transaction("evidenceQuarantine", "readonly");
+    const count = await new Promise((resolve, reject) => {
+      const request = tx.objectStore("evidenceQuarantine").count();
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    const stillPresent = localStorage.getItem("pacificEducationActivityResponses");
+    db.close();
+    store.close();
+    return {
+      errorCode,
+      sourceUnchanged: stillPresent === sourceValue,
+      quarantineCount: count
+    };
+  });
+
+  expect(result).toEqual({
+    errorCode: "QUARANTINE_TOO_LARGE",
+    sourceUnchanged: true,
+    quarantineCount: 0
+  });
+});
