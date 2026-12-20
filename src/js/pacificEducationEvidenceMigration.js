@@ -193,7 +193,7 @@
         throw fail("MIGRATION_INCOMPLETE", "All source records must be checkpointed before verification.");
       }
       for (let index = 0; index < run.sourceRecordCount; index += 1) {
-        const recordId = "legacy-" + run.sourceFingerprint.slice(0, 20) + "-" + index;
+        const recordId = "legacy-" + run.sourceToken.slice(0, 32) + "-" + index;
         const saved = await store.getEvidence(recordId);
         if (!saved || saved.provenance?.sourceFingerprint !== run.sourceFingerprint ||
             saved.provenance?.sourceIndex !== index) {
