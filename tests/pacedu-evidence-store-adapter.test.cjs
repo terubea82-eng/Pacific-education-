@@ -242,3 +242,57 @@ test("media-key conflict aborts the adapter transaction without leaving partial 
   expect(result.originalRecordPreserved).toBe(true);
   expect(result.originalMediaPreserved).toBe(true);
 });
+
+
+test("quota failure during media insertion aborts metadata and all media writes", async ({ page }) => {
+  await resetDatabase(page);
+  const result = await page.evaluate(async () => {
+    const store = window.PacificEducationEvidenceStore.create();
+    const prototype = IDBObjectStore.prototype;
+    const originalAdd = prototype.add;
+    let injected = false;
+    prototype.add = function (value, ...args) {
+      if (this.name === "evidenceMedia" && value && value.mediaId === "media-quota-failure") {
+        injected = true;
+        throw new DOMException("Injected storage quota exhaustion", "QuotaExceededError");
+      }
+      return originalAdd.call(this, value, ...args);
+    };
+
+    let rejected = false;
+    let errorName = null;
+    try {
+      await store.appendEvidence({
+        recordId: "record-quota-failure",
+        eventId: "event-quota-failure",
+        recordType: "camera-evidence",
+        payload: { purpose: "quota-rollback" }
+      }, [{
+        mediaId: "media-quota-failure",
+        mediaType: "photo",
+        blob: new Blob(["quota-failure-media"], { type: "image/jpeg" })
+      }]);
+    } catch (error) {
+      rejected = true;
+      errorName = error.name || error.code || "unknown";
+    } finally {
+      prototype.add = originalAdd;
+    }
+
+    const record = await store.getEvidence("record-quota-failure");
+    const media = await store.getEvidenceMedia("media-quota-failure");
+    store.close();
+    return {
+      injected,
+      rejected,
+      errorName,
+      recordAbsent: record === undefined,
+      mediaAbsent: media === undefined
+    };
+  });
+
+  expect(result.injected).toBe(true);
+  expect(result.rejected).toBe(true);
+  expect(result.recordAbsent).toBe(true);
+  expect(result.mediaAbsent).toBe(true);
+});
