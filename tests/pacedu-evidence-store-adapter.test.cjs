@@ -1,0 +1,150 @@
+const { test, expect } = require("@playwright/test");
+
+const baseURL = process.env.PACEDU_TEST_URL || "http://127.0.0.1:4173/src/index.html";
+const databaseName = "pacedu-evidence";
+
+async function resetDatabase(page) {
+  await page.goto(baseURL, { waitUntil: "domcontentloaded" });
+  await page.evaluate(name => new Promise((resolve, reject) => {
+    const request = indexedDB.deleteDatabase(name);
+    request.onsuccess = () => resolve();
+    request.onerror = () => reject(request.error);
+    request.onblocked = () => reject(new Error("Evidence test database deletion blocked"));
+  }), databaseName);
+  await page.addScriptTag({ path: "src/js/pacificEducationEvidenceStore.js" });
+}
+
+test("isolated evidence adapter atomically stores metadata and Blob media", async ({ page }) => {
+  await resetDatabase(page);
+  const result = await page.evaluate(async () => {
+    const store = window.PacificEducationEvidenceStore.create();
+    const saved = await store.appendEvidence({
+      recordId: "record-atomic-1",
+      eventId: "event-atomic-1",
+      recordType: "camera-evidence",
+      payload: { studentReference: "test-student" },
+      createdAt: "2026-12-20T00:00:00.000Z"
+    }, [{
+      mediaId: "media-atomic-1",
+      mediaType: "photo",
+      blob: new Blob(["evidence-image-bytes"], { type: "image/jpeg" })
+    }]);
+    const record = await store.getEvidence("record-atomic-1");
+    const media = await store.getEvidenceMedia("media-atomic-1");
+    const mediaText = await media.blob.text();
+    store.close();
+    return { saved, recordRevision: record.revision, mediaRecordId: media.recordId, mediaText };
+  });
+  expect(result).toEqual({
+    saved: { status: "committed", recordId: "record-atomic-1", revision: 1 },
+    recordRevision: 1,
+    mediaRecordId: "record-atomic-1",
+    mediaText: "evidence-image-bytes"
+  });
+});
+
+test("concurrent same-event retries are idempotent and changed payload collisions fail closed", async ({ page, context }) => {
+  await resetDatabase(page);
+  const second = await context.newPage();
+  await second.goto(baseURL, { waitUntil: "domcontentloaded" });
+  await second.addScriptTag({ path: "src/js/pacificEducationEvidenceStore.js" });
+  const result = await Promise.all([
+    page.evaluate(async () => {
+      const store = window.PacificEducationEvidenceStore.create();
+      const result = await store.appendEvidence({
+        recordId: "record-concurrent",
+        eventId: "event-concurrent",
+        recordType: "learner-response",
+        payload: { answer: "A" }
+      }, []);
+      store.close();
+      return result;
+    }),
+    second.evaluate(async () => {
+      const store = window.PacificEducationEvidenceStore.create();
+      const result = await store.appendEvidence({
+        recordId: "record-concurrent",
+        eventId: "event-concurrent",
+        recordType: "learner-response",
+        payload: { answer: "A" }
+      }, []);
+      store.close();
+      return result;
+    })
+  ]);
+  expect(result.map(item => item.status).sort()).toEqual(["already_committed", "committed"]);
+  const collision = await page.evaluate(async () => {
+    const store = window.PacificEducationEvidenceStore.create();
+    let code = null;
+    try {
+      await store.appendEvidence({
+        recordId: "record-other",
+        eventId: "event-concurrent",
+        recordType: "learner-response",
+        payload: { answer: "different" }
+      }, []);
+    } catch (error) { code = error.code; }
+    store.close();
+    return code;
+  });
+  expect(collision).toBe("EVENT_ID_COLLISION");
+  await second.close();
+});
+
+test("revision-checked update rejects stale writers and preserves the latest record", async ({ page }) => {
+  await resetDatabase(page);
+  const result = await page.evaluate(async () => {
+    const store = window.PacificEducationEvidenceStore.create();
+    await store.appendEvidence({
+      recordId: "record-revision",
+      eventId: "event-revision",
+      recordType: "teacher-review",
+      payload: { comment: "first" }
+    }, []);
+    const first = await store.updateEvidence("record-revision", 1, { payload: { comment: "approved" } });
+    let staleCode = null;
+    try {
+      await store.updateEvidence("record-revision", 1, { payload: { comment: "stale overwrite" } });
+    } catch (error) { staleCode = error.code; }
+    const current = await store.getEvidence("record-revision");
+    store.close();
+    return { first, staleCode, revision: current.revision, comment: current.payload.comment };
+  });
+  expect(result).toEqual({
+    first: { status: "updated", recordId: "record-revision", revision: 2 },
+    staleCode: "REVISION_CONFLICT",
+    revision: 2,
+    comment: "approved"
+  });
+});
+
+test("malformed legacy payload is quarantined without modifying its source value", async ({ page }) => {
+  await resetDatabase(page);
+  const result = await page.evaluate(async () => {
+    const sourceValue = "{not valid json";
+    localStorage.setItem("pacificEducationActivityResponses", sourceValue);
+    const store = window.PacificEducationEvidenceStore.create();
+    const saved = await store.quarantineLegacySource(
+      "pacificEducationActivityResponses",
+      sourceValue,
+      "MALFORMED_JSON",
+      "quarantine-malformed-1"
+    );
+    const db = await window.PacificEducationEvidenceStore.openDatabase();
+    const tx = db.transaction("evidenceQuarantine", "readonly");
+    const row = await new Promise((resolve, reject) => {
+      const request = tx.objectStore("evidenceQuarantine").get("quarantine-malformed-1");
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    const stillPresent = localStorage.getItem("pacificEducationActivityResponses");
+    db.close();
+    store.close();
+    return { saved, rawPayload: row.rawPayload, sourceUnchanged: stillPresent === sourceValue };
+  });
+  expect(result).toEqual({
+    saved: { status: "quarantined", quarantineId: "quarantine-malformed-1" },
+    rawPayload: "{not valid json",
+    sourceUnchanged: true
+  });
+});
