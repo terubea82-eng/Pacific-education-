@@ -148,3 +148,43 @@ test("malformed legacy payload is quarantined without modifying its source value
     sourceUnchanged: true
   });
 });
+
+test("media retry verifies SHA-256 content and rejects altered bytes", async ({ page }) => {
+  await resetDatabase(page);
+  const result = await page.evaluate(async () => {
+    const store = window.PacificEducationEvidenceStore.create();
+    const record = {
+      recordId: "record-media-integrity",
+      eventId: "event-media-integrity",
+      recordType: "camera-evidence",
+      payload: { purpose: "retry-integrity" }
+    };
+    const first = await store.appendEvidence(record, [{
+      mediaId: "media-integrity-1",
+      mediaType: "photo",
+      blob: new Blob(["original-photo-bytes"], { type: "image/jpeg" })
+    }]);
+    const identical = await store.appendEvidence(record, [{
+      mediaId: "media-integrity-1",
+      mediaType: "photo",
+      blob: new Blob(["original-photo-bytes"], { type: "image/jpeg" })
+    }]);
+    let changedCode = null;
+    try {
+      await store.appendEvidence(record, [{
+        mediaId: "media-integrity-1",
+        mediaType: "photo",
+        blob: new Blob(["altered-photo-bytes"], { type: "image/jpeg" })
+      }]);
+    } catch (error) { changedCode = error.code; }
+    const saved = await store.getEvidenceMedia("media-integrity-1");
+    const savedText = await saved.blob.text();
+    store.close();
+    return { firstStatus: first.status, identicalStatus: identical.status, changedCode, savedText, checksum: saved.checksum };
+  });
+  expect(result.firstStatus).toBe("committed");
+  expect(result.identicalStatus).toBe("already_committed");
+  expect(result.changedCode).toBe("EVENT_ID_COLLISION");
+  expect(result.savedText).toBe("original-photo-bytes");
+  expect(result.checksum).toMatch(/^[a-f0-9]{64}$/);
+});
