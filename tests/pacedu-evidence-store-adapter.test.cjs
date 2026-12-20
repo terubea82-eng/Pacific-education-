@@ -188,3 +188,57 @@ test("media retry verifies SHA-256 content and rejects altered bytes", async ({ 
   expect(result.savedText).toBe("original-photo-bytes");
   expect(result.checksum).toMatch(/^[a-f0-9]{64}$/);
 });
+
+
+test("media-key conflict aborts the adapter transaction without leaving partial evidence", async ({ page }) => {
+  await resetDatabase(page);
+  const result = await page.evaluate(async () => {
+    const store = window.PacificEducationEvidenceStore.create();
+    await store.appendEvidence({
+      recordId: "record-existing-media",
+      eventId: "event-existing-media",
+      recordType: "camera-evidence",
+      payload: { owner: "original" }
+    }, [{
+      mediaId: "media-conflict",
+      mediaType: "photo",
+      blob: new Blob(["original-media"], { type: "image/jpeg" })
+    }]);
+
+    let rejected = false;
+    let errorName = null;
+    try {
+      await store.appendEvidence({
+        recordId: "record-must-rollback",
+        eventId: "event-must-rollback",
+        recordType: "camera-evidence",
+        payload: { owner: "conflicting" }
+      }, [{
+        mediaId: "media-conflict",
+        mediaType: "photo",
+        blob: new Blob(["conflicting-media"], { type: "image/jpeg" })
+      }]);
+    } catch (error) {
+      rejected = true;
+      errorName = error.name || error.code || "unknown";
+    }
+
+    const partialRecord = await store.getEvidence("record-must-rollback");
+    const originalRecord = await store.getEvidence("record-existing-media");
+    const originalMedia = await store.getEvidenceMedia("media-conflict");
+    const originalMediaText = originalMedia ? await originalMedia.blob.text() : null;
+    store.close();
+    return {
+      rejected,
+      errorName,
+      partialRecordAbsent: partialRecord === undefined,
+      originalRecordPreserved: !!originalRecord && originalRecord.payload.owner === "original",
+      originalMediaPreserved: !!originalMedia && originalMediaText === "original-media"
+    };
+  });
+
+  expect(result.rejected).toBe(true);
+  expect(result.partialRecordAbsent).toBe(true);
+  expect(result.originalRecordPreserved).toBe(true);
+  expect(result.originalMediaPreserved).toBe(true);
+});
