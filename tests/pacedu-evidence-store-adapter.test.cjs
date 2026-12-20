@@ -603,3 +603,81 @@ test("valid legacy JSON array of records is not incorrectly quarantined", async 
   });
   expect(result).toEqual({ errorCode: "SOURCE_NOT_MALFORMED", count: 0 });
 });
+
+
+test("media reads verify the committed SHA-256 checksum and reject tampered bytes", async ({ page }) => {
+  await resetDatabase(page);
+  const result = await page.evaluate(async () => {
+    const store = window.PacificEducationEvidenceStore.create();
+    await store.appendEvidence({
+      recordId: "record-read-integrity",
+      eventId: "event-read-integrity",
+      recordType: "camera-evidence",
+      payload: { purpose: "read-integrity" }
+    }, [{
+      mediaId: "media-read-integrity",
+      mediaType: "photo",
+      blob: new Blob(["original-evidence-bytes"], { type: "image/jpeg" })
+    }]);
+
+    const before = await store.getEvidenceMedia("media-read-integrity");
+    const beforeText = await before.blob.text();
+    const db = await store.openDatabase();
+    const tx = db.transaction("evidenceMedia", "readwrite");
+    const changed = await new Promise((resolve, reject) => {
+      const request = tx.objectStore("evidenceMedia").get("media-read-integrity");
+      request.onsuccess = () => {
+        const row = request.result;
+        row.blob = new Blob(["tampered-evidence-bytes"], { type: "image/jpeg" });
+        row.byteLength = row.blob.size;
+        const write = tx.objectStore("evidenceMedia").put(row);
+        write.onsuccess = () => resolve(true);
+        write.onerror = () => reject(write.error);
+      };
+      request.onerror = () => reject(request.error);
+    });
+    db.close();
+
+    let readError = null;
+    try {
+      await store.getEvidenceMedia("media-read-integrity");
+    } catch (error) { readError = error.code; }
+    store.close();
+    return { beforeText, changed, readError };
+  });
+
+  expect(result).toEqual({
+    beforeText: "original-evidence-bytes",
+    changed: true,
+    readError: "MEDIA_INTEGRITY_FAILED"
+  });
+});
+
+test("media reads fail closed when a legacy row has no checksum manifest", async ({ page }) => {
+  await resetDatabase(page);
+  const result = await page.evaluate(async () => {
+    const store = window.PacificEducationEvidenceStore.create();
+    const db = await store.openDatabase();
+    const tx = db.transaction("evidenceMedia", "readwrite");
+    await new Promise((resolve, reject) => {
+      const request = tx.objectStore("evidenceMedia").put({
+        mediaId: "media-no-checksum",
+        recordId: "record-legacy-media",
+        mediaType: "photo",
+        blob: new Blob(["unverified"], { type: "image/jpeg" }),
+        byteLength: 10
+      });
+      request.onsuccess = resolve;
+      request.onerror = () => reject(request.error);
+    });
+    db.close();
+    let readError = null;
+    try {
+      await store.getEvidenceMedia("media-no-checksum");
+    } catch (error) { readError = error.code; }
+    store.close();
+    return { readError };
+  });
+
+  expect(result.readError).toBe("MEDIA_INTEGRITY_UNVERIFIABLE");
+});
