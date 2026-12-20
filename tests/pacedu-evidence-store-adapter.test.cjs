@@ -435,3 +435,115 @@ test("oversized legacy quarantine refusal preserves the original source and crea
     quarantineCount: 0
   });
 });
+
+
+test("resumable legacy migration commits bounded checkpoints and verifies every imported record", async ({ page }) => {
+  await resetDatabase(page);
+  await page.addScriptTag({ path: "src/js/pacificEducationEvidenceMigration.js" });
+  const result = await page.evaluate(async () => {
+    const raw = JSON.stringify([{ answer: "A" }, { answer: "B" }, { answer: "C" }]);
+    localStorage.setItem("pacificEducationActivityResponses", raw);
+    const store = window.PacificEducationEvidenceStore.create();
+    const migration = window.PacificEducationEvidenceMigration.create({ store, batchSize: 2 });
+    const prepared = await migration.prepareMigration({
+      runId: "migration-bounded-1",
+      sourceKey: "pacificEducationActivityResponses",
+      rawPayload: raw
+    });
+    const first = await migration.resumeMigration("migration-bounded-1", raw);
+    store.close();
+    const reopenedStore = window.PacificEducationEvidenceStore.create();
+    const resumed = window.PacificEducationEvidenceMigration.create({ store: reopenedStore, batchSize: 2 });
+    const second = await resumed.resumeMigration("migration-bounded-1", raw);
+    const verified = await resumed.verifyMigration("migration-bounded-1", raw);
+    const run = await resumed.getRun("migration-bounded-1");
+    const sourceUnchanged = localStorage.getItem("pacificEducationActivityResponses") === raw;
+    reopenedStore.close();
+    return { prepared: prepared.status, first, second, verified: verified.status, runStatus: run.status, cursor: run.cursor, importedCount: run.importedCount, sourceUnchanged };
+  });
+  expect(result.prepared).toBe("prepared");
+  expect(result.first).toMatchObject({ status: "in_progress", cursor: 2, importedCount: 2 });
+  expect(result.second).toMatchObject({ status: "imported", cursor: 3, importedCount: 3 });
+  expect(result.verified).toBe("verified");
+  expect(result.runStatus).toBe("verified");
+  expect(result.cursor).toBe(3);
+  expect(result.importedCount).toBe(3);
+  expect(result.sourceUnchanged).toBe(true);
+});
+
+test("migration retries idempotently when a batch's records commit but its checkpoint transaction is interrupted", async ({ page }) => {
+  await resetDatabase(page);
+  await page.addScriptTag({ path: "src/js/pacificEducationEvidenceMigration.js" });
+  const result = await page.evaluate(async () => {
+    const raw = JSON.stringify([{ answer: "recover-me" }]);
+    const store = window.PacificEducationEvidenceStore.create();
+    const migration = window.PacificEducationEvidenceMigration.create({ store, batchSize: 1 });
+    await migration.prepareMigration({ runId: "migration-interrupt-1", sourceKey: "legacy-test", rawPayload: raw });
+    const prototype = IDBObjectStore.prototype;
+    const originalPut = prototype.put;
+    let interrupted = false;
+    prototype.put = function (value, ...args) {
+      const request = originalPut.call(this, value, ...args);
+      if (this.name === "migrationRuns" && !interrupted) {
+        interrupted = true;
+        this.transaction.abort();
+      }
+      return request;
+    };
+    let failed = false;
+    try { await migration.resumeMigration("migration-interrupt-1", raw); }
+    catch (_) { failed = true; }
+    finally { prototype.put = originalPut; }
+    const before = await migration.getRun("migration-interrupt-1");
+    const existing = await store.getEvidence("legacy-" + before.sourceFingerprint.slice(0, 20) + "-0");
+    const resumed = await migration.resumeMigration("migration-interrupt-1", raw);
+    const verified = await migration.verifyMigration("migration-interrupt-1", raw);
+    const run = await migration.getRun("migration-interrupt-1");
+    store.close();
+    return { interrupted, failed, checkpointBeforeRetry: before.cursor, recordCommittedBeforeRetry: !!existing, resumed: resumed.status, verified: verified.status, finalCursor: run.cursor };
+  });
+  expect(result).toEqual({
+    interrupted: true,
+    failed: true,
+    checkpointBeforeRetry: 0,
+    recordCommittedBeforeRetry: true,
+    resumed: "imported",
+    verified: "verified",
+    finalCursor: 1
+  });
+});
+
+test("migration blocks a changed legacy source without importing records or modifying the source", async ({ page }) => {
+  await resetDatabase(page);
+  await page.addScriptTag({ path: "src/js/pacificEducationEvidenceMigration.js" });
+  const result = await page.evaluate(async () => {
+    const original = JSON.stringify([{ answer: "original" }]);
+    const changed = JSON.stringify([{ answer: "changed" }]);
+    localStorage.setItem("legacy-test", original);
+    const store = window.PacificEducationEvidenceStore.create();
+    const migration = window.PacificEducationEvidenceMigration.create({ store, batchSize: 1 });
+    await migration.prepareMigration({ runId: "migration-source-change-1", sourceKey: "legacy-test", rawPayload: original });
+    let errorCode = null;
+    try { await migration.resumeMigration("migration-source-change-1", changed); }
+    catch (error) { errorCode = error.code; }
+    const run = await migration.getRun("migration-source-change-1");
+    const db = await store.openDatabase();
+    const tx = db.transaction("evidenceRecords", "readonly");
+    const count = await new Promise((resolve, reject) => {
+      const request = tx.objectStore("evidenceRecords").count();
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    db.close();
+    const sourceUnchanged = localStorage.getItem("legacy-test") === original;
+    store.close();
+    return { errorCode, status: run.status, cursor: run.cursor, count, sourceUnchanged };
+  });
+  expect(result).toEqual({
+    errorCode: "MIGRATION_SOURCE_CHANGED",
+    status: "source_changed",
+    cursor: 0,
+    count: 0,
+    sourceUnchanged: true
+  });
+});
