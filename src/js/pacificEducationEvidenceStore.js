@@ -262,7 +262,20 @@
     async function getEvidenceMedia(mediaId) {
       const db = await database();
       const tx = db.transaction("evidenceMedia", "readonly");
-      return requestResult(tx.objectStore("evidenceMedia").get(mediaId));
+      const stored = await requestResult(tx.objectStore("evidenceMedia").get(mediaId));
+      if (!stored) return stored;
+      if (!(stored.blob instanceof Blob) || !Number.isInteger(stored.byteLength) ||
+          typeof stored.checksum !== "string" || !/^[a-f0-9]{64}$/.test(stored.checksum)) {
+        throw fail("MEDIA_INTEGRITY_UNVERIFIABLE", "Stored media is missing its Blob, byte length or SHA-256 checksum.");
+      }
+      if (stored.blob.size !== stored.byteLength) {
+        throw fail("MEDIA_INTEGRITY_FAILED", "Stored media byte length does not match its committed manifest.");
+      }
+      const actualChecksum = await checksumBlob(stored.blob);
+      if (actualChecksum !== stored.checksum) {
+        throw fail("MEDIA_INTEGRITY_FAILED", "Stored media SHA-256 checksum does not match its committed manifest.");
+      }
+      return stored;
     }
 
     async function quarantineLegacySource(sourceKey, rawPayload, reasonCode, quarantineId) {
