@@ -65,3 +65,23 @@ Search found no direct call sites for the two evidence-adjacent clearAll exports
 6. Only then authorize synthetic fixtures for more than 500 response records, more than 100 home/audio records, malformed values, quota failure, concurrent updates and interrupted commits.
 
 Status: inventory expanded, not complete. Runtime implementation and fixture execution remain gated.
+
+## Script-registration and loader checkpoint
+
+Inspected `src/index.html` on the same main snapshot. Each of these eight application modules has one explicit script reference there:
+- `pacificEducationLearnerActivityRuntime.js`
+- `pacificEducationCameraEvidence.js`
+- `pacificEducationTeacherReviewQueue.js`
+- `pacificEducationEvidenceBasedAbility.js`
+- `pacificEducationTeacherQuickManualAnswer.js`
+- `pacificEducationRoleActivityPacks.js`
+- `paceduTeacherTwoResourceWorkspace.js`
+- `pacificEducationCore.js`
+
+The first seven are referenced from the primary application HTML. Core is also referenced from the primary HTML and is part of the service-worker core asset list. Exact occurrence count in `src/index.html` was one for each of the seven evidence modules and one for Core.
+
+Inspected `src/js/pacificEducationMasterControl.js` `SCRIPT_LOAD_ORDER` (lines 760–840). Its own comment explicitly says the registry entry does not load files and actual application loading remains controlled by the approved application script configuration. The evidence modules listed above do not appear in the inspected `SCRIPT_LOAD_ORDER`; this registry must not be mistaken for an active dynamic loader.
+
+`src/js/pacificEducationPrototypeTestSessionReset.js` has no script reference in `src/index.html`, and exact-name repository search found no other source caller beyond its own definition and the historical audit document. This supports that it is not directly loaded by the primary page, but alternate pages, runtime injection, and delegated/global dispatch still require exclusion before declaring it unreachable.
+
+**Registration gate status:** primary-page registration for the evidence modules is identified; full alternate-page and dynamic-loader inventory is not complete. Do not mark the global caller/reset matrix complete.
