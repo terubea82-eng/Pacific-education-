@@ -296,3 +296,100 @@ test("quota failure during media insertion aborts metadata and all media writes"
   expect(result.recordAbsent).toBe(true);
   expect(result.mediaAbsent).toBe(true);
 });
+
+
+test("interrupted metadata-media transaction rolls back, reopens cleanly, and retries idempotently", async ({ page }) => {
+  await resetDatabase(page);
+  const result = await page.evaluate(async () => {
+    const store = window.PacificEducationEvidenceStore.create();
+    const prototype = IDBObjectStore.prototype;
+    const originalAdd = prototype.add;
+    let injected = false;
+    prototype.add = function (value, ...args) {
+      const request = originalAdd.call(this, value, ...args);
+      if (this.name === "evidenceMedia" && value && value.mediaId === "media-interrupted-1" && !injected) {
+        injected = true;
+        this.transaction.abort();
+      }
+      return request;
+    };
+
+    let interruptedWriteRejected = false;
+    try {
+      await store.appendEvidence({
+        recordId: "record-interrupted-1",
+        eventId: "event-interrupted-1",
+        recordType: "camera-evidence",
+        payload: { purpose: "interrupted-transaction-recovery" }
+      }, [{
+        mediaId: "media-interrupted-1",
+        mediaType: "photo",
+        blob: new Blob(["recovery-photo-bytes"], { type: "image/jpeg" })
+      }]);
+    } catch (error) {
+      interruptedWriteRejected = true;
+    } finally {
+      prototype.add = originalAdd;
+    }
+
+    store.close();
+    const reopened = window.PacificEducationEvidenceStore.create();
+    const afterAbortRecord = await reopened.getEvidence("record-interrupted-1");
+    const afterAbortMedia = await reopened.getEvidenceMedia("media-interrupted-1");
+    const retry = await reopened.appendEvidence({
+      recordId: "record-interrupted-1",
+      eventId: "event-interrupted-1",
+      recordType: "camera-evidence",
+      payload: { purpose: "interrupted-transaction-recovery" }
+    }, [{
+      mediaId: "media-interrupted-1",
+      mediaType: "photo",
+      blob: new Blob(["recovery-photo-bytes"], { type: "image/jpeg" })
+    }]);
+    const duplicateRetry = await reopened.appendEvidence({
+      recordId: "record-interrupted-1",
+      eventId: "event-interrupted-1",
+      recordType: "camera-evidence",
+      payload: { purpose: "interrupted-transaction-recovery" }
+    }, [{
+      mediaId: "media-interrupted-1",
+      mediaType: "photo",
+      blob: new Blob(["recovery-photo-bytes"], { type: "image/jpeg" })
+    }]);
+    const finalRecord = await reopened.getEvidence("record-interrupted-1");
+    const finalMedia = await reopened.getEvidenceMedia("media-interrupted-1");
+    const finalMediaText = await finalMedia.blob.text();
+    const db = await window.PacificEducationEvidenceStore.openDatabase();
+    const tx = db.transaction(["evidenceRecords", "evidenceMedia"], "readonly");
+    const counts = await Promise.all(["evidenceRecords", "evidenceMedia"].map(name => new Promise((resolve, reject) => {
+      const request = tx.objectStore(name).count();
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    })));
+    db.close();
+    reopened.close();
+    return {
+      injected,
+      interruptedWriteRejected,
+      rollbackComplete: afterAbortRecord === undefined && afterAbortMedia === undefined,
+      retryStatus: retry.status,
+      duplicateRetryStatus: duplicateRetry.status,
+      finalRevision: finalRecord.revision,
+      finalMediaText,
+      recordCount: counts[0],
+      mediaCount: counts[1]
+    };
+  });
+
+  expect(result).toEqual({
+    injected: true,
+    interruptedWriteRejected: true,
+    rollbackComplete: true,
+    retryStatus: "committed",
+    duplicateRetryStatus: "already_committed",
+    finalRevision: 1,
+    finalMediaText: "recovery-photo-bytes",
+    recordCount: 1,
+    mediaCount: 1
+  });
+});
