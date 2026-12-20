@@ -296,7 +296,7 @@
       dbPromise = null;
     }
 
-    return Object.freeze({ appendEvidence, updateEvidence, getEvidence, getEvidenceMedia, quarantineLegacySource, close });
+    return Object.freeze({ appendEvidence, updateEvidence, getEvidence, getEvidenceMedia, quarantineLegacySource, openDatabase: database, close });
   }
 
   return Object.freeze({ create, openDatabase, constants: Object.freeze({ DB_NAME, DB_VERSION, MAX_RECORD_BYTES, MAX_QUARANTINE_BYTES }) });
