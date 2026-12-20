@@ -547,3 +547,59 @@ test("migration blocks a changed legacy source without importing records or modi
     sourceUnchanged: true
   });
 });
+
+
+test("valid JSON with an invalid legacy record shape is quarantined without modifying its source", async ({ page }) => {
+  await resetDatabase(page);
+  await page.addScriptTag({ path: "src/js/pacificEducationEvidenceMigration.js" });
+  const result = await page.evaluate(async () => {
+    const raw = JSON.stringify([{ answer: "valid" }, null]);
+    localStorage.setItem("pacificEducationActivityResponses", raw);
+    const store = window.PacificEducationEvidenceStore.create();
+    const migration = window.PacificEducationEvidenceMigration.create({ store });
+    const saved = await migration.quarantineMalformedSource(
+      "pacificEducationActivityResponses", raw, undefined, "quarantine-shape-1"
+    );
+    const db = await store.openDatabase();
+    const tx = db.transaction("evidenceQuarantine", "readonly");
+    const row = await new Promise((resolve, reject) => {
+      const request = tx.objectStore("evidenceQuarantine").get("quarantine-shape-1");
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    const sourceUnchanged = localStorage.getItem("pacificEducationActivityResponses") === raw;
+    db.close();
+    store.close();
+    return { saved, reasonCode: row.reasonCode, rawPayload: row.rawPayload, sourceUnchanged };
+  });
+  expect(result).toEqual({
+    saved: { status: "quarantined", quarantineId: "quarantine-shape-1" },
+    reasonCode: "INVALID_SOURCE_SHAPE",
+    rawPayload: JSON.stringify([{ answer: "valid" }, null]),
+    sourceUnchanged: true
+  });
+});
+
+test("valid legacy JSON array of records is not incorrectly quarantined", async ({ page }) => {
+  await resetDatabase(page);
+  await page.addScriptTag({ path: "src/js/pacificEducationEvidenceMigration.js" });
+  const result = await page.evaluate(async () => {
+    const store = window.PacificEducationEvidenceStore.create();
+    const migration = window.PacificEducationEvidenceMigration.create({ store });
+    let errorCode = null;
+    try {
+      await migration.quarantineMalformedSource("legacy-valid", JSON.stringify([{ answer: "A" }]));
+    } catch (error) { errorCode = error.code; }
+    const db = await store.openDatabase();
+    const tx = db.transaction("evidenceQuarantine", "readonly");
+    const count = await new Promise((resolve, reject) => {
+      const request = tx.objectStore("evidenceQuarantine").count();
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    db.close();
+    store.close();
+    return { errorCode, count };
+  });
+  expect(result).toEqual({ errorCode: "SOURCE_NOT_MALFORMED", count: 0 });
+});
