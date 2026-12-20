@@ -52,3 +52,12 @@ test("verified voice responses always remain pending teacher review", () => {
   assert.equal(result.score, null);
   assert.equal(result.assessed, false);
 });
+
+
+test("learner evidence save fails closed instead of replacing malformed saved data", () => {
+  assert.match(source, /var raw = window\.localStorage\.getItem\(key\)/);
+  assert.match(source, /if \(!Array\.isArray\(items\)\) throw new Error/);
+  assert.match(source, /PacEdu cannot safely read the saved learner evidence/);
+  assert.match(source, /var saved = save\(type, response, audio, ctx, verifiedVoice\);[\s\S]*?if \(!saved\) return/);
+  assert.match(source, /window\.localStorage\.setItem\(key, JSON\.stringify\(items\.slice\(-500\)\)\)/);
+});
