@@ -208,12 +208,20 @@
     }
 
     async function quarantineMalformedSource(sourceKey, rawPayload, reasonCode, quarantineId) {
+      let parsed;
       try {
-        JSON.parse(rawPayload);
-      } catch (_) {
+        if (typeof rawPayload !== "string") throw fail("INVALID_SOURCE", "Original raw source must be a string.");
+        parsed = JSON.parse(rawPayload);
+      } catch (error) {
+        if (error && error.code === "INVALID_SOURCE") throw error;
         return store.quarantineLegacySource(sourceKey, rawPayload, reasonCode || "MALFORMED_JSON", quarantineId);
       }
-      throw fail("SOURCE_NOT_MALFORMED", "Only malformed JSON may use this quarantine helper.");
+      const validShape = Array.isArray(parsed) &&
+        parsed.every(item => item && typeof item === "object" && !Array.isArray(item));
+      if (!validShape) {
+        return store.quarantineLegacySource(sourceKey, rawPayload, reasonCode || "INVALID_SOURCE_SHAPE", quarantineId);
+      }
+      throw fail("SOURCE_NOT_MALFORMED", "Valid JSON arrays of plain records must not be quarantined.");
     }
 
     return Object.freeze({ prepareMigration, getRun, resumeMigration, verifyMigration, quarantineMalformedSource });
