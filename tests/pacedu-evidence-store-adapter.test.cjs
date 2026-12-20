@@ -622,7 +622,7 @@ test("media reads verify the committed SHA-256 checksum and reject tampered byte
 
     const before = await store.getEvidenceMedia("media-read-integrity");
     const beforeText = await before.blob.text();
-    const db = await store.openDatabase();
+    const db = await window.PacificEducationEvidenceStore.openDatabase();
     const tx = db.transaction("evidenceMedia", "readwrite");
     const changed = await new Promise((resolve, reject) => {
       const request = tx.objectStore("evidenceMedia").get("media-read-integrity");
@@ -657,7 +657,7 @@ test("media reads fail closed when a legacy row has no checksum manifest", async
   await resetDatabase(page);
   const result = await page.evaluate(async () => {
     const store = window.PacificEducationEvidenceStore.create();
-    const db = await store.openDatabase();
+    const db = await window.PacificEducationEvidenceStore.openDatabase();
     const tx = db.transaction("evidenceMedia", "readwrite");
     await new Promise((resolve, reject) => {
       const request = tx.objectStore("evidenceMedia").put({
