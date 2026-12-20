@@ -756,8 +756,9 @@
         var reviewLinked = false;
         try {
           var reviewKey = "pacificEducationActivityResponses";
-          var reviewRows = JSON.parse(global.localStorage.getItem(reviewKey) || "[]");
-          if (!Array.isArray(reviewRows)) reviewRows = [];
+          var reviewRaw = global.localStorage.getItem(reviewKey);
+          var reviewRows = reviewRaw === null ? [] : JSON.parse(reviewRaw);
+          if (!Array.isArray(reviewRows)) throw new Error("Learner evidence queue is not an array; recovery required.");
           reviewRows.push({
             responseId:"pe-response-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,8),
             assignmentId:assignmentId, activityId:activity.id, title:activity.title,
