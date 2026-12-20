@@ -82,11 +82,13 @@
         throw fail("INVALID_RUN_ID", "A stable runId is required.");
       }
       const source = await parseSource(input.sourceKey, input.rawPayload);
+      const sourceToken = await digest(source.sourceKey + "\\u0000" + source.fingerprint);
       const now = new Date().toISOString();
       const run = {
         runId: input.runId,
         sourceKey: source.sourceKey,
         sourceFingerprint: source.fingerprint,
+        sourceToken,
         sourceByteLength: source.byteLength,
         sourceRecordCount: source.records.length,
         importedCount: 0,
@@ -154,8 +156,8 @@
       const end = Math.min(run.cursor + run.batchSize, source.records.length);
       for (let index = run.cursor; index < end; index += 1) {
         const legacy = source.records[index];
-        const recordId = "legacy-" + run.sourceFingerprint.slice(0, 20) + "-" + index;
-        const eventId = "legacy-" + run.sourceFingerprint.slice(20, 40) + "-" + index;
+        const recordId = "legacy-" + run.sourceToken.slice(0, 32) + "-" + index;
+        const eventId = "legacy-event-" + run.sourceToken.slice(32, 56) + "-" + index;
         await store.appendEvidence({
           recordId,
           eventId,
