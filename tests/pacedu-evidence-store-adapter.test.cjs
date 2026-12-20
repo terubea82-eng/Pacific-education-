@@ -495,7 +495,7 @@ test("migration retries idempotently when a batch's records commit but its check
     catch (_) { failed = true; }
     finally { prototype.put = originalPut; }
     const before = await migration.getRun("migration-interrupt-1");
-    const existing = await store.getEvidence("legacy-" + before.sourceFingerprint.slice(0, 20) + "-0");
+    const existing = await store.getEvidence("legacy-" + before.sourceToken.slice(0, 32) + "-0");
     const resumed = await migration.resumeMigration("migration-interrupt-1", raw);
     const verified = await migration.verifyMigration("migration-interrupt-1", raw);
     const run = await migration.getRun("migration-interrupt-1");
