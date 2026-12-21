@@ -10,14 +10,15 @@
   if (typeof module === "object" && module.exports) module.exports = api;
   if (root) root.PacEduSyntheticIndexedDB = api;
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
-  const DB_NAME = "pacedu-synthetic-persistence-isolated-v1";
+  const DEFAULT_DB_NAME = "pacedu-synthetic-persistence-isolated-v1";
+  const DB_PREFIX = "pacedu-synthetic-persistence-";
   const DB_VERSION = 1;
 
-  function openDatabase(indexedDBImpl) {
+  function openDatabase(indexedDBImpl, databaseName) {
     const idb = indexedDBImpl || (typeof indexedDB !== "undefined" ? indexedDB : null);
     if (!idb) return Promise.reject(new Error("INDEXEDDB_UNAVAILABLE"));
     return new Promise((resolve, reject) => {
-      const request = idb.open(DB_NAME, DB_VERSION);
+      const request = idb.open(databaseName || DEFAULT_DB_NAME, DB_VERSION);
       request.onupgradeneeded = () => {
         const db = request.result;
         if (!db.objectStoreNames.contains("state")) db.createObjectStore("state");
@@ -38,7 +39,9 @@
   function createAdapter(options = {}) {
     let dbPromise;
     const idb = options.indexedDB;
-    function db() { if (!dbPromise) dbPromise = openDatabase(idb); return dbPromise; }
+    const dbName = typeof options.databaseName === "string" && options.databaseName.startsWith(DB_PREFIX)
+      ? options.databaseName : DEFAULT_DB_NAME;
+    function db() { if (!dbPromise) dbPromise = openDatabase(idb, dbName); return dbPromise; }
 
     async function read() {
       const database = await db();
@@ -105,6 +108,79 @@
       return { ok: actual === item.sha256, id: item.id, blob: item.blob, size: item.size, type: item.type, sha256: item.sha256, actualSha256: actual };
     }
 
+
+    async function exportBackup() {
+      const database = await db();
+      const snapshot = await new Promise((resolve, reject) => {
+        const tx = database.transaction(["state", "quarantine", "media"], "readonly");
+        const stateRequest = tx.objectStore("state").get("primary");
+        const quarantineRequest = tx.objectStore("quarantine").getAll();
+        const mediaRequest = tx.objectStore("media").getAll();
+        const result = { state: null, quarantine: [], media: [] };
+        stateRequest.onsuccess = () => { result.state = stateRequest.result === undefined ? null : stateRequest.result; };
+        quarantineRequest.onsuccess = () => { result.quarantine = quarantineRequest.result || []; };
+        mediaRequest.onsuccess = () => { result.media = mediaRequest.result || []; };
+        tx.oncomplete = () => resolve(result);
+        tx.onerror = () => reject(tx.error || new Error("IDB_BACKUP_FAILED"));
+        tx.onabort = () => reject(tx.error || new Error("IDB_BACKUP_ABORTED"));
+      });
+      const media = [];
+      for (const item of snapshot.media) {
+        const actual = await digest(item.blob);
+        if (actual !== item.sha256) throw new Error("BACKUP_MEDIA_CHECKSUM_MISMATCH");
+        media.push({ id: item.id, blob: item.blob, type: item.type, size: item.size, sha256: item.sha256 });
+      }
+      return Object.freeze({
+        format: "PACEDU_SYNTHETIC_IDB_BACKUP_V1",
+        state: snapshot.state,
+        quarantine: snapshot.quarantine,
+        media,
+        counts: { state: snapshot.state === null ? 0 : 1, quarantine: snapshot.quarantine.length, media: media.length }
+      });
+    }
+
+    async function restoreBackup(backup) {
+      if (!backup || backup.format !== "PACEDU_SYNTHETIC_IDB_BACKUP_V1" ||
+          !Array.isArray(backup.quarantine) || !Array.isArray(backup.media)) {
+        throw new TypeError("INVALID_SYNTHETIC_BACKUP");
+      }
+      for (const item of backup.media) {
+        if (!item || typeof item.id !== "string" || !(item.blob instanceof Blob) ||
+            item.size !== item.blob.size || await digest(item.blob) !== item.sha256) {
+          throw new Error("INVALID_SYNTHETIC_BACKUP_MEDIA");
+        }
+      }
+      const database = await db();
+      return new Promise((resolve, reject) => {
+        const tx = database.transaction(["state", "quarantine", "media"], "readwrite");
+        const state = tx.objectStore("state");
+        const quarantine = tx.objectStore("quarantine");
+        const media = tx.objectStore("media");
+        let empty = false;
+        let pending = 3;
+        const checkEmpty = () => {
+          if (--pending !== 0) return;
+          empty = state.count && false;
+          // Counts are collected by the three requests below; writes are queued only after all stores are empty.
+          if (stateCount === 0 && quarantineCount === 0 && mediaCount === 0) {
+            if (backup.state !== null) state.put(backup.state, "primary");
+            for (const item of backup.quarantine) quarantine.add(item);
+            for (const item of backup.media) media.put(item, item.id);
+          } else {
+            tx.abort();
+          }
+        };
+        let stateCount = -1, quarantineCount = -1, mediaCount = -1;
+        const a = state.count(), b = quarantine.count(), c = media.count();
+        a.onsuccess = () => { stateCount = a.result; checkEmpty(); };
+        b.onsuccess = () => { quarantineCount = b.result; checkEmpty(); };
+        c.onsuccess = () => { mediaCount = c.result; checkEmpty(); };
+        tx.oncomplete = () => resolve({ restored: true, counts: backup.counts });
+        tx.onerror = () => reject(tx.error || new Error("IDB_RESTORE_FAILED"));
+        tx.onabort = () => reject(tx.error || new Error("RESTORE_TARGET_NOT_EMPTY_OR_ABORTED"));
+      });
+    }
+
     async function listQuarantine() {
       const database = await db();
       return new Promise((resolve, reject) => {
@@ -126,15 +202,15 @@
       await close();
       const idbImpl = idb || indexedDB;
       await new Promise((resolve, reject) => {
-        const request = idbImpl.deleteDatabase(DB_NAME);
+        const request = idbImpl.deleteDatabase(dbName);
         request.onsuccess = resolve;
         request.onerror = () => reject(request.error || new Error("IDB_DELETE_FAILED"));
         request.onblocked = () => reject(new Error("IDB_DELETE_BLOCKED"));
       });
     }
 
-    return Object.freeze({ read, quarantine, compareAndSwap, readMedia, listQuarantine, close, destroyIsolatedDatabase });
+    return Object.freeze({ read, quarantine, compareAndSwap, readMedia, exportBackup, restoreBackup, listQuarantine, close, destroyIsolatedDatabase });
   }
 
-  return Object.freeze({ DB_NAME, createAdapter });
+  return Object.freeze({ DB_NAME: DEFAULT_DB_NAME, createAdapter });
 });
