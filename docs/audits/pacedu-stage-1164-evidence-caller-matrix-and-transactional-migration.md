@@ -111,3 +111,21 @@ All writes for a single migration chunk—including record rows, media reference
 - Before a runtime migration: complete scanner output review, resolve every dynamic/aliased caller, obtain owner decisions on identity/retention/quarantine capacity, implement all writers/readers against one adapter, pass synthetic regression and interrupted-recovery tests, then separately authorize pilot-device testing.
 
 **Stage 1164 disposition:** verified minimum matrix and transactional migration design recorded; exhaustive caller sign-off remains blocked pending scanner artifact review and resolution of dynamic/aliased references.
+
+## 5. CI static inventory result — 21 December 2026
+
+Workflow `Calendar synthetic compatibility and caller inventory` completed successfully on commit `2b99ad12a132859c1d9e0811a0cb0bd22e94c1b6`.
+
+- Tracked source files scanned: **594**
+- Storage call sites: **841**
+- Dynamic or unresolved storage-key call sites: **384**
+- Event candidates: **204**
+- Storage-alias candidates: **17**
+- Global-owner candidates: **128**
+- Reset/export/restore/migration lifecycle candidates: **84**
+- Calendar ownership/API compatibility tests: **5 passed, 0 failed**
+- Static inventory artifact uploaded: `pacedu-static-caller-matrix`, artifact ID `17458199558`, SHA-256 `6c5c674a486c2ab8403084e09f9b498a20dc35537da3c9287db7c415a770e3cc`.
+
+Artifact and job: https://github.com/terubea82-eng/Pacific-education-/actions/runs/50849318967
+
+**Interpretation:** CI proves the scanner ran and the artifact was uploaded. It does not resolve the 384 dynamic/unresolved storage-key sites, 17 alias candidates, event pairing, or 128 possible global owners. Therefore the all-caller matrix is **NOT CLOSED** and no migration implementation may begin. These unresolved rows must be grouped by builder/alias, traced to concrete key sets and exact read/write/reset/export/restore/migration callers, then independently reviewed. Static scan counts are candidates, not unique keys or confirmed defects.
