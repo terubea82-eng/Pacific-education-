@@ -14,7 +14,6 @@ on:
       - "tools/pacedu-static-caller-inventory.cjs"
       - "tools/pacedu-storage-matrix-independent-check.cjs"
       - "tools/pacedu-cross-file-lifecycle-graph.cjs"
-      - "tools/pacedu-cross-file-lifecycle-graph.cjs"
       - "docs/audits/**"
       - ".github/workflows/calendar-synthetic-tests.yml"
   pull_request:
