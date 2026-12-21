@@ -14,6 +14,7 @@ on:
       - "tools/pacedu-static-caller-inventory.cjs"
       - "tools/pacedu-storage-matrix-independent-check.cjs"
       - "tools/pacedu-cross-file-lifecycle-graph.cjs"
+      - "tools/pacedu-boundary-graph-independent-check.cjs"
       - "docs/audits/**"
       - ".github/workflows/calendar-synthetic-tests.yml"
   pull_request:
@@ -49,7 +50,7 @@ jobs:
         run: node tools/pacedu-static-caller-inventory.cjs artifacts/pacedu-caller-matrix.json
       - name: Build cross-file key, global-owner and event boundary graphs
         run: node tools/pacedu-cross-file-lifecycle-graph.cjs artifacts
-      - name: Independently reconcile source and lifecycle matrix evidence
+      - name: Independently validate key, global and event source references\n        run: node tools/pacedu-boundary-graph-independent-check.cjs artifacts\n      - name: Independently reconcile source and lifecycle matrix evidence
         run: node tools/pacedu-storage-matrix-independent-check.cjs artifacts/pacedu-caller-matrix.json artifacts/pacedu-caller-matrix.csv
       - name: Upload caller matrix artifact
         uses: actions/upload-artifact@v4
