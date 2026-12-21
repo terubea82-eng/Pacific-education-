@@ -43,3 +43,5 @@ test("actual sequential workspace capability keys resolve from guarded alternati
 test("unresolved test-only storage parameters are explicitly classified as fixtures",()=>{const a=analyzeSource('localStorage.getItem(key);',"tests/mock-storage.test.cjs");assert.equal(a.storage[0].keyStatus,"test-fixture-unresolved");});
 
 test("unresolved dynamic event names in tests are classified as test fixtures",()=>{const a=analyzeSource('document.addEventListener(eventName, handler);',"tests/event-mock.test.cjs");assert.equal(a.events[0].kind,"test-fixture-dynamic-listener");});
+
+test("prefixed application CustomEvent names resolve through wrapper callers",()=>{const a=analyzeSource('function emit(name, detail) { window.dispatchEvent(new CustomEvent("pacificEducation:" + name, {detail})); }\nfunction update() { emit("lessonUpdated", {}); }\nwindow.addEventListener("pacificEducation:lessonUpdated", handler);');assert.ok(a.events.some(x=>x.kind==="dispatch"&&x.name==="pacificEducation:lessonUpdated"&&x.resolvedFromCaller));assert.ok(a.events.some(x=>x.kind==="listener"&&x.name==="pacificEducation:lessonUpdated"));});
