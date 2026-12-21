@@ -11,7 +11,8 @@ test("real Chromium IndexedDB transactions preserve synthetic state and photo/au
   const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage();
   try {
-    await page.goto("about:blank");
+    await page.route("http://localhost/**", route => route.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>PacEdu synthetic IDB test</title>" }));
+    await page.goto("http://localhost/");
     await page.addScriptTag({ content: adapterSource });
     const result = await page.evaluate(async () => {
       const adapter = window.PacEduSyntheticIndexedDB.createAdapter();
