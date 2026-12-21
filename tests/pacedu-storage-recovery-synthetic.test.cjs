@@ -80,8 +80,12 @@ test("malformed raw bytes are quarantined without replacing the source value", (
     try { parsed = JSON.parse(original); } catch (error) { parseError = error; }
 
     const invalidShape = !Array.isArray(parsed);
-    if (parseError || invalidShape) {
-      store.quarantineRaw(key, original, parseError ? "INVALID_JSON" : "INVALID_SHAPE");
+    const invalidRecords = Array.isArray(parsed) && parsed.some(row =>
+      !row || typeof row !== "object" || !row.responseId || !row.studentId
+    );
+    if (parseError || invalidShape || invalidRecords) {
+      const reason = parseError ? "INVALID_JSON" : invalidShape ? "INVALID_SHAPE" : "INVALID_RECORD";
+      store.quarantineRaw(key, original, reason);
     }
 
     assert.equal(store.get(key), original, "source raw value must remain byte-for-byte unchanged");
