@@ -1,0 +1,35 @@
+name: Calendar synthetic compatibility tests
+
+on:
+  push:
+    branches:
+      - pacedu-calendar-storage-repair-1162
+    paths:
+      - "js/js/nationalTermCalendar.js"
+      - "src/src/js/nationalCalendarSetup.js"
+      - "src/js/pacificEducationTeacherCalendar.js"
+      - "src/js/pacificEducationRevisionExamScheduler.js"
+      - "tests/calendar/**"
+      - ".github/workflows/calendar-synthetic-tests.yml"
+  pull_request:
+    paths:
+      - "js/js/nationalTermCalendar.js"
+      - "src/src/js/nationalCalendarSetup.js"
+      - "src/js/pacificEducationTeacherCalendar.js"
+      - "src/js/pacificEducationRevisionExamScheduler.js"
+      - "tests/calendar/**"
+      - ".github/workflows/calendar-synthetic-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  calendar-synthetic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run isolated calendar compatibility tests
+        run: node --test tests/calendar/national-calendar-ownership.test.js
