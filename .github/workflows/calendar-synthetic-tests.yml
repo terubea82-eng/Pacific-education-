@@ -20,6 +20,8 @@ on:
       - "src/**"
       - "owner/**"
       - "tests/calendar/**"
+      - "tests/storage/**"
+      - "tools/pacedu-storage-source-parser.cjs"
       - "tools/pacedu-static-caller-inventory.cjs"
       - "docs/audits/**"
       - ".github/workflows/calendar-synthetic-tests.yml"
