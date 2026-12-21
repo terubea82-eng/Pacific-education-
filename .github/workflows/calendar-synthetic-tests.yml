@@ -12,6 +12,7 @@ on:
       - "tests/storage/**"
       - "tools/pacedu-storage-source-parser.cjs"
       - "tools/pacedu-static-caller-inventory.cjs"
+      - "tools/pacedu-storage-matrix-independent-check.cjs"
       - "docs/audits/**"
       - ".github/workflows/calendar-synthetic-tests.yml"
   pull_request:
@@ -43,6 +44,8 @@ jobs:
         run: node --test tests/storage/parser-backed-caller-inventory.test.cjs
       - name: Build repository-wide static caller matrix
         run: node tools/pacedu-static-caller-inventory.cjs artifacts/pacedu-caller-matrix.json
+      - name: Independently reconcile source and lifecycle matrix evidence
+        run: node tools/pacedu-storage-matrix-independent-check.cjs artifacts/pacedu-caller-matrix.json artifacts/pacedu-caller-matrix.csv
       - name: Upload caller matrix artifact
         uses: actions/upload-artifact@v4
         with:
