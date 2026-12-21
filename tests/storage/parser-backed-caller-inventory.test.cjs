@@ -1,0 +1,10 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict"),{analyzeSource}=require("../../tools/pacedu-storage-source-parser.cjs");
+const q=String.fromCharCode(96);
+test("multiline calls resolve constant identifiers",()=>{const a=analyzeSource('const KEY = "learner-progress"; localStorage.getItem(\n KEY\n);');assert.equal(a.storage[0].key,"learner-progress");assert.equal(a.storage[0].keyStatus,"constant");});
+test("static templates resolve and interpolated templates remain unresolved",()=>{const a=analyzeSource('localStorage.setItem('+q+'fixed-key'+q+',"x"); localStorage.getItem('+q+'learner-$'+'{id}'+q+');');assert.equal(a.storage[0].key,"fixed-key");assert.equal(a.storage[1].keyStatus,"interpolated-template");});
+test("destructured method aliases are traced",()=>{const a=analyzeSource('const {getItem: read,setItem} = localStorage; read("a"); setItem("b","v");');assert.deepEqual(a.storage.map(x=>[x.operation,x.key,x.alias]),[["getItem","a",true],["setItem","b",true]]);});
+test("storage handle and bound method aliases are traced",()=>{const a=analyzeSource('const store = window.localStorage; const read = store.getItem.bind(store); store.setItem("b","v"); read("a");');assert.deepEqual(a.storage.map(x=>[x.operation,x.key]),[["setItem","b"],["getItem","a"]]);});
+test("clear has no key and is not unresolved",()=>{const a=analyzeSource('localStorage.clear(); localStorage.removeItem("x");');assert.equal(a.storage[0].keyStatus,"not-applicable");assert.equal(a.storage[1].key,"x");});
+test("event listener and dispatch candidates use exact event name",()=>{const a=analyzeSource('window.addEventListener("paceduChanged", fn); window.dispatchEvent(new CustomEvent("paceduChanged"));');assert.equal(a.events.filter(x=>x.kind==="listener").length,1);assert.equal(a.events.filter(x=>x.kind==="dispatch").length,1);});
+test("comments and strings are ignored",()=>{const a=analyzeSource('// localStorage.clear()\nconst s = "localStorage.removeItem(\\\"bad\\\")";');assert.equal(a.storage.length,0);});
