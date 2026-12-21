@@ -7,7 +7,7 @@ const keyMap=new Map();
 for(const r of scan.storage){
  const expanded=r.callerKeys?.length?r.callerKeys:[{key:r.key,keyStatus:r.keyStatus,line:r.line}];
  for(const c of expanded){
-  const graphKey=c.key||("<unresolved:"+r.keyStatus+"> "+String(r.argument||""));
+  const graphKey=c.key||(r.keyStatus==="not-applicable"?"<all-keys-clear>":"<unresolved:"+r.keyStatus+"> "+String(r.argument||""));
   const x=keyMap.get(graphKey)||{key:graphKey,keyStatus:r.callerKeys?.length?"caller-resolved":r.keyStatus,operations:[],sourceFiles:new Set(),lifecycleEvidence:[]};
   x.operations.push({operation:r.operation,file:r.file,line:r.line,keyStatus:r.callerKeys?.length?"caller-resolved":r.keyStatus});
   x.sourceFiles.add(r.file);keyMap.set(graphKey,x);
@@ -60,7 +60,7 @@ const unresolvedEvents=scan.events.filter(e=>/dynamic/.test(e.kind));
 const outDir=process.argv[2]||"artifacts";
 fs.mkdirSync(outDir,{recursive:true});
 const keyRows=[...keyMap.values()].sort((a,b)=>a.key.localeCompare(b.key));
-const summary={mode:"static-source-only",sourceFilesScanned:files.length,concreteStorageKeys:keyRows.length,storageOperationSites:scan.storage.length,keyRowsWithLifecycleCandidates:keyRows.filter(x=>x.lifecycleEvidence.length).length,keyRowsWithoutDirectLifecycleReferences:keyRows.filter(x=>!x.lifecycleEvidence.length).length,globalProperties:globalGraph.length,globalPropertiesWithAssignments:globalGraph.filter(x=>x.assignments.length).length,globalPropertiesWithoutAssignments:globalGraph.filter(x=>!x.assignments.length).length,eventNames:eventGraph.length,pairedEvents:eventGraph.filter(x=>x.status==="paired").length,dispatchOnly:eventGraph.filter(x=>x.status==="dispatch-only").length,listenerOnly:eventGraph.filter(x=>x.status==="listener-only").length,dynamicEventCandidates:unresolvedEvents.length,semanticSignoff:false};
+const summary={mode:"static-source-only",sourceFilesScanned:files.length,storageKeyBuckets:keyRows.length,storageOperationSites:scan.storage.length,keyRowsWithLifecycleCandidates:keyRows.filter(x=>x.lifecycleEvidence.length).length,keyRowsWithoutDirectLifecycleReferences:keyRows.filter(x=>!x.lifecycleEvidence.length).length,globalProperties:globalGraph.length,globalPropertiesWithAssignments:globalGraph.filter(x=>x.assignments.length).length,globalPropertiesWithoutAssignments:globalGraph.filter(x=>!x.assignments.length).length,eventNames:eventGraph.length,pairedEvents:eventGraph.filter(x=>x.status==="paired").length,dispatchOnly:eventGraph.filter(x=>x.status==="dispatch-only").length,listenerOnly:eventGraph.filter(x=>x.status==="listener-only").length,dynamicEventCandidates:unresolvedEvents.length,semanticSignoff:false};
 fs.writeFileSync(path.join(outDir,"pacedu-key-lifecycle-graph.json"),JSON.stringify({summary,keys:keyRows},null,2)+"\n");
 fs.writeFileSync(path.join(outDir,"pacedu-global-boundary-graph.json"),JSON.stringify({summary,globals:globalGraph},null,2)+"\n");
 fs.writeFileSync(path.join(outDir,"pacedu-event-boundary-review.json"),JSON.stringify({summary,events:eventGraph,unresolvedDynamicEvents:unresolvedEvents},null,2)+"\n");
