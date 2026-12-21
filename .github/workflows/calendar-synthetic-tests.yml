@@ -13,6 +13,7 @@ on:
       - "tools/pacedu-storage-source-parser.cjs"
       - "tools/pacedu-static-caller-inventory.cjs"
       - "tools/pacedu-storage-matrix-independent-check.cjs"
+      - "tools/pacedu-cross-file-lifecycle-graph.cjs"
       - "docs/audits/**"
       - ".github/workflows/calendar-synthetic-tests.yml"
   pull_request:
@@ -45,12 +46,14 @@ jobs:
         run: node --test tests/storage/parser-backed-caller-inventory.test.cjs
       - name: Build repository-wide static caller matrix
         run: node tools/pacedu-static-caller-inventory.cjs artifacts/pacedu-caller-matrix.json
+      - name: Build cross-file key, global-owner and event boundary graphs
+        run: node tools/pacedu-cross-file-lifecycle-graph.cjs artifacts
       - name: Independently reconcile source and lifecycle matrix evidence
         run: node tools/pacedu-storage-matrix-independent-check.cjs artifacts/pacedu-caller-matrix.json artifacts/pacedu-caller-matrix.csv
       - name: Upload caller matrix artifact
         uses: actions/upload-artifact@v4
         with:
           name: pacedu-static-caller-matrix
-          path: artifacts/pacedu-caller-matrix*
+          path: artifacts/pacedu-caller-matrix*\n            artifacts/pacedu-key-lifecycle-graph.*\n            artifacts/pacedu-global-boundary-graph.json\n            artifacts/pacedu-event-boundary-review.json
           if-no-files-found: error
           retention-days: 30
