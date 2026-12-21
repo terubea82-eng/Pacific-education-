@@ -34,11 +34,27 @@ test("real Chromium IndexedDB transactions preserve synthetic state and photo/au
       const reopened = window.PacEduSyntheticIndexedDB.createAdapter();
       const afterReopen = await reopened.read();
       const photoAgain = await reopened.readMedia("synthetic-photo-1");
+      const backup = await reopened.exportBackup();
+      const restoreTarget = window.PacEduSyntheticIndexedDB.createAdapter({ databaseName: "pacedu-synthetic-persistence-restore-test" });
+      const restored = await restoreTarget.restoreBackup(backup);
+      const restoredState = await restoreTarget.read();
+      const restoredPhoto = await restoreTarget.readMedia("synthetic-photo-1");
+      const restoredAudio = await restoreTarget.readMedia("synthetic-audio-1");
+      const conflictTarget = window.PacEduSyntheticIndexedDB.createAdapter({ databaseName: "pacedu-synthetic-persistence-conflict-test" });
+      await conflictTarget.compareAndSwap(null, "pre-existing-synthetic-target");
+      let nonEmptyRestoreRejected = false;
+      try { await conflictTarget.restoreBackup(backup); } catch (_) { nonEmptyRestoreRejected = true; }
+      const conflictState = await conflictTarget.read();
       await reopened.destroyIsolatedDatabase();
+      await restoreTarget.destroyIsolatedDatabase();
+      await conflictTarget.destroyIsolatedDatabase();
       return {
         first, failedCas, photoOk: photoRead.ok, audioOk: audioRead.ok,
         photoBytes, audioBytes, state: state.raw, afterReopen: afterReopen.raw,
-        reopenedPhotoOk: photoAgain.ok, photoSha: photoRead.sha256, audioSha: audioRead.sha256
+        reopenedPhotoOk: photoAgain.ok, photoSha: photoRead.sha256, audioSha: audioRead.sha256,
+        backupCounts: backup.counts, restored: restored.restored, restoredState: restoredState.raw,
+        restoredPhotoOk: restoredPhoto.ok, restoredAudioOk: restoredAudio.ok,
+        nonEmptyRestoreRejected, conflictState: conflictState.raw
       };
     });
     assert.equal(result.first, true);
@@ -52,6 +68,13 @@ test("real Chromium IndexedDB transactions preserve synthetic state and photo/au
     assert.equal(result.reopenedPhotoOk, true);
     assert.equal(result.photoSha.length, 64);
     assert.equal(result.audioSha.length, 64);
+    assert.deepEqual(result.backupCounts, { state: 1, quarantine: 0, media: 2 });
+    assert.equal(result.restored, true);
+    assert.equal(result.restoredState, "synthetic-envelope-v1");
+    assert.equal(result.restoredPhotoOk, true);
+    assert.equal(result.restoredAudioOk, true);
+    assert.equal(result.nonEmptyRestoreRejected, true);
+    assert.equal(result.conflictState, "pre-existing-synthetic-target");
   } finally {
     await browser.close();
   }
