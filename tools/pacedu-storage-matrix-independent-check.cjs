@@ -4,7 +4,7 @@ const jsonPath=process.argv[2]||"artifacts/pacedu-caller-matrix.json";
 const csvPath=process.argv[3]||jsonPath.replace(/\.json$/,".csv");
 function fail(message){console.error("INDEPENDENT_MATRIX_CHECK_FAILED: "+message);process.exitCode=1;}
 function parseCsv(text){const rows=[];let row=[],cell="",quoted=false;for(let i=0;i<text.length;i++){const c=text[i];if(quoted){if(c==='"'&&text[i+1]==='"'){cell+='"';i++;}else if(c==='"')quoted=false;else cell+=c;}else if(c==='"')quoted=true;else if(c===","){row.push(cell);cell="";}else if(c==="\n"){row.push(cell);rows.push(row);row=[];cell="";}else if(c!=="\r")cell+=c;}if(cell.length||row.length){row.push(cell);rows.push(row);}return rows;}
-const eventCsvPath=jsonPath.replace(/\\.json$/,"-events.csv");const d=JSON.parse(fs.readFileSync(jsonPath,"utf8")),csv=parseCsv(fs.readFileSync(csvPath,"utf8")),eventCsv=parseCsv(fs.readFileSync(eventCsvPath,"utf8"));
+const eventCsvPath=jsonPath.slice(0,-5)+"-events.csv";const d=JSON.parse(fs.readFileSync(jsonPath,"utf8")),csv=parseCsv(fs.readFileSync(csvPath,"utf8")),eventCsv=parseCsv(fs.readFileSync(eventCsvPath,"utf8"));
 if(d.mode!=="static-source-only-no-runtime-storage-access")fail("unexpected scanner mode");
 if(!Array.isArray(d.storage)||!Array.isArray(d.lifecycleMatrix)||!Array.isArray(d.events)||!Array.isArray(d.eventPairs))fail("required arrays missing");
 if(csv.length!==d.lifecycleMatrix.length+1)fail("CSV/JSON matrix row count mismatch");if(eventCsv.length!==d.eventPairs.length+1)fail("event CSV/JSON row count mismatch");
