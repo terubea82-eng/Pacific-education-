@@ -55,6 +55,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: pacedu-static-caller-matrix
-          path: artifacts/pacedu-caller-matrix*\n            artifacts/pacedu-key-lifecycle-graph.*\n            artifacts/pacedu-global-boundary-graph.json\n            artifacts/pacedu-event-boundary-review.json
+          path: |
+            artifacts/pacedu-caller-matrix*
+            artifacts/pacedu-key-lifecycle-graph.*
+            artifacts/pacedu-global-boundary-graph.json
+            artifacts/pacedu-event-boundary-review.json
           if-no-files-found: error
           retention-days: 30
