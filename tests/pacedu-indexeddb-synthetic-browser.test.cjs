@@ -45,6 +45,22 @@ test("real Chromium IndexedDB transactions preserve synthetic state and photo/au
       let nonEmptyRestoreRejected = false;
       try { await conflictTarget.restoreBackup(backup); } catch (_) { nonEmptyRestoreRejected = true; }
       const conflictState = await conflictTarget.read();
+      const graph = window.PacEduSyntheticIndexedDB.createAdapter({ databaseName: "pacedu-synthetic-persistence-evidence-graph" });
+      const responseGraph = { responses: [{ id: "response-001", photoId: "photo-001", audioId: "audio-001" }], reviews: [{ id: "review-001", responseId: "response-001", decision: "approved" }] };
+      const graphPhoto = new Blob([new Uint8Array([9, 8, 7, 6])], { type: "image/png" });
+      const graphAudio = new Blob([new Uint8Array([5, 4, 3, 2, 1])], { type: "audio/webm" });
+      const graphWrite = await graph.compareAndSwap(null, responseGraph, [{ id: "photo-001", blob: graphPhoto }, { id: "audio-001", blob: graphAudio }]);
+      const graphState = await graph.read();
+      const graphPhotoRead = await graph.readMedia("photo-001");
+      const graphAudioRead = await graph.readMedia("audio-001");
+      const graphBackup = await graph.exportBackup();
+      const graphRestore = window.PacEduSyntheticIndexedDB.createAdapter({ databaseName: "pacedu-synthetic-persistence-evidence-restore" });
+      await graphRestore.restoreBackup(graphBackup);
+      const graphRestoredState = await graphRestore.read();
+      const graphRestoredPhoto = await graphRestore.readMedia("photo-001");
+      const graphRestoredAudio = await graphRestore.readMedia("audio-001");
+      await graph.destroyIsolatedDatabase();
+      await graphRestore.destroyIsolatedDatabase();
       await reopened.destroyIsolatedDatabase();
       await restoreTarget.destroyIsolatedDatabase();
       await conflictTarget.destroyIsolatedDatabase();
@@ -54,7 +70,13 @@ test("real Chromium IndexedDB transactions preserve synthetic state and photo/au
         reopenedPhotoOk: photoAgain.ok, photoSha: photoRead.sha256, audioSha: audioRead.sha256,
         backupCounts: backup.counts, restored: restored.restored, restoredState: restoredState.raw,
         restoredPhotoOk: restoredPhoto.ok, restoredAudioOk: restoredAudio.ok,
-        nonEmptyRestoreRejected, conflictState: conflictState.raw
+        nonEmptyRestoreRejected, conflictState: conflictState.raw,
+        graphWrite, graphResponseId: graphState.raw.responses[0].id,
+        graphPhotoLink: graphState.raw.responses[0].photoId, graphAudioLink: graphState.raw.responses[0].audioId,
+        graphReviewLink: graphState.raw.reviews[0].responseId,
+        graphPhotoOk: graphPhotoRead.ok, graphAudioOk: graphAudioRead.ok, graphBackupCounts: graphBackup.counts,
+        graphRestoredReviewLink: graphRestoredState.raw.reviews[0].responseId,
+        graphRestoredPhotoOk: graphRestoredPhoto.ok, graphRestoredAudioOk: graphRestoredAudio.ok
       };
     });
     assert.equal(result.first, true);
@@ -75,6 +97,17 @@ test("real Chromium IndexedDB transactions preserve synthetic state and photo/au
     assert.equal(result.restoredAudioOk, true);
     assert.equal(result.nonEmptyRestoreRejected, true);
     assert.equal(result.conflictState, "pre-existing-synthetic-target");
+    assert.equal(result.graphWrite, true);
+    assert.equal(result.graphResponseId, "response-001");
+    assert.equal(result.graphPhotoLink, "photo-001");
+    assert.equal(result.graphAudioLink, "audio-001");
+    assert.equal(result.graphReviewLink, "response-001");
+    assert.equal(result.graphPhotoOk, true);
+    assert.equal(result.graphAudioOk, true);
+    assert.deepEqual(result.graphBackupCounts, { state: 1, quarantine: 0, media: 2 });
+    assert.equal(result.graphRestoredReviewLink, "response-001");
+    assert.equal(result.graphRestoredPhotoOk, true);
+    assert.equal(result.graphRestoredAudioOk, true);
   } finally {
     await browser.close();
   }
