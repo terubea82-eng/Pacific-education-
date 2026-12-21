@@ -7,10 +7,10 @@ const keyMap=new Map();
 for(const r of scan.storage){
  const expanded=r.callerKeys?.length?r.callerKeys:[{key:r.key,keyStatus:r.keyStatus,line:r.line}];
  for(const c of expanded){
-  if(!c.key||String(c.key).startsWith("<")||String(c.key).includes("{"))continue;
-  const x=keyMap.get(c.key)||{key:c.key,operations:[],sourceFiles:new Set(),lifecycleEvidence:[]};
+  const graphKey=c.key||("<unresolved:"+r.keyStatus+"> "+String(r.argument||""));
+  const x=keyMap.get(graphKey)||{key:graphKey,keyStatus:r.callerKeys?.length?"caller-resolved":r.keyStatus,operations:[],sourceFiles:new Set(),lifecycleEvidence:[]};
   x.operations.push({operation:r.operation,file:r.file,line:r.line,keyStatus:r.callerKeys?.length?"caller-resolved":r.keyStatus});
-  x.sourceFiles.add(r.file);keyMap.set(c.key,x);
+  x.sourceFiles.add(r.file);keyMap.set(graphKey,x);
  }
 }
 const lifeRx=/\b(?:reset|clear|export|backup|restore|import|migrate|recover|reconcile|rollback|purge|archive|snapshot|hydrate|load|save|remove|delete|initialize|init)[A-Z_$][A-Za-z0-9_$]*\s*\(/g;
