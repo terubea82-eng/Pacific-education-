@@ -145,10 +145,13 @@ test("real Chromium IndexedDB transactions preserve synthetic state and photo/au
       const resumeGet = resumeRecords.get("learner-synthetic-1");
       resumeGet.onsuccess = () => {
         const current = resumeGet.result;
-        if (!resumeMarker.get("schema-v2")) {
-          resumeRecords.put({ ...current, schemaVersion: 2, migrated: true });
-          resumeMarker.put({ id: "schema-v2", status: "complete" });
-        }
+        const markerRequest = resumeMarker.get("schema-v2");
+        markerRequest.onsuccess = () => {
+          if (!markerRequest.result) {
+            resumeRecords.put({ ...current, schemaVersion: 2, migrated: true });
+            resumeMarker.put({ id: "schema-v2", status: "complete" });
+          }
+        };
       };
       await new Promise((resolve, reject) => {
         resumeTx.oncomplete = resolve;
