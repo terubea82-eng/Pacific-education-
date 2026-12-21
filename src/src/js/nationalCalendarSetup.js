@@ -1,7 +1,7 @@
 (function () {
     "use strict";
 
-    window.PacificEducationNationalCalendarSetup = {
+    window.PacificEducationNationalCalendarSetupPrototype = {
 
         start: function (container) {
             if (!container) return;
