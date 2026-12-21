@@ -8,3 +8,8 @@ test("storage handle and bound method aliases are traced",()=>{const a=analyzeSo
 test("clear has no key and is not unresolved",()=>{const a=analyzeSource('localStorage.clear(); localStorage.removeItem("x");');assert.equal(a.storage[0].keyStatus,"not-applicable");assert.equal(a.storage[1].key,"x");});
 test("event listener and dispatch candidates use exact event name",()=>{const a=analyzeSource('window.addEventListener("paceduChanged", fn); window.dispatchEvent(new CustomEvent("paceduChanged"));');assert.equal(a.events.filter(x=>x.kind==="listener").length,1);assert.equal(a.events.filter(x=>x.kind==="dispatch").length,1);});
 test("comments and strings are ignored",()=>{const a=analyzeSource('// localStorage.clear()\nconst s = "localStorage.removeItem(\\\"bad\\\")";');assert.equal(a.storage.length,0);});
+
+test("comma-declared constants and key concatenation become resolved patterns",()=>{const a=analyzeSource('var A="pacificEducationCapability:", B="student:"; localStorage.getItem(A + B + classId);');assert.equal(a.storage[0].key,"pacificEducationCapability:student:{classId}");assert.equal(a.storage[0].keyStatus,"pattern");});
+test("window storage calls are recorded once",()=>{const a=analyzeSource('window.localStorage.getItem("once");');assert.equal(a.storage.length,1);});
+test("dynamic custom event names remain explicitly unresolved",()=>{const a=analyzeSource('window.dispatchEvent(new CustomEvent(eventName));');assert.equal(a.events[0].kind,"dynamic-dispatch");assert.equal(a.events[0].name,null);});
+test("native browser listeners are not classified as missing app dispatchers",()=>{const a=analyzeSource('window.addEventListener("DOMContentLoaded", fn);');assert.equal(a.events.length,1);});
