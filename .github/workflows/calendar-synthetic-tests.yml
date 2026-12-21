@@ -45,6 +45,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: pacedu-static-caller-matrix
-          path: artifacts/pacedu-caller-matrix.json
+          path: artifacts/pacedu-caller-matrix.*
           if-no-files-found: error
           retention-days: 30
