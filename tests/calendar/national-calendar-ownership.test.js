@@ -90,3 +90,5 @@ test("scheduler retains public methods and rejects non-authorized role with fail
   assert.equal(result.success, false);
   assert.equal(typeof result.error, "string");
 });
+
+// CI trigger: exercise the isolated compatibility suite after workflow registration.
