@@ -24,6 +24,7 @@ on:
       - "tests/storage/**"
       - "tools/pacedu-storage-source-parser.cjs"
       - "tools/pacedu-static-caller-inventory.cjs"
+      - "tools/pacedu-storage-matrix-independent-check.cjs"
       - "docs/audits/**"
       - ".github/workflows/calendar-synthetic-tests.yml"
 
