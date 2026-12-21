@@ -1,0 +1,25 @@
+name: PacEdu synthetic persistence safeguards
+
+on:
+  push:
+    branches:
+      - repair/synthetic-persistence-safeguards
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-persistence:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out isolated repair branch
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run synthetic persistence safeguards
+        run: node --test tests/pacedu-persistence-synthetic-safeguards.test.cjs
+      - name: Run full PacEdu regression suite
+        run: npm test
