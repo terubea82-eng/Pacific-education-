@@ -61,6 +61,26 @@ test("real Chromium IndexedDB transactions preserve synthetic state and photo/au
       const graphRestoredAudio = await graphRestore.readMedia("audio-001");
       await graph.destroyIsolatedDatabase();
       await graphRestore.destroyIsolatedDatabase();
+      const abortDbName = "pacedu-synthetic-persistence-abort-test";
+      const setupRequest = indexedDB.open(abortDbName, 1);
+      await new Promise((resolve, reject) => {
+        setupRequest.onupgradeneeded = () => {
+          const db = setupRequest.result;
+          db.createObjectStore("state");
+          const quarantineStore = db.createObjectStore("quarantine", { autoIncrement: true });
+          quarantineStore.createIndex("uniqueReason", "reason", { unique: true });
+          db.createObjectStore("media");
+        };
+        setupRequest.onsuccess = () => { setupRequest.result.close(); resolve(); };
+        setupRequest.onerror = () => reject(setupRequest.error);
+      });
+      const abortTarget = window.PacEduSyntheticIndexedDB.createAdapter({ databaseName: abortDbName });
+      const abortBackup = { format: "PACEDU_SYNTHETIC_IDB_BACKUP_V1", state: "must-rollback", quarantine: [{ reason: "duplicate" }, { reason: "duplicate" }], media: [], counts: { state: 1, quarantine: 2, media: 0 } };
+      let transactionAbortObserved = false;
+      try { await abortTarget.restoreBackup(abortBackup); } catch (_) { transactionAbortObserved = true; }
+      const abortState = await abortTarget.read();
+      const abortQuarantine = await abortTarget.listQuarantine();
+      await abortTarget.destroyIsolatedDatabase();
       await reopened.destroyIsolatedDatabase();
       await restoreTarget.destroyIsolatedDatabase();
       await conflictTarget.destroyIsolatedDatabase();
@@ -76,7 +96,8 @@ test("real Chromium IndexedDB transactions preserve synthetic state and photo/au
         graphReviewLink: graphState.raw.reviews[0].responseId,
         graphPhotoOk: graphPhotoRead.ok, graphAudioOk: graphAudioRead.ok, graphBackupCounts: graphBackup.counts,
         graphRestoredReviewLink: graphRestoredState.raw.reviews[0].responseId,
-        graphRestoredPhotoOk: graphRestoredPhoto.ok, graphRestoredAudioOk: graphRestoredAudio.ok
+        graphRestoredPhotoOk: graphRestoredPhoto.ok, graphRestoredAudioOk: graphRestoredAudio.ok,
+        transactionAbortObserved, abortState: abortState.raw, abortQuarantineCount: abortQuarantine.length
       };
     });
     assert.equal(result.first, true);
@@ -108,6 +129,9 @@ test("real Chromium IndexedDB transactions preserve synthetic state and photo/au
     assert.equal(result.graphRestoredReviewLink, "response-001");
     assert.equal(result.graphRestoredPhotoOk, true);
     assert.equal(result.graphRestoredAudioOk, true);
+    assert.equal(result.transactionAbortObserved, true);
+    assert.equal(result.abortState, null);
+    assert.equal(result.abortQuarantineCount, 0);
   } finally {
     await browser.close();
   }
