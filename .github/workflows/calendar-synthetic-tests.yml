@@ -1,23 +1,25 @@
-name: Calendar synthetic compatibility tests
+name: Calendar synthetic compatibility and caller inventory
 
 on:
   push:
     branches:
       - pacedu-calendar-storage-repair-1162
     paths:
-      - "js/js/nationalTermCalendar.js"
-      - "src/src/js/nationalCalendarSetup.js"
-      - "src/js/pacificEducationTeacherCalendar.js"
-      - "src/js/pacificEducationRevisionExamScheduler.js"
+      - "js/**"
+      - "src/**"
+      - "owner/**"
       - "tests/calendar/**"
+      - "tools/pacedu-static-caller-inventory.cjs"
+      - "docs/audits/**"
       - ".github/workflows/calendar-synthetic-tests.yml"
   pull_request:
     paths:
-      - "js/js/nationalTermCalendar.js"
-      - "src/src/js/nationalCalendarSetup.js"
-      - "src/js/pacificEducationTeacherCalendar.js"
-      - "src/js/pacificEducationRevisionExamScheduler.js"
+      - "js/**"
+      - "src/**"
+      - "owner/**"
       - "tests/calendar/**"
+      - "tools/pacedu-static-caller-inventory.cjs"
+      - "docs/audits/**"
       - ".github/workflows/calendar-synthetic-tests.yml"
 
 permissions:
@@ -33,3 +35,12 @@ jobs:
           node-version: 22
       - name: Run isolated calendar compatibility tests
         run: node --test tests/calendar/national-calendar-ownership.test.js
+      - name: Build repository-wide static caller matrix
+        run: node tools/pacedu-static-caller-inventory.cjs artifacts/pacedu-caller-matrix.json
+      - name: Upload caller matrix artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pacedu-static-caller-matrix
+          path: artifacts/pacedu-caller-matrix.json
+          if-no-files-found: error
+          retention-days: 30
