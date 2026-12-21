@@ -35,7 +35,9 @@ jobs:
           node-version: 22
       - name: Run isolated calendar compatibility tests
         run: node --test tests/calendar/national-calendar-ownership.test.js
-      - name: Run parser-backed caller inventory regression fixtures\n        run: node --test tests/storage/parser-backed-caller-inventory.test.cjs\n      - name: Build repository-wide static caller matrix
+      - name: Run parser-backed caller inventory regression fixtures
+        run: node --test tests/storage/parser-backed-caller-inventory.test.cjs
+      - name: Build repository-wide static caller matrix
         run: node tools/pacedu-static-caller-inventory.cjs artifacts/pacedu-caller-matrix.json
       - name: Upload caller matrix artifact
         uses: actions/upload-artifact@v4
