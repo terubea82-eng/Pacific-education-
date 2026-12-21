@@ -80,7 +80,13 @@ test("real Chromium IndexedDB transactions preserve synthetic state and photo/au
       try { await abortTarget.restoreBackup(abortBackup); } catch (_) { transactionAbortObserved = true; }
       const abortState = await abortTarget.read();
       const abortQuarantine = await abortTarget.listQuarantine();
-      await abortTarget.destroyIsolatedDatabase();
+      // Close every connection, then reopen the same database to prove that
+      // the aborted transaction left no partially committed records on disk.
+      await abortTarget.close();
+      const abortReopened = window.PacEduSyntheticIndexedDB.createAdapter({ databaseName: abortDbName });
+      const abortStateAfterReopen = await abortReopened.read();
+      const abortQuarantineAfterReopen = await abortReopened.listQuarantine();
+      await abortReopened.destroyIsolatedDatabase();
       await reopened.destroyIsolatedDatabase();
       await restoreTarget.destroyIsolatedDatabase();
       await conflictTarget.destroyIsolatedDatabase();
@@ -97,7 +103,9 @@ test("real Chromium IndexedDB transactions preserve synthetic state and photo/au
         graphPhotoOk: graphPhotoRead.ok, graphAudioOk: graphAudioRead.ok, graphBackupCounts: graphBackup.counts,
         graphRestoredReviewLink: graphRestoredState.raw.reviews[0].responseId,
         graphRestoredPhotoOk: graphRestoredPhoto.ok, graphRestoredAudioOk: graphRestoredAudio.ok,
-        transactionAbortObserved, abortState: abortState.raw, abortQuarantineCount: abortQuarantine.length
+        transactionAbortObserved, abortState: abortState.raw, abortQuarantineCount: abortQuarantine.length,
+        abortStateAfterReopen: abortStateAfterReopen.raw,
+        abortQuarantineAfterReopenCount: abortQuarantineAfterReopen.length
       };
     });
     assert.equal(result.first, true);
@@ -132,6 +140,8 @@ test("real Chromium IndexedDB transactions preserve synthetic state and photo/au
     assert.equal(result.transactionAbortObserved, true);
     assert.equal(result.abortState, null);
     assert.equal(result.abortQuarantineCount, 0);
+    assert.equal(result.abortStateAfterReopen, null);
+    assert.equal(result.abortQuarantineAfterReopenCount, 0);
   } finally {
     await browser.close();
   }
