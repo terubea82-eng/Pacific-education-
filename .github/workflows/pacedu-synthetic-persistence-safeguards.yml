@@ -19,7 +19,13 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Install browser test runner
+        run: npm install --no-save playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
       - name: Run synthetic persistence safeguards
         run: node --test tests/pacedu-persistence-synthetic-safeguards.test.cjs
+      - name: Run real IndexedDB and synthetic media Blob tests
+        run: node --test tests/pacedu-indexeddb-synthetic-browser.test.cjs
       - name: Run full PacEdu regression suite
         run: npm test
