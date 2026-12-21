@@ -87,6 +87,96 @@ test("real Chromium IndexedDB transactions preserve synthetic state and photo/au
       const abortStateAfterReopen = await abortReopened.read();
       const abortQuarantineAfterReopen = await abortReopened.listQuarantine();
       await abortReopened.destroyIsolatedDatabase();
+
+      // Synthetic migration journal: interrupted data + marker writes must
+      // roll back together; after reopening, the migration can safely resume.
+      const migrationDbName = "pacedu-synthetic-persistence-migration-recovery";
+      const migrationOpen = indexedDB.open(migrationDbName, 1);
+      await new Promise((resolve, reject) => {
+        migrationOpen.onupgradeneeded = () => {
+          migrationOpen.result.createObjectStore("records", { keyPath: "id" });
+          migrationOpen.result.createObjectStore("migration", { keyPath: "id" });
+        };
+        migrationOpen.onsuccess = () => {
+          const db = migrationOpen.result;
+          const tx = db.transaction(["records"], "readwrite");
+          tx.objectStore("records").put({ id: "learner-synthetic-1", schemaVersion: 1, value: "preserve-me" });
+          tx.oncomplete = () => { db.close(); resolve(); };
+          tx.onerror = () => reject(tx.error);
+        };
+        migrationOpen.onerror = () => reject(migrationOpen.error);
+      });
+      const interruptedDb = await new Promise((resolve, reject) => {
+        const request = indexedDB.open(migrationDbName, 1);
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+      let migrationInterrupted = false;
+      await new Promise(resolve => {
+        const tx = interruptedDb.transaction(["records", "migration"], "readwrite");
+        const records = tx.objectStore("records");
+        const get = records.get("learner-synthetic-1");
+        get.onsuccess = () => {
+          records.put({ ...get.result, schemaVersion: 2, migrated: true });
+          tx.objectStore("migration").put({ id: "schema-v2", status: "complete" });
+          tx.abort();
+        };
+        tx.onabort = () => { migrationInterrupted = true; interruptedDb.close(); resolve(); };
+        tx.onerror = () => {};
+      });
+      const migrationReopened = await new Promise((resolve, reject) => {
+        const request = indexedDB.open(migrationDbName, 1);
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+      const interruptedSnapshot = await new Promise((resolve, reject) => {
+        const tx = migrationReopened.transaction(["records", "migration"], "readonly");
+        let record, marker;
+        const a = tx.objectStore("records").get("learner-synthetic-1");
+        const b = tx.objectStore("migration").get("schema-v2");
+        a.onsuccess = () => { record = a.result; };
+        b.onsuccess = () => { marker = b.result || null; };
+        tx.oncomplete = () => resolve({ record, marker });
+        tx.onerror = () => reject(tx.error);
+      });
+      const resumeTx = migrationReopened.transaction(["records", "migration"], "readwrite");
+      const resumeRecords = resumeTx.objectStore("records");
+      const resumeMarker = resumeTx.objectStore("migration");
+      const resumeGet = resumeRecords.get("learner-synthetic-1");
+      resumeGet.onsuccess = () => {
+        const current = resumeGet.result;
+        if (!resumeMarker.get("schema-v2")) {
+          resumeRecords.put({ ...current, schemaVersion: 2, migrated: true });
+          resumeMarker.put({ id: "schema-v2", status: "complete" });
+        }
+      };
+      await new Promise((resolve, reject) => {
+        resumeTx.oncomplete = resolve;
+        resumeTx.onerror = () => reject(resumeTx.error);
+        resumeTx.onabort = () => reject(resumeTx.error || new Error("MIGRATION_RESUME_ABORTED"));
+      });
+      migrationReopened.close();
+      const migrationFinalDb = await new Promise((resolve, reject) => {
+        const request = indexedDB.open(migrationDbName, 1);
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+      const migrationFinal = await new Promise((resolve, reject) => {
+        const tx = migrationFinalDb.transaction(["records", "migration"], "readonly");
+        let record, marker;
+        const a = tx.objectStore("records").get("learner-synthetic-1");
+        const b = tx.objectStore("migration").get("schema-v2");
+        a.onsuccess = () => { record = a.result; };
+        b.onsuccess = () => { marker = b.result || null; };
+        tx.oncomplete = () => resolve({ record, marker });
+        tx.onerror = () => reject(tx.error);
+      });
+      migrationFinalDb.close();
+      await new Promise((resolve, reject) => {
+        const request = indexedDB.deleteDatabase(migrationDbName);
+        request.onsuccess = resolve;
+        request.onerror = () => reject(request.error);
+      });
       await reopened.destroyIsolatedDatabase();
       await restoreTarget.destroyIsolatedDatabase();
       await conflictTarget.destroyIsolatedDatabase();
@@ -105,7 +195,11 @@ test("real Chromium IndexedDB transactions preserve synthetic state and photo/au
         graphRestoredPhotoOk: graphRestoredPhoto.ok, graphRestoredAudioOk: graphRestoredAudio.ok,
         transactionAbortObserved, abortState: abortState.raw, abortQuarantineCount: abortQuarantine.length,
         abortStateAfterReopen: abortStateAfterReopen.raw,
-        abortQuarantineAfterReopenCount: abortQuarantineAfterReopen.length
+        abortQuarantineAfterReopenCount: abortQuarantineAfterReopen.length,
+        migrationInterrupted, interruptedSchemaVersion: interruptedSnapshot.record.schemaVersion,
+        interruptedMarker: interruptedSnapshot.marker,
+        migratedSchemaVersion: migrationFinal.record.schemaVersion,
+        migrationMarkerStatus: migrationFinal.marker.status
       };
     });
     assert.equal(result.first, true);
@@ -142,6 +236,11 @@ test("real Chromium IndexedDB transactions preserve synthetic state and photo/au
     assert.equal(result.abortQuarantineCount, 0);
     assert.equal(result.abortStateAfterReopen, null);
     assert.equal(result.abortQuarantineAfterReopenCount, 0);
+    assert.equal(result.migrationInterrupted, true);
+    assert.equal(result.interruptedSchemaVersion, 1);
+    assert.equal(result.interruptedMarker, null);
+    assert.equal(result.migratedSchemaVersion, 2);
+    assert.equal(result.migrationMarkerStatus, "complete");
   } finally {
     await browser.close();
   }
