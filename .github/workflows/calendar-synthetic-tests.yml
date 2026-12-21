@@ -28,6 +28,7 @@ on:
       - "tools/pacedu-static-caller-inventory.cjs"
       - "tools/pacedu-storage-matrix-independent-check.cjs"
       - "tools/pacedu-cross-file-lifecycle-graph.cjs"
+      - "tools/pacedu-boundary-graph-independent-check.cjs"
       - "docs/audits/**"
       - ".github/workflows/calendar-synthetic-tests.yml"
 
