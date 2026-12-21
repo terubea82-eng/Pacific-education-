@@ -9,7 +9,7 @@ const csvPath=output.endsWith(".json")?output.slice(0,-5)+".csv":output+".csv";
 const csvRows=[["file","storage_key_or_expression","key_status","reads","writes","removes","clears","source_lines","caller_lines","arguments","file_scope_lifecycle_candidates","file_scope_event_names"],...r.lifecycleMatrix.map(x=>[x.file,x.key,x.keyStatus,x.reads,x.writes,x.removes,x.clears,x.lines.join(";"),(x.callerLines||[]).join(";"),x.arguments.join(";"),(x.fileLifecycle||[]).join(";"),(x.fileEvents||[]).join(";")])];
 const csvQuote=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
 fs.writeFileSync(csvPath,csvRows.map(row=>row.map(csvQuote).join(",")).join(String.fromCharCode(10))+String.fromCharCode(10));
-const eventCsvPath=output.replace(/\\.json$/,"-events.csv");
+const eventCsvPath=output.slice(0,-5)+"-events.csv";
 const eventRows=[["event_name","event_class","status","listener_count","dispatch_count","construction_count","listener_sources","dispatch_sources","construction_sources"],...r.eventPairs.map(x=>[x.name,x.eventClass,x.status,x.listeners,x.dispatches,x.constructions,x.listenerSources.map(y=>y.file+":"+y.line).join(";"),x.dispatchSources.map(y=>y.file+":"+y.line).join(";"),x.constructionSources.map(y=>y.file+":"+y.line).join(";")])];
 fs.writeFileSync(eventCsvPath,eventRows.map(row=>row.map(csvQuote).join(",")).join(String.fromCharCode(10))+String.fromCharCode(10));
 
