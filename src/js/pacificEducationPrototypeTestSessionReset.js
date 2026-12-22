@@ -26,7 +26,6 @@ var TEST_EVIDENCE_KEYS=[
  "pacificEducationFullSystemTestReconciliationRecords",
  "pacificEducationFullSystemTestReconciliationAcknowledgements",
  "pacificEducationOwnerPrototypeTestChecklist",
- "pacificEducationOwnerPrototypeTestSession",
  "pacificEducationPrototypeVerificationReconciliation",
  "pacificEducationPrototypeRuntimeDiagnostics",
  "pacificEducationPrototypeTestEvidence",
@@ -145,7 +144,9 @@ function reset(){
       progressCleared:true,
       offlineQueueCleared:true,
       cachedPrototypeAssetsCleared:true,
-      localTestEvidenceCleared:true,
+      localTestEvidenceCleared:false,
+      localTestEvidencePartiallyCleared:true,
+      ownerPrototypeSessionsPreserved:true,
       curriculumRecordsPreserved:true,
       productionRequirementsPreserved:true,
       productionApprovalsPreserved:true,
@@ -161,7 +162,9 @@ function reset(){
    progressCleared:true,
    offlineQueueCleared:true,
    cachedPrototypeAssetsCleared:true,
-   localTestEvidenceCleared:true,
+   localTestEvidenceCleared:false,
+   localTestEvidencePartiallyCleared:true,
+   ownerPrototypeSessionsPreserved:true,
    curriculumRecordsPreserved:true,
    productionRequirementsPreserved:true,
    productionApprovalsPreserved:true,
@@ -203,12 +206,12 @@ function installButton(){
 
  var note=document.createElement("p");
  note.textContent=
-  "Prototype only: clears accumulated learner progress, offline queue, cached prototype assets and local test evidence. Curriculum records and production-gate records are not changed.";
+  "Prototype only: clears learner progress, offline queue, cached prototype assets and selected local test evidence. Saved owner prototype test sessions are preserved. Curriculum and production-gate records are not changed.";
 
  button.addEventListener("click",function(){
   if(
    !window.confirm(
-    "Reset this prototype test session? This clears local prototype progress, offline queue, cached prototype assets and local test evidence. Curriculum and production-gate records are preserved."
+    "Reset this prototype test session? This clears learner progress, offline queue, cached prototype assets and selected local test evidence. Saved owner prototype test sessions are preserved. Curriculum and production-gate records are preserved."
    )
   )return;
 
