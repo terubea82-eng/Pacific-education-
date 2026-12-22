@@ -101,14 +101,26 @@ test("revision-checked update rejects stale writers and preserves the latest rec
       recordType: "teacher-review",
       payload: { comment: "first" }
     }, []);
-    const first = await store.updateEvidence("record-revision", 1, { payload: { comment: "approved" } });
+    const first = await store.updateEvidence("record-revision", 1, {
+      reviewStatus: "teacher-approved",
+      teacherReview: { comment: "approved" }
+    });
     let staleCode = null;
     try {
-      await store.updateEvidence("record-revision", 1, { payload: { comment: "stale overwrite" } });
+      await store.updateEvidence("record-revision", 1, { reviewStatus: "stale overwrite" });
     } catch (error) { staleCode = error.code; }
+    let immutableCode = null;
+    try {
+      await store.updateEvidence("record-revision", 2, { payload: { comment: "overwrite original" } });
+    } catch (error) { immutableCode = error.code; }
     const current = await store.getEvidence("record-revision");
     store.close();
-    return { first, staleCode, revision: current.revision, comment: current.payload.comment };
+    return {
+      first, staleCode, immutableCode, revision: current.revision,
+      originalComment: current.payload.comment,
+      reviewStatus: current.reviewStatus,
+      teacherComment: current.teacherReview.comment
+    };
   });
   expect(result).toEqual({
     first: { status: "updated", recordId: "record-revision", revision: 2 },
