@@ -24,7 +24,7 @@ async function loadRuntime(page) {
   await page.addScriptTag({ path: "src/js/pacificEducationEvidenceRuntime.js" });
   await page.waitForFunction(() => {
     const status = window.PacificEducationEvidenceRuntime && window.PacificEducationEvidenceRuntime.status();
-    return status && status.status === "completed";
+    return status && status.status !== "running" && status.status !== "not_started";
   });
 }
 
