@@ -217,6 +217,56 @@
       });
     }
 
+    async function appendEvidenceMedia(recordId, expectedRevision, media) {
+      if (typeof recordId !== "string" || !recordId.trim() ||
+          !Number.isInteger(expectedRevision) || expectedRevision < 1) {
+        throw fail("INVALID_MEDIA_UPDATE", "recordId and expectedRevision are required.");
+      }
+      validateMedia(media, recordId);
+      if (!media.length) throw fail("INVALID_MEDIA", "At least one media item is required.");
+      const mediaRows = await Promise.all(media.map(async item => ({
+        mediaId: item.mediaId,
+        recordId,
+        mediaType: item.mediaType,
+        blob: item.blob,
+        mimeType: item.mimeType || item.blob.type || "application/octet-stream",
+        byteLength: item.blob.size,
+        checksum: await checksumBlob(item.blob),
+        createdAt: item.createdAt || new Date().toISOString()
+      })));
+      const db = await database();
+      const tx = db.transaction(["evidenceRecords", "evidenceMedia"], "readwrite");
+      return transactionPromise(tx, (setValue, abort) => {
+        const records = tx.objectStore("evidenceRecords");
+        const request = records.get(recordId);
+        request.onsuccess = () => {
+          const current = request.result;
+          if (!current) { abort(fail("NOT_FOUND", "Evidence record was not found.")); return; }
+          if (current.revision !== expectedRevision) {
+            abort(fail("REVISION_CONFLICT", "Evidence changed in another session; reload before attaching media."));
+            return;
+          }
+          const existingIds = Array.isArray(current.mediaIds) ? current.mediaIds : [];
+          const incomingIds = mediaRows.map(item => item.mediaId);
+          if (incomingIds.some(id => existingIds.includes(id))) {
+            abort(fail("DUPLICATE_MEDIA_ID", "Media is already attached; reload the evidence record before retrying."));
+            return;
+          }
+          const next = Object.assign({}, current, {
+            mediaIds: existingIds.concat(incomingIds),
+            revision: current.revision + 1,
+            updatedAt: new Date().toISOString()
+          });
+          try { validateRecord(next); } catch (error) { abort(error); return; }
+          const mediaStore = tx.objectStore("evidenceMedia");
+          mediaRows.forEach(item => mediaStore.add(item));
+          records.put(next);
+          setValue({ status: "updated", recordId, revision: next.revision, mediaIds: next.mediaIds.slice() });
+        };
+        request.onerror = () => abort(request.error || fail("READ_FAILED", "Could not read evidence record before attaching media."));
+      });
+    }
+
     async function updateEvidence(recordId, expectedRevision, patch) {
       if (!recordId || !Number.isInteger(expectedRevision) || expectedRevision < 1 ||
           !patch || typeof patch !== "object" || Array.isArray(patch)) {
@@ -356,7 +406,7 @@
       dbPromise = null;
     }
 
-    return Object.freeze({ appendEvidence, updateEvidence, getEvidence, listEvidence, getEvidenceMedia, quarantineLegacySource, openDatabase: database, close });
+    return Object.freeze({ appendEvidence, appendEvidenceMedia, updateEvidence, getEvidence, listEvidence, getEvidenceMedia, quarantineLegacySource, openDatabase: database, close });
   }
 
   return Object.freeze({ create, openDatabase, constants: Object.freeze({ DB_NAME, DB_VERSION, MAX_RECORD_BYTES, MAX_QUARANTINE_BYTES }) });
