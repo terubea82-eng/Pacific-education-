@@ -122,3 +122,20 @@ test("offline state blocks retry even after conflicts are reviewed", () => {
   assert.equal(result.allowed, false);
   assert.equal(result.reason, "OFFLINE");
 });
+
+test("malformed offline queue is preserved and all queue mutations fail closed", () => {
+  const { window, storage } = loadPrototype();
+  const raw = "{broken offline queue";
+  storage.set("pacificEducationOfflineProgressQueue", raw);
+  const runtime = window.PacificEducationOfflineRuntime;
+  const before = storage.get("pacificEducationOfflineProgressQueue");
+  const queued = runtime.queueProgress({ type: "progress", lessonId: "math-9", dayNumber: 9, completed: true });
+  const cleared = runtime.clearQueue();
+  const state = runtime.getQueue();
+  assert.equal(queued.success, false);
+  assert.equal(queued.reason, "QUEUE_STORAGE_CORRUPT");
+  assert.equal(cleared.success, false);
+  assert.equal(cleared.reason, "QUEUE_STORAGE_CORRUPT");
+  assert.equal(state.storageError, "QUEUE_STORAGE_CORRUPT");
+  assert.equal(storage.get("pacificEducationOfflineProgressQueue"), before);
+});
