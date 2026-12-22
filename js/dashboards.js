@@ -1210,6 +1210,30 @@
        COMPLETE REAL LESSON
        ===================================================== */
 
+    function createOfflineProgressEventId() {
+        var cryptoApi = window.crypto;
+        if (!cryptoApi) return null;
+
+        if (typeof cryptoApi.randomUUID === "function") {
+            return cryptoApi.randomUUID();
+        }
+
+        if (typeof cryptoApi.getRandomValues !== "function") {
+            return null;
+        }
+
+        var bytes = new Uint8Array(16);
+        cryptoApi.getRandomValues(bytes);
+        bytes[6] = (bytes[6] & 0x0f) | 0x40;
+        bytes[8] = (bytes[8] & 0x3f) | 0x80;
+        var hex = Array.prototype.map.call(bytes, function (value) {
+            return value.toString(16).padStart(2, "0");
+        }).join("");
+
+        return hex.slice(0, 8) + "-" + hex.slice(8, 12) + "-" +
+            hex.slice(12, 16) + "-" + hex.slice(16, 20) + "-" + hex.slice(20);
+    }
+
     function completeLesson() {
         if (!isAuthorized()) {
             console.warn(
@@ -1350,12 +1374,26 @@
                 offlineRuntime &&
                 typeof offlineRuntime.queueProgress === "function"
             ) {
-                offlineRuntime.queueProgress({
-                    type: "lesson-completed",
-                    lessonId: "day-" + currentDay,
-                    dayNumber: currentDay,
-                    completed: true
-                });
+                var offlineEventId = createOfflineProgressEventId();
+                if (offlineEventId) {
+                    var queueResult = offlineRuntime.queueProgress({
+                        type: "lesson-completed",
+                        lessonId: "day-" + currentDay,
+                        dayNumber: currentDay,
+                        completed: true,
+                        eventId: offlineEventId
+                    });
+                    if (!queueResult || queueResult.success !== true) {
+                        console.warn(
+                            "Pacific Education: offline progress was not safely queued.",
+                            queueResult && queueResult.reason
+                        );
+                    }
+                } else {
+                    console.warn(
+                        "Pacific Education: secure event identity is unavailable; offline sync remains blocked."
+                    );
+                }
             }
         } catch (offlineError) {
             console.warn(

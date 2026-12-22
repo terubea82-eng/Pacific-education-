@@ -97,13 +97,30 @@ function reset(){
   });
  }
 
- if(
-  typeof core.isAuthorized==="function"&&
-  !core.isAuthorized()
- ){
+ /*
+  * Reset is destructive. Authorization must be explicitly available and true.
+  * Missing, false, or throwing authorization checks all fail closed.
+  */
+ if(typeof core.isAuthorized!=="function"){
   return Promise.resolve({
    success:false,
-   reason:"PROTOTYPE_AUTHORIZATION_REQUIRED",
+   reason:"PROTOTYPE_AUTHORIZATION_UNAVAILABLE",
+   prototype:true
+  });
+ }
+
+ try{
+  if(core.isAuthorized()!==true){
+   return Promise.resolve({
+    success:false,
+    reason:"PROTOTYPE_AUTHORIZATION_REQUIRED",
+    prototype:true
+   });
+  }
+ }catch(e){
+  return Promise.resolve({
+   success:false,
+   reason:"PROTOTYPE_AUTHORIZATION_CHECK_FAILED",
    prototype:true
   });
  }
