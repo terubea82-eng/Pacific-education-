@@ -49,9 +49,14 @@ test("live runtime migration imports learner, home and offline snapshots without
   const result = await page.evaluate(async () => {
     const store = window.PacificEducationEvidenceStore.create();
     const db = await store.openDatabase();
-    const tx = db.transaction(["evidenceRecords", "evidenceQuarantine"], "readonly");
+    const tx = db.transaction(["evidenceRecords", "evidenceMedia", "evidenceQuarantine"], "readonly");
     const records = await new Promise((resolve, reject) => {
       const request = tx.objectStore("evidenceRecords").getAll();
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    const mediaRows = await new Promise((resolve, reject) => {
+      const request = tx.objectStore("evidenceMedia").getAll();
       request.onsuccess = () => resolve(request.result);
       request.onerror = () => reject(request.error);
     });
@@ -60,18 +65,24 @@ test("live runtime migration imports learner, home and offline snapshots without
       request.onsuccess = () => resolve(request.result);
       request.onerror = () => reject(request.error);
     });
-    db.close();
-    store.close();
     const runtime = window.PacificEducationEvidenceRuntime.status();
     const photo = records.find(row => row.payload.legacyRecord.responseId === "photo-1");
     const home = records.find(row => row.payload.legacyRecord.submissionId === "home-1");
+    const photoMedia = photo && await store.getEvidenceMedia(photo.mediaIds[0]);
+    const audioMedia = home && await store.getEvidenceMedia(home.mediaIds[0]);
+    db.close();
+    store.close();
     return {
       runtime,
       recordCount: records.length,
+      mediaCount: mediaRows.length,
       quarantineCount,
       photoDeferred: !!(photo && photo.payload.legacyRecord.photoDataUrl.__paceduDeferredMedia),
       photoMime: photo && photo.payload.legacyRecord.photoDataUrl.mimeType,
+      photoMediaText: photoMedia && await photoMedia.blob.text(),
       audioDeferred: !!(home && home.payload.legacyRecord.audioDataUrl.__paceduDeferredMedia),
+      audioMediaText: audioMedia && await audioMedia.blob.text(),
+      mediaChecksumsPresent: mediaRows.every(item => /^[a-f0-9]{64}$/.test(item.checksum)),
       originalActivity: localStorage.getItem("pacificEducationActivityResponses"),
       originalHome: localStorage.getItem("pacificEducationHomeSubmissions"),
       originalQueue: localStorage.getItem("pacificEducationOfflineProgressQueue")
@@ -81,10 +92,14 @@ test("live runtime migration imports learner, home and offline snapshots without
   expect(result.runtime.status).toBe("completed");
   expect(result.runtime.sources.map(item => item.status)).toEqual(["verified", "verified", "verified"]);
   expect(result.recordCount).toBe(4);
+  expect(result.mediaCount).toBe(2);
   expect(result.quarantineCount).toBe(0);
   expect(result.photoDeferred).toBe(true);
   expect(result.photoMime).toBe("image/jpeg");
   expect(result.audioDeferred).toBe(true);
+  expect(result.photoMediaText).toBe("ABCDEFG");
+  expect(result.audioMediaText).toBe("ABC");
+  expect(result.mediaChecksumsPresent).toBe(true);
   expect(result.originalActivity).toBe(source.activity);
   expect(result.originalHome).toBe(source.home);
   expect(result.originalQueue).toBe(source.queue);

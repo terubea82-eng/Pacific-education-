@@ -18,6 +18,57 @@
     return Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, "0")).join("");
   }
 
+  function decodeDataUrl(value) {
+    const match = /^data:([^;,]+)?(;base64)?,([\s\S]*)$/i.exec(value);
+    if (!match) throw fail("INVALID_LEGACY_MEDIA", "Legacy media data URL is malformed.");
+    const mimeType = match[1] || "application/octet-stream";
+    let bytes;
+    try {
+      if (match[2]) {
+        const binary = atob(match[3]);
+        bytes = new Uint8Array(binary.length);
+        for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
+      } else {
+        bytes = new TextEncoder().encode(decodeURIComponent(match[3]));
+      }
+    } catch (_) {
+      throw fail("INVALID_LEGACY_MEDIA", "Legacy media data URL could not be decoded.");
+    }
+    return { mimeType, blob: new Blob([bytes], { type: mimeType }) };
+  }
+
+  function sanitizeLegacyRecord(value, path, media) {
+    if (typeof value === "string" && /^data:(?:image|audio|video)\//i.test(value)) {
+      const decoded = decodeDataUrl(value);
+      const mediaType = decoded.mimeType.split("/")[0];
+      if (!["image", "audio", "video"].includes(mediaType)) {
+        throw fail("INVALID_LEGACY_MEDIA", "Legacy media type is not supported.");
+      }
+      media.push({
+        path,
+        mediaType,
+        mimeType: decoded.mimeType,
+        blob: decoded.blob
+      });
+      return {
+        __paceduDeferredMedia: true,
+        mimeType: decoded.mimeType,
+        byteLength: decoded.blob.size
+      };
+    }
+    if (Array.isArray(value)) {
+      return value.map((item, index) => sanitizeLegacyRecord(item, path + "[" + index + "]", media));
+    }
+    if (value && typeof value === "object") {
+      const result = {};
+      Object.keys(value).forEach(key => {
+        result[key] = sanitizeLegacyRecord(value[key], path ? path + "." + key : key, media);
+      });
+      return result;
+    }
+    return value;
+  }
+
   function requestValue(request) {
     return new Promise((resolve, reject) => {
       request.onsuccess = () => resolve(request.result);
@@ -158,6 +209,21 @@
         const legacy = source.records[index];
         const recordId = "legacy-" + run.sourceToken.slice(0, 32) + "-" + index;
         const eventId = "legacy-event-" + run.sourceToken.slice(32, 56) + "-" + index;
+        const media = [];
+        const sanitizedLegacy = sanitizeLegacyRecord(legacy, "records[" + index + "]", media);
+        if (media.length) {
+          sanitizedLegacy.__paceduDeferredMedia = media.map(item => ({
+            path: item.path,
+            mimeType: item.mimeType,
+            byteLength: item.blob.size
+          }));
+        }
+        const mediaRows = await Promise.all(media.map(async (item, mediaIndex) => ({
+          mediaId: "legacy-media-" + run.sourceToken.slice(0, 24) + "-" + index + "-" + (await digest(item.path)).slice(0, 16),
+          mediaType: item.mediaType,
+          mimeType: item.mimeType,
+          blob: item.blob
+        })));
         await store.appendEvidence({
           recordId,
           eventId,
@@ -167,9 +233,9 @@
           legacySourceRecordId: String(index),
           schemaVersion: 1,
           createdAt: run.startedAt,
-          payload: { legacyRecord: legacy, identityVerification: "unverified" },
+          payload: { legacyRecord: sanitizedLegacy, identityVerification: "unverified" },
           provenance: { sourceKey: run.sourceKey, sourceFingerprint: run.sourceFingerprint, sourceIndex: index }
-        }, []);
+        }, mediaRows);
       }
       const next = await saveCheckpoint(runId, run.revision, run.cursor, {
         cursor: end,
