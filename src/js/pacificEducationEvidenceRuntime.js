@@ -125,7 +125,7 @@
       });
     }
 
-    return sha256(normalized.snapshot).then(function (fingerprint) {
+    return sha256(raw).then(function (fingerprint) {
       var runId = "legacy-" + key.replace(/[^a-zA-Z0-9_-]/g, "-") + "-" + fingerprint.slice(0, 20);
       var store = window.PacificEducationEvidenceStore.create();
       var migration = window.PacificEducationEvidenceMigration.create({ store: store, batchSize: 25 });
@@ -137,7 +137,7 @@
         var prepared = existing ? Promise.resolve(existing) : migration.prepareMigration({
           runId: runId,
           sourceKey: key,
-          rawPayload: normalized.snapshot
+          rawPayload: raw
         }).then(function () { return migration.getRun(runId); });
         return prepared.then(function (run) {
           if (run.status === "verified") return finish({ status: "already_verified", importedCount: run.importedCount, runId: runId });
@@ -146,8 +146,8 @@
             try { currentRaw = window.localStorage.getItem(key); }
             catch (_) { throw fail("LEGACY_SOURCE_UNREADABLE", "Legacy source became unreadable during migration."); }
             if (currentRaw !== raw) throw fail("MIGRATION_SOURCE_CHANGED", "Legacy source changed during migration; original source was preserved.");
-            return migration.resumeMigration(runId, normalized.snapshot).then(function (step) {
-              if (step.status === "imported") return migration.verifyMigration(runId, normalized.snapshot);
+            return migration.resumeMigration(runId, raw).then(function (step) {
+              if (step.status === "imported") return migration.verifyMigration(runId, raw);
               return next();
             });
           }
