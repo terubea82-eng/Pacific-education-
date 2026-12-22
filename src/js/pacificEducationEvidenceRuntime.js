@@ -1,6 +1,6 @@
 /* PacEdu — runtime legacy-evidence migration bootstrap.
  * Copies a verified snapshot into IndexedDB without deleting or rewriting localStorage.
- * Large data-URL media is represented by a checksum/size manifest; the original media
+ * Large data-URL media is represented by a type/size manifest; the original media
  * remains untouched in its legacy source until a dedicated media migration is approved.
  */
 (function (window) {
