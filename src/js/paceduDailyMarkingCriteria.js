@@ -307,7 +307,19 @@
   if(global.document){
     if(global.document.readyState==="loading")global.document.addEventListener("DOMContentLoaded",function(){install();installPanel();});
     else {install();installPanel();}
-    if(global.MutationObserver && global.document.body){var observer=new global.MutationObserver(function(){install();installPanel();});observer.observe(global.document.body,{childList:true,subtree:true});}
+    if(global.MutationObserver && global.document.body){
+      // Bound this observer: the pilot page performs many unrelated DOM updates
+      // during startup. Stop observing once the panel exists, or after a small
+      // number of attempts; the bounded startup timer below remains the fallback.
+      var observerCallbacks=0;
+      var observer=new global.MutationObserver(function(){
+        observerCallbacks++;
+        install();
+        installPanel();
+        if(global.document.getElementById("paceduDailyMarkingCriteriaPanel") || observerCallbacks>=20) observer.disconnect();
+      });
+      observer.observe(global.document.body,{childList:true,subtree:true});
+    }
     if(typeof global.setInterval==="function"){var tries=0;var timer=global.setInterval(function(){tries++;install();installPanel();if((global.PacEduDailyWorksheetContent&&global.PacEduTermLearningPlan&&global.PacEduPracticeExamPaper&&global.document.getElementById("paceduDailyMarkingCriteriaPanel"))||tries>=40)global.clearInterval(timer);},100);}
   } else { install(); }
 })(window);
