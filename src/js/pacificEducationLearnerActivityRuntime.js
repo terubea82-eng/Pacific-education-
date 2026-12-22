@@ -111,8 +111,11 @@
   function save(type, response, audio, ctx, verifiedVoice) {
     var outcome = assessmentPolicy(type, response, ctx, verifiedVoice);
     var key = "pacificEducationActivityResponses";
-    var items = [];
-    try { items = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
+    var store = window.PacEduEvidenceStore;
+    if (!store) return { saved: false, audioQueueSaved: false, reason: "STORAGE_LAYER_UNAVAILABLE" };
+    var snapshot = store.read(key, []);
+    if (!snapshot.ok || !Array.isArray(snapshot.value)) return { saved: false, audioQueueSaved: false, reason: "EVIDENCE_READ_FAILED_PRESERVED" };
+    var items = snapshot.value;
     items.push({
       type: type,
       activityId: "daily-activity-" + type + "-day-" + ctx.dayNumber,
@@ -130,7 +133,7 @@
       reviewStatus: outcome.status,
       date: new Date().toISOString()
     });
-    localStorage.setItem(key, JSON.stringify(items.slice(-500)));
+    if (!store.write(key, items, snapshot.raw).ok) return { saved: false, audioQueueSaved: false, reason: "EVIDENCE_WRITE_FAILED_OR_CONFLICT" };
 
     var recorder = window.PacificEducationDailyProgressRecorder;
     if (recorder && typeof recorder.record === "function") {
@@ -154,8 +157,9 @@
 
     if (audio) {
       var homeKey = "pacificEducationHomeSubmissions";
-      var home = [];
-      try { home = JSON.parse(localStorage.getItem(homeKey) || "[]"); } catch (e) {}
+      var homeSnapshot = store.read(homeKey, []);
+      if (!homeSnapshot.ok || !Array.isArray(homeSnapshot.value)) return { saved: true, audioQueueSaved: false, reason: "AUDIO_QUEUE_READ_FAILED_PRESERVED" };
+      var home = homeSnapshot.value;
       home.push({
         submissionId: "audio-activity-" + Date.now(),
         classId: ctx.classId,
@@ -172,8 +176,9 @@
         status: "pending-special-education-review",
         submittedAt: new Date().toISOString()
       });
-      localStorage.setItem(homeKey, JSON.stringify(home.slice(-100)));
+      if (!store.write(homeKey, home, homeSnapshot.raw).ok) return { saved: true, audioQueueSaved: false, reason: "AUDIO_QUEUE_WRITE_FAILED_OR_CONFLICT" };
     }
+    return { saved: true, audioQueueSaved: !audio, reason: null };
   }
 
   function resetTemporaryAnswerState() {
@@ -187,11 +192,17 @@
     var verifiedVoice = !!window.__pacificEducationVerifiedVoiceAttempt;
     readAudio(function(audio) {
       if (verifiedVoice) { try { window.__pacificEducationVerifiedVoiceAttempt = false; } catch (e) {} }
-      save(type, response, audio, ctx, verifiedVoice);
+      var saveResult = save(type, response, audio, ctx, verifiedVoice);
+      if (!saveResult || !saveResult.saved) {
+        var failureStatus = document.getElementById("peActivityRecordStatus");
+        if (failureStatus) failureStatus.textContent = "PacEdu could not safely save this response. Your existing records were preserved. Keep this page open and ask your teacher to recover the saved data before retrying.";
+        return;
+      }
       resetTemporaryAnswerState();
       var status = assessmentPolicy(type, response, ctx, verifiedVoice).status;
       var panel = ctx.renderTargetId ? document.getElementById(ctx.renderTargetId) : document.getElementById("dailyLessonActivity");
-      var completion = '<div class="activity"><h3>' + escape(LABELS[type]) + ' complete</h3><p>Your answer and the curriculum question have been recorded.</p>' +
+      var audioNotice = audio && !saveResult.audioQueueSaved ? '<p>Text response and attached audio are saved in learner evidence, but the separate audio review queue could not be updated. Teacher recovery is required.</p>' : '';
+      var completion = '<div class="activity"><h3>' + escape(LABELS[type]) + ' complete</h3><p>Your answer and the curriculum question have been recorded on this device.</p>' + audioNotice +
         '<p><strong>Review:</strong> ' + escape(status) + '</p>' +
         '<p>Teacher review is required when no verified answer key is available.</p>' +
         '<button type="button" id="peContinueLearning">📚 Continue Learning</button></div>';

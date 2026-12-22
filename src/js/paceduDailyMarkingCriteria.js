@@ -307,7 +307,9 @@
   if(global.document){
     if(global.document.readyState==="loading")global.document.addEventListener("DOMContentLoaded",function(){install();installPanel();});
     else {install();installPanel();}
-    if(global.MutationObserver && global.document.body){var observer=new global.MutationObserver(function(){install();installPanel();});observer.observe(global.document.body,{childList:true,subtree:true});}
+    /* The bounded readiness poll below is sufficient for late-loaded APIs and hosts.
+       A whole-body subtree observer repeatedly re-ran both installers for unrelated
+       DOM changes and could enter a high-frequency mutation loop on the live page. */
     if(typeof global.setInterval==="function"){var tries=0;var timer=global.setInterval(function(){tries++;install();installPanel();if((global.PacEduDailyWorksheetContent&&global.PacEduTermLearningPlan&&global.PacEduPracticeExamPaper&&global.document.getElementById("paceduDailyMarkingCriteriaPanel"))||tries>=40)global.clearInterval(timer);},100);}
   } else { install(); }
 })(window);

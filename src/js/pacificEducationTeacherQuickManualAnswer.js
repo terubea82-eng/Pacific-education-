@@ -159,8 +159,13 @@
         return;
       }
 
-      var responses = read(RESPONSES_KEY, []);
-      if (!Array.isArray(responses)) responses = [];
+      var store = window.PacEduEvidenceStore;
+      var snapshot = store && store.read(RESPONSES_KEY, []);
+      if (!snapshot || !snapshot.ok || !Array.isArray(snapshot.value)) {
+        status.textContent = "Saved learner evidence cannot be read safely. Existing records were preserved; recovery is required.";
+        return;
+      }
+      var responses = snapshot.value;
       var now = new Date().toISOString();
       var assignment = resolveAssignment(classValue, learnerName);
       responses.push({
@@ -195,10 +200,9 @@
         productionEligible: false,
         prototype: true
       });
-      try {
-        window.localStorage.setItem(RESPONSES_KEY, JSON.stringify(responses.slice(-500)));
-      } catch (_) {
-        status.textContent = "Could not save on this device. Check available storage and try again.";
+      var saved = store.write(RESPONSES_KEY, responses, snapshot.raw);
+      if (!saved.ok) {
+        status.textContent = "Could not safely save the teacher entry. Refresh and retry; existing learner evidence was preserved.";
         return;
       }
 

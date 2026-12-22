@@ -52,3 +52,9 @@ test("verified voice responses always remain pending teacher review", () => {
   assert.equal(result.score, null);
   assert.equal(result.assessed, false);
 });
+
+test("learner completion is not reported as saved when evidence persistence fails", () => {
+  assert.match(source, /if \(!saveResult \|\| !saveResult\.saved\)/);
+  assert.match(source, /existing records were preserved/);
+  assert.match(source, /recorded on this device/);
+});

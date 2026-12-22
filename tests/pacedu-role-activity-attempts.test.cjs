@@ -4,6 +4,7 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 
 const source = fs.readFileSync("src/js/pacificEducationRoleActivityPacks.js", "utf8");
+const storageSource = fs.readFileSync("src/js/paceduEvidenceStorage.js", "utf8");
 
 class FakeElement {
   constructor(tag) {
@@ -59,6 +60,7 @@ function createHarness() {
     },
     getElementById() { return null; }
   };
+  vm.runInNewContext(storageSource, { window, Date, JSON });
   vm.runInNewContext(source, { window, document, Date, Math, JSON, String, Object, Array, Number, RegExp });
   return { packs: window.PacificEducationRoleActivityPacks, storage };
 }
