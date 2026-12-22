@@ -187,3 +187,42 @@ test("teacher ability selector prefers the selected learner's marked-evidence re
   assert.equal(selectorWindow.PacificEducationCapabilitySelector.getCapability(), "advanced");
   assert.equal(evaluations, 1);
 });
+
+
+test("malformed daily response evidence blocks recommendations without replacing the original value", () => {
+  const { api, storage } = harness();
+  const malformed = "{damaged-daily-evidence";
+  storage.setItem("pacificEducationActivityResponses", malformed);
+  const result = api.evaluate({ studentId: "STU-001", classId: "CLASS-REF-1", term: "Term 1", subject: "English" });
+  assert.equal(result.status, "evidence-unavailable");
+  assert.equal(result.recommendation, null);
+  assert.equal(storage.getItem("pacificEducationActivityResponses"), malformed);
+});
+
+test("malformed examination evidence blocks mark entry and is preserved", () => {
+  const { api, storage } = harness();
+  const malformed = "{damaged-exam-evidence";
+  storage.setItem("pacificEducationTermExaminationMarksV1", malformed);
+  const result = api.recordTermMark({ studentId: "STU-001", classId: "CLASS-REF-1", term: "Term 1", subject: "English", mark: 40, maximum: 50 });
+  assert.equal(result.success, false);
+  assert.match(result.error, /unreadable or malformed/);
+  assert.equal(storage.getItem("pacificEducationTermExaminationMarksV1"), malformed);
+});
+
+test("malformed teacher ability-review evidence blocks a review and is preserved", () => {
+  const { api, storage } = harness();
+  storage.setItem("pacificEducationActivityResponses", JSON.stringify([
+    activity("STU-001", 1, "teacher-approved"),
+    activity("STU-001", 2, "teacher-approved"),
+    activity("STU-001", 3, "teacher-approved"),
+    activity("STU-001", 4, "teacher-approved"),
+    activity("STU-001", 5, "teacher-approved")
+  ]));
+  assert.equal(api.recordTermMark({ studentId: "STU-001", classId: "CLASS-REF-1", term: "Term 1", subject: "English", mark: 40, maximum: 50 }).success, true);
+  const malformed = "{damaged-review-evidence";
+  storage.setItem("pacificEducationAbilityReviewRecordsV1", malformed);
+  const result = api.reviewRecommendation({ studentId: "STU-001", classId: "CLASS-REF-1", term: "Term 1", subject: "English" });
+  assert.equal(result.success, false);
+  assert.match(result.error, /required evidence/);
+  assert.equal(storage.getItem("pacificEducationAbilityReviewRecordsV1"), malformed);
+});

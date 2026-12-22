@@ -111,8 +111,20 @@
   function save(type, response, audio, ctx, verifiedVoice) {
     var outcome = assessmentPolicy(type, response, ctx, verifiedVoice);
     var key = "pacificEducationActivityResponses";
-    var items = [];
-    try { items = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
+    var items;
+    try {
+      var raw = window.localStorage.getItem(key);
+      items = raw === null ? [] : JSON.parse(raw);
+      if (!Array.isArray(items)) throw new Error("Saved learner evidence is not a valid list.");
+    } catch (e) {
+      var unavailablePanel = ctx && ctx.renderTargetId ? document.getElementById(ctx.renderTargetId) : document.getElementById("dailyLessonActivity");
+      if (unavailablePanel) {
+        unavailablePanel.textContent = "PacEdu cannot safely read the saved learner evidence. Your existing data has been preserved. This answer was not saved; ask the teacher to recover the evidence before trying again.";
+        unavailablePanel.hidden = false;
+        unavailablePanel.setAttribute("role", "alert");
+      }
+      return false;
+    }
     items.push({
       type: type,
       activityId: "daily-activity-" + type + "-day-" + ctx.dayNumber,
@@ -130,7 +142,17 @@
       reviewStatus: outcome.status,
       date: new Date().toISOString()
     });
-    localStorage.setItem(key, JSON.stringify(items.slice(-500)));
+    try {
+      window.localStorage.setItem(key, JSON.stringify(items.slice(-500)));
+    } catch (e) {
+      var failedSavePanel = ctx && ctx.renderTargetId ? document.getElementById(ctx.renderTargetId) : document.getElementById("dailyLessonActivity");
+      if (failedSavePanel) {
+        failedSavePanel.textContent = "PacEdu could not save this answer on the device. Your earlier saved evidence has not been intentionally cleared. Free storage and ask the teacher for help before retrying.";
+        failedSavePanel.hidden = false;
+        failedSavePanel.setAttribute("role", "alert");
+      }
+      return false;
+    }
 
     var recorder = window.PacificEducationDailyProgressRecorder;
     if (recorder && typeof recorder.record === "function") {
@@ -174,6 +196,7 @@
       });
       localStorage.setItem(homeKey, JSON.stringify(home.slice(-100)));
     }
+    return true;
   }
 
   function resetTemporaryAnswerState() {
@@ -187,8 +210,9 @@
     var verifiedVoice = !!window.__pacificEducationVerifiedVoiceAttempt;
     readAudio(function(audio) {
       if (verifiedVoice) { try { window.__pacificEducationVerifiedVoiceAttempt = false; } catch (e) {} }
-      save(type, response, audio, ctx, verifiedVoice);
+      var saved = save(type, response, audio, ctx, verifiedVoice);
       resetTemporaryAnswerState();
+      if (!saved) return;
       var status = assessmentPolicy(type, response, ctx, verifiedVoice).status;
       var panel = ctx.renderTargetId ? document.getElementById(ctx.renderTargetId) : document.getElementById("dailyLessonActivity");
       var completion = '<div class="activity"><h3>' + escape(LABELS[type]) + ' complete</h3><p>Your answer and the curriculum question have been recorded.</p>' +

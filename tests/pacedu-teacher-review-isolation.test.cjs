@@ -135,3 +135,11 @@ test("manual answer assignment is verified only for an exact selected-class rost
   assert.equal(resolver("Class 1", "learner-007").assignmentStatus, "unverified-manual-reference");
   assert.equal(resolver("class-1", "Learner not on roster").assignmentStatus, "unverified-manual-reference");
 });
+
+
+test("teacher review queue preserves malformed evidence and pauses review", () => {
+  assert.match(source, /function read\(k\)[\s\S]*?return Array\.isArray\(v\)\?v:null/);
+  assert.match(source, /if\(!savedActivities\|\|!savedAudio\)[\s\S]*?The original data has been preserved/);
+  assert.match(source, /var a=read\(KEY\);if\(!a\|\|!a\[index\]\)/);
+  assert.match(source, /function write\(k,v\)[\s\S]*?if\(!Array\.isArray\(current\)\)return false/);
+});

@@ -47,3 +47,29 @@ test("teacher quick manual answer entry saves a pending response and clears fiel
   });
   expect(saved[0].originalResponse).toBe("");
 });
+
+
+test("teacher quick manual answer entry preserves malformed evidence and refuses to overwrite it", async ({ page }) => {
+  await page.goto(baseURL, { waitUntil: "domcontentloaded" });
+  const malformed = "{broken-evidence";
+  await page.evaluate((raw) => {
+    document.body.innerHTML = '<main><section id="teacherDashboard"></section></main>';
+    localStorage.setItem("pacificEducationActivityResponses", raw);
+  }, malformed);
+  await page.addScriptTag({ url: "./js/pacificEducationTeacherQuickManualAnswer.js?v=20261220-fail-closed" });
+  await page.evaluate(() => window.PacificEducationTeacherQuickAnswer.build());
+
+  const panel = page.locator("#pacificEducationTeacherQuickAnswer");
+  await panel.locator("#peQuickAnswerLearner").fill("Learner B");
+  await panel.locator("#peQuickAnswerClass").fill("Class 4");
+  await panel.locator("#peQuickAnswerSubject").fill("Mathematics");
+  await panel.locator("#peQuickAnswerTerm").fill("Term 2");
+  await panel.locator("#peQuickAnswerDay").fill("13");
+  await panel.locator("#peQuickAnswerQuestion").fill("What is 4 + 4?");
+  await panel.locator("#peQuickAnswerResponse").fill("Eight");
+  await panel.getByRole("button", { name: "Save answer & next", exact: true }).click();
+
+  await expect(panel.locator("#peQuickAnswerStatus")).toContainText("cannot be read");
+  const after = await page.evaluate(() => localStorage.getItem("pacificEducationActivityResponses"));
+  expect(after).toBe(malformed);
+});

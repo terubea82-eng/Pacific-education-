@@ -159,8 +159,18 @@
         return;
       }
 
-      var responses = read(RESPONSES_KEY, []);
-      if (!Array.isArray(responses)) responses = [];
+      var responses;
+      try {
+        var existingRaw = window.localStorage.getItem(RESPONSES_KEY);
+        responses = existingRaw === null ? [] : JSON.parse(existingRaw);
+        if (!Array.isArray(responses)) {
+          status.textContent = "Saved learner evidence is not a valid list. No answer was saved or overwritten; recovery is required.";
+          return;
+        }
+      } catch (_) {
+        status.textContent = "Saved learner evidence cannot be read. No answer was saved or overwritten; recovery is required.";
+        return;
+      }
       var now = new Date().toISOString();
       var assignment = resolveAssignment(classValue, learnerName);
       responses.push({
@@ -196,7 +206,7 @@
         prototype: true
       });
       try {
-        window.localStorage.setItem(RESPONSES_KEY, JSON.stringify(responses.slice(-500)));
+        window.localStorage.setItem(RESPONSES_KEY, JSON.stringify(responses));
       } catch (_) {
         status.textContent = "Could not save on this device. Check available storage and try again.";
         return;

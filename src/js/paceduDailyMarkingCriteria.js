@@ -307,7 +307,22 @@
   if(global.document){
     if(global.document.readyState==="loading")global.document.addEventListener("DOMContentLoaded",function(){install();installPanel();});
     else {install();installPanel();}
-    if(global.MutationObserver && global.document.body){var observer=new global.MutationObserver(function(){install();installPanel();});observer.observe(global.document.body,{childList:true,subtree:true});}
+    if(global.MutationObserver && global.document.body){
+      var observerTimer=null;
+      var observerOptions={childList:true,subtree:true};
+      var observer=new global.MutationObserver(function(){
+        observer.disconnect();
+        if(observerTimer!==null)global.clearTimeout(observerTimer);
+        observerTimer=global.setTimeout(function(){
+          observerTimer=null;
+          install();
+          installPanel();
+          var ready=!!(global.PacEduDailyWorksheetContent&&global.PacEduTermLearningPlan&&global.PacEduPracticeExamPaper&&global.document.getElementById("paceduDailyMarkingCriteriaPanel"));
+          if(!ready)observer.observe(global.document.body,observerOptions);
+        },100);
+      });
+      observer.observe(global.document.body,observerOptions);
+    }
     if(typeof global.setInterval==="function"){var tries=0;var timer=global.setInterval(function(){tries++;install();installPanel();if((global.PacEduDailyWorksheetContent&&global.PacEduTermLearningPlan&&global.PacEduPracticeExamPaper&&global.document.getElementById("paceduDailyMarkingCriteriaPanel"))||tries>=40)global.clearInterval(timer);},100);}
   } else { install(); }
 })(window);
