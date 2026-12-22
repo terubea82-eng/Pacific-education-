@@ -19,7 +19,7 @@
   }
 
   function decodeDataUrl(value) {
-    const match = /^data:([^;,]+)?(;base64)?,([\s\\S]*)$/i.exec(value);
+    const match = /^data:([^;,]+)?(;base64)?,([\s\S]*)$/i.exec(value);
     if (!match) throw fail("INVALID_LEGACY_MEDIA", "Legacy media data URL is malformed.");
     const mimeType = match[1] || "application/octet-stream";
     let bytes;
