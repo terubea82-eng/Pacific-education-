@@ -60,8 +60,9 @@
         throw fail("STABLE_EVENT_ID_REQUIRED", "Caller must retain recordId and eventId so an interrupted save can be retried idempotently.");
       }
       if (!input.activityId || !input.questionText || !input.createdAt ||
-          !input.recordType || !input.response || typeof input.response !== "string") {
-        throw fail("INCOMPLETE_ACTIVITY", "Activity, question, timestamp, type and response are required.");
+          !input.recordType || typeof input.response !== "string" ||
+          (!input.response.trim() && !input.audioDataUrl)) {
+        throw fail("INCOMPLETE_ACTIVITY", "Activity, question, timestamp, evidence type and a text or audio response are required.");
       }
       const media = [];
       if (input.audioDataUrl) {
@@ -90,7 +91,14 @@
         day: Number(input.day) || 1,
         questionText: input.questionText,
         response: input.response,
+        type: input.type || null,
+        activityTitle: input.activityTitle || "",
+        curriculumContext: input.curriculumContext || null,
         reviewStatus: input.reviewStatus || "pending-teacher-review",
+        score: input.score == null ? null : input.score,
+        assessed: input.assessed === true,
+        passingScore: input.passingScore == null ? null : input.passingScore,
+        assessmentId: input.assessmentId || null,
         createdAt: input.createdAt,
         source: "pacedu-learner-activity"
       };
