@@ -262,6 +262,50 @@
       return requestResult(tx.objectStore("evidenceRecords").get(recordId));
     }
 
+    async function listEvidence(options) {
+      const settings = options || {};
+      const limit = settings.limit == null ? 25 : settings.limit;
+      if (!Number.isInteger(limit) || limit < 1 || limit > 100) {
+        throw fail("INVALID_PAGE_SIZE", "Evidence page size must be between 1 and 100.");
+      }
+      if (settings.afterRecordId != null &&
+          (typeof settings.afterRecordId !== "string" || !settings.afterRecordId.trim())) {
+        throw fail("INVALID_CURSOR", "afterRecordId must be a non-empty record ID.");
+      }
+      const db = await database();
+      const tx = db.transaction("evidenceRecords", "readonly");
+      const store = tx.objectStore("evidenceRecords");
+      const range = settings.afterRecordId && typeof IDBKeyRange !== "undefined"
+        ? IDBKeyRange.lowerBound(settings.afterRecordId, true) : null;
+      return new Promise((resolve, reject) => {
+        const rows = [];
+        let nextCursor = null;
+        let hasMore = false;
+        const request = store.openCursor(range);
+        request.onerror = () => reject(request.error || fail("LIST_FAILED", "Could not list evidence records."));
+        request.onsuccess = () => {
+          const cursor = request.result;
+          if (!cursor) {
+            resolve({ records: rows, nextCursor, hasMore });
+            return;
+          }
+          const record = cursor.value;
+          const typeMatches = !settings.recordType || record.recordType === settings.recordType;
+          const sourceMatches = !settings.sourceFeature || record.sourceFeature === settings.sourceFeature;
+          if (typeMatches && sourceMatches) {
+            if (rows.length === limit) {
+              hasMore = true;
+              resolve({ records: rows, nextCursor: rows[rows.length - 1].recordId, hasMore });
+              return;
+            }
+            rows.push(record);
+            nextCursor = record.recordId;
+          }
+          cursor.continue();
+        };
+      });
+    }
+
     async function getEvidenceMedia(mediaId) {
       const db = await database();
       const tx = db.transaction("evidenceMedia", "readonly");
@@ -312,7 +356,7 @@
       dbPromise = null;
     }
 
-    return Object.freeze({ appendEvidence, updateEvidence, getEvidence, getEvidenceMedia, quarantineLegacySource, openDatabase: database, close });
+    return Object.freeze({ appendEvidence, updateEvidence, getEvidence, listEvidence, getEvidenceMedia, quarantineLegacySource, openDatabase: database, close });
   }
 
   return Object.freeze({ create, openDatabase, constants: Object.freeze({ DB_NAME, DB_VERSION, MAX_RECORD_BYTES, MAX_QUARANTINE_BYTES }) });
