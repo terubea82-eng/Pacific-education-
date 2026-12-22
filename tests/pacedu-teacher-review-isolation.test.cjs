@@ -135,3 +135,34 @@ test("manual answer assignment is verified only for an exact selected-class rost
   assert.equal(resolver("Class 1", "learner-007").assignmentStatus, "unverified-manual-reference");
   assert.equal(resolver("class-1", "Learner not on roster").assignmentStatus, "unverified-manual-reference");
 });
+
+
+test("corrupt teacher evidence is preserved and review actions are refused", () => {
+  const harness = createHarness([]);
+  const raw = "{malformed teacher evidence";
+  harness.values.set("pacificEducationActivityResponses", raw);
+  harness.api.review(0, "approved");
+  assert.equal(harness.values.get("pacificEducationActivityResponses"), raw);
+  assert.equal(harness.events.length, 0);
+});
+
+test("teacher review preserves evidence beyond the former 500-record truncation limit", () => {
+  const records = Array.from({ length: 501 }, (_, index) => ({
+    responseId: "response-" + index,
+    type: "short_answer",
+    studentId: "STU-001",
+    classId: "CLASS-REF-1",
+    subject: "English",
+    term: "Term 1",
+    day: 1,
+    questionText: "Question " + index,
+    response: "Answer " + index,
+    reviewStatus: index === 500 ? "pending-teacher-review" : "teacher-approved"
+  }));
+  const harness = createHarness(records);
+  harness.api.review(500, "approved");
+  const saved = JSON.parse(harness.values.get("pacificEducationActivityResponses"));
+  assert.equal(saved.length, 501);
+  assert.equal(saved[0].responseId, "response-0");
+  assert.equal(saved[500].reviewStatus, "teacher-approved");
+});

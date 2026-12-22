@@ -70,3 +70,10 @@ test("registration save message discloses session-only storage and no cross-devi
   assert.match(index, /Registration is saved for this open app session only/);
   assert.match(index, /does not sync to another device/);
 });
+
+test("camera evidence refuses to overwrite an unreadable learner response store", () => {
+  assert.match(camera, /return Array\.isArray\(value\) \? value : null/);
+  assert.match(camera, /Cannot save this photo safely: existing learner evidence is unreadable/);
+  assert.match(camera, /var items = readItems\(\);/);
+  assert.match(camera, /if \(!Array\.isArray\(items\)\)/);
+});
