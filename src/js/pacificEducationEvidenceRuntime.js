@@ -103,6 +103,12 @@
     var normalized;
     try { normalized = normalize(raw); }
     catch (error) {
+      // Oversized but otherwise valid evidence is not malformed. Do not try to
+      // quarantine a record that exceeds the same storage limit; leave its
+      // exact legacy bytes untouched and report a clear blocked state.
+      if (error && error.code === "LEGACY_RECORD_TOO_LARGE") {
+        return Promise.resolve({ sourceKey: key, status: "blocked", reason: error.code });
+      }
       return sha256(raw).then(function (fingerprint) {
         var id = "legacy-quarantine-" + fingerprint.slice(0, 32);
         var store = window.PacificEducationEvidenceStore.create();
