@@ -125,8 +125,11 @@ test("revision-checked update rejects stale writers and preserves the latest rec
   expect(result).toEqual({
     first: { status: "updated", recordId: "record-revision", revision: 2 },
     staleCode: "REVISION_CONFLICT",
+    immutableCode: "IMMUTABLE_FIELD",
     revision: 2,
-    comment: "approved"
+    originalComment: "first",
+    reviewStatus: "teacher-approved",
+    teacherComment: "approved"
   });
 });
 
