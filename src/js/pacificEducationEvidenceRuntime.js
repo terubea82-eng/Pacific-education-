@@ -38,7 +38,6 @@
       __paceduDeferredMedia: true,
       mimeType: (header.match(/^data:([^;]+)/i) || [])[1] || "application/octet-stream",
       byteLength: comma >= 0 ? Math.floor((value.length - comma - 1) * 3 / 4) : value.length,
-      sha256: null
     };
   }
 
@@ -106,13 +105,17 @@
     catch (error) {
       return sha256(raw).then(function (fingerprint) {
         var id = "legacy-quarantine-" + fingerprint.slice(0, 32);
-        return window.PacificEducationEvidenceMigration.create({
-          store: window.PacificEducationEvidenceStore.create()
-        }).quarantineMalformedSource(key, raw, error.code || "INVALID_SOURCE", id).then(function (result) {
+        var store = window.PacificEducationEvidenceStore.create();
+        var migration = window.PacificEducationEvidenceMigration.create({ store: store });
+        return migration.quarantineMalformedSource(key, raw, error.code || "INVALID_SOURCE", id).then(function (result) {
+          store.close();
           return { sourceKey: key, status: result.status, reason: error.code || "INVALID_SOURCE" };
         }).catch(function (quarantineError) {
+          store.close();
           return { sourceKey: key, status: "quarantine_refused", reason: quarantineError.code || "QUARANTINE_FAILED" };
         });
+      }).catch(function (hashError) {
+        return { sourceKey: key, status: "blocked", reason: hashError.code || "QUARANTINE_HASH_FAILED" };
       });
     }
 
