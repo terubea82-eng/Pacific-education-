@@ -1,0 +1,120 @@
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const Submission = require("../src/js/pacificEducationLearnerEvidenceSubmission.js");
+
+function harness(options) {
+  const values = new Map();
+  const calls = [];
+  const win = {
+    crypto: { randomUUID: (() => { let n = 0; return () => "uuid-" + (++n); })() },
+    Blob,
+    atob,
+    sessionStorage: {
+      getItem(key) { return values.has(key) ? values.get(key) : null; },
+      setItem(key, value) { values.set(key, value); },
+      removeItem(key) { values.delete(key); }
+    },
+    localStorage: {
+      getItem(key) { return values.has("local:" + key) ? values.get("local:" + key) : null; },
+      setItem(key, value) { values.set("local:" + key, value); }
+    },
+    PacificEducationEvidenceRuntime: {
+      async start() { calls.push("ready"); return options && options.readiness || { ready: true, status: "completed" }; }
+    },
+    PacificEducationEvidenceStore: {
+      create() {
+        calls.push("store");
+        return {
+          async appendEvidence() { throw new Error("adapter mock should handle persistence"); },
+          close() { calls.push("close"); }
+        };
+      }
+    },
+    PacificEducationEvidenceAdapter: {
+      create({ store }) {
+        return {
+          async submitActivity(input) {
+            calls.push("commit");
+            if (options && options.commitError) throw options.commitError;
+            if (options && options.capture) options.capture(input);
+            return { status: options && options.already ? "already_committed" : "committed", ready: true, recordId: input.recordId, revision: 1, mediaCount: input.audioDataUrl ? 1 : 0 };
+          }
+        };
+      }
+    }
+  };
+  return { win, values, calls, service: Submission.create({ window: win }) };
+}
+function input(overrides) {
+  return Object.assign({
+    type: "short_answer",
+    response: "My answer",
+    audioDataUrl: "",
+    context: { dayNumber: 1, questionText: "Question?", subjectId: "Mathematics", term: "Term 1" },
+    outcome: { status: "pending-teacher-review", evidenceType: "daily-practice", score: null, assessed: false }
+  }, overrides || {});
+}
+
+test("does not save or mirror until migration readiness is confirmed", async () => {
+  const h = harness({ readiness: { ready: false, status: "blocked" } });
+  await assert.rejects(h.service.save(input()), error => error.code === "EVIDENCE_MIGRATION_BLOCKED");
+  assert.deepEqual(h.calls, ["ready"]);
+  assert.equal(h.win.localStorage.getItem("pacificEducationActivityResponses"), null);
+});
+
+test("commits canonical evidence before writing the compatibility mirror", async () => {
+  const h = harness();
+  const result = await h.service.save(input());
+  assert.deepEqual(h.calls.slice(0, 3), ["ready", "store", "commit"]);
+  assert.equal(result.status, "committed");
+  assert.equal(result.legacyMirrored, true);
+  const rows = JSON.parse(h.win.localStorage.getItem("pacificEducationActivityResponses"));
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].response, "My answer");
+  assert.equal(h.win.sessionStorage.getItem("paceduLearnerEvidencePendingV1"), null);
+});
+
+test("reuses stable IDs and timestamp after an interrupted retry with the same payload", async () => {
+  let first;
+  const h = harness({ commitError: new Error("temporary failure"), capture: value => { first = value; } });
+  await assert.rejects(h.service.save(input()), /temporary failure/);
+  const pending = h.win.sessionStorage.getItem("paceduLearnerEvidencePendingV1");
+  assert.ok(pending);
+  h.win.PacificEducationEvidenceAdapter.create = () => ({
+    async submitActivity(value) {
+      assert.equal(value.recordId, first.recordId);
+      assert.equal(value.eventId, first.eventId);
+      assert.equal(value.createdAt, first.createdAt);
+      return { status: "already_committed", recordId: value.recordId, revision: 1, mediaCount: 0 };
+    }
+  });
+  const result = await h.service.save(input());
+  assert.equal(result.status, "already_committed");
+  assert.equal(h.win.sessionStorage.getItem("paceduLearnerEvidencePendingV1"), null);
+});
+
+test("audio-only submissions are allowed and mirrored only after canonical commit", async () => {
+  let captured;
+  const h = harness({ capture: value => { captured = value; } });
+  const result = await h.service.save(input({ response: "", audioDataUrl: "data:audio/webm;base64,AQID" }));
+  assert.equal(result.mediaCount, 1);
+  assert.ok(captured.mediaId);
+  const home = JSON.parse(h.win.localStorage.getItem("pacificEducationHomeSubmissions"));
+  assert.equal(home[0].audioDataUrl, "data:audio/webm;base64,AQID");
+});
+
+test("storage failure never creates a localStorage fallback or success result", async () => {
+  const h = harness({ commitError: Object.assign(new Error("quota"), { code: "QUOTA_EXCEEDED" }) });
+  await assert.rejects(h.service.save(input()), /quota/);
+  assert.equal(h.win.localStorage.getItem("pacificEducationActivityResponses"), null);
+  assert.ok(h.win.sessionStorage.getItem("paceduLearnerEvidencePendingV1"));
+});
+
+test("malformed legacy storage is preserved and reported as a mirror warning", async () => {
+  const h = harness();
+  h.win.localStorage.setItem("pacificEducationActivityResponses", "{broken");
+  const result = await h.service.save(input());
+  assert.equal(result.status, "committed");
+  assert.equal(result.legacyMirrored, false);
+  assert.equal(h.win.localStorage.getItem("pacificEducationActivityResponses"), "{broken");
+});
