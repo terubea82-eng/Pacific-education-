@@ -222,10 +222,13 @@
           !patch || typeof patch !== "object" || Array.isArray(patch)) {
         throw fail("INVALID_UPDATE", "recordId, expectedRevision and a patch object are required.");
       }
-      if (Object.prototype.hasOwnProperty.call(patch, "recordId") ||
-          Object.prototype.hasOwnProperty.call(patch, "eventId") ||
-          Object.prototype.hasOwnProperty.call(patch, "revision")) {
-        throw fail("IMMUTABLE_FIELD", "recordId, eventId and revision cannot be changed.");
+      const immutableFields = [
+        "recordId", "eventId", "revision", "recordType", "payload",
+        "provenance", "createdAt", "mediaIds", "schemaVersion",
+        "sourceFeature", "legacySourceKey", "legacySourceRecordId"
+      ];
+      if (immutableFields.some(field => Object.prototype.hasOwnProperty.call(patch, field))) {
+        throw fail("IMMUTABLE_FIELD", "Original evidence content, provenance, identity and media manifest cannot be overwritten; append a separate review event.");
       }
       const db = await database();
       const tx = db.transaction("evidenceRecords", "readwrite");
