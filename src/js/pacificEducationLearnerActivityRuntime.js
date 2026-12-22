@@ -16,6 +16,7 @@
   };
   var active = { type: null, day: 0, context: {} };
   var recordedAudioBlob = null;
+  var submissionInFlight = false;
 
   function escape(value) {
     if (typeof window.escapeHTML === "function") return window.escapeHTML(String(value == null ? "" : value));
@@ -130,6 +131,8 @@
 }
 
   function complete(type, response, retryContext) {
+    if (submissionInFlight) return;
+    submissionInFlight = true;
     var ctx = active.context;
     var verifiedVoice = retryContext ? retryContext.verifiedVoice === true : !!window.__pacificEducationVerifiedVoiceAttempt;
     readAudio(function(audio) {
@@ -160,10 +163,12 @@
         speak("Your answer has not been saved yet. Please retry saving before continuing.");
       }
       if (audio === null) {
+        submissionInFlight = false;
         showFailure(new Error("The audio recording could not be read. Your answer has not been saved."));
         return;
       }
       save(type, response, audio, ctx, verifiedVoice).then(function(saveResult) {
+        submissionInFlight = false;
         resetTemporaryAnswerState();
         var status = assessmentPolicy(type, response, ctx, verifiedVoice).status;
         var completion = '<div class="activity"><h3>' + escape(LABELS[type]) + ' saved</h3><p>Your answer and the curriculum question have been saved to the PacEdu evidence store.</p>' +
@@ -184,7 +189,10 @@
         } else if (typeof window.showLesson === "function") {
           window.showLesson(LABELS[type] + " — Saved", completion);
         }
-      }).catch(showFailure);
+      }).catch(function(error) {
+        submissionInFlight = false;
+        showFailure(error);
+      });
     });
   }
 
