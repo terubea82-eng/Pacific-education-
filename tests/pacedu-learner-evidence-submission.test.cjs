@@ -35,8 +35,8 @@ function harness(options) {
         return {
           async submitActivity(input) {
             calls.push("commit");
-            if (options && options.commitError) throw options.commitError;
             if (options && options.capture) options.capture(input);
+            if (options && options.commitError) throw options.commitError;
             return { status: options && options.already ? "already_committed" : "committed", ready: true, recordId: input.recordId, revision: 1, mediaCount: input.audioDataUrl ? 1 : 0 };
           }
         };
