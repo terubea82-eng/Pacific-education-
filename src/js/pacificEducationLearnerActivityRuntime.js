@@ -16,6 +16,7 @@
   };
   var active = { type: null, day: 0, context: {} };
   var recordedAudioBlob = null;
+  var submissionInFlight = false;
 
   function escape(value) {
     if (typeof window.escapeHTML === "function") return window.escapeHTML(String(value == null ? "" : value));
@@ -41,7 +42,7 @@
     if (!file) return done("");
     var reader = new FileReader();
     reader.onload = function() { done(String(reader.result || "")); };
-    reader.onerror = function() { done(""); };
+    reader.onerror = function() { done(null); };
     reader.readAsDataURL(file);
   }
 
@@ -110,70 +111,17 @@
 
   function save(type, response, audio, ctx, verifiedVoice) {
     var outcome = assessmentPolicy(type, response, ctx, verifiedVoice);
-    var key = "pacificEducationActivityResponses";
-    var items = [];
-    try { items = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
-    items.push({
+    var bridge = window.PacificEducationLearnerEvidenceSubmission;
+    if (!bridge || typeof bridge.save !== "function") {
+      return Promise.reject(new Error("The canonical learner evidence submission service is unavailable. Your answer has not been confirmed."));
+    }
+    return bridge.save({
       type: type,
-      activityId: "daily-activity-" + type + "-day-" + ctx.dayNumber,
-      studentId: ctx.studentId || null,
-      identityStatus: ctx.identityStatus || "awaiting-verified-learner-and-class",
-      day: ctx.dayNumber,
-      response: response || "",
-      questionText: ctx.questionText,
+      response: String(response == null ? "" : response),
       audioDataUrl: audio || "",
-      classId: ctx.classId,
-      classLevel: ctx.level,
-      subject: ctx.subjectId,
-      term: ctx.term,
-      curriculumContext: ctx,
-      reviewStatus: outcome.status,
-      date: new Date().toISOString()
+      context: ctx,
+      outcome: outcome
     });
-    localStorage.setItem(key, JSON.stringify(items.slice(-500)));
-
-    var recorder = window.PacificEducationDailyProgressRecorder;
-    if (recorder && typeof recorder.record === "function") {
-      try {
-        recorder.record({
-          status: outcome.assessed ? "assessed" : "practised",
-          evidenceType: outcome.evidenceType,
-          score: outcome.score,
-          passingScore: 60,
-          activityId: "daily-activity-" + type + "-day-" + ctx.dayNumber,
-          classId: ctx.classId,
-          assessmentId: "daily-activity-" + type,
-          level: ctx.level,
-          subjectId: ctx.subjectId,
-          term: ctx.term,
-          dayNumber: ctx.dayNumber,
-          notes: "Pilot learner response. Review status: " + outcome.status
-        });
-      } catch (e) {}
-    }
-
-    if (audio) {
-      var homeKey = "pacificEducationHomeSubmissions";
-      var home = [];
-      try { home = JSON.parse(localStorage.getItem(homeKey) || "[]"); } catch (e) {}
-      home.push({
-        submissionId: "audio-activity-" + Date.now(),
-        classId: ctx.classId,
-        studentId: ctx.studentId || null,
-        studentName: (function(){try{var c=JSON.parse(sessionStorage.getItem("paceduActiveStudentContextV1")||"null");return c&&c.identityVerified===true?String(c.displayName||"Student"):"Student";}catch(e){return "Student";}})(),
-        classLevel: ctx.level,
-        subject: ctx.subjectId,
-        term: ctx.term,
-        type: "daily-activity-audio",
-        activityType: type,
-        day: ctx.dayNumber,
-        answers: [{ questionNumber: 1, question: ctx.questionText, answer: response || "" }],
-        audioDataUrl: audio,
-        status: "pending-special-education-review",
-        submittedAt: new Date().toISOString()
-      });
-      localStorage.setItem(homeKey, JSON.stringify(home.slice(-100)));
-    }
   }
 
   function resetTemporaryAnswerState() {
@@ -182,32 +130,69 @@
     if (input) { try { input.value = ""; } catch (e) {} }
 }
 
-  function complete(type, response) {
+  function complete(type, response, retryContext) {
+    if (submissionInFlight) return;
+    submissionInFlight = true;
     var ctx = active.context;
-    var verifiedVoice = !!window.__pacificEducationVerifiedVoiceAttempt;
+    var verifiedVoice = retryContext ? retryContext.verifiedVoice === true : !!window.__pacificEducationVerifiedVoiceAttempt;
     readAudio(function(audio) {
-      if (verifiedVoice) { try { window.__pacificEducationVerifiedVoiceAttempt = false; } catch (e) {} }
-      save(type, response, audio, ctx, verifiedVoice);
-      resetTemporaryAnswerState();
-      var status = assessmentPolicy(type, response, ctx, verifiedVoice).status;
+      if (verifiedVoice && !retryContext) { try { window.__pacificEducationVerifiedVoiceAttempt = false; } catch (e) {} }
       var panel = ctx.renderTargetId ? document.getElementById(ctx.renderTargetId) : document.getElementById("dailyLessonActivity");
-      var completion = '<div class="activity"><h3>' + escape(LABELS[type]) + ' complete</h3><p>Your answer and the curriculum question have been recorded.</p>' +
-        '<p><strong>Review:</strong> ' + escape(status) + '</p>' +
-        '<p>Teacher review is required when no verified answer key is available.</p>' +
-        '<button type="button" id="peContinueLearning">📚 Continue Learning</button></div>';
-      if (panel) {
-        panel.innerHTML = completion;
-        panel.hidden = false;
-        panel.setAttribute("aria-live", "polite");
-        var continueButton = document.getElementById("peContinueLearning");
-        if (continueButton) continueButton.addEventListener("click", function() {
-          resetTemporaryAnswerState();
-          if (typeof window.startDailyLesson === "function") window.startDailyLesson();
-        });
-        panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      } else if (typeof window.showLesson === "function") {
-        window.showLesson(LABELS[type] + " — Complete", completion);
+      function showFailure(error) {
+        var message = error && error.message ? error.message : "The answer could not be saved.";
+        var failure = '<div class="activity" role="alert"><h3>Answer not yet saved</h3><p>' + escape(message) + '</p>' +
+          '<p>Your answer has not been confirmed. Keep this page open and retry.</p>' +
+          '<button type="button" id="peRetryEvidenceSave">Retry saving answer</button></div>';
+        if (panel) {
+          panel.innerHTML = failure;
+          panel.hidden = false;
+          panel.setAttribute("aria-live", "assertive");
+          var retry = document.getElementById("peRetryEvidenceSave");
+          if (retry) retry.addEventListener("click", function() {
+            retry.disabled = true;
+            complete(type, response, { verifiedVoice: verifiedVoice });
+          });
+        } else if (typeof window.showLesson === "function") {
+          window.showLesson(LABELS[type] + " — Save required", failure);
+          var retryFallback = document.getElementById("peRetryEvidenceSave");
+          if (retryFallback) retryFallback.addEventListener("click", function() {
+            retryFallback.disabled = true;
+            complete(type, response, { verifiedVoice: verifiedVoice });
+          });
+        }
+        speak("Your answer has not been saved yet. Please retry saving before continuing.");
       }
+      if (audio === null) {
+        submissionInFlight = false;
+        showFailure(new Error("The audio recording could not be read. Your answer has not been saved."));
+        return;
+      }
+      save(type, response, audio, ctx, verifiedVoice).then(function(saveResult) {
+        submissionInFlight = false;
+        resetTemporaryAnswerState();
+        var status = assessmentPolicy(type, response, ctx, verifiedVoice).status;
+        var completion = '<div class="activity"><h3>' + escape(LABELS[type]) + ' saved</h3><p>Your answer and the curriculum question have been saved to the PacEdu evidence store.</p>' +
+          '<p><strong>Review:</strong> ' + escape(status) + '</p>' +
+          (saveResult.legacyMirrored ? '' : '<p role="status">The canonical evidence is saved, but an older teacher-view copy could not be refreshed. It has not been overwritten.</p>') +
+          '<p>Teacher review is required when no verified answer key is available.</p>' +
+          '<button type="button" id="peContinueLearning">📚 Continue Learning</button></div>';
+        if (panel) {
+          panel.innerHTML = completion;
+          panel.hidden = false;
+          panel.setAttribute("aria-live", "polite");
+          var continueButton = document.getElementById("peContinueLearning");
+          if (continueButton) continueButton.addEventListener("click", function() {
+            resetTemporaryAnswerState();
+            if (typeof window.startDailyLesson === "function") window.startDailyLesson();
+          });
+          panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        } else if (typeof window.showLesson === "function") {
+          window.showLesson(LABELS[type] + " — Saved", completion);
+        }
+      }).catch(function(error) {
+        submissionInFlight = false;
+        showFailure(error);
+      });
     });
   }
 

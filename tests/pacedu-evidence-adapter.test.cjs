@@ -92,3 +92,32 @@ test("adapter refuses malformed audio without discarding the answer through a fa
   await assert.rejects(adapter.submitActivity(activity({ audioDataUrl: "not-a-data-url" })), error => error.code === "AUDIO_PAYLOAD_INVALID");
   assert.equal(called, false);
 });
+
+test("adapter accepts audio-only evidence and preserves assessment context", async () => {
+  let received;
+  const store = {
+    async appendEvidence(record, media) {
+      received = { record, media };
+      return { status: "committed", recordId: record.recordId, revision: 1 };
+    }
+  };
+  const adapter = Adapter.create({ store, crypto, Blob, atob });
+  const result = await adapter.submitActivity(activity({
+    response: "",
+    audioDataUrl: "data:audio/webm;base64,AQID",
+    mediaId: "media-audio-only",
+    type: "short_answer",
+    activityTitle: "Daily reading",
+    curriculumContext: { subjectId: "English", dayNumber: 4 },
+    score: null,
+    assessed: false,
+    assessmentId: "daily-reading-4"
+  }));
+  assert.equal(result.status, "committed");
+  assert.equal(received.record.response, "");
+  assert.equal(received.record.type, "short_answer");
+  assert.equal(received.record.activityTitle, "Daily reading");
+  assert.deepEqual(received.record.curriculumContext, { subjectId: "English", dayNumber: 4 });
+  assert.equal(received.record.assessed, false);
+  assert.equal(received.media.length, 1);
+});
