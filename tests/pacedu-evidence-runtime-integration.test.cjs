@@ -91,11 +91,15 @@ test("live runtime migration imports learner, home and offline snapshots without
 
   expect(result.runtime.status).toBe("completed");
   expect(result.runtime.sources.map(item => item.status)).toEqual(["verified", "verified", "verified"]);
-  expect(result.recordCount).toBe(4);\n  expect(result.mediaCount).toBe(2);
+  expect(result.recordCount).toBe(4);
+  expect(result.mediaCount).toBe(2);
   expect(result.quarantineCount).toBe(0);
   expect(result.photoDeferred).toBe(true);
   expect(result.photoMime).toBe("image/jpeg");
-  expect(result.audioDeferred).toBe(true);\n  expect(result.photoMediaText).toBe("ABCDEFG");\n  expect(result.audioMediaText).toBe("ABC");\n  expect(result.mediaChecksumsPresent).toBe(true);
+  expect(result.audioDeferred).toBe(true);
+  expect(result.photoMediaText).toBe("ABCDEFG");
+  expect(result.audioMediaText).toBe("ABC");
+  expect(result.mediaChecksumsPresent).toBe(true);
   expect(result.originalActivity).toBe(source.activity);
   expect(result.originalHome).toBe(source.home);
   expect(result.originalQueue).toBe(source.queue);
