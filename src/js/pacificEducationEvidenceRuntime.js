@@ -1,0 +1,189 @@
+/* PacEdu — runtime legacy-evidence migration bootstrap.
+ * Copies a verified snapshot into IndexedDB without deleting or rewriting localStorage.
+ * Large data-URL media is represented by a checksum/size manifest; the original media
+ * remains untouched in its legacy source until a dedicated media migration is approved.
+ */
+(function (window) {
+  "use strict";
+
+  var SOURCE_KEYS = [
+    "pacificEducationActivityResponses",
+    "pacificEducationHomeSubmissions",
+    "pacificEducationOfflineProgressQueue"
+  ];
+  var started = null;
+  var lastResult = null;
+
+  function fail(code, message) {
+    var error = new Error(message);
+    error.code = code;
+    return error;
+  }
+
+  function sha256(value) {
+    if (!window.crypto || !window.crypto.subtle) {
+      return Promise.reject(fail("CRYPTO_UNAVAILABLE", "Evidence migration requires SHA-256 support."));
+    }
+    return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(value)).then(function (hash) {
+      return Array.prototype.map.call(new Uint8Array(hash), function (byte) {
+        return byte.toString(16).padStart(2, "0");
+      }).join("");
+    });
+  }
+
+  function mediaManifest(value) {
+    var comma = value.indexOf(",");
+    var header = comma >= 0 ? value.slice(0, comma) : "";
+    return {
+      __paceduDeferredMedia: true,
+      mimeType: (header.match(/^data:([^;]+)/i) || [])[1] || "application/octet-stream",
+      byteLength: comma >= 0 ? Math.floor((value.length - comma - 1) * 3 / 4) : value.length,
+      sha256: null
+    };
+  }
+
+  function sanitize(value, path, deferred) {
+    if (typeof value === "string" && /^data:(?:image|audio|video)\//i.test(value)) {
+      var manifest = mediaManifest(value);
+      deferred.push({ path: path, mimeType: manifest.mimeType, byteLength: manifest.byteLength, value: value });
+      return { __paceduDeferredMedia: true, mimeType: manifest.mimeType, byteLength: manifest.byteLength };
+    }
+    if (Array.isArray(value)) {
+      return value.map(function (item, index) { return sanitize(item, path + "[" + index + "]", deferred); });
+    }
+    if (value && typeof value === "object") {
+      var result = {};
+      Object.keys(value).forEach(function (key) {
+        result[key] = sanitize(value[key], path ? path + "." + key : key, deferred);
+      });
+      return result;
+    }
+    return value;
+  }
+
+  function normalize(raw) {
+    var records;
+    try { records = JSON.parse(raw); }
+    catch (_) { throw fail("MALFORMED_SOURCE", "Legacy evidence is not valid JSON."); }
+    if (!Array.isArray(records) || records.some(function (item) {
+      return !item || typeof item !== "object" || Array.isArray(item);
+    })) {
+      throw fail("INVALID_SOURCE_SHAPE", "Legacy evidence must be an array of records.");
+    }
+    var deferredMedia = [];
+    var normalized = records.map(function (record, index) {
+      var media = [];
+      var copy = sanitize(record, "records[" + index + "]", media);
+      if (media.length) {
+        copy.__paceduDeferredMedia = media.map(function (item) {
+          return { path: item.path, mimeType: item.mimeType, byteLength: item.byteLength };
+        });
+      }
+      return copy;
+    });
+    var snapshot = JSON.stringify(normalized);
+    var maxBytes = window.PacificEducationEvidenceStore.constants.MAX_RECORD_BYTES;
+    var tooLarge = normalized.findIndex(function (record) {
+      return new TextEncoder().encode(JSON.stringify({
+        recordId: "preflight",
+        eventId: "preflight",
+        recordType: "legacy-import",
+        payload: { legacyRecord: record }
+      })).byteLength > maxBytes;
+    });
+    if (tooLarge >= 0) throw fail("LEGACY_RECORD_TOO_LARGE", "Legacy record " + tooLarge + " exceeds the safe IndexedDB metadata limit; source remains unchanged.");
+    return { records: normalized, snapshot: snapshot };
+  }
+
+  function runSource(key) {
+    var raw;
+    try { raw = window.localStorage.getItem(key); }
+    catch (_) { return Promise.resolve({ sourceKey: key, status: "source_unreadable" }); }
+    if (raw == null || raw === "") return Promise.resolve({ sourceKey: key, status: "empty" });
+
+    var normalized;
+    try { normalized = normalize(raw); }
+    catch (error) {
+      return sha256(raw).then(function (fingerprint) {
+        var id = "legacy-quarantine-" + fingerprint.slice(0, 32);
+        return window.PacificEducationEvidenceMigration.create({
+          store: window.PacificEducationEvidenceStore.create()
+        }).quarantineMalformedSource(key, raw, error.code || "INVALID_SOURCE", id).then(function (result) {
+          return { sourceKey: key, status: result.status, reason: error.code || "INVALID_SOURCE" };
+        }).catch(function (quarantineError) {
+          return { sourceKey: key, status: "quarantine_refused", reason: quarantineError.code || "QUARANTINE_FAILED" };
+        });
+      });
+    }
+
+    return sha256(normalized.snapshot).then(function (fingerprint) {
+      var runId = "legacy-" + key.replace(/[^a-zA-Z0-9_-]/g, "-") + "-" + fingerprint.slice(0, 20);
+      var store = window.PacificEducationEvidenceStore.create();
+      var migration = window.PacificEducationEvidenceMigration.create({ store: store, batchSize: 25 });
+      function finish(result) {
+        store.close();
+        return Object.assign({ sourceKey: key }, result);
+      }
+      return migration.getRun(runId).then(function (existing) {
+        var prepared = existing ? Promise.resolve(existing) : migration.prepareMigration({
+          runId: runId,
+          sourceKey: key,
+          rawPayload: normalized.snapshot
+        }).then(function () { return migration.getRun(runId); });
+        return prepared.then(function (run) {
+          if (run.status === "verified") return finish({ status: "already_verified", importedCount: run.importedCount, runId: runId });
+          function next() {
+            var currentRaw;
+            try { currentRaw = window.localStorage.getItem(key); }
+            catch (_) { throw fail("LEGACY_SOURCE_UNREADABLE", "Legacy source became unreadable during migration."); }
+            if (currentRaw !== raw) throw fail("MIGRATION_SOURCE_CHANGED", "Legacy source changed during migration; original source was preserved.");
+            return migration.resumeMigration(runId, normalized.snapshot).then(function (step) {
+              if (step.status === "imported") return migration.verifyMigration(runId, normalized.snapshot);
+              return next();
+            });
+          }
+          return next().then(function (verified) {
+            return finish({ status: verified.status, importedCount: verified.importedCount, runId: runId });
+          });
+        }).catch(function (error) {
+          store.close();
+          return { sourceKey: key, status: "blocked", reason: error.code || "MIGRATION_FAILED" };
+        });
+      });
+    });
+  }
+
+  function start() {
+    if (started) return started;
+    if (!window.PacificEducationEvidenceStore || !window.PacificEducationEvidenceMigration) {
+      return Promise.resolve({ status: "unavailable", reason: "EVIDENCE_MODULES_NOT_LOADED" });
+    }
+    started = SOURCE_KEYS.reduce(function (chain, key) {
+      return chain.then(function (results) {
+        return runSource(key).then(function (result) {
+          results.push(result);
+          return results;
+        });
+      });
+    }, Promise.resolve([])).then(function (sources) {
+      lastResult = { status: "completed", sources: sources, sourceDataDeleted: false, legacyMediaDeleted: false };
+      try {
+        document.dispatchEvent(new CustomEvent("pacificEducationEvidenceMigrationComplete", { detail: lastResult }));
+      } catch (_) {}
+      return lastResult;
+    }).catch(function (error) {
+      lastResult = { status: "failed", reason: error.code || "MIGRATION_FAILED" };
+      return lastResult;
+    });
+    return started;
+  }
+
+  window.PacificEducationEvidenceRuntime = Object.freeze({
+    version: "1.0.0",
+    start: start,
+    status: function () { return lastResult || { status: started ? "running" : "not_started" }; },
+    sourceKeys: SOURCE_KEYS.slice()
+  });
+
+  start();
+})(window);
