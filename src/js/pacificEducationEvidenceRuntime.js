@@ -188,5 +188,6 @@
     sourceKeys: SOURCE_KEYS.slice()
   });
 
-  start();
+  if (document.readyState === "complete") start();
+  else window.addEventListener("load", start, { once: true });
 })(window);
