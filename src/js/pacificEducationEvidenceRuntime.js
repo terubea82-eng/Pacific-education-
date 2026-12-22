@@ -175,13 +175,24 @@
         });
       });
     }, Promise.resolve([])).then(function (sources) {
-      lastResult = { status: "completed", sources: sources, sourceDataDeleted: false, legacyMediaDeleted: false };
+      // Only verified or empty sources permit a ready migration state.
+      var unsuccessful = sources.filter(function (source) {
+        return ["verified", "already_verified", "empty"].indexOf(source.status) === -1;
+      });
+      lastResult = {
+        status: unsuccessful.length ? "blocked" : "completed",
+        ready: unsuccessful.length === 0,
+        sources: sources,
+        blockedSources: unsuccessful.map(function (source) { return source.sourceKey; }),
+        sourceDataDeleted: false,
+        legacyMediaDeleted: false
+      };
       try {
         document.dispatchEvent(new CustomEvent("pacificEducationEvidenceMigrationComplete", { detail: lastResult }));
       } catch (_) {}
       return lastResult;
     }).catch(function (error) {
-      lastResult = { status: "failed", reason: error.code || "MIGRATION_FAILED" };
+      lastResult = { status: "failed", ready: false, reason: error.code || "MIGRATION_FAILED" };
       return lastResult;
     });
     return started;
