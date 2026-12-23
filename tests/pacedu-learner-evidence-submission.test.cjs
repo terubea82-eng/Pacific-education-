@@ -16,7 +16,13 @@ function harness(options) {
     },
     localStorage: {
       getItem(key) { return values.has("local:" + key) ? values.get("local:" + key) : null; },
-      setItem(key, value) { values.set("local:" + key, value); }
+      setItem(key, value) {
+        if (options && options.failMirrorWrite && key === "pacificEducationActivityResponses") {
+          options.failMirrorWrite = false;
+          throw new Error("simulated localStorage quota failure");
+        }
+        values.set("local:" + key, value);
+      }
     },
     PacificEducationEvidenceRuntime: {
       async start() { calls.push("ready"); return options && options.readiness || { ready: true, status: "completed" }; }
@@ -108,6 +114,36 @@ test("storage failure never creates a localStorage fallback or success result", 
   await assert.rejects(h.service.save(input()), /quota/);
   assert.equal(h.win.localStorage.getItem("pacificEducationActivityResponses"), null);
   assert.ok(h.win.sessionStorage.getItem("paceduLearnerEvidencePendingV1"));
+});
+
+test("retains the canonical retry identity until a failed learner mirror is successfully retried", async () => {
+  let firstCommit;
+  const settings = { failMirrorWrite: true, capture: value => { firstCommit = value; } };
+  const h = harness(settings);
+  const submitted = input();
+
+  const first = await h.service.save(submitted);
+  assert.equal(first.status, "committed");
+  assert.equal(first.legacyMirrored, false);
+  const pendingAfterMirrorFailure = JSON.parse(h.win.sessionStorage.getItem("paceduLearnerEvidencePendingV1"));
+  assert.equal(pendingAfterMirrorFailure.recordId, firstCommit.recordId);
+  assert.equal(h.win.localStorage.getItem("pacificEducationActivityResponses"), null);
+
+  let retryCommit;
+  h.win.PacificEducationEvidenceAdapter.create = () => ({
+    async submitActivity(value) {
+      retryCommit = value;
+      return { status: "already_committed", ready: true, recordId: value.recordId, revision: 1, mediaCount: 0 };
+    }
+  });
+  const retried = await h.service.save(submitted);
+  assert.equal(retried.status, "already_committed");
+  assert.equal(retryCommit.recordId, firstCommit.recordId);
+  assert.equal(retryCommit.eventId, firstCommit.eventId);
+  assert.equal(retryCommit.createdAt, firstCommit.createdAt);
+  assert.equal(retried.legacyMirrored, true);
+  assert.equal(JSON.parse(h.win.localStorage.getItem("pacificEducationActivityResponses")).length, 1);
+  assert.equal(h.win.sessionStorage.getItem("paceduLearnerEvidencePendingV1"), null);
 });
 
 test("malformed legacy storage is preserved and reported as a mirror warning", async () => {
