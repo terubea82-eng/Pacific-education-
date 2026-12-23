@@ -35,7 +35,7 @@ test("install rejects incomplete core precache and preserves the previous shell"
   assert.match(serviceWorker, /await caches\.delete\(CACHE_NAME\);\s*throw error;/);
   assert.match(serviceWorker, /await self\.skipWaiting\(\);/);
   assert.ok(serviceWorker.indexOf("await Promise.all(responses.map") < serviceWorker.indexOf("await self.skipWaiting()"));
-  assert.match(serviceWorker, /CACHE_NAME="pacific-education-shell-v41"/);
+  assert.match(serviceWorker, /CACHE_NAME="pacific-education-shell-v42"/);
 });
 
 
