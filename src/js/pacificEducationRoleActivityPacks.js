@@ -753,7 +753,9 @@
         return;
       }
       var learnerRegistration = null;
+      var activeStudentContext = null;
       try { learnerRegistration = JSON.parse(global.sessionStorage.getItem("pacificEducationPilotRegistration") || "null"); } catch (_) {}
+      try { activeStudentContext = JSON.parse(global.sessionStorage.getItem("paceduActiveStudentContextV1") || "null"); } catch (_) {}
       var preparedAt = new Date().toISOString();
       var assignmentId = [context.classReference || "class-pending", context.level || "level-pending", context.subject || "subject-pending", context.term || "term-pending", "day-" + (Math.max(1,Number(day)||1)), preparedAt.slice(0,10)].join(":");
       records[key] = {
@@ -793,8 +795,8 @@
         };
         var isLearnerRole = role === "student" || role === "blind-learner" || role === "deaf-learner";
         var progressMirror = isLearnerRole ? {
-          learnerReference:learnerRegistration && learnerRegistration.learnerReference || "",
-          classReference:context.classReference || "", level:context.level || "",
+          learnerReference:learnerRegistration && learnerRegistration.learnerReference || activeStudentContext && (activeStudentContext.studentReference || activeStudentContext.learnerReference) || "",
+          classReference:context.classReference || activeStudentContext && activeStudentContext.classId || "", level:context.level || activeStudentContext && activeStudentContext.classLevel || "",
           subject:context.subject || "", term:context.term || "",
           academicYear:context.academicYear || "", day:Math.max(1,Number(day)||1),
           activityId:activity.id, reviewStatus:activity.verificationStatus
