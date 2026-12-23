@@ -57,12 +57,16 @@
       return next;
     }
 
-    function appendLegacy(key, row) {
+    function appendLegacy(key, row, identityField) {
       let rows;
       try {
         const raw = win.localStorage.getItem(key);
         rows = raw == null || raw === "" ? [] : JSON.parse(raw);
         if (!Array.isArray(rows)) return false;
+        // A canonical commit may survive a page interruption before the legacy
+        // mirror finishes. Reuse its stable ID to make the mirror retry-safe.
+        const identity = row && row[identityField];
+        if (identity && rows.some(item => item && item[identityField] === identity)) return true;
         rows.push(row);
         win.localStorage.setItem(key, JSON.stringify(rows.slice(key === activityKey ? -500 : -100)));
         return true;
@@ -95,7 +99,7 @@
         date: pending.createdAt,
         evidenceStoreStatus: result.status
       };
-      const activityMirrored = appendLegacy(activityKey, activityRow);
+      const activityMirrored = appendLegacy(activityKey, activityRow, "recordId");
       let homeMirrored = true;
       if (input.audioDataUrl) {
         let studentName = "Student";
@@ -119,7 +123,7 @@
           status: "pending-special-education-review",
           submittedAt: pending.createdAt,
           evidenceRecordId: pending.recordId
-        });
+        }, "submissionId");
       }
       return activityMirrored && homeMirrored;
     }
