@@ -29,43 +29,45 @@ REQUIRED = [
 ]
 
 
-def fail(message):
-    print(f"BLOCKED: {message}")
+def blocked(reasons):
+    print("Pacific Education production release gate")
+    print("STATUS: BLOCKED / FAIL-CLOSED")
+    for reason in reasons:
+        print(f" - {reason}")
 
 
 if not AUTH.is_file():
-    fail("release/production-authorization.json is missing.")
+    blocked(["release/production-authorization.json is missing."])
     sys.exit(1)
 
 try:
     data = json.loads(AUTH.read_text(encoding="utf-8"))
 except (OSError, json.JSONDecodeError) as exc:
-    fail(f"authorization record is invalid: {exc}")
+    blocked([f"authorization record is invalid: {exc}"])
     sys.exit(1)
+
+if not isinstance(data, dict):
+    blocked(["authorization record must be a JSON object."])
+    sys.exit(1)
+
+evidence = data.get("evidence")
+if not isinstance(evidence, dict):
+    evidence = {}
+
+missing = [key for key in REQUIRED if evidence.get(key) is not True]
+reasons = [f"missing verified evidence: {key}" for key in missing]
 
 if data.get("productionApproved") is not True:
-    fail("explicit protected production authorization has not been recorded.")
-    sys.exit(1)
-
+    reasons.append("explicit protected production authorization has not been recorded.")
 if data.get("productionEligible") is not True:
-    fail("productionEligible is not true in the protected authorization record.")
-    sys.exit(1)
-
-missing = [key for key in REQUIRED if data.get("evidence", {}).get(key) is not True]
-if missing:
-    print("Pacific Education production release gate")
-    print("STATUS: BLOCKED / FAIL-CLOSED")
-    print("Missing verified evidence:")
-    for key in missing:
-        print(f" - {key}")
-    sys.exit(1)
-
+    reasons.append("productionEligible is not true in the protected authorization record.")
 if data.get("authorization_source") != "protected-authorized-release-process":
-    fail("authorization_source is not the protected authorized release process.")
-    sys.exit(1)
-
+    reasons.append("authorization_source is not the protected authorized release process.")
 if data.get("release_status") != "APPROVED_FOR_RELEASE":
-    fail("release_status is not APPROVED_FOR_RELEASE.")
+    reasons.append("release_status is not APPROVED_FOR_RELEASE.")
+
+if reasons:
+    blocked(reasons)
     sys.exit(1)
 
 print("STATUS: APPROVED_FOR_RELEASE evidence record present.")
