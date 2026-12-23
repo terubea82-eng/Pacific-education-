@@ -229,7 +229,204 @@
       }
     }
 
-    return Object.freeze({ save });
+
+    function roleFingerprint(input) {
+      const record = Object.assign({}, input.record || {});
+      delete record.savedAt;
+      delete record.preparedDate;
+      return JSON.stringify({
+        storageKey: input.storageKey,
+        record,
+        reviewRow: input.reviewRow || {},
+        progress: input.progress || {}
+      });
+    }
+
+    function rolePending(input) {
+      const key = "paceduRoleActivityEvidencePendingV1";
+      const signature = roleFingerprint(input);
+      let stored;
+      try { stored = JSON.parse(win.sessionStorage.getItem(key) || "null"); }
+      catch (_) { throw fail("ROLE_PENDING_UNREADABLE", "The role-activity retry identity cannot be read safely."); }
+      if (stored && stored.fingerprint === signature && stored.recordId && stored.eventId) return stored;
+      if (!win.crypto || typeof win.crypto.randomUUID !== "function") {
+        throw fail("SECURE_ID_UNAVAILABLE", "Secure role-activity submission IDs are unavailable.");
+      }
+      const next = {
+        fingerprint: signature,
+        recordId: "role-evidence-" + win.crypto.randomUUID(),
+        eventId: "role-event-" + win.crypto.randomUUID(),
+        createdAt: new Date().toISOString()
+      };
+      try { win.sessionStorage.setItem(key, JSON.stringify(next)); }
+      catch (_) { throw fail("ROLE_PENDING_UNAVAILABLE", "The role-activity retry identity could not be retained."); }
+      return next;
+    }
+
+    function writeVerified(key, value) {
+      try {
+        const serialized = JSON.stringify(value);
+        win.localStorage.setItem(key, serialized);
+        return win.localStorage.getItem(key) === serialized;
+      } catch (_) { return false; }
+    }
+
+    function mirrorRoleActivity(input, pending, committed) {
+      const record = Object.assign({}, input.record, {
+        recordId: pending.recordId,
+        eventId: pending.eventId,
+        evidenceStoreStatus: committed.status,
+        storage: "canonical-evidence-with-local-compatibility-mirror"
+      });
+      let roleMirrored = false;
+      try {
+        const raw = win.localStorage.getItem(input.roleStorageKey || "pacificEducationRoleActivityEvidenceV1");
+        const map = raw == null || raw === "" ? {} : JSON.parse(raw);
+        if (!map || typeof map !== "object" || Array.isArray(map)) throw new Error("Role evidence map is malformed.");
+        const baseKey = String(input.storageKey);
+        const existing = map[baseKey];
+        let targetKey = baseKey;
+        if (existing && existing.recordId !== pending.recordId) targetKey = baseKey + "|" + pending.recordId;
+        if (map[targetKey] && map[targetKey].recordId === pending.recordId) roleMirrored = true;
+        else if (!map[targetKey]) {
+          map[targetKey] = record;
+          roleMirrored = writeVerified(input.roleStorageKey || "pacificEducationRoleActivityEvidenceV1", map);
+        }
+      } catch (_) { roleMirrored = false; }
+
+      let reviewMirrored = false;
+      try {
+        const key = "pacificEducationActivityResponses";
+        const raw = win.localStorage.getItem(key);
+        const rows = raw == null || raw === "" ? [] : JSON.parse(raw);
+        if (!Array.isArray(rows)) throw new Error("Teacher review queue is malformed.");
+        const responseId = "pe-response-" + pending.recordId;
+        const existing = rows.find(row => row && row.responseId === responseId);
+        if (existing) reviewMirrored = true;
+        else if (rows.length < 500) {
+          const row = Object.assign({}, input.reviewRow, {
+            responseId,
+            recordId: pending.recordId,
+            eventId: pending.eventId,
+            savedAt: pending.createdAt,
+            evidenceStoreStatus: committed.status
+          });
+          rows.push(row);
+          reviewMirrored = writeVerified(key, rows);
+        }
+      } catch (_) { reviewMirrored = false; }
+
+      let progressMirrored = true;
+      if (input.progress) {
+        try {
+          const key = input.progress.storageKey || "pacificEducationStudentDailyActivityProgressV1";
+          const raw = win.localStorage.getItem(key);
+          const progress = raw == null || raw === "" ? {} : JSON.parse(raw);
+          if (!progress || typeof progress !== "object" || Array.isArray(progress)) throw new Error("Daily progress map is malformed.");
+          const p = input.progress;
+          const progressKey = [
+            p.learnerReference || "learner-pending",
+            p.classReference || "class-pending",
+            p.level || "level-pending",
+            p.subject || "subject-pending",
+            p.term || "term-pending",
+            p.academicYear || "year-pending",
+            String(p.day || 1),
+            p.activityId || "activity-pending"
+          ].join(":");
+          const existing = progress[progressKey];
+          if (existing && existing.recordId === pending.recordId) progressMirrored = true;
+          else {
+            progress[progressKey] = {
+              completed: true, day: Number(p.day) || 1, subject: p.subject || "",
+              activityId: p.activityId || "", reviewStatus: p.reviewStatus || "PENDING_TEACHER_REVIEW",
+              learnerReference: p.learnerReference || "", classReference: p.classReference || "",
+              level: p.level || "", term: p.term || "", recordId: pending.recordId
+            };
+            progressMirrored = writeVerified(key, progress);
+          }
+        } catch (_) { progressMirrored = false; }
+      }
+      return { roleMirrored, reviewMirrored, progressMirrored,
+        allMirrored: roleMirrored && reviewMirrored && progressMirrored };
+    }
+
+    async function saveRoleActivity(input) {
+      if (!input || typeof input !== "object" || !input.record || !input.reviewRow ||
+          typeof input.storageKey !== "string" || !input.storageKey.trim() ||
+          typeof input.record.response !== "string" || !input.record.response.trim()) {
+        throw fail("INVALID_ROLE_ACTIVITY", "The role-activity submission is incomplete.");
+      }
+      const runtime = win.PacificEducationEvidenceRuntime;
+      if (!runtime || typeof runtime.start !== "function") {
+        throw fail("EVIDENCE_RUNTIME_UNAVAILABLE", "Canonical evidence is unavailable; the activity was not confirmed.");
+      }
+      const readiness = await runtime.start();
+      if (!readiness || readiness.ready !== true) {
+        throw fail("EVIDENCE_MIGRATION_BLOCKED", "Existing evidence must be recovered before this activity can be saved.");
+      }
+      const pending = rolePending(input);
+      const storeApi = win.PacificEducationEvidenceStore;
+      const adapterApi = win.PacificEducationEvidenceAdapter;
+      if (!storeApi || typeof storeApi.create !== "function" ||
+          !adapterApi || typeof adapterApi.create !== "function") {
+        throw fail("EVIDENCE_MODULE_UNAVAILABLE", "Canonical evidence modules are unavailable.");
+      }
+      const store = storeApi.create();
+      try {
+        const adapter = adapterApi.create({ store, crypto: win.crypto, Blob: win.Blob, atob: win.atob });
+        const record = input.record;
+        const committed = await adapter.submitActivity({
+          recordId: pending.recordId,
+          eventId: pending.eventId,
+          mediaId: null,
+          activityId: String(record.activityId || "role-activity"),
+          recordType: "role-activity-evidence",
+          response: record.response,
+          audioDataUrl: "",
+          questionText: record.title || record.activityId || "Role activity",
+          createdAt: pending.createdAt,
+          studentId: null,
+          identityStatus: record.learnerIdentityStatus || "identity-not-available",
+          classId: record.classReference || null,
+          classLevel: record.level || null,
+          subject: record.subject || null,
+          term: record.term || null,
+          day: record.day || null,
+          type: "role-activity",
+          activityTitle: record.title || "",
+          curriculumContext: {
+            countryCode: record.countryCode || null,
+            classReference: record.classReference || null,
+            level: record.level || null,
+            subject: record.subject || null,
+            term: record.term || null,
+            role: record.role || null
+          },
+          reviewStatus: record.reviewStatus || "PENDING_TEACHER_REVIEW",
+          score: null,
+          assessed: false,
+          passingScore: null,
+          assessmentId: record.assignmentId || null
+        });
+        const mirrors = mirrorRoleActivity(input, pending, committed);
+        if (mirrors.allMirrored) {
+          try { win.sessionStorage.removeItem("paceduRoleActivityEvidencePendingV1"); } catch (_) {}
+        }
+        return Object.freeze({
+          status: committed.status,
+          ready: true,
+          recordId: committed.recordId,
+          revision: committed.revision,
+          mirrors,
+          legacyMirrored: mirrors.allMirrored
+        });
+      } finally {
+        if (store && typeof store.close === "function") store.close();
+      }
+    }
+
+    return Object.freeze({ save, saveRoleActivity });
   }
 
   return Object.freeze({ create });
