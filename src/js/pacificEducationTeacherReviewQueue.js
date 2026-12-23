@@ -165,7 +165,7 @@ function review(index,status,statusNode){
   });
  }
  /* Unlinked legacy/manual responses remain explicitly device-only; never invent a canonical evidence ID. */
- var note=document.getElementById("trq-"+item.__index);
+ var note=document.getElementById("trq-"+index);
  item.reviewStatus=status==="approved"?"teacher-approved":"teacher-needs-practice";
  item.teacherGuidance=note?note.value:"";item.teacherReviewedAt=new Date().toISOString();
  if(!write(KEY,a))return Promise.resolve(false);
