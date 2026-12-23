@@ -118,3 +118,19 @@ test("linked review fails closed when the canonical evidence or teacher referenc
   assert.equal(noTeacher.session.size, 0);
   assert.equal(JSON.parse(noTeacher.values.get("pacificEducationActivityResponses"))[0].reviewStatus, "pending-teacher-review");
 });
+
+test("canonical review retry reuses the same event identity after an interrupted acknowledgement", async () => {
+  const settings = { rejectCommit: true };
+  const h = harness(settings);
+  assert.equal(await h.api.review(0, "approved"), false);
+  const first = h.getSubmitted();
+  const savedPending = Array.from(h.session.values())[0];
+  settings.rejectCommit = false;
+  assert.equal(await h.api.review(0, "approved"), true);
+  const second = h.getSubmitted();
+  assert.equal(second.reviewEventId, first.reviewEventId);
+  assert.equal(second.eventId, first.eventId);
+  assert.equal(second.expectedEvidenceRevision, first.expectedEvidenceRevision);
+  assert.equal(savedPending.includes(first.reviewEventId), true);
+  assert.equal(h.session.size, 0);
+});
