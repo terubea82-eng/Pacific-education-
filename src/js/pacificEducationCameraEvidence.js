@@ -89,7 +89,7 @@
     var blob;
     try {
       blob = adapterApi.dataUrlToBlob(dataUrl, window.Blob, window.atob);
-      if (!blob || !/^image\\/(jpeg|png|webp)$/i.test(blob.type || "")) {
+      if (!blob || !/^image\/(jpeg|png|webp)$/i.test(blob.type || "")) {
         throw new Error("The selected photo could not be converted to a supported image safely.");
       }
     } catch (error) {
@@ -98,7 +98,9 @@
     if (!window.crypto || !window.crypto.subtle || typeof window.crypto.randomUUID !== "function") {
       return Promise.reject(new Error("Secure photo identity and integrity checks are unavailable. The photo has not been submitted."));
     }
-    return blob.arrayBuffer().then(function(bytes) {\n      return window.crypto.subtle.digest("SHA-256", bytes);\n    }).then(function(hash) {
+    return blob.arrayBuffer().then(function(bytes) {
+      return window.crypto.subtle.digest("SHA-256", bytes);
+    }).then(function(hash) {
       var fingerprint = Array.prototype.map.call(new Uint8Array(hash), function(byte) {
         return byte.toString(16).padStart(2, "0");
       }).join("");
