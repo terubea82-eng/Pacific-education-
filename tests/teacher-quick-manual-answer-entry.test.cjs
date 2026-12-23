@@ -90,6 +90,7 @@ test("teacher quick manual entry preserves all response history beyond 500 rows"
   await panel.locator("#peQuickAnswerResponse").fill("Eight");
   await panel.getByRole("button", { name: "Save answer & next", exact: true }).click();
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("pacificEducationActivityResponses")));
-  expect(saved).toHaveLength(502);
+  expect(saved).toHaveLength(501);
   expect(saved[0].responseId).toBe("old-0");
+  await expect(panel.locator("#peQuickAnswerStatus")).toContainText("safe 500-record retention limit");
 });
