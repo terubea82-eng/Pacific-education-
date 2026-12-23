@@ -127,3 +127,40 @@ test("learner workspace attempts remain separate from formal assessment submissi
   assert.equal(harness.storage.has("pacificEducationAssessmentSubmissions"), false);
   assert.equal(harness.storage.has("pacificEducationActivityResponses"), false);
 });
+
+
+test("corrupt role activity evidence is preserved and new writes fail closed", () => {
+  const harness = createHarness();
+  const raw = "{broken role evidence";
+  harness.storage.set("pacificEducationRoleActivityEvidenceV1", raw);
+  const host = new FakeElement("div");
+  assert.equal(harness.packs.render("student", "dailyLesson", host, 1), true);
+  const card = host.children[0];
+  const live = findElement(card, (el) => el.attributes && el.attributes["aria-live"] === "polite");
+  const response = findElement(card, (el) => el.tagName === "TEXTAREA");
+  const attempted = findElement(card, (el) => el.tagName === "INPUT" && el.type !== "button");
+  const save = findElement(card, (el) => el.tagName === "BUTTON");
+  response.value = "New response";
+  attempted.checked = true;
+  save.click();
+  assert.equal(harness.storage.get("pacificEducationRoleActivityEvidenceV1"), raw);
+  assert.match(live.textContent, /could not be read safely/i);
+});
+
+test("role activity review queue appends without silently dropping records after 500", () => {
+  const harness = createHarness();
+  const existing = Array.from({ length: 501 }, (_, index) => ({ responseId: "old-" + index }));
+  harness.storage.set("pacificEducationActivityResponses", JSON.stringify(existing));
+  const host = new FakeElement("div");
+  assert.equal(harness.packs.render("student", "dailyLesson", host, 1), true);
+  const card = host.children[0];
+  const response = findElement(card, (el) => el.tagName === "TEXTAREA");
+  const attempted = findElement(card, (el) => el.tagName === "INPUT" && el.type !== "button");
+  const save = findElement(card, (el) => el.tagName === "BUTTON");
+  response.value = "New learner evidence";
+  attempted.checked = true;
+  save.click();
+  const saved = JSON.parse(harness.storage.get("pacificEducationActivityResponses"));
+  assert.equal(saved.length, 502);
+  assert.equal(saved[0].responseId, "old-0");
+});
