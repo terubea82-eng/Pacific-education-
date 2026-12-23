@@ -1260,10 +1260,31 @@ function observeFeatureChanges(){
       observer.disconnect();
       init();
       auditFeatures();
-      observer.observe(document.documentElement,{childList:true,subtree:true});
+      observeWatchedRoots();
     },60);
   });
-  observer.observe(document.documentElement,{childList:true,subtree:true});
+  function observeWatchedRoots(){
+    var roots=[];
+    var parents=[];
+    Object.keys(watchedIds).forEach(function(id){
+      var node=el(id);
+      if(!node) return;
+      if(node.parentElement && parents.indexOf(node.parentElement)===-1){
+        parents.push(node.parentElement);
+      }
+      var ancestor=node.parentElement;
+      while(ancestor){
+        if(ancestor.id && watchedIds[ancestor.id]) return;
+        ancestor=ancestor.parentElement;
+      }
+      if(roots.indexOf(node)===-1) roots.push(node);
+    });
+    /* Watch only the registered feature subtrees. Their immediate parents are
+       observed for direct replacement, without watching unrelated page churn. */
+    parents.forEach(function(parent){observer.observe(parent,{childList:true});});
+    roots.forEach(function(root){observer.observe(root,{childList:true,subtree:true});});
+  }
+  observeWatchedRoots();
   window.PacificEducationFeatureActivationObserver=observer;
 }
 

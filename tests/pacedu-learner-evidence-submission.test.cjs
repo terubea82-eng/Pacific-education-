@@ -27,6 +27,9 @@ function harness(options) {
     PacificEducationEvidenceRuntime: {
       async start() { calls.push("ready"); return options && options.readiness || { ready: true, status: "completed" }; }
     },
+    PacificEducationDailyProgressRecorder: {
+      record(value) { calls.push("progress"); if (options && options.captureProgress) options.captureProgress(value); }
+    },
     PacificEducationEvidenceStore: {
       create() {
         calls.push("store");
@@ -144,6 +147,22 @@ test("retains the canonical retry identity until a failed learner mirror is succ
   assert.equal(retried.legacyMirrored, true);
   assert.equal(JSON.parse(h.win.localStorage.getItem("pacificEducationActivityResponses")).length, 1);
   assert.equal(h.win.sessionStorage.getItem("paceduLearnerEvidencePendingV1"), null);
+});
+
+test("does not record learner daily progress when a required compatibility mirror fails", async () => {
+  const h = harness({ failMirrorWrite: true });
+  const result = await h.service.save(input());
+  assert.equal(result.status, "committed");
+  assert.equal(result.legacyMirrored, false);
+  assert.equal(h.calls.includes("progress"), false);
+  assert.ok(h.win.sessionStorage.getItem("paceduLearnerEvidencePendingV1"));
+});
+
+test("records learner daily progress only after all compatibility mirrors are durable", async () => {
+  const h = harness();
+  const result = await h.service.save(input());
+  assert.equal(result.legacyMirrored, true);
+  assert.equal(h.calls.includes("progress"), true);
 });
 
 test("malformed legacy storage is preserved and reported as a mirror warning", async () => {

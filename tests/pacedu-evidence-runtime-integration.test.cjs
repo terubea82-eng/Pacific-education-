@@ -95,7 +95,7 @@ test("live runtime migration imports learner, home and offline snapshots without
     };
   });
 
-  expect(result.runtime.status).toBe("completed");
+  expect(result.runtime.status, JSON.stringify(result.runtime)).toBe("completed");
   expect(result.runtime.sources.map(item => item.status)).toEqual(["verified", "verified", "verified", "empty", "empty", "empty", "empty", "empty"]);
   expect(result.recordCount).toBe(4);
   expect(result.mediaCount).toBe(2);
