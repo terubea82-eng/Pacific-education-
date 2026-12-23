@@ -16,6 +16,7 @@
     var existing = records();
     if (!Array.isArray(existing)) return false;
     var a = existing.filter(function(r){return !(r.studentId===x.studentId&&r.level===x.level&&r.term===x.term);});
+    if (a.length >= 500) return false;
     a.push(x);
     try { localStorage.setItem(KEY,JSON.stringify(a)); return true; }
     catch (e) { return false; }
