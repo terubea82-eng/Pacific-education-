@@ -66,12 +66,26 @@
         // A canonical commit may survive a page interruption before the legacy
         // mirror finishes. Reuse its stable ID to make the mirror retry-safe.
         const identity = row && row[identityField];
-        if (identity && rows.some(item => item && item[identityField] === identity)) return true;
-        const limit = key === activityKey ? 500 : 100;
-        if (rows.length >= limit) return false;
-        rows.push(row);
-        win.localStorage.setItem(key, JSON.stringify(rows));
-        return true;
+        const existingIndex = identity
+          ? rows.findIndex(item => item && item[identityField] === identity)
+          : -1;
+        if (existingIndex >= 0) {
+          // Matching IDs do not prove that an existing compatibility row is intact.
+          // Rebuild it from canonical evidence and remove duplicate rows for this ID.
+          rows[existingIndex] = row;
+          for (let index = rows.length - 1; index >= 0; index -= 1) {
+            if (index !== existingIndex && rows[index] && rows[index][identityField] === identity) {
+              rows.splice(index, 1);
+            }
+          }
+        } else {
+          const limit = key === activityKey ? 500 : 100;
+          if (rows.length >= limit) return false;
+          rows.push(row);
+        }
+        const serialized = JSON.stringify(rows);
+        win.localStorage.setItem(key, serialized);
+        return win.localStorage.getItem(key) === serialized;
       } catch (_) {
         return false;
       }
