@@ -220,6 +220,10 @@
         throw fail("MIGRATION_SOURCE_CHANGED", "Legacy source changed after preparation; the source was preserved and migration is blocked.");
       }
       const end = Math.min(run.cursor + run.batchSize, source.records.length);
+      // Validate and decode every record in the batch before writing any of them.
+      // A corrupt attachment later in the batch must not leave earlier records
+      // committed without a matching migration checkpoint.
+      const preparedRecords = [];
       for (let index = run.cursor; index < end; index += 1) {
         const legacy = source.records[index];
         const recordId = "legacy-" + run.sourceToken.slice(0, 32) + "-" + index;
@@ -233,24 +237,30 @@
             byteLength: item.blob.size
           }));
         }
-        const mediaRows = await Promise.all(media.map(async (item, mediaIndex) => ({
+        const mediaRows = await Promise.all(media.map(async item => ({
           mediaId: "legacy-media-" + run.sourceToken.slice(0, 24) + "-" + index + "-" + (await digest(item.path)).slice(0, 16),
           mediaType: item.mediaType,
           mimeType: item.mimeType,
           blob: item.blob
         })));
-        await store.appendEvidence({
-          recordId,
-          eventId,
-          recordType: "legacy-import",
-          sourceFeature: "legacy-migration",
-          legacySourceKey: run.sourceKey,
-          legacySourceRecordId: source.recordIds[index],
-          schemaVersion: 1,
-          createdAt: run.startedAt,
-          payload: { legacyRecord: sanitizedLegacy, identityVerification: "unverified" },
-          provenance: { sourceKey: run.sourceKey, sourceFingerprint: run.sourceFingerprint, sourceIndex: index }
-        }, mediaRows);
+        preparedRecords.push({
+          record: {
+            recordId,
+            eventId,
+            recordType: "legacy-import",
+            sourceFeature: "legacy-migration",
+            legacySourceKey: run.sourceKey,
+            legacySourceRecordId: source.recordIds[index],
+            schemaVersion: 1,
+            createdAt: run.startedAt,
+            payload: { legacyRecord: sanitizedLegacy, identityVerification: "unverified" },
+            provenance: { sourceKey: run.sourceKey, sourceFingerprint: run.sourceFingerprint, sourceIndex: index }
+          },
+          mediaRows
+        });
+      }
+      for (const prepared of preparedRecords) {
+        await store.appendEvidence(prepared.record, prepared.mediaRows);
       }
       const next = await saveCheckpoint(runId, run.revision, run.cursor, {
         cursor: end,
