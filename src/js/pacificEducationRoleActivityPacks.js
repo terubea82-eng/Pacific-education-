@@ -773,6 +773,7 @@
           var reviewRaw = global.localStorage.getItem(reviewKey);
           var reviewRows = reviewRaw == null || reviewRaw === "" ? [] : JSON.parse(reviewRaw);
           if (!Array.isArray(reviewRows)) throw new Error("Teacher review queue is not an array.");
+          if (reviewRows.length >= 500) throw new Error("Teacher review queue reached its safe retention limit; archive/export is required before another item can be linked.");
           reviewRows.push({
             responseId:"pe-response-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,8),
             assignmentId:assignmentId, activityId:activity.id, title:activity.title,
