@@ -195,7 +195,8 @@ function reviewCanonical(item,status,statusNode){
  var pendingKey="paceduTeacherReviewPendingV1:"+encodeURIComponent(item.recordId);
  var pending=null;
  try{pending=JSON.parse(window.sessionStorage.getItem(pendingKey)||"null");}catch(e){return Promise.reject(new Error("Pending review retry data is unreadable; no review was written."));}
- if(!pending||pending.fingerprint!==fingerprint){
+ if(pending&&pending.fingerprint!==fingerprint)return Promise.reject(new Error("An earlier review is awaiting confirmation. Retry it with the original teacher guidance before starting a different review."));
+ if(!pending){
   if(!window.crypto||typeof window.crypto.randomUUID!=="function")return Promise.reject(new Error("Secure review event IDs are unavailable; no review was written."));
   var token=window.crypto.randomUUID();
   pending={fingerprint:fingerprint,reviewEventId:"teacher-review-"+token,eventId:"teacher-review-event-"+token,createdAt:new Date().toISOString()};
@@ -206,7 +207,6 @@ function reviewCanonical(item,status,statusNode){
   if(!evidence)throw new Error("The exact canonical evidence record was not found.");
   if(String(evidence.classId||"")!==String(item.classId))throw new Error("The canonical evidence class does not match this queue item.");
   if(!Number.isInteger(evidence.revision)||evidence.revision<1)throw new Error("Canonical evidence revision is invalid.");
-  if(pending.expectedEvidenceRevision&&pending.expectedEvidenceRevision!==evidence.revision)throw new Error("Evidence changed since this review was prepared. Reload the queue before retrying.");
   if(!pending.expectedEvidenceRevision){
    pending.expectedEvidenceRevision=evidence.revision;
    window.sessionStorage.setItem(pendingKey,JSON.stringify(pending));
@@ -215,6 +215,9 @@ function reviewCanonical(item,status,statusNode){
   return service.submitReview({reviewEventId:pending.reviewEventId,eventId:pending.eventId,evidenceRecordId:item.recordId,expectedEvidenceRevision:pending.expectedEvidenceRevision,action:action,reviewerId:reviewerId,reviewerRole:"teacher",classId:String(item.classId),comment:comment,createdAt:pending.createdAt}).then(function(result){
    try{window.sessionStorage.removeItem(pendingKey);}catch(e){}
    return {reviewEventId:result.reviewEventId,createdAt:pending.createdAt,comment:comment};
+  }).catch(function(error){
+   if(error&&error.code==="REVIEW_REVISION_CONFLICT"){try{window.sessionStorage.removeItem(pendingKey);}catch(e){}}
+   throw error;
   });
  }).finally(function(){if(store&&typeof store.close==="function")store.close();});
 }
