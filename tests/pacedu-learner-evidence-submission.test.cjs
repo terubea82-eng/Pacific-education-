@@ -215,3 +215,100 @@ test("does not evict older pending audio mirror rows at the 100-record boundary"
   assert.equal(home[0].submissionId, "old-audio-0");
   assert.ok(h.win.sessionStorage.getItem("paceduLearnerEvidencePendingV1"));
 });
+
+
+function roleInput(overrides) {
+  return Object.assign({
+    storageKey: "role:student|activity-1|FJ|class-1|Year 1|Mathematics|Term 1",
+    record: {
+      activityId: "activity-1", assignmentId: "class-1:Year 1:Mathematics:Term 1:day-1:2026-12-23",
+      title: "Count objects", role: "student", response: "I counted five.",
+      classReference: "class-1", level: "Year 1", subject: "Mathematics", term: "Term 1",
+      countryCode: "FJ", learnerIdentityStatus: "identity-not-available",
+      reviewStatus: "PENDING_TEACHER_REVIEW", preparedDate: "2026-12-23", savedAt: "2026-12-23T01:00:00.000Z"
+    },
+    reviewRow: {
+      activityId: "activity-1", title: "Count objects", response: "I counted five.",
+      learnerReference: "learner-1", classReference: "class-1", subject: "Mathematics",
+      term: "Term 1", day: 1, reviewStatus: "pending-teacher-review"
+    },
+    progress: {
+      learnerReference: "learner-1", classReference: "class-1", level: "Year 1",
+      subject: "Mathematics", term: "Term 1", academicYear: "2026",
+      day: 1, activityId: "activity-1", reviewStatus: "PENDING_TEACHER_REVIEW"
+    }
+  }, overrides || {});
+}
+
+test("role activity commits canonical evidence before all three idempotent mirrors", async () => {
+  const h = harness();
+  const result = await h.service.saveRoleActivity(roleInput());
+  assert.equal(result.status, "committed");
+  assert.equal(result.mirrors.allMirrored, true);
+  assert.equal(result.mirrors.roleMirrored, true);
+  assert.equal(result.mirrors.reviewMirrored, true);
+  assert.equal(result.mirrors.progressMirrored, true);
+  const role = JSON.parse(h.win.localStorage.getItem("pacificEducationRoleActivityEvidenceV1"));
+  const review = JSON.parse(h.win.localStorage.getItem("pacificEducationActivityResponses"));
+  const progress = JSON.parse(h.win.localStorage.getItem("pacificEducationStudentDailyActivityProgressV1"));
+  assert.equal(Object.values(role)[0].recordId, result.recordId);
+  assert.equal(review.length, 1);
+  assert.equal(review[0].recordId, result.recordId);
+  assert.equal(Object.keys(progress).length, 1);
+  assert.equal(h.win.sessionStorage.getItem("paceduRoleActivityEvidencePendingV1"), null);
+});
+
+test("role activity retains retry identity when teacher review queue is full, then completes mirrors without duplicate rows", async () => {
+  const h = harness();
+  const full = Array.from({ length: 500 }, (_, index) => ({ responseId: "old-" + index }));
+  h.win.localStorage.setItem("pacificEducationActivityResponses", JSON.stringify(full));
+  const submitted = roleInput();
+  const first = await h.service.saveRoleActivity(submitted);
+  assert.equal(first.mirrors.roleMirrored, true);
+  assert.equal(first.mirrors.reviewMirrored, false);
+  assert.equal(first.mirrors.progressMirrored, true);
+  const pendingFirst = JSON.parse(h.win.sessionStorage.getItem("paceduRoleActivityEvidencePendingV1"));
+  assert.ok(pendingFirst.recordId);
+  assert.equal(JSON.parse(h.win.localStorage.getItem("pacificEducationActivityResponses")).length, 500);
+
+  h.win.localStorage.setItem("pacificEducationActivityResponses", JSON.stringify(full.slice(1)));
+  const second = await h.service.saveRoleActivity(submitted);
+  const pendingSecond = JSON.parse(h.win.sessionStorage.getItem("paceduRoleActivityEvidencePendingV1"));
+  assert.equal(pendingSecond.recordId, pendingFirst.recordId);
+  assert.equal(second.mirrors.allMirrored, true);
+  const review = JSON.parse(h.win.localStorage.getItem("pacificEducationActivityResponses"));
+  assert.equal(review.length, 500);
+  assert.equal(review.filter(row => row && row.recordId === pendingFirst.recordId).length, 1);
+  assert.equal(h.win.sessionStorage.getItem("paceduRoleActivityEvidencePendingV1"), null);
+});
+
+test("malformed role evidence or teacher review storage is preserved and never reported as fully mirrored", async () => {
+  const h = harness();
+  const malformed = "{broken";
+  h.win.localStorage.setItem("pacificEducationRoleActivityEvidenceV1", malformed);
+  h.win.localStorage.setItem("pacificEducationActivityResponses", "not-an-array");
+  const result = await h.service.saveRoleActivity(roleInput());
+  assert.equal(result.status, "committed");
+  assert.equal(result.mirrors.roleMirrored, false);
+  assert.equal(result.mirrors.reviewMirrored, false);
+  assert.equal(result.mirrors.progressMirrored, true);
+  assert.equal(h.win.localStorage.getItem("pacificEducationRoleActivityEvidenceV1"), malformed);
+  assert.equal(h.win.localStorage.getItem("pacificEducationActivityResponses"), "not-an-array");
+  assert.ok(h.win.sessionStorage.getItem("paceduRoleActivityEvidencePendingV1"));
+});
+
+test("role activity progress keys separate learners and classes sharing a day and subject", async () => {
+  const h = harness();
+  await h.service.saveRoleActivity(roleInput());
+  const second = roleInput({
+    storageKey: "role:student|activity-1|FJ|class-2|Year 1|Mathematics|Term 1",
+    record: Object.assign({}, roleInput().record, { classReference: "class-2", learnerReference: "learner-2" }),
+    reviewRow: Object.assign({}, roleInput().reviewRow, { classReference: "class-2", learnerReference: "learner-2" }),
+    progress: Object.assign({}, roleInput().progress, { classReference: "class-2", learnerReference: "learner-2" })
+  });
+  await h.service.saveRoleActivity(second);
+  const progress = JSON.parse(h.win.localStorage.getItem("pacificEducationStudentDailyActivityProgressV1"));
+  assert.equal(Object.keys(progress).length, 2);
+  assert.ok(Object.keys(progress).some(key => key.includes("learner-1:class-1")));
+  assert.ok(Object.keys(progress).some(key => key.includes("learner-2:class-2")));
+});
