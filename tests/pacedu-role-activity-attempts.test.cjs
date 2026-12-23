@@ -45,11 +45,21 @@ function findElement(root, predicate) {
 
 function createHarness() {
   const storage = new Map();
+  const failWrites = new Set();
+  const events = [];
   const localStorage = {
     getItem(key) { return storage.has(key) ? storage.get(key) : null; },
-    setItem(key, value) { storage.set(key, String(value)); }
+    setItem(key, value) {
+      if (failWrites.has(key)) throw new Error("Simulated storage write failure for " + key);
+      storage.set(key, String(value));
+    }
   };
-  const window = { localStorage };
+  const window = {
+    localStorage,
+    events,
+    dispatchEvent(event) { events.push(event.type); },
+    CustomEvent: function (type) { this.type = type; }
+  };
   const document = {
     createElement(tag) { return new FakeElement(tag); },
     createTextNode(value) {
@@ -60,7 +70,7 @@ function createHarness() {
     getElementById() { return null; }
   };
   vm.runInNewContext(source, { window, document, Date, Math, JSON, String, Object, Array, Number, RegExp });
-  return { packs: window.PacificEducationRoleActivityPacks, storage };
+  return { packs: window.PacificEducationRoleActivityPacks, storage, failWrites, events };
 }
 
 test("every learner and non-learner role can render, attempt, and save its workspace activity", () => {
@@ -196,4 +206,28 @@ test("production role activity handler requires canonical submission when the ev
   assert.match(source, /canonicalSubmission\.saveRoleActivity/);
   assert.match(source, /Canonical evidence submission is unavailable/);
   assert.match(source, /same evidence ID will be reused/);
+});
+
+
+test("daily progress write failure does not dispatch a saved event or imply progress completion", () => {
+  const harness = createHarness();
+  harness.failWrites.add("pacificEducationStudentDailyActivityProgressV1");
+  const host = new FakeElement("div");
+  assert.equal(harness.packs.render("student", "dailyLesson", host, 1), true);
+  const card = host.children[0];
+  const response = findElement(card, (el) => el.tagName === "TEXTAREA");
+  const attempted = findElement(card, (el) => el.tagName === "INPUT" && el.type !== "button");
+  const save = findElement(card, (el) => el.tagName === "BUTTON");
+  const live = findElement(card, (el) => el.attributes && el.attributes["aria-live"] === "polite");
+  response.value = "Learner response";
+  attempted.checked = true;
+  save.click();
+
+  assert.equal(JSON.parse(harness.storage.get("pacificEducationActivityResponses")).length, 1,
+    "teacher review mirror should remain saved");
+  assert.equal(harness.storage.has("pacificEducationStudentDailyActivityProgressV1"), false,
+    "failed progress write must not create a completion record");
+  assert.deepEqual(harness.events, [], "failed progress mirror must not dispatch a saved event");
+  assert.match(live.textContent, /daily progress could not be updated/i);
+  assert.match(live.textContent, /simulated storage write failure/i);
 });
