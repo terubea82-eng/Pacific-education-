@@ -242,7 +242,7 @@ test("blocked legacy media exposes a diagnostic and preserves the original sourc
 
   expect(result.runtime.status, JSON.stringify(result.runtime)).toBe("blocked");
   expect(source.status).toBe("blocked");
-  expect(source.reason).toBe("INVALID_LEGACY_MEDIA");
+  expect(source.reason, JSON.stringify(source)).toBe("INVALID_LEGACY_MEDIA");
   expect(source.diagnostic).toContain("could not be decoded");
   expect(result.original).toBe(invalidMedia);
 });
