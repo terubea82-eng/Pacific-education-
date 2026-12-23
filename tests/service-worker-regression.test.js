@@ -28,3 +28,12 @@ test("cache status correctly reports versioned core assets", () => {
   assert.ok(serviceWorker.includes("return cachedUrl.pathname+cachedUrl.search;"));
   assert.ok(serviceWorker.includes("var assetUrl=new URL(url,self.location.origin);return {url:url,cached:urls.indexOf(assetUrl.pathname+assetUrl.search)>=0};"));
 });
+
+
+test("install rejects incomplete core precache and preserves the previous shell", () => {
+  assert.match(serviceWorker, /if\(!response\|\|!response\.ok\)throw new Error\("PACEDU_CORE_ASSET_PRECACHE_FAILED:"\+url\)/);
+  assert.match(serviceWorker, /await caches\.delete\(CACHE_NAME\);\s*throw error;/);
+  assert.match(serviceWorker, /await self\.skipWaiting\(\);/);
+  assert.ok(serviceWorker.indexOf("await Promise.all(responses.map") < serviceWorker.indexOf("await self.skipWaiting()"));
+  assert.match(serviceWorker, /CACHE_NAME="pacific-education-shell-v41"/);
+});
