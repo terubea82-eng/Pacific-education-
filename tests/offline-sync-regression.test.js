@@ -218,3 +218,28 @@ test("corrupt append-only queue entry blocks reads and writes without deleting i
   assert.equal(storage.get(key), raw);
   assert.equal(storage.has("pacificEducationOfflineProgressQueue:item:progress|math-26|26|1"), false);
 });
+
+
+test("unverifiable boolean server acknowledgement cannot delete queued progress", () => {
+  const { window } = loadPrototype();
+  const runtime = window.PacificEducationOfflineRuntime;
+  runtime.queueProgress({ type: "progress", lessonId: "math-ack", dayNumber: 30, completed: true });
+  const before = runtime.getQueueStatus().items;
+  const result = window.PacificEducationOfflineSyncController.clearAfterServerAcknowledgement(true);
+  assert.equal(result.success, false);
+  assert.equal(result.reason, "SERVER_SYNC_NOT_CONFIGURED");
+  assert.equal(result.queuePreserved, true);
+  assert.deepEqual(runtime.getQueueStatus().items, before);
+});
+
+test("missing server acknowledgement leaves queued progress untouched", () => {
+  const { window } = loadPrototype();
+  const runtime = window.PacificEducationOfflineRuntime;
+  runtime.queueProgress({ type: "progress", lessonId: "math-no-ack", dayNumber: 31, completed: false });
+  const before = runtime.getQueueStatus().items;
+  const result = window.PacificEducationOfflineSyncController.clearAfterServerAcknowledgement(false);
+  assert.equal(result.success, false);
+  assert.equal(result.reason, "VERIFIABLE_SERVER_ACKNOWLEDGEMENT_REQUIRED");
+  assert.equal(result.queuePreserved, true);
+  assert.deepEqual(runtime.getQueueStatus().items, before);
+});
