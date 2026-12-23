@@ -6,7 +6,7 @@
   "use strict";
 
   const DB_NAME = "pacedu-evidence";
-  const DB_VERSION = 1;
+  const DB_VERSION = 2;
   const MAX_RECORD_BYTES = 128 * 1024;
   const MAX_QUARANTINE_BYTES = 1024 * 1024;
 
@@ -111,6 +111,12 @@
         if (!db.objectStoreNames.contains("storeMetadata")) {
           db.createObjectStore("storeMetadata", { keyPath: "key" });
         }
+        if (!db.objectStoreNames.contains("evidenceReviewEvents")) {
+          const reviews = db.createObjectStore("evidenceReviewEvents", { keyPath: "reviewEventId" });
+          reviews.createIndex("eventId", "eventId", { unique: true });
+          reviews.createIndex("evidenceRecordId", "evidenceRecordId", { unique: false });
+          reviews.createIndex("createdAt", "createdAt", { unique: false });
+        }
       };
       request.onsuccess = () => resolve(request.result);
       request.onerror = () => reject(request.error || fail("OPEN_FAILED", "Could not open evidence database."));
@@ -214,6 +220,43 @@
           setValue({ status: "committed", recordId: row.recordId, revision: row.revision });
         };
         lookup.onerror = () => abort(lookup.error || fail("LOOKUP_FAILED", "Could not check event identity."));
+      });
+    }
+
+    async function appendReviewEvent(input) {
+      if (!input || typeof input !== "object" || Array.isArray(input)) throw fail("INVALID_REVIEW_EVENT", "A teacher review event is required.");
+      const required = ["reviewEventId", "eventId", "evidenceRecordId", "reviewerId", "classId", "createdAt"];
+      if (required.some(key => typeof input[key] !== "string" || !input[key].trim())) throw fail("INVALID_REVIEW_EVENT", "Stable event IDs, evidence, reviewer, class and timestamp are required.");
+      if (!Number.isInteger(input.expectedEvidenceRevision) || input.expectedEvidenceRevision < 1) throw fail("INVALID_REVIEW_REVISION", "The evidence revision being reviewed is required.");
+      if (input.reviewerRole !== "teacher") throw fail("REVIEWER_NOT_TEACHER", "Only a teacher-context review event can be recorded.");
+      if (!["approved", "returned", "commented", "marked"].includes(input.action)) throw fail("INVALID_REVIEW_ACTION", "The teacher review action is not supported.");
+      if (input.comment != null && typeof input.comment !== "string") throw fail("INVALID_REVIEW_COMMENT", "Teacher comments must be text.");
+      if (input.score != null && (typeof input.score !== "number" || !Number.isFinite(input.score) || input.score < 0)) throw fail("INVALID_REVIEW_SCORE", "Teacher score must be a non-negative finite number.");
+      const row = { reviewEventId: input.reviewEventId, eventId: input.eventId, evidenceRecordId: input.evidenceRecordId, expectedEvidenceRevision: input.expectedEvidenceRevision, action: input.action, reviewerId: input.reviewerId, reviewerRole: "teacher", reviewerAuthorizationLevel: "prototype-context-only", classId: input.classId, comment: input.comment || "", score: input.score == null ? null : input.score, createdAt: input.createdAt };
+      if (byteLength(row) > MAX_RECORD_BYTES) throw fail("REVIEW_EVENT_TOO_LARGE", "Teacher review event exceeds the safe metadata limit.");
+      const db = await database();
+      const tx = db.transaction(["evidenceRecords", "evidenceReviewEvents"], "readwrite");
+      return transactionPromise(tx, (setValue, abort) => {
+        const reviews = tx.objectStore("evidenceReviewEvents");
+        const existingRequest = reviews.index("eventId").get(row.eventId);
+        existingRequest.onsuccess = () => {
+          const existingEvent = existingRequest.result;
+          if (existingEvent) {
+            if (canonical(existingEvent) !== canonical(row)) { abort(fail("REVIEW_EVENT_ID_COLLISION", "Review event ID already exists with different content.")); return; }
+            setValue({ status: "already_committed", reviewEventId: row.reviewEventId }); return;
+          }
+          const evidenceRequest = tx.objectStore("evidenceRecords").get(row.evidenceRecordId);
+          evidenceRequest.onsuccess = () => {
+            const evidence = evidenceRequest.result;
+            if (!evidence) { abort(fail("EVIDENCE_NOT_FOUND", "The evidence being reviewed does not exist in the canonical store.")); return; }
+            if (evidence.revision !== row.expectedEvidenceRevision) { abort(fail("REVIEW_REVISION_CONFLICT", "Evidence changed before review. Reload it before recording a decision.")); return; }
+            if (String(evidence.classId || "") !== row.classId) { abort(fail("REVIEW_CLASS_MISMATCH", "Teacher review class does not match the evidence class.")); return; }
+            reviews.add(row);
+            setValue({ status: "committed", reviewEventId: row.reviewEventId, evidenceRecordId: row.evidenceRecordId });
+          };
+          evidenceRequest.onerror = () => abort(evidenceRequest.error || fail("EVIDENCE_READ_FAILED", "Could not verify evidence before recording the review."));
+        };
+        existingRequest.onerror = () => abort(existingRequest.error || fail("REVIEW_LOOKUP_FAILED", "Could not check review event identity."));
       });
     }
 
@@ -406,7 +449,7 @@
       dbPromise = null;
     }
 
-    return Object.freeze({ appendEvidence, appendEvidenceMedia, updateEvidence, getEvidence, listEvidence, getEvidenceMedia, quarantineLegacySource, openDatabase: database, close });
+    return Object.freeze({ appendEvidence, appendReviewEvent, appendEvidenceMedia, updateEvidence, getEvidence, listEvidence, getEvidenceMedia, quarantineLegacySource, openDatabase: database, close });
   }
 
   return Object.freeze({ create, openDatabase, constants: Object.freeze({ DB_NAME, DB_VERSION, MAX_RECORD_BYTES, MAX_QUARANTINE_BYTES }) });
