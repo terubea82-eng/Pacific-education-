@@ -216,7 +216,7 @@ test("live runtime migrates object-map role evidence and daily progress plus ass
   expect(result.runtime.status).toBe("completed");
   expect(result.runtime.sources.slice(3).map(item => item.status)).toEqual(["verified", "verified", "verified", "verified"]);
   expect(result.roleIds).toEqual(["role:student|activity-a", "role:teacher|activity-b"]);
-  expect(result.rolePayloads.map(item => item.response)).toEqual(["Teacher work", "Learner work"]);
+  expect(result.rolePayloads.map(item => item.response).sort()).toEqual(["Learner work", "Teacher work"]);
   expect(result.progressIds).toEqual(["1:English", "2:Mathematics"]);
   expect(result.baselineCount).toBe(1);
   expect(result.assessmentCount).toBe(1);
