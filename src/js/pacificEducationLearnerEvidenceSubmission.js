@@ -287,8 +287,9 @@
         const existing = map[baseKey];
         let targetKey = baseKey;
         if (existing && existing.recordId !== pending.recordId) targetKey = baseKey + "|" + pending.recordId;
-        if (map[targetKey] && map[targetKey].recordId === pending.recordId) roleMirrored = true;
-        else if (!map[targetKey]) {
+        if (!map[targetKey] || map[targetKey].recordId === pending.recordId) {
+          // A matching ID is not proof that the mirror is complete. Rewrite the
+          // complete canonical compatibility record and verify the stored bytes.
           map[targetKey] = record;
           roleMirrored = writeVerified(input.roleStorageKey || "pacificEducationRoleActivityEvidenceV1", map);
         }
@@ -301,16 +302,19 @@
         const rows = raw == null || raw === "" ? [] : JSON.parse(raw);
         if (!Array.isArray(rows)) throw new Error("Teacher review queue is malformed.");
         const responseId = "pe-response-" + pending.recordId;
-        const existing = rows.find(row => row && row.responseId === responseId);
-        if (existing) reviewMirrored = true;
-        else if (rows.length < 500) {
-          const row = Object.assign({}, input.reviewRow, {
-            responseId,
-            recordId: pending.recordId,
-            eventId: pending.eventId,
-            savedAt: pending.createdAt,
-            evidenceStoreStatus: committed.status
-          });
+        const existingIndex = rows.findIndex(row => row && row.responseId === responseId);
+        const row = Object.assign({}, input.reviewRow, {
+          responseId,
+          recordId: pending.recordId,
+          eventId: pending.eventId,
+          savedAt: pending.createdAt,
+          evidenceStoreStatus: committed.status
+        });
+        if (existingIndex >= 0) {
+          // Repair incomplete rows in place; never add a duplicate retry row.
+          rows[existingIndex] = row;
+          reviewMirrored = writeVerified(key, rows);
+        } else if (rows.length < 500) {
           rows.push(row);
           reviewMirrored = writeVerified(key, rows);
         }
@@ -334,17 +338,15 @@
             String(p.day || 1),
             p.activityId || "activity-pending"
           ].join(":");
-          const existing = progress[progressKey];
-          if (existing && existing.recordId === pending.recordId) progressMirrored = true;
-          else {
-            progress[progressKey] = {
-              completed: true, day: Number(p.day) || 1, subject: p.subject || "",
-              activityId: p.activityId || "", reviewStatus: p.reviewStatus || "PENDING_TEACHER_REVIEW",
-              learnerReference: p.learnerReference || "", classReference: p.classReference || "",
-              level: p.level || "", term: p.term || "", recordId: pending.recordId
-            };
-            progressMirrored = writeVerified(key, progress);
-          }
+          // Rebuild the complete progress mirror even when its record ID matches;
+          // stale or truncated fields must not be accepted as a successful mirror.
+          progress[progressKey] = {
+            completed: true, day: Number(p.day) || 1, subject: p.subject || "",
+            activityId: p.activityId || "", reviewStatus: p.reviewStatus || "PENDING_TEACHER_REVIEW",
+            learnerReference: p.learnerReference || "", classReference: p.classReference || "",
+            level: p.level || "", term: p.term || "", recordId: pending.recordId
+          };
+          progressMirrored = writeVerified(key, progress);
         } catch (_) { progressMirrored = false; }
       }
       return { roleMirrored, reviewMirrored, progressMirrored,

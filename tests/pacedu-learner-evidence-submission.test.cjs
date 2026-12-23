@@ -311,3 +311,51 @@ test("role activity progress keys separate learners and classes sharing a day an
   assert.ok(Object.keys(progress).some(key => key.includes("learner-1:class-1")));
   assert.ok(Object.keys(progress).some(key => key.includes("learner-2:class-2")));
 });
+
+
+test("repairs incomplete mirrors with an existing matching evidence ID before clearing retry identity", async () => {
+  let committed;
+  const settings = { failMirrorWrite: true, capture: value => { committed = value; } };
+  const h = harness(settings);
+  const submitted = roleInput();
+
+  const first = await h.service.saveRoleActivity(submitted);
+  assert.equal(first.mirrors.roleMirrored, true);
+  assert.equal(first.mirrors.reviewMirrored, false);
+  assert.equal(first.mirrors.progressMirrored, true);
+  const pendingKey = "paceduRoleActivityEvidencePendingV1";
+  assert.equal(JSON.parse(h.win.sessionStorage.getItem(pendingKey)).recordId, committed.recordId);
+
+  const roleKey = "pacificEducationRoleActivityEvidenceV1";
+  const roleMap = JSON.parse(h.win.localStorage.getItem(roleKey));
+  const roleEntry = Object.keys(roleMap)[0];
+  roleMap[roleEntry] = { recordId: committed.recordId, response: "" };
+  h.win.localStorage.setItem(roleKey, JSON.stringify(roleMap));
+
+  const reviewKey = "pacificEducationActivityResponses";
+  h.win.localStorage.setItem(reviewKey, JSON.stringify([{
+    responseId: "pe-response-" + committed.recordId,
+    recordId: committed.recordId,
+    response: ""
+  }]));
+
+  const progressKey = "pacificEducationStudentDailyActivityProgressV1";
+  const progressMap = JSON.parse(h.win.localStorage.getItem(progressKey));
+  const progressEntry = Object.keys(progressMap)[0];
+  progressMap[progressEntry] = { recordId: committed.recordId, completed: false };
+  h.win.localStorage.setItem(progressKey, JSON.stringify(progressMap));
+
+  const retried = await h.service.saveRoleActivity(submitted);
+  assert.equal(retried.recordId, committed.recordId);
+  assert.equal(retried.mirrors.allMirrored, true);
+  assert.equal(JSON.parse(h.win.localStorage.getItem(roleKey))[roleEntry].response, submitted.record.response);
+  const review = JSON.parse(h.win.localStorage.getItem(reviewKey));
+  assert.equal(review.length, 1);
+  assert.equal(review[0].response, submitted.reviewRow.response);
+  assert.equal(review[0].eventId, committed.eventId);
+  const progress = JSON.parse(h.win.localStorage.getItem(progressKey))[progressEntry];
+  assert.equal(progress.completed, true);
+  assert.equal(progress.subject, submitted.progress.subject);
+  assert.equal(progress.recordId, committed.recordId);
+  assert.equal(h.win.sessionStorage.getItem(pendingKey), null);
+});
