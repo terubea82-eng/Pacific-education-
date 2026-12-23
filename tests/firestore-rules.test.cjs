@@ -15,7 +15,7 @@ const {
   setDoc,
   updateDoc,
 } = require("firebase/firestore");
-const { ref, uploadBytes, getBytes } = require("firebase/storage");
+const { ref, uploadBytes, getBytes, deleteObject } = require("firebase/storage");
 
 const projectId = "demo-pacedu-firestore-rules";
 const rules = fs.readFileSync(path.join(__dirname, "..", "firestore.rules"), "utf8");
@@ -466,4 +466,86 @@ test("private photo storage rejects cross-learner upload, oversized file, and un
     new Uint8Array([1, 2, 3]),
     { contentType: "text/plain" },
   ));
+});
+
+
+test("revoked class membership immediately blocks teacher access to learner submissions", async () => {
+  const classId = "revocation-class";
+  await seedClassMembership(classId, "student-revocation", "student");
+  await seedClassMembership(classId, "teacher-revocation", "teacher");
+  await testEnv.withSecurityRulesDisabled(async (context) => {
+    await setDoc(
+      doc(context.firestore(), "learnerSubmissions/revocation-submission"),
+      validPhotoSubmission({
+        studentUid: "student-revocation",
+        classId,
+        storagePath: "learnerWork/revocation-class/student-revocation/revocation-submission/photo.jpg",
+      }),
+    );
+  });
+
+  const teacherDb = testEnv.authenticatedContext("teacher-revocation").firestore();
+  const submission = doc(teacherDb, "learnerSubmissions/revocation-submission");
+  await assertSucceeds(getDoc(submission));
+
+  await testEnv.withSecurityRulesDisabled(async (context) => {
+    await updateDoc(
+      doc(context.firestore(), "classes", classId, "members", "teacher-revocation"),
+      { active: false },
+    );
+  });
+
+  await assertFails(getDoc(submission));
+  await assertFails(updateDoc(submission, {
+    reviewStatus: "approved",
+    teacherFeedback: "Should be blocked after revocation",
+    reviewedBy: "teacher-revocation",
+    reviewedAt: new Date(),
+  }));
+});
+
+test("revoked class membership immediately blocks teacher access to private learner photos", async () => {
+  const classId = "storage-revocation-class";
+  const studentUid = "storage-revocation-student";
+  const teacherUid = "storage-revocation-teacher";
+  await seedClassMembership(classId, studentUid, "student");
+  await seedClassMembership(classId, teacherUid, "teacher");
+
+  const objectPath = "learnerWork/storage-revocation-class/storage-revocation-student/submission/photo.jpg";
+  const studentStorage = testEnv.authenticatedContext(studentUid).storage();
+  const teacherStorage = testEnv.authenticatedContext(teacherUid).storage();
+  const studentObject = ref(studentStorage, objectPath);
+  const teacherObject = ref(teacherStorage, objectPath);
+  const imageBytes = new Uint8Array([255, 216, 255, 217]);
+
+  await assertSucceeds(uploadBytes(studentObject, imageBytes, { contentType: "image/jpeg" }));
+  await assertSucceeds(getBytes(teacherObject));
+
+  await testEnv.withSecurityRulesDisabled(async (context) => {
+    await updateDoc(
+      doc(context.firestore(), "classes", classId, "members", teacherUid),
+      { active: false },
+    );
+  });
+
+  await assertFails(getBytes(teacherObject));
+});
+
+test("learner photo evidence cannot be overwritten or deleted by the learner", async () => {
+  const classId = "immutable-evidence-class";
+  const studentUid = "immutable-evidence-student";
+  await seedClassMembership(classId, studentUid, "student");
+  const studentStorage = testEnv.authenticatedContext(studentUid).storage();
+  const objectPath = "learnerWork/immutable-evidence-class/immutable-evidence-student/submission/photo.jpg";
+  const studentObject = ref(studentStorage, objectPath);
+  const originalBytes = new Uint8Array([255, 216, 255, 217]);
+
+  await assertSucceeds(uploadBytes(studentObject, originalBytes, { contentType: "image/jpeg" }));
+  await assertFails(uploadBytes(
+    studentObject,
+    new Uint8Array([1, 2, 3, 4]),
+    { contentType: "image/jpeg" },
+  ));
+  await assertFails(deleteObject(studentObject));
+  assert.deepEqual(Array.from(await getBytes(studentObject)), Array.from(originalBytes));
 });
