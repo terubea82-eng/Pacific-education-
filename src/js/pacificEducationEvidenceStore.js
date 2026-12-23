@@ -399,6 +399,53 @@
       });
     }
 
+    async function listReviewEvents(options) {
+      const settings = options || {};
+      const limit = settings.limit == null ? 25 : settings.limit;
+      if (!Number.isInteger(limit) || limit < 1 || limit > 100) {
+        throw fail("INVALID_PAGE_SIZE", "Review event page size must be between 1 and 100.");
+      }
+      const filters = ["afterReviewEventId", "evidenceRecordId", "reviewerId", "classId", "action"];
+      filters.forEach(key => {
+        if (settings[key] != null && (typeof settings[key] !== "string" || !settings[key].trim())) {
+          throw fail("INVALID_REVIEW_FILTER", key + " must be a non-empty string.");
+        }
+      });
+      const db = await database();
+      const tx = db.transaction("evidenceReviewEvents", "readonly");
+      const store = tx.objectStore("evidenceReviewEvents");
+      const range = settings.afterReviewEventId && typeof IDBKeyRange !== "undefined"
+        ? IDBKeyRange.lowerBound(settings.afterReviewEventId, true) : null;
+      return new Promise((resolve, reject) => {
+        const rows = [];
+        const request = store.openCursor(range);
+        request.onerror = () => reject(request.error || fail("REVIEW_LIST_FAILED", "Could not list teacher review events."));
+        request.onsuccess = () => {
+          const cursor = request.result;
+          if (!cursor) {
+            resolve({ events: rows, nextCursor: null, hasMore: false });
+            return;
+          }
+          const event = cursor.value;
+          const afterMatches = !settings.afterReviewEventId || typeof IDBKeyRange !== "undefined" ||
+            String(event.reviewEventId) > settings.afterReviewEventId;
+          const matches = afterMatches &&
+            (!settings.evidenceRecordId || event.evidenceRecordId === settings.evidenceRecordId) &&
+            (!settings.reviewerId || event.reviewerId === settings.reviewerId) &&
+            (!settings.classId || event.classId === settings.classId) &&
+            (!settings.action || event.action === settings.action);
+          if (matches) {
+            if (rows.length === limit) {
+              resolve({ events: rows, nextCursor: rows[rows.length - 1].reviewEventId, hasMore: true });
+              return;
+            }
+            rows.push(event);
+          }
+          cursor.continue();
+        };
+      });
+    }
+
     async function getEvidenceMedia(mediaId) {
       const db = await database();
       const tx = db.transaction("evidenceMedia", "readonly");
@@ -449,7 +496,7 @@
       dbPromise = null;
     }
 
-    return Object.freeze({ appendEvidence, appendReviewEvent, appendEvidenceMedia, updateEvidence, getEvidence, listEvidence, getEvidenceMedia, quarantineLegacySource, openDatabase: database, close });
+    return Object.freeze({ appendEvidence, appendReviewEvent, appendEvidenceMedia, updateEvidence, getEvidence, listEvidence, listReviewEvents, getEvidenceMedia, quarantineLegacySource, openDatabase: database, close });
   }
 
   return Object.freeze({ create, openDatabase, constants: Object.freeze({ DB_NAME, DB_VERSION, MAX_RECORD_BYTES, MAX_QUARANTINE_BYTES }) });
