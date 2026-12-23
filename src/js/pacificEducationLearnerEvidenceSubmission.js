@@ -206,7 +206,7 @@
         });
         const legacyMirrored = mirrorLegacy(input, pending, committed);
         const recorder = win.PacificEducationDailyProgressRecorder;
-        if (recorder && typeof recorder.record === "function") {
+        if (legacyMirrored && recorder && typeof recorder.record === "function") {
           try {
             recorder.record({
               status: outcome.assessed ? "assessed" : "practised",
