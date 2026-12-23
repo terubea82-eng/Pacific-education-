@@ -671,8 +671,21 @@
     function studentDailyActivitySaved(day){
       try {
         var progress=JSON.parse(window.localStorage.getItem("pacificEducationStudentDailyActivityProgressV1") || "{}") || {};
-        var record=progress[String(day)+":"+studentDailySubject()];
-        return !!(record && record.completed === true);
+        var registration=JSON.parse(window.sessionStorage.getItem("pacificEducationPilotRegistration") || "null");
+        var active=JSON.parse(window.sessionStorage.getItem("paceduActiveStudentContextV1") || "null");
+        var learnerReference=String(registration && registration.learnerReference || active && (active.studentReference || active.learnerReference) || "");
+        var classReference=String(active && active.classId || registration && registration.classReference || "");
+        var level=String(active && active.classLevel || registration && registration.level || "");
+        if(!learnerReference || !classReference) return false;
+        return Object.keys(progress).some(function(key){
+          var record=progress[key];
+          return !!(record && record.completed === true &&
+            Number(record.day) === Number(day) &&
+            String(record.subject || "") === studentDailySubject() &&
+            String(record.learnerReference || "") === learnerReference &&
+            String(record.classReference || "") === classReference &&
+            (!level || String(record.level || "") === level));
+        });
       } catch(e) { return false; }
     }
     function updateStudentDailyGate(){

@@ -166,3 +166,10 @@ test("role activity review queue appends without silently dropping records after
   const live = findElement(card, (el) => el.attributes && el.attributes["aria-live"] === "polite");
   assert.match(live.textContent, /safe retention limit/i);
 });
+
+
+test("production role activity handler requires canonical submission when the evidence runtime is present", () => {
+  assert.match(source, /canonicalSubmission\.saveRoleActivity/);
+  assert.match(source, /Canonical evidence submission is unavailable/);
+  assert.match(source, /same evidence ID will be reused/);
+});

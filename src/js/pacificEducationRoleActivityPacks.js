@@ -723,6 +723,16 @@
        stored role exactly matches the current role. */
     var key = ["role:" + role, legacyKey].join("|");
     var all = readAll(); var prior = all && all[key];
+    if (all) {
+      /* Canonical retries preserve older role attempts under stable record-specific
+         keys. Reopen the newest compatible mirror instead of hiding later attempts. */
+      Object.keys(all).forEach(function (storedKey) {
+        if (storedKey.indexOf(key + "|") !== 0) return;
+        var candidate = all[storedKey];
+        if (!candidate || candidate.role !== role) return;
+        if (!prior || String(candidate.savedAt || candidate.preparedDate || "") >= String(prior.savedAt || prior.preparedDate || "")) prior = candidate;
+      });
+    }
     if (!all) {
       live.textContent = "Saved activity could not be read safely. Nothing was overwritten; ask your pilot coordinator to recover the original record.";
       save.disabled = true;
@@ -743,16 +753,18 @@
         return;
       }
       var learnerRegistration = null;
+      var activeStudentContext = null;
       try { learnerRegistration = JSON.parse(global.sessionStorage.getItem("pacificEducationPilotRegistration") || "null"); } catch (_) {}
+      try { activeStudentContext = JSON.parse(global.sessionStorage.getItem("paceduActiveStudentContextV1") || "null"); } catch (_) {}
       var preparedAt = new Date().toISOString();
       var assignmentId = [context.classReference || "class-pending", context.level || "level-pending", context.subject || "subject-pending", context.term || "term-pending", "day-" + (Math.max(1,Number(day)||1)), preparedAt.slice(0,10)].join(":");
       records[key] = {
         activityId:activity.id, assignmentId:assignmentId, preparedDate:preparedAt.slice(0,10),
-        learnerReference:learnerRegistration && learnerRegistration.learnerReference || "",
-        learnerIdentityStatus:learnerRegistration && learnerRegistration.identityStatus || "identity-not-available",
+        learnerReference:learnerRegistration && learnerRegistration.learnerReference || activeStudentContext && (activeStudentContext.studentReference || activeStudentContext.learnerReference) || "",
+        learnerIdentityStatus:learnerRegistration && learnerRegistration.identityStatus || (activeStudentContext && activeStudentContext.identityVerified ? "prototype-roster-match-not-official-verification" : "identity-not-available"),
         learnerIdentityPending:!!(learnerRegistration && learnerRegistration.identityPending),
         role:role, title:activity.title, countryCode:context.countryCode,
-        classReference:context.classReference, level:context.level, subject:context.subject, term:context.term,
+        classReference:context.classReference || activeStudentContext && activeStudentContext.classId || "", level:context.level || activeStudentContext && activeStudentContext.classLevel || "", subject:context.subject, term:context.term,
         capability:context.capability, day:Math.max(1,Number(day)||1), response:response, completed:true,
         learningStage:activity.learningStage || "", learningCycle:activity.learningCycle || null,
         currentAbility:activity.currentAbility || "", nextAbility:activity.nextAbility || "",
@@ -766,6 +778,58 @@
         evidenceType:activity.evidence, reviewStatus:activity.verificationStatus,
         savedAt:new Date().toISOString(), storage:"local-device-pilot"
       };
+      var canonicalSubmission = global.PacificEducationLearnerEvidenceSubmission;
+      if (canonicalSubmission && typeof canonicalSubmission.saveRoleActivity === "function") {
+        var reviewRow = {
+          assignmentId:assignmentId, activityId:activity.id, title:activity.title,
+          studentName:learnerRegistration && learnerRegistration.name || "",
+          learnerNameOrReference:learnerRegistration && learnerRegistration.name || "",
+          learnerReference:learnerRegistration && learnerRegistration.learnerReference || activeStudentContext && (activeStudentContext.studentReference || activeStudentContext.learnerReference) || "",
+          learnerIdentityStatus:learnerRegistration && learnerRegistration.identityStatus || (activeStudentContext && activeStudentContext.identityVerified ? "prototype-roster-match-not-official-verification" : "identity-not-available"),
+          learnerIdentityPending:!!(learnerRegistration && learnerRegistration.identityPending),
+          classReference:context.classReference || activeStudentContext && activeStudentContext.classId || "", classLevel:context.level || activeStudentContext && activeStudentContext.classLevel || "", subject:context.subject,
+          term:context.term, capability:context.capability, day:Math.max(1,Number(day)||1),
+          type:"daily-activity", questionText:activity.title, response:response,
+          preparedDate:preparedAt.slice(0,10), reviewStatus:"pending-teacher-review",
+          evidenceType:activity.evidence, source:"PacEdu learner workspace; local pilot"
+        };
+        var isLearnerRole = role === "student" || role === "blind-learner" || role === "deaf-learner";
+        var progressMirror = isLearnerRole ? {
+          learnerReference:learnerRegistration && learnerRegistration.learnerReference || activeStudentContext && (activeStudentContext.studentReference || activeStudentContext.learnerReference) || "",
+          classReference:context.classReference || activeStudentContext && activeStudentContext.classId || "", level:context.level || activeStudentContext && activeStudentContext.classLevel || "",
+          subject:context.subject || "", term:context.term || "",
+          academicYear:context.academicYear || "", day:Math.max(1,Number(day)||1),
+          activityId:activity.id, reviewStatus:activity.verificationStatus
+        } : null;
+        canonicalSubmission.saveRoleActivity({
+          record:records[key],
+          storageKey:key,
+          reviewRow:reviewRow,
+          progress:progressMirror
+        }).then(function(result) {
+          if (result && result.mirrors && result.mirrors.allMirrored) {
+            live.textContent = "Saved to canonical evidence and linked to teacher review. Learner identity remains subject to verification; this is not teacher approval or an official curriculum result.";
+            try {
+              if (isLearnerRole && typeof global.dispatchEvent === "function" && typeof global.CustomEvent === "function") {
+                global.dispatchEvent(new global.CustomEvent("pacificEducationDailyActivitySaved", { detail: { day: Number(day) || 1, subject: context.subject } }));
+              }
+            } catch (_) {}
+          } else {
+            var mirrors = result && result.mirrors || {};
+            live.textContent = "Canonical evidence was committed, but a local compatibility mirror is still pending (role: " +
+              !!mirrors.roleMirrored + ", teacher review: " + !!mirrors.reviewMirrored + ", daily progress: " +
+              !!mirrors.progressMirrored + "). Keep this page open and retry Save Activity; the same evidence ID will be reused.";
+          }
+        }).catch(function(error) {
+          live.textContent = "Activity was not confirmed. " + (error && error.message ? error.message : "Canonical evidence could not be saved.") +
+            " Keep your response and retry after the issue is resolved.";
+        });
+        return;
+      }
+      if (global.PacificEducationEvidenceRuntime) {
+        live.textContent = "Canonical evidence submission is unavailable. Nothing was saved; keep your response and contact the pilot coordinator.";
+        return;
+      }
       if (writeAll(records)) {
         var reviewLinked = false;
         var reviewLinkError = "";

@@ -1366,7 +1366,7 @@ test("student registration handoff shows workspace navigation and daily activiti
   await shell.locator("#paceduRoleActivityResponse").fill("Good morning. My name is Pilot Learner. The first letter is P.");
   await shell.locator("#paceduRoleActivityDone").check();
   await shell.getByRole("button", { name: "Save Activity on This Device", exact: true }).click();
-  await expect(shell.locator("#paceduRoleActivityStatus")).toContainText("added to the teacher review queue");
+  await expect(shell.locator("#paceduRoleActivityStatus")).toContainText("linked to teacher review");
   await expect(shell.locator("#paceduRoleActivityStatus")).toContainText("not teacher approval");
   const savedActivity = await page.evaluate(() => JSON.parse(localStorage.getItem("pacificEducationRoleActivityEvidenceV1") || "{}"));
   expect(Object.values(savedActivity).some(entry => entry.role === "student" && entry.completed && entry.response.includes("Good morning"))).toBe(true);

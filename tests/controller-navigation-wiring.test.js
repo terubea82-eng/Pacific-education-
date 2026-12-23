@@ -153,7 +153,7 @@ test("role workspace content is forced visible and has a recoverable blank-conte
   assert.match(sequential, /Open the final Sign Out page/);
   assert.match(sequential, /index=sequence\.length-1;\s*renderPage\(\);/);
   assert.match(sequential, /enforceWorkspaceVisibility\(\);/);
-  assert.match(html, /pacificEducationSequentialRoleWorkspaces\.js\?v=20261025-child-workspace-simple-v5/);
+  assert.match(html, /pacificEducationSequentialRoleWorkspaces\.js\?v=20261223-learner-scoped-progress-v6/);
   assert.match(html, /pacificEducationSingleNavigationController\.js\?v=[^"']+/);
 });
 
@@ -305,4 +305,13 @@ test("successful registration-to-workspace handoff removes a stale recovery scre
   const registration = fs.readFileSync("src/js/pacificEducationMandatoryBoxSequence.js", "utf8");
   assert.ok(registration.includes('var staleRecovery=get("paceduWorkspaceHandoffRecovery");'));
   assert.ok(registration.includes('if(staleRecovery) staleRecovery.remove();'));
+});
+
+
+test("sequential daily completion requires matching learner and class scoped progress", () => {
+  const sequential = fs.readFileSync("src/js/pacificEducationSequentialRoleWorkspaces.js", "utf8");
+  assert.match(sequential, /paceduActiveStudentContextV1/);
+  assert.match(sequential, /record\.learnerReference/);
+  assert.match(sequential, /record\.classReference/);
+  assert.doesNotMatch(sequential, /progress\[String\(day\)\+":"\+studentDailySubject\(\)\]/);
 });
