@@ -268,10 +268,29 @@
         });
       }
       for (const prepared of preparedRecords) {
-        // appendEvidence is the authoritative idempotency boundary: it verifies
-        // the event identity, canonical record content, media manifest and
-        // stored media checksums in one IndexedDB transaction. Reuse that
-        // contract on retry instead of duplicating a second record comparator.
+        // A source snapshot can be imported by the runtime bootstrap and later
+        // resumed by an independently named recovery run. The event identity
+        // is source-derived, while createdAt is run metadata; retain the first
+        // committed timestamp when the immutable source evidence matches.
+        const existing = await store.getEvidence(prepared.record.recordId);
+        if (existing) {
+          const expected = prepared.record;
+          const matches = existing.recordId === expected.recordId &&
+            existing.eventId === expected.eventId &&
+            existing.recordType === expected.recordType &&
+            existing.sourceFeature === expected.sourceFeature &&
+            existing.legacySourceKey === expected.legacySourceKey &&
+            existing.legacySourceRecordId === expected.legacySourceRecordId &&
+            stableSerialize(existing.payload) === stableSerialize(expected.payload) &&
+            stableSerialize(existing.provenance) === stableSerialize(expected.provenance);
+          if (!matches) {
+            throw fail("MIGRATION_RECORD_COLLISION", "An existing record at this source position does not match the prepared legacy evidence; migration is blocked.");
+          }
+          // Preserve the timestamp already committed for this source identity.
+          // appendEvidence still performs strict record, media-manifest and
+          // checksum validation before accepting the retry.
+          prepared.record.createdAt = existing.createdAt;
+        }
         await store.appendEvidence(prepared.record, prepared.mediaRows);
       }
       const next = await saveCheckpoint(runId, run.revision, run.cursor, {
