@@ -8,14 +8,17 @@ function createClassAccessHandler({ db, HttpsError, serverTimestamp }) {
   }
 
   return async function checkClassAccess(request) {
-    if (!request || !request.auth || typeof request.auth.uid !== "string") {
-      throw new HttpsError("unauthenticated", "Sign-in is required.");
+    if (!request || !request.auth || typeof request.auth.uid !== "string" ||
+        request.auth.uid.length === 0 || request.auth.uid.length > 128 ||
+        request.auth.uid.includes("/")) {
+      throw new HttpsError("unauthenticated", "A valid authenticated identity is required.");
     }
 
     const uid = request.auth.uid;
     const data = request.data || {};
     const classId = data.classId;
-    if (typeof classId !== "string" || classId.length === 0 || classId.length > 128) {
+    if (typeof classId !== "string" || classId.length === 0 ||
+        classId.length > 128 || classId.includes("/")) {
       throw new HttpsError("invalid-argument", "A valid classId is required.");
     }
 
