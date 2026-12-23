@@ -69,6 +69,14 @@
     return value;
   }
 
+  function stableSerialize(value) {
+    if (Array.isArray(value)) return "[" + value.map(stableSerialize).join(",") + "]";
+    if (value && typeof value === "object") {
+      return "{" + Object.keys(value).sort().map(key => JSON.stringify(key) + ":" + stableSerialize(value[key])).join(",") + "}";
+    }
+    return JSON.stringify(value);
+  }
+
   function requestValue(request) {
     return new Promise((resolve, reject) => {
       request.onsuccess = () => resolve(request.result);
@@ -273,8 +281,8 @@
             existing.legacySourceKey === expected.legacySourceKey &&
             existing.legacySourceRecordId === expected.legacySourceRecordId &&
             existing.createdAt === expected.createdAt &&
-            JSON.stringify(existing.payload) === JSON.stringify(expected.payload) &&
-            JSON.stringify(existing.provenance) === JSON.stringify(expected.provenance);
+            stableSerialize(existing.payload) === stableSerialize(expected.payload) &&
+            stableSerialize(existing.provenance) === stableSerialize(expected.provenance);
           if (!matches) {
             throw fail("MIGRATION_RECORD_COLLISION", "An existing record at this source position does not match the prepared legacy evidence; migration is blocked.");
           }
