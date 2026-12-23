@@ -51,5 +51,7 @@ test("unknown and self-elevated roles are denied", () => {
 
 test("invalid identity and class identifiers are denied", () => {
   assert.equal(evaluateClassAccess({ ...base, uid: "" }).reason, "INVALID_AUTHENTICATED_UID");
+  assert.equal(evaluateClassAccess({ ...base, uid: "bad/uid" }).reason, "INVALID_AUTHENTICATED_UID");
   assert.equal(evaluateClassAccess({ ...base, classId: "" }).reason, "INVALID_CLASS_ID");
+  assert.equal(evaluateClassAccess({ ...base, classId: "bad/class" }).reason, "INVALID_CLASS_ID");
 });
