@@ -208,7 +208,12 @@
             });
           } catch (_) {}
         }
-        try { win.sessionStorage.removeItem(pendingKey); } catch (_) {}
+        // Keep the stable submission identity until every compatibility mirror is durable.
+        // Canonical evidence may already be committed when localStorage is unavailable;
+        // retaining this identity lets a retry safely finish the mirror without duplicating evidence.
+        if (legacyMirrored) {
+          try { win.sessionStorage.removeItem(pendingKey); } catch (_) {}
+        }
         return Object.freeze({
           status: committed.status,
           ready: true,
