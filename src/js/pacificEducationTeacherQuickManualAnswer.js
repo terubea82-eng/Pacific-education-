@@ -168,6 +168,10 @@
         status.textContent = "The saved teacher review queue could not be read safely. Nothing was overwritten; ask your pilot coordinator to recover it.";
         return;
       }
+      if (responses.length >= 500) {
+        status.textContent = "The teacher review queue has reached its safe 500-record retention limit. Existing evidence is preserved; export/archive it before adding another response.";
+        return;
+      }
       var now = new Date().toISOString();
       var assignment = resolveAssignment(classValue, learnerName);
       responses.push({
