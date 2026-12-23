@@ -1,7 +1,7 @@
 /* PACIFIC EDUCATION — PERFORMANCE/OFFLINE SERVICE WORKER */
 "use strict";
 
-const CACHE_NAME="pacific-education-shell-v40";
+const CACHE_NAME="pacific-education-shell-v41";
 const ENTRY="/Pacific-education-/src/index.html";
 const CACHE_STATUS_MESSAGE="PACIFIC_CACHE_STATUS";
 const NAVIGATION_TIMEOUT_MS=6000;
@@ -55,19 +55,27 @@ function injectRuntimeRepair(response){
 }
 
 self.addEventListener("install",event=>{
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache=>{
-        const urls=[ENTRY].concat(CORE_ASSETS);
-        return Promise.all(urls.map(url=>
-          fetch(url,{cache:"no-store"}).then(response=>{
-            if(response.ok)return cache.put(new Request(url),response);
-            return null;
-          }).catch(()=>null)
-        ));
-      })
-      .then(()=>self.skipWaiting())
-  );
+  event.waitUntil((async function(){
+    const urls=[ENTRY].concat(CORE_ASSETS);
+    const cache=await caches.open(CACHE_NAME);
+    try{
+      /* A shell is usable only when every required entry/core asset has been
+         fetched successfully. Never activate a partial cache over a working
+         previous version. */
+      const responses=await Promise.all(urls.map(async function(url){
+        const response=await fetch(url,{cache:"no-store"});
+        if(!response||!response.ok)throw new Error("PACEDU_CORE_ASSET_PRECACHE_FAILED:"+url);
+        return {url:url,response:response};
+      }));
+      await Promise.all(responses.map(function(item){
+        return cache.put(new Request(item.url),item.response);
+      }));
+      await self.skipWaiting();
+    }catch(error){
+      await caches.delete(CACHE_NAME);
+      throw error;
+    }
+  })());
 });
 
 self.addEventListener("message",event=>{
