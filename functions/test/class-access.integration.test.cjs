@@ -141,6 +141,14 @@ test("unauthenticated and malformed requests are rejected before database access
     checkClassAccess({ auth: { uid: "synthetic-invalid-request" }, data: { classId: "" } }),
     (error) => error instanceof HttpsError && error.code === "invalid-argument"
   );
+  await assert.rejects(
+    checkClassAccess({ auth: { uid: "synthetic-invalid-request" }, data: { classId: "bad/class" } }),
+    (error) => error instanceof HttpsError && error.code === "invalid-argument"
+  );
+  await assert.rejects(
+    checkClassAccess({ auth: { uid: "bad/uid" }, data: { classId: "synthetic-class" } }),
+    (error) => error instanceof HttpsError && error.code === "unauthenticated"
+  );
   assert.deepEqual(await auditEvents("synthetic-invalid-request"), []);
 });
 
