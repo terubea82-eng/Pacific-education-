@@ -12,16 +12,67 @@
     try { var value = JSON.parse(raw); return Array.isArray(value) ? value : null; }
     catch (e) { return null; }
   }
-  function save(x){
-    var existing = records();
-    if (!Array.isArray(existing)) return false;
-    var a = existing.filter(function(r){return !(r.studentId===x.studentId&&r.level===x.level&&r.term===x.term);});
-    if (a.length >= 500) return false;
-    a.push(x);
-    try { localStorage.setItem(KEY,JSON.stringify(a)); return true; }
-    catch (e) { return false; }
+  async function save(x){
+    var existing=records();
+    if(!Array.isArray(existing))return false;
+    if(existing.some(function(r){return r&&r.id===x.id;}))return true;
+    if(existing.length>=500)return false;
+    var runtime=window.PacificEducationEvidenceRuntime;
+    var storeApi=window.PacificEducationEvidenceStore;
+    var adapterApi=window.PacificEducationEvidenceAdapter;
+    if(!runtime||typeof runtime.start!=="function"||!storeApi||typeof storeApi.create!=="function"||
+       !adapterApi||typeof adapterApi.create!=="function")return false;
+    var readiness=await runtime.start();
+    if(!readiness||readiness.ready!==true)return false;
+    if(!window.crypto||!window.crypto.subtle||typeof window.crypto.randomUUID!=="function")return false;
+    var fingerprintInput=JSON.stringify({id:x.id,studentId:x.studentId,level:x.level,subjectId:x.subjectId,term:x.term,answers:x.answers});
+    var digest=await window.crypto.subtle.digest("SHA-256",new TextEncoder().encode(fingerprintInput));
+    var fingerprint=Array.prototype.map.call(new Uint8Array(digest),function(b){return b.toString(16).padStart(2,"0");}).join("");
+    var pendingKey="paceduTermBaselinePendingV1";
+    var pending;
+    try{pending=JSON.parse(window.sessionStorage.getItem(pendingKey)||"null");}
+    catch(e){return false;}
+    if(pending&&pending.fingerprint!==fingerprint)return false;
+    if(!pending){
+      pending={fingerprint:fingerprint,items:x.answers.map(function(){return {recordId:"baseline-answer-"+window.crypto.randomUUID(),eventId:"baseline-event-"+window.crypto.randomUUID(),mediaId:"baseline-media-"+window.crypto.randomUUID()};})};
+      try{window.sessionStorage.setItem(pendingKey,JSON.stringify(pending));}catch(e){return false;}
+    }
+    if(!Array.isArray(pending.items)||pending.items.length!==x.answers.length)return false;
+    var store=storeApi.create();
+    try{
+      var adapter=adapterApi.create({store:store,crypto:window.crypto,Blob:window.Blob,atob:window.atob});
+      for(var i=0;i<x.answers.length;i++){
+        var answer=x.answers[i]||{},ids=pending.items[i];
+        var response=String(answer.answer||"").trim()||"No response supplied.";
+        await adapter.submitActivity({
+          recordId:ids.recordId,eventId:ids.eventId,mediaId:answer.audioDataUrl?ids.mediaId:null,
+          activityId:x.id+"-answer-"+(i+1),recordType:"term-baseline-answer",
+          response:response,audioDataUrl:answer.audioDataUrl||"",
+          questionText:String(answer.question||answer.skill||"Term baseline question"),
+          createdAt:x.completedAt,studentId:x.studentId,
+          identityStatus:"pilot-identity-not-server-verified",classId:null,
+          classLevel:x.level,subject:x.subjectId,term:x.term,day:1,type:"term-baseline",
+          activityTitle:"Term baseline — "+String(answer.skill||"Learner response"),
+          curriculumContext:{baselineAttemptId:x.id,answerIndex:i+1,skill:answer.skill||"",percentage:x.percentage,
+            scorePercentage:x.scorePercentage,schoolId:x.schoolId||"",teacherReviewRequired:true,prototype:true},
+          reviewStatus:"pending-teacher-review",score:null,assessed:false,passingScore:null,
+          assessmentId:x.id
+        });
+      }
+      var latest=records();
+      if(!Array.isArray(latest))return false;
+      if(!latest.some(function(r){return r&&r.id===x.id;})){
+        if(latest.length>=500)return false;
+        latest.push(x);
+        var serialized=JSON.stringify(latest);
+        localStorage.setItem(KEY,serialized);
+        if(localStorage.getItem(KEY)!==serialized)return false;
+      }
+      try{window.sessionStorage.removeItem(pendingKey);}catch(e){}
+      return true;
+    }finally{if(store&&typeof store.close==="function")store.close();}
   }
-  function current(){var c=context(), all=records();return Array.isArray(all)?all.find(function(r){return r.studentId===c.studentId&&r.level===c.level&&r.term===c.term;})||null:null;}
+  function current(){var c=context(),all=records();if(!Array.isArray(all))return null;return all.filter(function(r){return r&&r.studentId===c.studentId&&r.level===c.level&&r.term===c.term;}).sort(function(a,b){return String(b.completedAt||"").localeCompare(String(a.completedAt||""));})[0]||null;}
   function questions(){return [
     {skill:"Reading / language",q:"Read or listen to this instruction and explain what you understand.",mode:"open"},
     {skill:"Communication",q:"Tell us one thing you can explain clearly about something you learned.",mode:"open"},
@@ -82,11 +133,11 @@
         }else done("");
       };
     }
-    function finish(){var answered=answers.filter(function(a){return !!(String(a.answer||"").trim()||String(a.audioDataUrl||""));}).length;var percentage=Math.round((answered/qs.length)*100);var r={id:"baseline-"+c.studentId+"-"+c.term+"-"+Date.now(),studentId:c.studentId,level:c.level,subjectId:c.subjectId,term:c.term,schoolId:localStorage.getItem("pacificEducationSchoolId")||"",answers:answers,percentage:percentage,scorePercentage:percentage,assessmentType:"term-baseline",completedAt:new Date().toISOString(),status:"completed",teacherReviewRequired:true,prototype:true};if(!save(r)){target.textContent="Your baseline evidence could not be saved safely. Existing records were preserved; please retry or contact your teacher.";return;}target.innerHTML='<h3>Baseline assessment completed</h3><p>Your starting skills evidence has been recorded for the selected term. Teacher review is required.</p>';document.dispatchEvent(new CustomEvent("pacificEducationBaselineCompleted",{detail:r}));}
+    async function finish(){var answered=answers.filter(function(a){return !!(String(a.answer||"").trim()||String(a.audioDataUrl||""));}).length;var percentage=Math.round((answered/qs.length)*100);var r={id:"baseline-"+c.studentId+"-"+c.term+"-"+Date.now(),studentId:c.studentId,level:c.level,subjectId:c.subjectId,term:c.term,schoolId:localStorage.getItem("pacificEducationSchoolId")||"",answers:answers,percentage:percentage,scorePercentage:percentage,assessmentType:"term-baseline",completedAt:new Date().toISOString(),status:"completed",teacherReviewRequired:true,prototype:true};target.textContent="Saving baseline evidence safely…";try{if(!await save(r)){target.textContent="Your baseline evidence could not be confirmed. Existing attempts were preserved; please retry or contact your teacher.";return;}target.textContent="Baseline assessment completed. Your starting skills evidence is recorded for teacher review.";document.dispatchEvent(new CustomEvent("pacificEducationBaselineCompleted",{detail:r}));}catch(error){target.textContent="Baseline evidence could not be confirmed. Please retry; do not submit a different attempt yet.";}}
     render();return true;
   }
   function isComplete(){return !!current();}
   function gate(day){if(day<1||day>5)return false;return !isComplete();}
-  window.PacificEducationTermBaselineAssessment=Object.freeze({version:VERSION,start:start,isComplete:isComplete,gate:gate,current:current});
+  window.PacificEducationTermBaselineAssessment=Object.freeze({version:"1.1.0",start:start,isComplete:isComplete,gate:gate,current:current,save:save});
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){var t=document.getElementById("pacificEducationTermBaseline");if(t)t.innerHTML='<p>Every learner must complete a baseline skills assessment during Week 1 of every term.</p><button type="button" id="peStartBaseline">Start mandatory baseline assessment</button>';var b=document.getElementById("peStartBaseline");if(b)b.onclick=start;});
 })(window,document);
