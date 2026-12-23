@@ -42,13 +42,17 @@ function conflictSummary(){
 function inspect(){
  connectionState=navigator.onLine?"online":"offline";
  var r=runtime();if(!r||typeof r.getQueue!=="function")return{ready:false,reason:"OFFLINE_RUNTIME_UNAVAILABLE",prototype:true};
- var q=r.getQueue(),conflicts=conflictSummary();
+ var q=r.getQueue();
+ if(q&&q.storageError)return{ready:false,reason:"QUEUE_STORAGE_CORRUPT",queuedProgressCount:0,queuePreserved:true,productionApproved:false,prototype:true};
+ var conflicts=conflictSummary();
  return{ready:true,queuedProgressCount:q.count||0,serverSyncConfigured:false,syncStatus:"SERVER_ENDPOINT_REQUIRED",retryPolicy:{maxAttempts:MAX_RETRIES,baseDelayMs:BASE_DELAY_MS},conflictCount:conflicts.count||0,reviewedConflictCount:conflicts.reviewedCount||0,pendingConflictCount:conflicts.pendingCount||0,requiresManualReview:Boolean(conflicts.requiresManualReview),connectionState:connectionState,lastTransitionAt:lastTransitionAt,lastTransition:lastTransition,productionApproved:false,prototype:true};
 }
 function hasConflictFor(item,items){var key=conflictKey(item);return(items||[]).some(function(x){return conflictKey(x)===key&&x&&item&&x.completed!==item.completed;});}
 function buildSyncBatch(){
  var r=runtime();if(!r||typeof r.getQueue!=="function")return{success:false,reason:"OFFLINE_RUNTIME_UNAVAILABLE",prototype:true};
- var q=r.getQueue(),raw=q.items||[],conflicts=detectConflicts(raw),pending=conflicts.filter(function(c){return !c.reviewed;});
+ var q=r.getQueue();
+ if(q&&q.storageError)return{success:false,reason:"QUEUE_STORAGE_CORRUPT",queuePreserved:true,prototype:true};
+ var raw=q.items||[],conflicts=detectConflicts(raw),pending=conflicts.filter(function(c){return !c.reviewed;});
  var items=raw.map(function(item){var conflicted=hasConflictFor(item,raw),reviewed=false;if(conflicted){var key=conflictKey(item);reviewed=conflicts.some(function(c){return c.key===key&&c.reviewed;});}
   return{eventId:eventId(item),type:item.type,lessonId:item.lessonId,dayNumber:item.dayNumber,completed:Boolean(item.completed),queuedAt:item.queuedAt||null,retry:retryPlan(0),requiresManualReview:conflicted&&!reviewed,reviewedConflict:conflicted&&reviewed};
  });
@@ -56,7 +60,7 @@ function buildSyncBatch(){
 }
 function markConflictReviewed(key){if(typeof key!=="string"||!key)return{success:false,reason:"INVALID_CONFLICT_KEY",prototype:true};var reviews=readReviews();reviews[key]={reviewedAt:new Date().toISOString()};var result={success:saveReviews(reviews),key:key,reviewed:true,prototype:true};announce("manual-conflict-reviewed");return result;}
 function clearConflictReview(key){if(typeof key!=="string"||!key)return{success:false,reason:"INVALID_CONFLICT_KEY",prototype:true};var reviews=readReviews();delete reviews[key];var result={success:saveReviews(reviews),key:key,reviewed:false,prototype:true};announce("manual-conflict-unreviewed");return result;}
-function canRetrySync(attempt){var s=inspect(),n=Number.isInteger(attempt)&&attempt>=0?attempt:0;if(!s.ready)return{allowed:false,reason:"OFFLINE_RUNTIME_UNAVAILABLE",prototype:true};if(s.connectionState!=="online")return{allowed:false,reason:"OFFLINE",retry:retryPlan(n),prototype:true};if(s.requiresManualReview)return{allowed:false,reason:"MANUAL_CONFLICT_REVIEW_REQUIRED",conflictCount:s.pendingConflictCount,retry:null,prototype:true};if(n>=MAX_RETRIES)return{allowed:false,reason:"RETRY_LIMIT_REACHED",retry:retryPlan(n),prototype:true};return{allowed:true,reason:"RETRY_ELIGIBLE",retry:retryPlan(n),prototype:true};}
+function canRetrySync(attempt){var s=inspect(),n=Number.isInteger(attempt)&&attempt>=0?attempt:0;if(!s.ready)return{allowed:false,reason:s.reason||"OFFLINE_RUNTIME_UNAVAILABLE",prototype:true};if(s.connectionState!=="online")return{allowed:false,reason:"OFFLINE",retry:retryPlan(n),prototype:true};if(s.requiresManualReview)return{allowed:false,reason:"MANUAL_CONFLICT_REVIEW_REQUIRED",conflictCount:s.pendingConflictCount,retry:null,prototype:true};if(n>=MAX_RETRIES)return{allowed:false,reason:"RETRY_LIMIT_REACHED",retry:retryPlan(n),prototype:true};return{allowed:true,reason:"RETRY_ELIGIBLE",retry:retryPlan(n),prototype:true};}
 function attemptSync(){var s=inspect();if(!s.ready)return s;var gate=canRetrySync(0);if(!gate.allowed)return{success:false,reason:gate.reason,queuedProgressCount:s.queuedProgressCount,queuePreserved:true,conflictCount:s.conflictCount,pendingConflictCount:s.pendingConflictCount,retryPlan:gate.retry||null,productionApproved:false,prototype:true};return{success:false,reason:"SERVER_SYNC_NOT_CONFIGURED",queuedProgressCount:s.queuedProgressCount,queuePreserved:true,retryPlan:retryPlan(0),productionApproved:false,prototype:true};}
 function clearAfterServerAcknowledgement(ack){if(ack!==true)return{success:false,reason:"SERVER_ACKNOWLEDGEMENT_REQUIRED",queuePreserved:true,productionApproved:false,prototype:true};var r=runtime();if(!r||typeof r.clearQueue!=="function")return{success:false,reason:"OFFLINE_RUNTIME_UNAVAILABLE",prototype:true};return{success:r.clearQueue().success,cleared:true,productionApproved:false,prototype:true};}
 function connectionSummary(){var s=inspect();return{state:connectionState,online:connectionState==="online",queuedProgressCount:s.queuedProgressCount||0,conflictCount:s.conflictCount||0,pendingConflictCount:s.pendingConflictCount||0,requiresManualReview:Boolean(s.requiresManualReview),lastTransitionAt:lastTransitionAt,lastTransition:lastTransition,serverSyncConfigured:false,prototype:true};}

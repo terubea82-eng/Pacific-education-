@@ -5,20 +5,48 @@
  */
 (function(window){
 "use strict";
-var VERSION="1.3.0",QUEUE_KEY="pacificEducationOfflineProgressQueue";
+var VERSION="1.4.0",QUEUE_KEY="pacificEducationOfflineProgressQueue";
+var ITEM_PREFIX=QUEUE_KEY+":item:";
 var ALLOWED_TYPES={progress:true,lesson_completion:true};
-function q(){
+function readLegacyQueue(){
  var raw;
  try{raw=localStorage.getItem(QUEUE_KEY);}catch(e){return null;}
  if(raw==null||raw==="")return[];
  try{var v=JSON.parse(raw);return Array.isArray(v)?v:null;}catch(e){return null;}
 }
-function save(x){
- if(!Array.isArray(x)||!Array.isArray(q()))return false;
- try{localStorage.setItem(QUEUE_KEY,JSON.stringify(x));return true;}catch(e){return false;}
+function itemStorageKeys(){
+ var keys=[];
+ try{
+  for(var i=0;i<localStorage.length;i++){
+   var key=localStorage.key(i);
+   if(typeof key==="string"&&key.indexOf(ITEM_PREFIX)===0)keys.push(key);
+  }
+ }catch(e){return null;}
+ return keys;
+}
+function q(){
+ var legacy=readLegacyQueue();
+ if(!Array.isArray(legacy))return null;
+ var keys=itemStorageKeys();
+ if(!Array.isArray(keys))return null;
+ var result=legacy.slice();
+ try{
+  keys.forEach(function(key){
+   var raw=localStorage.getItem(key),item=raw==null?null:JSON.parse(raw);
+   if(!item||typeof item!=="object"||Array.isArray(item)||
+      typeof item.type!=="string"||typeof item.lessonId!=="string"||
+      !Number.isInteger(item.dayNumber)||typeof item.completed!=="boolean"||
+      typeof item.queuedAt!=="string")throw new Error("QUEUE_ITEM_CORRUPT");
+   result.push(item);
+  });
+ }catch(e){return null;}
+ return result;
 }
 function safeString(v,max){if(typeof v!=="string")return null;var t=v.trim();if(!t||t.length>max||/[<>"'\`\r\n]/.test(t))return null;return t;}
 function safeDay(v){var n=Number(v);return Number.isInteger(n)&&n>=1&&n<=365?n:null;}
+function itemKey(item){
+ return ITEM_PREFIX+encodeURIComponent(item.type)+"|"+encodeURIComponent(item.lessonId||"")+"|"+item.dayNumber+"|"+(item.completed?"1":"0");
+}
 function queueProgress(item){
  item=item&&typeof item==="object"?item:{};
  var type=safeString(item.type,32)||"progress",lessonId=safeString(item.lessonId,128),dayNumber=safeDay(item.dayNumber);
@@ -26,27 +54,53 @@ function queueProgress(item){
  var safe={type:type,lessonId:lessonId,dayNumber:dayNumber,completed:Boolean(item.completed),queuedAt:new Date().toISOString()};
  var list=q();
  if(!Array.isArray(list))return{success:false,reason:"QUEUE_STORAGE_CORRUPT",prototype:true};
- var duplicate=list.some(function(x){return x&&x.lessonId===safe.lessonId&&x.dayNumber===safe.dayNumber&&x.completed===safe.completed;});
- if(!duplicate)list.push(safe);
- return{success:save(list),queued:safe,duplicate:duplicate,count:list.length,prototype:true};
+ var duplicate=list.some(function(x){return x&&x.type===safe.type&&x.lessonId===safe.lessonId&&x.dayNumber===safe.dayNumber&&x.completed===safe.completed;});
+ if(duplicate)return{success:true,queued:safe,duplicate:true,count:list.length,prototype:true};
+ /* Each logical event gets its own immutable localStorage key. Distinct tabs
+    therefore never read-modify-write the shared queue array and cannot erase
+    one another's concurrent additions. A same-event race converges on one key. */
+ try{
+  var key=itemKey(safe),existing=localStorage.getItem(key);
+  if(existing!=null){
+   var prior=JSON.parse(existing);
+   if(prior.type!==safe.type||prior.lessonId!==safe.lessonId||prior.dayNumber!==safe.dayNumber||prior.completed!==safe.completed)
+    return{success:false,reason:"QUEUE_ITEM_KEY_CONFLICT",prototype:true};
+   return{success:true,queued:prior,duplicate:true,count:list.length+1,prototype:true};
+  }
+  localStorage.setItem(key,JSON.stringify(safe));
+  var verify=JSON.parse(localStorage.getItem(key)||"null");
+  if(!verify||verify.type!==safe.type||verify.lessonId!==safe.lessonId||verify.dayNumber!==safe.dayNumber||verify.completed!==safe.completed)
+   return{success:false,reason:"QUEUE_WRITE_UNVERIFIED",prototype:true};
+  return{success:true,queued:safe,duplicate:false,count:list.length+1,prototype:true};
+ }catch(e){return{success:false,reason:"QUEUE_WRITE_FAILED",prototype:true};}
 }
 function getQueueConflictCandidates(){
- var q=getQueue();
- var seen={},duplicates=[];
- (q.items||[]).forEach(function(item){
-   var key=[item&&item.type||"",item&&item.lessonId||"",item&&item.dayNumber==null?"":item.dayNumber].join("|");
-   if(seen[key]&&seen[key].completed!==item.completed)duplicates.push({key:key,requiresReview:true});
-   else if(!seen[key])seen[key]=item;
+ var queue=getQueue(),seen={},duplicates=[];
+ (queue.items||[]).forEach(function(item){
+  var key=[item&&item.type||"",item&&item.lessonId||"",item&&item.dayNumber==null?"":item.dayNumber].join("|");
+  if(seen[key]&&seen[key].completed!==item.completed)duplicates.push({key:key,requiresReview:true});
+  else if(!seen[key])seen[key]=item;
  });
- return {count:duplicates.length,requiresManualReview:duplicates.length>0,items:duplicates,prototype:true};
+ return{count:duplicates.length,requiresManualReview:duplicates.length>0,items:duplicates,prototype:true};
 }
 function getQueueStatus(){
- var result=getQueue();
- var items=result&&Array.isArray(result.items)?result.items:[];
- return {count:items.length,items:items.slice(),prototype:true};
+ var result=getQueue(),items=result&&Array.isArray(result.items)?result.items:[];
+ return{count:items.length,items:items.slice(),storageError:result.storageError||null,prototype:true};
 }
-function getQueue(){var items=q();return{items:Array.isArray(items)?items:[],count:Array.isArray(items)?items.length:0,storageError:Array.isArray(items)?null:"QUEUE_STORAGE_CORRUPT",prototype:true};}
-function clearQueue(){if(!Array.isArray(q()))return{success:false,reason:"QUEUE_STORAGE_CORRUPT",prototype:true};return{success:save([]),prototype:true};}
+function getQueue(){
+ var items=q();
+ return{items:Array.isArray(items)?items:[],count:Array.isArray(items)?items.length:0,storageError:Array.isArray(items)?null:"QUEUE_STORAGE_CORRUPT",prototype:true};
+}
+function clearQueue(){
+ if(!Array.isArray(q()))return{success:false,reason:"QUEUE_STORAGE_CORRUPT",prototype:true};
+ var keys=itemStorageKeys();
+ if(!Array.isArray(keys))return{success:false,reason:"QUEUE_STORAGE_UNAVAILABLE",prototype:true};
+ try{
+  keys.forEach(function(key){localStorage.removeItem(key);});
+  localStorage.setItem(QUEUE_KEY,"[]");
+  return{success:true,prototype:true};
+ }catch(e){return{success:false,reason:"QUEUE_CLEAR_FAILED",prototype:true};}
+}
 function registerServiceWorker(){if(!("serviceWorker"in navigator))return Promise.resolve({registered:false,reason:"SERVICE_WORKER_UNAVAILABLE",prototype:true});/* The pilot entry page is under /src while dependencies also live under /js; use the root-scoped prototype worker consistently. */return navigator.serviceWorker.register("../service-worker.js").then(function(r){return{registered:true,scope:r.scope,prototype:true};}).catch(function(){return{registered:false,reason:"SERVICE_WORKER_REGISTRATION_FAILED",prototype:true};});}
 function connection(){var c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;return c?{effectiveType:c.effectiveType||null,downlinkMbps:typeof c.downlink==="number"?c.downlink:null,rttMs:typeof c.rtt==="number"?c.rtt:null,saveData:c.saveData===true}:null;}
 function status(){var queued=q();return{version:VERSION,online:navigator.onLine,queuedProgressCount:Array.isArray(queued)?queued.length:0,queueStorageHealthy:Array.isArray(queued),serviceWorkerSupported:"serviceWorker"in navigator,serviceWorkerControlled:!!(navigator.serviceWorker&&navigator.serviceWorker.controller),connection:connection(),lowBandwidthFallback:true,queueContainsLessonMetadataOnly:true,clientCacheMustNotContainSecrets:true,productionApproved:false,realDeviceTestingRequired:true};}
