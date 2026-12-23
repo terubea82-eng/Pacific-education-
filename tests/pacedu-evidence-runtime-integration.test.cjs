@@ -222,3 +222,27 @@ test("live runtime migrates object-map role evidence and daily progress plus ass
   expect(result.assessmentCount).toBe(1);
   expect(result.originals).toEqual(source);
 });
+
+
+test("blocked legacy media exposes a diagnostic and preserves the original source", async ({ page }) => {
+  await resetEvidence(page);
+  const invalidMedia = JSON.stringify([{
+    responseId: "invalid-media-1",
+    response: "Attachment",
+    photoDataUrl: "data:image/jpeg;base64,%%%NOT_BASE64%%%"
+  }]);
+  await page.evaluate(value => localStorage.setItem("pacificEducationActivityResponses", value), invalidMedia);
+  await loadRuntime(page);
+
+  const result = await page.evaluate(() => ({
+    runtime: window.PacificEducationEvidenceRuntime.status(),
+    original: localStorage.getItem("pacificEducationActivityResponses")
+  }));
+  const source = result.runtime.sources[0];
+
+  expect(result.runtime.status, JSON.stringify(result.runtime)).toBe("blocked");
+  expect(source.status).toBe("blocked");
+  expect(source.reason).toBe("INVALID_LEGACY_MEDIA");
+  expect(source.diagnostic).toContain("could not be decoded");
+  expect(result.original).toBe(invalidMedia);
+});
