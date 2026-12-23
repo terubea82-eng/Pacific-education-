@@ -323,6 +323,7 @@ test("interrupted migration resumes idempotently without duplicate evidence or s
       },
       quarantineLegacySource: store.quarantineLegacySource.bind(store),
       getEvidence: store.getEvidence.bind(store),
+      getEvidenceMedia: store.getEvidenceMedia.bind(store),
       openDatabase: store.openDatabase.bind(store)
     });
     const migration = window.PacificEducationEvidenceMigration.create({ store: migrationStore, batchSize: 25 });
@@ -364,4 +365,48 @@ test("interrupted migration resumes idempotently without duplicate evidence or s
   expect(result.recordCount).toBe(2);
   expect(result.responseIds).toEqual(["recovery-1", "recovery-2"]);
   expect(result.sourceUnchanged).toBe(true);
+});
+
+
+test("migration verification fails closed when a committed attachment is missing", async ({ page }) => {
+  await resetEvidence(page);
+  const raw = JSON.stringify([{
+    responseId: "media-readback-1",
+    response: "Learner evidence with a photo",
+    photoDataUrl: "data:image/jpeg;base64,QUJDREVGRw=="
+  }]);
+  await page.evaluate(value => localStorage.setItem("pacificEducationActivityResponses", value), raw);
+  await page.goto(baseURL, { waitUntil: "domcontentloaded" });
+  await page.addScriptTag({ path: "src/js/pacificEducationEvidenceStore.js" });
+  await page.addScriptTag({ path: "src/js/pacificEducationEvidenceMigration.js" });
+
+  const result = await page.evaluate(async rawPayload => {
+    const store = window.PacificEducationEvidenceStore.create();
+    const migration = window.PacificEducationEvidenceMigration.create({ store });
+    const runId = "media-readback-integrity";
+    const sourceKey = "pacificEducationActivityResponses";
+    await migration.prepareMigration({ runId, sourceKey, rawPayload });
+    await migration.resumeMigration(runId, rawPayload);
+    const saved = await store.listEvidence({ sourceFeature: "legacy-migration", limit: 10 });
+    const mediaId = saved.records[0].mediaIds[0];
+    const db = await store.openDatabase();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction("evidenceMedia", "readwrite");
+      tx.objectStore("evidenceMedia").delete(mediaId);
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error || new Error("media deletion aborted"));
+    });
+    let verificationError = null;
+    try { await migration.verifyMigration(runId, rawPayload); }
+    catch (error) { verificationError = error.code || error.message; }
+    const sourceUnchanged = localStorage.getItem(sourceKey) === rawPayload;
+    db.close();
+    store.close();
+    return { verificationError, sourceUnchanged, mediaId };
+  }, raw);
+
+  expect(result.verificationError).toBe("MEDIA_NOT_FOUND");
+  expect(result.sourceUnchanged).toBe(true);
+  expect(result.mediaId).toBeTruthy();
 });
