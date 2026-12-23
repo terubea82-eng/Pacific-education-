@@ -866,21 +866,32 @@
         live.textContent = reviewLinked
           ? "Saved on this device and added to the teacher review queue. Learner identity remains subject to verification; this is not teacher approval or an official curriculum result."
           : "Saved on this device, but the teacher review queue could not be updated. " + reviewLinkError + " Tell your teacher or pilot coordinator; do not assume the submission was received.";
-        try {
-          var progressKey = "pacificEducationStudentDailyActivityProgressV1";
-          if (reviewLinked && (role === "student" || role === "blind-learner" || role === "deaf-learner")) {
+        var isLearnerRole = role === "student" || role === "blind-learner" || role === "deaf-learner";
+        var progressMirrorSaved = !isLearnerRole;
+        var progressMirrorError = "";
+        if (reviewLinked && isLearnerRole) {
+          try {
+            var progressKey = "pacificEducationStudentDailyActivityProgressV1";
             var progressRaw = global.localStorage.getItem(progressKey);
             var progress = progressRaw == null || progressRaw === "" ? {} : JSON.parse(progressRaw);
             if (!progress || typeof progress !== "object" || Array.isArray(progress)) throw new Error("Daily progress storage is not a valid record.");
             progress[String(day)+":"+context.subject] = {completed:true,day:Number(day)||1,subject:context.subject,activityId:activity.id,reviewStatus:activity.verificationStatus};
             global.localStorage.setItem(progressKey, JSON.stringify(progress));
+            progressMirrorSaved = true;
+          } catch (error) {
+            progressMirrorError = error && error.message ? String(error.message) : "Daily progress could not be updated.";
           }
+        }
+        if (reviewLinked && isLearnerRole && progressMirrorSaved) {
           try {
             if (typeof global.dispatchEvent === "function" && typeof global.CustomEvent === "function") {
               global.dispatchEvent(new global.CustomEvent("pacificEducationDailyActivitySaved", { detail: { day: Number(day) || 1, subject: context.subject } }));
             }
           } catch (_) {}
-        } catch (_) {}
+        } else if (reviewLinked && isLearnerRole && !progressMirrorSaved) {
+          live.textContent = "Saved on this device and added to the teacher review queue, but daily progress could not be updated. " +
+            progressMirrorError + " Do not assume the daily progress record was updated; retry Save Activity or tell your pilot coordinator.";
+        }
       } else live.textContent = "Could not save on this device. Keep your response and tell your teacher or pilot coordinator.";
     });
     host.appendChild(card);
