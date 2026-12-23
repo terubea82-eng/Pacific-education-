@@ -838,9 +838,11 @@
           var reviewRaw = global.localStorage.getItem(reviewKey);
           var reviewRows = reviewRaw == null || reviewRaw === "" ? [] : JSON.parse(reviewRaw);
           if (!Array.isArray(reviewRows)) throw new Error("Teacher review queue is not an array.");
-          if (reviewRows.length >= 500) throw new Error("Teacher review queue reached its safe retention limit; archive/export is required before another item can be linked.");
-          reviewRows.push({
-            responseId:"pe-response-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,8),
+          var stableResponseId = "pe-response-" + encodeURIComponent(key + "|" + assignmentId);
+          var existingReviewIndex = reviewRows.findIndex(function (row) { return row && row.responseId === stableResponseId; });
+          if (existingReviewIndex < 0 && reviewRows.length >= 500) throw new Error("Teacher review queue reached its safe retention limit; archive/export is required before another item can be linked.");
+          var reviewRow = {
+            responseId:stableResponseId,
             assignmentId:assignmentId, activityId:activity.id, title:activity.title,
             studentName:learnerRegistration && learnerRegistration.name || "",
             learnerNameOrReference:learnerRegistration && learnerRegistration.name || "",
@@ -853,7 +855,9 @@
             preparedDate:preparedAt.slice(0,10), savedAt:preparedAt,
             reviewStatus:"pending-teacher-review", evidenceType:activity.evidence,
             source:"PacEdu learner workspace; local pilot"
-          });
+          };
+          if (existingReviewIndex >= 0) reviewRows[existingReviewIndex] = reviewRow;
+          else reviewRows.push(reviewRow);
           global.localStorage.setItem(reviewKey, JSON.stringify(reviewRows));
           reviewLinked = true;
         } catch (error) {
@@ -864,8 +868,10 @@
           : "Saved on this device, but the teacher review queue could not be updated. " + reviewLinkError + " Tell your teacher or pilot coordinator; do not assume the submission was received.";
         try {
           var progressKey = "pacificEducationStudentDailyActivityProgressV1";
-          if (role === "student" || role === "blind-learner" || role === "deaf-learner") {
-            var progress = JSON.parse(global.localStorage.getItem(progressKey) || "{}") || {};
+          if (reviewLinked && (role === "student" || role === "blind-learner" || role === "deaf-learner")) {
+            var progressRaw = global.localStorage.getItem(progressKey);
+            var progress = progressRaw == null || progressRaw === "" ? {} : JSON.parse(progressRaw);
+            if (!progress || typeof progress !== "object" || Array.isArray(progress)) throw new Error("Daily progress storage is not a valid record.");
             progress[String(day)+":"+context.subject] = {completed:true,day:Number(day)||1,subject:context.subject,activityId:activity.id,reviewStatus:activity.verificationStatus};
             global.localStorage.setItem(progressKey, JSON.stringify(progress));
           }
