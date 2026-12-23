@@ -1,7 +1,7 @@
 /* PACIFIC EDUCATION — PERFORMANCE/OFFLINE SERVICE WORKER */
 "use strict";
 
-const CACHE_NAME="pacific-education-shell-v41";
+const CACHE_NAME="pacific-education-shell-v42";
 const ENTRY="/Pacific-education-/src/index.html";
 const CACHE_STATUS_MESSAGE="PACIFIC_CACHE_STATUS";
 const NAVIGATION_TIMEOUT_MS=6000;
@@ -65,6 +65,13 @@ self.addEventListener("install",event=>{
       const responses=await Promise.all(urls.map(async function(url){
         const response=await fetch(url,{cache:"no-store"});
         if(!response||!response.ok)throw new Error("PACEDU_CORE_ASSET_PRECACHE_FAILED:"+url);
+        const contentType=(response.headers.get("content-type")||"").split(";")[0].trim().toLowerCase();
+        const path=new URL(url,self.location.origin).pathname.toLowerCase();
+        const isHtml=path.endsWith(".html");
+        const isScript=path.endsWith(".js");
+        const validHtml=contentType==="text/html";
+        const validScript=contentType==="text/javascript"||contentType==="application/javascript"||contentType==="text/ecmascript"||contentType==="application/ecmascript";
+        if((isHtml&&!validHtml)||(isScript&&!validScript))throw new Error("PACEDU_CORE_ASSET_CONTENT_TYPE_INVALID:"+url+":"+contentType);
         return {url:url,response:response};
       }));
       await Promise.all(responses.map(function(item){
