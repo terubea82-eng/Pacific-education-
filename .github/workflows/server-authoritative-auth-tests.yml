@@ -5,11 +5,13 @@ on:
     branches: [main]
     paths:
       - "functions/**"
+      - "firebase.json"
       - ".github/workflows/server-authoritative-auth-tests.yml"
   push:
     branches: [main]
     paths:
       - "functions/**"
+      - "firebase.json"
       - ".github/workflows/server-authoritative-auth-tests.yml"
   workflow_dispatch:
 
@@ -21,17 +23,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  server-auth-unit-tests:
+  server-auth-tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v7
         with:
           node-version: "22"
+      - name: Set up Java for Firebase emulator
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
       - name: Install function dependencies
         working-directory: functions
         run: npm install --no-package-lock --ignore-scripts
-      - name: Run server authorization policy tests
+      - name: Install Firebase CLI without changing project manifests
+        run: npm install --no-save --package-lock=false firebase-tools
+      - name: Run unit and policy tests
         working-directory: functions
         run: npm test
+      - name: Run Firestore emulator integration tests with synthetic data only
+        run: npx firebase-tools emulators:exec --only firestore --project demo-pacedu-auth "npm --prefix functions run test:integration"
