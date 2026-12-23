@@ -13,7 +13,8 @@
     "pacificEducationRoleActivityEvidenceV1",
     "pacificEducationStudentDailyActivityProgressV1",
     "pacificEducationTermBaselineAssessments",
-    "pacificEducationAssessments"
+    "pacificEducationAssessments",
+    "pacificEducationBlindAttemptAuditV1"
   ];
   var started = null;
   var lastResult = null;
