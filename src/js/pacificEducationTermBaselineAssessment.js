@@ -5,9 +5,22 @@
   function core(){return window.PacificEducationCore||null;}
   function studentId(){var c=core(),s=c&&typeof c.getState==="function"?c.getState().student:null;return s&&(s.studentId||s.id)||"pilot-student-demo";}
   function context(){return {studentId:studentId(),level:localStorage.getItem("pacificEducationLevel")||"Class 1",subjectId:localStorage.getItem("pacificEducationSubject")||"English",term:localStorage.getItem("pacificEducationTerm")||"Term 1"};}
-  function records(){try{return JSON.parse(localStorage.getItem(KEY)||"[]");}catch(e){return [];}}
-  function save(x){var a=records().filter(function(r){return !(r.studentId===x.studentId&&r.level===x.level&&r.term===x.term);});a.push(x);localStorage.setItem(KEY,JSON.stringify(a.slice(-500)));}
-  function current(){var c=context();return records().find(function(r){return r.studentId===c.studentId&&r.level===c.level&&r.term===c.term;})||null;}
+  function records(){
+    var raw;
+    try { raw = localStorage.getItem(KEY); } catch (e) { return null; }
+    if (raw == null || raw === "") return [];
+    try { var value = JSON.parse(raw); return Array.isArray(value) ? value : null; }
+    catch (e) { return null; }
+  }
+  function save(x){
+    var existing = records();
+    if (!Array.isArray(existing)) return false;
+    var a = existing.filter(function(r){return !(r.studentId===x.studentId&&r.level===x.level&&r.term===x.term);});
+    a.push(x);
+    try { localStorage.setItem(KEY,JSON.stringify(a)); return true; }
+    catch (e) { return false; }
+  }
+  function current(){var c=context(), all=records();return Array.isArray(all)?all.find(function(r){return r.studentId===c.studentId&&r.level===c.level&&r.term===c.term;})||null:null;}
   function questions(){return [
     {skill:"Reading / language",q:"Read or listen to this instruction and explain what you understand.",mode:"open"},
     {skill:"Communication",q:"Tell us one thing you can explain clearly about something you learned.",mode:"open"},
@@ -68,7 +81,7 @@
         }else done("");
       };
     }
-    function finish(){var answered=answers.filter(function(a){return !!(String(a.answer||"").trim()||String(a.audioDataUrl||""));}).length;var percentage=Math.round((answered/qs.length)*100);var r={id:"baseline-"+c.studentId+"-"+c.term+"-"+Date.now(),studentId:c.studentId,level:c.level,subjectId:c.subjectId,term:c.term,schoolId:localStorage.getItem("pacificEducationSchoolId")||"",answers:answers,percentage:percentage,scorePercentage:percentage,assessmentType:"term-baseline",completedAt:new Date().toISOString(),status:"completed",teacherReviewRequired:true,prototype:true};save(r);target.innerHTML='<h3>Baseline assessment completed</h3><p>Your starting skills evidence has been recorded for the selected term. Teacher review is required.</p>';document.dispatchEvent(new CustomEvent("pacificEducationBaselineCompleted",{detail:r}));}
+    function finish(){var answered=answers.filter(function(a){return !!(String(a.answer||"").trim()||String(a.audioDataUrl||""));}).length;var percentage=Math.round((answered/qs.length)*100);var r={id:"baseline-"+c.studentId+"-"+c.term+"-"+Date.now(),studentId:c.studentId,level:c.level,subjectId:c.subjectId,term:c.term,schoolId:localStorage.getItem("pacificEducationSchoolId")||"",answers:answers,percentage:percentage,scorePercentage:percentage,assessmentType:"term-baseline",completedAt:new Date().toISOString(),status:"completed",teacherReviewRequired:true,prototype:true};if(!save(r)){target.textContent="Your baseline evidence could not be saved safely. Existing records were preserved; please retry or contact your teacher.";return;}target.innerHTML='<h3>Baseline assessment completed</h3><p>Your starting skills evidence has been recorded for the selected term. Teacher review is required.</p>';document.dispatchEvent(new CustomEvent("pacificEducationBaselineCompleted",{detail:r}));}
     render();return true;
   }
   function isComplete(){return !!current();}
