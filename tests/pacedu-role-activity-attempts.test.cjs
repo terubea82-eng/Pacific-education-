@@ -161,6 +161,8 @@ test("role activity review queue appends without silently dropping records after
   attempted.checked = true;
   save.click();
   const saved = JSON.parse(harness.storage.get("pacificEducationActivityResponses"));
-  assert.equal(saved.length, 502);
+  assert.equal(saved.length, 501);
   assert.equal(saved[0].responseId, "old-0");
+  const live = findElement(card, (el) => el.attributes && el.attributes["aria-live"] === "polite");
+  assert.match(live.textContent, /safe retention limit/i);
 });
