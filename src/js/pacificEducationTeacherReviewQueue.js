@@ -104,11 +104,14 @@ function render(){
   var label=node("label","Teacher guidance ");
   var textarea=node("textarea");textarea.id="trq-"+index;textarea.rows=2;textarea.style.width="100%";label.appendChild(textarea);article.appendChild(label);
   article.appendChild(node("br"));
-  var approve=node("button","Approve evidence");approve.type="button";
-  var needs=node("button","Needs more practice");needs.type="button";
-  approve.addEventListener("click",function(){review(index,"approved");});
-  needs.addEventListener("click",function(){review(index,"needs-practice");});
-  article.appendChild(approve);article.appendChild(document.createTextNode(" "));article.appendChild(needs);
+  var canonicalLinked=typeof x.recordId==="string"&&!!x.recordId.trim();
+  var approve=node("button",canonicalLinked?"Approve — save to canonical record":"Approve — device-only prototype");approve.type="button";
+  var needs=node("button",canonicalLinked?"Needs more practice — save to canonical record":"Needs more practice — device-only prototype");needs.type="button";
+  var actionStatus=node("p");actionStatus.setAttribute("role","status");actionStatus.className="pe-review-action-status";
+  if(!canonicalLinked)actionStatus.textContent="This older response has no exact canonical record link. Any review here remains on this device only and is not an append-only teacher audit event.";
+  approve.addEventListener("click",function(){review(index,"approved",actionStatus);});
+  needs.addEventListener("click",function(){review(index,"needs-practice",actionStatus);});
+  article.appendChild(approve);article.appendChild(document.createTextNode(" "));article.appendChild(needs);article.appendChild(actionStatus);
   wrap.appendChild(article);
  });
  var audioLine=node("p");audioLine.appendChild(node("strong","Audio/special-education submissions: "+audio.length));wrap.appendChild(audioLine);
@@ -129,19 +132,91 @@ function applyAdaptiveReview(item,status){
   day:Number(item&&item.day)||0,teacherReviewed:true,provisionalOnly:true,prototype:true
  }}));
 }
-function review(index,status){
- if(status!=="approved"&&status!=="needs-practice")return;
- var a=read(KEY);if(!Array.isArray(a)||!a[index])return;
- var note=document.getElementById("trq-"+index);
- a[index].reviewStatus=status==="approved"?"teacher-approved":"teacher-needs-practice";
- a[index].teacherGuidance=note?note.value:"";a[index].teacherReviewedAt=new Date().toISOString();
- if(!write(KEY,a))return;
- applyAdaptiveReview(a[index],status);
- if(window.PacificEducationDailyProgressRecorder&&status==="approved"&&!a[index].teacherEnteredAnswer){
-  try{window.PacificEducationDailyProgressRecorder.recordPractised({activityId:"reviewed-"+String(a[index].type||"activity")+"-day-"+String(a[index].day||0),dayNumber:Number(a[index].day)||1,notes:"Teacher-approved learner response: "+String(a[index].questionText||"")+" Guidance: "+String(a[index].teacherGuidance||"")});}catch(e){}
+function review(index,status,statusNode){
+ if(status!=="approved"&&status!=="needs-practice")return Promise.resolve(false);
+ var a=read(KEY);if(!Array.isArray(a)||!a[index])return Promise.resolve(false);
+ var item=a[index];
+ if(typeof item.recordId==="string"&&item.recordId.trim()){
+  return reviewCanonical(item,status,statusNode).then(function(result){
+   if(!result)return false;
+   var current=read(KEY);
+   var mirrorUpdated=false;
+   if(Array.isArray(current)){
+    var match=current.find(function(row){return row&&row.recordId===item.recordId;});
+    if(match){
+     match.reviewStatus=status==="approved"?"teacher-approved":"teacher-needs-practice";
+     match.teacherGuidance=result.comment;
+     match.teacherReviewedAt=result.createdAt;
+     match.teacherReviewEventId=result.reviewEventId;
+     mirrorUpdated=write(KEY,current);
+    }
+   }
+   applyAdaptiveReview(item,status);
+   if(window.PacificEducationDailyProgressRecorder&&status==="approved"&&!item.teacherEnteredAnswer){
+    try{window.PacificEducationDailyProgressRecorder.recordPractised({activityId:"reviewed-"+String(item.type||"activity")+"-day-"+String(item.day||0),dayNumber:Number(item.day)||1,notes:"Teacher-approved learner response: "+String(item.questionText||"")+" Guidance: "+String(result.comment||"")});}catch(e){}
+   }
+   document.dispatchEvent(new CustomEvent("pacificEducationTeacherReviewCompleted",{detail:{status:status,index:index,responseId:item.responseId||null,recordId:item.recordId,reviewEventId:result.reviewEventId,canonicalCommitted:true,mirrorUpdated:mirrorUpdated,teacherEnteredAnswer:!!item.teacherEnteredAnswer,learnerNameOrReference:item.learnerNameOrReference||"",classId:item.classId||null,subject:item.subject||"",term:item.term||"",day:Number(item.day)||0}}));
+   if(statusNode)statusNode.textContent=mirrorUpdated?"Teacher review saved to the canonical record.":"Teacher review saved canonically; the older device copy could not be refreshed.";
+   render();
+   return true;
+  }).catch(function(error){
+   if(statusNode)statusNode.textContent="Review NOT saved. "+String(error&&error.message||"Canonical acknowledgement unavailable.")+" Your learner record was not changed.";
+   return false;
+  });
  }
- document.dispatchEvent(new CustomEvent("pacificEducationTeacherReviewCompleted",{detail:{status:status,index:index,responseId:a[index].responseId||null,teacherEnteredAnswer:!!a[index].teacherEnteredAnswer,learnerNameOrReference:a[index].learnerNameOrReference||"",classId:a[index].classId||null,subject:a[index].subject||"",term:a[index].term||"",day:Number(a[index].day)||0}}));
+ /* Unlinked legacy/manual responses remain explicitly device-only; never invent a canonical evidence ID. */
+ var note=document.getElementById("trq-"+item.__index);
+ item.reviewStatus=status==="approved"?"teacher-approved":"teacher-needs-practice";
+ item.teacherGuidance=note?note.value:"";item.teacherReviewedAt=new Date().toISOString();
+ if(!write(KEY,a))return Promise.resolve(false);
+ applyAdaptiveReview(item,status);
+ if(window.PacificEducationDailyProgressRecorder&&status==="approved"&&!item.teacherEnteredAnswer){
+  try{window.PacificEducationDailyProgressRecorder.recordPractised({activityId:"reviewed-"+String(item.type||"activity")+"-day-"+String(item.day||0),dayNumber:Number(item.day)||1,notes:"Teacher-approved learner response: "+String(item.questionText||"")+" Guidance: "+String(item.teacherGuidance||"")});}catch(e){}
+ }
+ document.dispatchEvent(new CustomEvent("pacificEducationTeacherReviewCompleted",{detail:{status:status,index:index,responseId:item.responseId||null,teacherEnteredAnswer:!!item.teacherEnteredAnswer,learnerNameOrReference:item.learnerNameOrReference||"",classId:item.classId||null,subject:item.subject||"",term:item.term||"",day:Number(item.day)||0,deviceOnly:true}}));
+ if(statusNode)statusNode.textContent="Device-only prototype review saved on this device; no canonical audit event was created.";
  render();
+ return Promise.resolve(true);
+}
+function reviewCanonical(item,status,statusNode){
+ var roster=window.PacificEducationTeacherClassRosterContext;
+ if(!roster||typeof roster.getClass!=="function")return Promise.reject(new Error("Teacher class context is unavailable."));
+ if(!item.classId)return Promise.reject(new Error("A class reference is required; no review event was written."));
+ var assigned=roster.getClass(item.classId);
+ var reviewerId=assigned&&String(assigned.teacherRef||"").trim();
+ if(!reviewerId)return Promise.reject(new Error("The selected class has no teacher reference. Add a teacher reference before reviewing."));
+ var submission=window.PacificEducationTeacherReviewSubmission;
+ var storeApi=window.PacificEducationEvidenceStore;
+ if(!submission||typeof submission.create!=="function"||!storeApi||typeof storeApi.create!=="function")return Promise.reject(new Error("Canonical teacher review modules are unavailable."));
+ var commentNode=document.getElementById("trq-"+item.__index);
+ var comment=commentNode?String(commentNode.value||""):"";
+ var action=status==="approved"?"approved":"returned";
+ var fingerprint=JSON.stringify({recordId:item.recordId,action:action,reviewerId:reviewerId,classId:String(item.classId),comment:comment});
+ var pendingKey="paceduTeacherReviewPendingV1:"+encodeURIComponent(item.recordId);
+ var pending=null;
+ try{pending=JSON.parse(window.sessionStorage.getItem(pendingKey)||"null");}catch(e){return Promise.reject(new Error("Pending review retry data is unreadable; no review was written."));}
+ if(!pending||pending.fingerprint!==fingerprint){
+  if(!window.crypto||typeof window.crypto.randomUUID!=="function")return Promise.reject(new Error("Secure review event IDs are unavailable; no review was written."));
+  var token=window.crypto.randomUUID();
+  pending={fingerprint:fingerprint,reviewEventId:"teacher-review-"+token,eventId:"teacher-review-event-"+token,createdAt:new Date().toISOString()};
+  try{window.sessionStorage.setItem(pendingKey,JSON.stringify(pending));}catch(e){return Promise.reject(new Error("Review retry identity could not be saved; no review was written."));}
+ }
+ var store=storeApi.create();
+ return store.getEvidence(item.recordId).then(function(evidence){
+  if(!evidence)throw new Error("The exact canonical evidence record was not found.");
+  if(String(evidence.classId||"")!==String(item.classId))throw new Error("The canonical evidence class does not match this queue item.");
+  if(!Number.isInteger(evidence.revision)||evidence.revision<1)throw new Error("Canonical evidence revision is invalid.");
+  if(pending.expectedEvidenceRevision&&pending.expectedEvidenceRevision!==evidence.revision)throw new Error("Evidence changed since this review was prepared. Reload the queue before retrying.");
+  if(!pending.expectedEvidenceRevision){
+   pending.expectedEvidenceRevision=evidence.revision;
+   window.sessionStorage.setItem(pendingKey,JSON.stringify(pending));
+  }
+  var service=submission.create({store:store});
+  return service.submitReview({reviewEventId:pending.reviewEventId,eventId:pending.eventId,evidenceRecordId:item.recordId,expectedEvidenceRevision:pending.expectedEvidenceRevision,action:action,reviewerId:reviewerId,reviewerRole:"teacher",classId:String(item.classId),comment:comment,createdAt:pending.createdAt}).then(function(result){
+   try{window.sessionStorage.removeItem(pendingKey);}catch(e){}
+   return {reviewEventId:result.reviewEventId,createdAt:pending.createdAt,comment:comment};
+  });
+ }).finally(function(){if(store&&typeof store.close==="function")store.close();});
 }
 window.PacificEducationTeacherReview={version:"1.0.1",render:render,review:review};
 document.addEventListener("DOMContentLoaded",render);
