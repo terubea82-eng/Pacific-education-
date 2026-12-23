@@ -4,6 +4,8 @@ const baseURL = process.env.PACEDU_TEST_URL || "http://127.0.0.1:4173/src/index.
 const databaseName = "pacedu-evidence";
 
 async function resetEvidence(page) {
+  // Prevent the page-load migration from racing the test snapshot setup.
+  await page.addInitScript(() => { window.__PACEDU_DISABLE_EVIDENCE_AUTOSTART__ = true; });
   await page.goto(baseURL, { waitUntil: "domcontentloaded" });
   await page.evaluate(name => new Promise((resolve, reject) => {
     const request = indexedDB.deleteDatabase(name);
@@ -25,13 +27,12 @@ async function resetEvidence(page) {
 }
 
 async function loadRuntime(page) {
-  await page.addScriptTag({ path: "src/js/pacificEducationEvidenceStore.js" });
-  await page.addScriptTag({ path: "src/js/pacificEducationEvidenceMigration.js" });
-  await page.addScriptTag({ path: "src/js/pacificEducationEvidenceRuntime.js" });
-  await page.waitForFunction(() => {
-    const status = window.PacificEducationEvidenceRuntime && window.PacificEducationEvidenceRuntime.status();
-    return status && status.status !== "running" && status.status !== "not_started";
-  });
+  await page.waitForFunction(() => !!(
+    window.PacificEducationEvidenceStore &&
+    window.PacificEducationEvidenceMigration &&
+    window.PacificEducationEvidenceRuntime
+  ));
+  return page.evaluate(() => window.PacificEducationEvidenceRuntime.start());
 }
 
 test("live runtime migration imports learner, home and offline snapshots without changing legacy sources", async ({ page }) => {
