@@ -494,14 +494,14 @@
             if (existing.sourceKey === row.sourceKey &&
                 existing.rawPayload === row.rawPayload &&
                 existing.reasonCode === row.reasonCode) {
-              setValue({ status: "quarantined", quarantineId: row.quarantineId, idempotent: true });
+              setValue({ status: "quarantined", quarantineId: row.quarantineId });
             } else {
               abort(fail("QUARANTINE_ID_CONFLICT", "An existing quarantine ID refers to different source bytes; no record was overwritten."));
             }
             return;
           }
           rows.add(row);
-          setValue({ status: "quarantined", quarantineId: row.quarantineId, idempotent: false });
+          setValue({ status: "quarantined", quarantineId: row.quarantineId });
         };
         existingRequest.onerror = () => abort(existingRequest.error || fail("QUARANTINE_READ_FAILED", "Could not verify an existing quarantine record."));
       });
