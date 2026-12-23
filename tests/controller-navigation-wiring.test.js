@@ -306,3 +306,12 @@ test("successful registration-to-workspace handoff removes a stale recovery scre
   assert.ok(registration.includes('var staleRecovery=get("paceduWorkspaceHandoffRecovery");'));
   assert.ok(registration.includes('if(staleRecovery) staleRecovery.remove();'));
 });
+
+
+test("sequential daily completion requires matching learner and class scoped progress", () => {
+  const sequential = fs.readFileSync("src/js/pacificEducationSequentialRoleWorkspaces.js", "utf8");
+  assert.match(sequential, /paceduActiveStudentContextV1/);
+  assert.match(sequential, /record\.learnerReference/);
+  assert.match(sequential, /record\.classReference/);
+  assert.doesNotMatch(sequential, /progress\[String\(day\)\+":"\+studentDailySubject\(\)\]/);
+});
