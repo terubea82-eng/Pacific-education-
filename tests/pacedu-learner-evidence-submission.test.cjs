@@ -118,3 +118,35 @@ test("malformed legacy storage is preserved and reported as a mirror warning", a
   assert.equal(result.legacyMirrored, false);
   assert.equal(h.win.localStorage.getItem("pacificEducationActivityResponses"), "{broken");
 });
+
+
+test("legacy mirrors remain idempotent when cleanup is interrupted after canonical commit", async () => {
+  const h = harness();
+  h.win.sessionStorage.removeItem = () => { throw new Error("simulated interruption"); };
+  const submission = input({ response: "Spoken answer", audioDataUrl: "data:audio/webm;base64,AQID" });
+
+  const first = await h.service.save(submission);
+  assert.equal(first.status, "committed");
+  assert.equal(first.legacyMirrored, true);
+  const firstPending = JSON.parse(h.win.sessionStorage.getItem("paceduLearnerEvidencePendingV1"));
+  assert.ok(firstPending.recordId);
+  assert.ok(firstPending.mediaId);
+
+  h.win.PacificEducationEvidenceAdapter.create = () => ({
+    async submitActivity(value) {
+      assert.equal(value.recordId, firstPending.recordId);
+      assert.equal(value.eventId, firstPending.eventId);
+      assert.equal(value.mediaId, firstPending.mediaId);
+      return { status: "already_committed", recordId: value.recordId, revision: 1, mediaCount: 1 };
+    }
+  });
+
+  const retried = await h.service.save(submission);
+  assert.equal(retried.status, "already_committed");
+  const activity = JSON.parse(h.win.localStorage.getItem("pacificEducationActivityResponses"));
+  const home = JSON.parse(h.win.localStorage.getItem("pacificEducationHomeSubmissions"));
+  assert.equal(activity.length, 1);
+  assert.equal(home.length, 1);
+  assert.equal(activity[0].recordId, firstPending.recordId);
+  assert.equal(home[0].submissionId, firstPending.mediaId);
+});
