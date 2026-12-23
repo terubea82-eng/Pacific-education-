@@ -87,7 +87,7 @@ test("camera photos commit metadata and verified Blob media to canonical evidenc
   assert.match(camera, /blob: blob/);
   assert.match(camera, /sourceFeature: "pacificEducationCameraEvidence"/);
   assert.ok(camera.indexOf("store.appendEvidence(canonicalRecord") < camera.indexOf("var rows = readItems();"));
-  assert.match(camera, /\\["committed", "already_committed"\\]/);
+  assert.ok(camera.includes('["committed", "already_committed"]'));
 });
 
 test("camera retries retain stable IDs and reject changed media through the canonical checksum path", () => {
