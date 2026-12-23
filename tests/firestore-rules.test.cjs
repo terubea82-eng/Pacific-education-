@@ -547,5 +547,5 @@ test("learner photo evidence cannot be overwritten or deleted by the learner", a
     { contentType: "image/jpeg" },
   ));
   await assertFails(deleteObject(studentObject));
-  assert.deepEqual(Array.from(await getBytes(studentObject)), Array.from(originalBytes));
+  assert.deepEqual(Array.from(new Uint8Array(await getBytes(studentObject))), Array.from(originalBytes));
 });
