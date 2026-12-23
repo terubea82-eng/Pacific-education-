@@ -768,6 +768,7 @@
       };
       if (writeAll(records)) {
         var reviewLinked = false;
+        var reviewLinkError = "";
         try {
           var reviewKey = "pacificEducationActivityResponses";
           var reviewRaw = global.localStorage.getItem(reviewKey);
@@ -791,10 +792,12 @@
           });
           global.localStorage.setItem(reviewKey, JSON.stringify(reviewRows));
           reviewLinked = true;
-        } catch (_) {}
+        } catch (error) {
+          reviewLinkError = error && error.message ? String(error.message) : "The teacher review queue could not be updated.";
+        }
         live.textContent = reviewLinked
           ? "Saved on this device and added to the teacher review queue. Learner identity remains subject to verification; this is not teacher approval or an official curriculum result."
-          : "Saved on this device, but the teacher review queue could not be updated. Tell your teacher or pilot coordinator; do not assume the submission was received.";
+          : "Saved on this device, but the teacher review queue could not be updated. " + reviewLinkError + " Tell your teacher or pilot coordinator; do not assume the submission was received.";
         try {
           var progressKey = "pacificEducationStudentDailyActivityProgressV1";
           if (role === "student" || role === "blind-learner" || role === "deaf-learner") {
