@@ -1216,17 +1216,51 @@ function observeFeatureChanges(){
   if(!window.MutationObserver || document.documentElement.getAttribute("data-pe-activation-observer")==="true") return;
   document.documentElement.setAttribute("data-pe-activation-observer","true");
   var queued=false;
+  var watchedIds=Object.create(null);
+  Object.keys(FEATURE_REGISTRY).forEach(function(key){
+    FEATURE_REGISTRY[key].ids.forEach(function(id){watchedIds[id]=true;});
+  });
+  Object.keys(STEPS).forEach(function(id){
+    watchedIds[id]=true;
+    if(STEPS[id] && STEPS[id][1]) watchedIds[STEPS[id][1]]=true;
+  });
+  Object.keys(GATEWAY).forEach(function(key){watchedIds[GATEWAY[key]]=true;});
+  function belongsToRegisteredFeature(node){
+    if(!node || node.nodeType!==1) return false;
+    if(node.id && watchedIds[node.id]) return true;
+    if(typeof node.closest==="function"){
+      var parent=node.closest("[id]");
+      while(parent){
+        if(parent.id && watchedIds[parent.id]) return true;
+        parent=parent.parentElement && parent.parentElement.closest
+          ? parent.parentElement.closest("[id]") : null;
+      }
+    }
+    if(typeof node.querySelectorAll==="function"){
+      var descendants=node.querySelectorAll("[id]");
+      for(var i=0;i<descendants.length;i++){
+        if(watchedIds[descendants[i].id]) return true;
+      }
+    }
+    return false;
+  }
   var observer=new MutationObserver(function(records){
     var relevant=records.some(function(record){
-      return record.type==="childList" && (record.addedNodes.length>0 || record.removedNodes.length>0);
+      if(record.type!=="childList") return false;
+      if(belongsToRegisteredFeature(record.target)) return true;
+      return Array.prototype.some.call(record.addedNodes,belongsToRegisteredFeature) ||
+        Array.prototype.some.call(record.removedNodes,belongsToRegisteredFeature);
     });
     if(!relevant || queued) return;
     queued=true;
     window.setTimeout(function(){
       queued=false;
-      /* init() is idempotent and now rebinds replacement DOM nodes by identity. */
+      /* Ignore mutations produced by the repair itself; one external feature change
+         triggers one rebind pass, not an observer-driven init loop. */
+      observer.disconnect();
       init();
       auditFeatures();
+      observer.observe(document.documentElement,{childList:true,subtree:true});
     },60);
   });
   observer.observe(document.documentElement,{childList:true,subtree:true});
