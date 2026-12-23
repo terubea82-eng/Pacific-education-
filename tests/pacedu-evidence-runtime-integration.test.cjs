@@ -406,7 +406,7 @@ test("migration verification fails closed when a committed attachment is missing
     return { verificationError, sourceUnchanged, mediaId };
   }, raw);
 
-  expect(result.verificationError).toBe("MEDIA_NOT_FOUND");
+  expect(result.verificationError).toBe("MIGRATION_MEDIA_INTEGRITY_FAILED");
   expect(result.sourceUnchanged).toBe(true);
   expect(result.mediaId).toBeTruthy();
 });
