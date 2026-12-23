@@ -60,7 +60,7 @@ test("canonical inbox follows bounded evidence and review-event cursors", async 
     response: "answer", createdAt: "2026-12-2" + i
   }));
   const events = Array.from({ length: 5 }, (_, i) => ({
-    reviewEventId: "v" + i, evidenceRecordId: "r" + i, action: "approved", createdAt: "2026-12-2" + i
+    reviewEventId: String(i + 1), evidenceRecordId: "r" + i, action: "approved", createdAt: "2026-12-2" + i
   }));
   const store = makeStore(records, events);
   const result = await Inbox.create({ store, pageSize: 2, maxRecords: 4 }).load();
