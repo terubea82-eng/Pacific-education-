@@ -96,7 +96,7 @@ test("live runtime migration imports learner, home and offline snapshots without
   });
 
   expect(result.runtime.status).toBe("completed");
-  expect(result.runtime.sources.map(item => item.status)).toEqual(["verified", "verified", "verified", "empty", "empty", "empty", "empty"]);
+  expect(result.runtime.sources.map(item => item.status)).toEqual(["verified", "verified", "verified", "empty", "empty", "empty", "empty", "empty"]);
   expect(result.recordCount).toBe(4);
   expect(result.mediaCount).toBe(2);
   expect(result.quarantineCount).toBe(0);
@@ -214,7 +214,7 @@ test("live runtime migrates object-map role evidence and daily progress plus ass
   });
 
   expect(result.runtime.status).toBe("completed");
-  expect(result.runtime.sources.slice(3).map(item => item.status)).toEqual(["verified", "verified", "verified", "verified"]);
+  expect(result.runtime.sources.slice(3).map(item => item.status)).toEqual(["verified", "verified", "verified", "verified", "empty"]);
   expect(result.roleIds).toEqual(["role:student|activity-a", "role:teacher|activity-b"]);
   expect(result.rolePayloads.map(item => item.response).sort()).toEqual(["Learner work", "Teacher work"]);
   expect(result.progressIds).toEqual(["1:English", "2:Mathematics"]);
