@@ -119,13 +119,28 @@
         throw fail("INVALID_SOURCE", "A source key and its original raw string are required.");
       }
       const fingerprint = await digest(rawPayload);
-      let records;
-      try { records = JSON.parse(rawPayload); }
+      let parsed;
+      try { parsed = JSON.parse(rawPayload); }
       catch (_) { throw fail("MALFORMED_SOURCE", "Legacy source is not valid JSON."); }
-      if (!Array.isArray(records) || records.some(item => !item || typeof item !== "object" || Array.isArray(item))) {
-        throw fail("INVALID_SOURCE_SHAPE", "Legacy source must be a JSON array of objects; no records were imported.");
+      let records;
+      let recordIds;
+      if (Array.isArray(parsed)) {
+        if (parsed.some(item => !item || typeof item !== "object" || Array.isArray(item))) {
+          throw fail("INVALID_SOURCE_SHAPE", "Legacy source array must contain only record objects; no records were imported.");
+        }
+        records = parsed;
+        recordIds = parsed.map((_, index) => String(index));
+      } else if (parsed && typeof parsed === "object") {
+        const keys = Object.keys(parsed);
+        if (keys.some(key => !parsed[key] || typeof parsed[key] !== "object" || Array.isArray(parsed[key]))) {
+          throw fail("INVALID_SOURCE_SHAPE", "Legacy object-map source must contain only record objects; no records were imported.");
+        }
+        records = keys.map(key => parsed[key]);
+        recordIds = keys;
+      } else {
+        throw fail("INVALID_SOURCE_SHAPE", "Legacy source must be an array or object map of records; no records were imported.");
       }
-      return { sourceKey, rawPayload, fingerprint, byteLength: new TextEncoder().encode(rawPayload).byteLength, records };
+      return { sourceKey, rawPayload, fingerprint, byteLength: new TextEncoder().encode(rawPayload).byteLength, records, recordIds };
     }
 
     async function prepareMigration(input) {
@@ -230,7 +245,7 @@
           recordType: "legacy-import",
           sourceFeature: "legacy-migration",
           legacySourceKey: run.sourceKey,
-          legacySourceRecordId: String(index),
+          legacySourceRecordId: source.recordIds[index],
           schemaVersion: 1,
           createdAt: run.startedAt,
           payload: { legacyRecord: sanitizedLegacy, identityVerification: "unverified" },
