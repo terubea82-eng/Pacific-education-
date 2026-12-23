@@ -163,8 +163,32 @@ test("role activity review queue appends without silently dropping records after
   const saved = JSON.parse(harness.storage.get("pacificEducationActivityResponses"));
   assert.equal(saved.length, 501);
   assert.equal(saved[0].responseId, "old-0");
+  assert.equal(harness.storage.has("pacificEducationStudentDailyActivityProgressV1"), false,
+    "daily progress must not claim completion when the teacher-review mirror was not saved");
   const live = findElement(card, (el) => el.attributes && el.attributes["aria-live"] === "polite");
   assert.match(live.textContent, /safe retention limit/i);
+});
+
+test("retrying the same local role activity updates one stable teacher-review row", () => {
+  const harness = createHarness();
+  const host = new FakeElement("div");
+  assert.equal(harness.packs.render("student", "dailyLesson", host, 1), true);
+  const card = host.children[0];
+  const response = findElement(card, (el) => el.tagName === "TEXTAREA");
+  const attempted = findElement(card, (el) => el.tagName === "INPUT" && el.type !== "button");
+  const save = findElement(card, (el) => el.tagName === "BUTTON");
+  response.value = "First saved response";
+  attempted.checked = true;
+  save.click();
+  response.value = "Corrected response on retry";
+  save.click();
+
+  const reviewRows = JSON.parse(harness.storage.get("pacificEducationActivityResponses"));
+  assert.equal(reviewRows.length, 1, "retry must not create a duplicate review item");
+  assert.equal(reviewRows[0].response, "Corrected response on retry");
+  assert.match(reviewRows[0].responseId, /^pe-response-/);
+  const progress = JSON.parse(harness.storage.get("pacificEducationStudentDailyActivityProgressV1"));
+  assert.equal(progress["1:English"].completed, true);
 });
 
 
