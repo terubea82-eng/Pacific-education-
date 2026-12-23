@@ -295,3 +295,65 @@ test("invalid media later in a migration batch is rejected before any batch reco
   expect(result.run.importedCount).toBe(0);
   expect(result.original).toBe(source);
 });
+
+test("interrupted migration resumes idempotently without duplicate evidence or skipped records", async ({ page }) => {
+  await resetEvidence(page);
+  const raw = JSON.stringify([
+    { responseId: "recovery-1", response: "First learner response" },
+    { responseId: "recovery-2", response: "Second learner response" }
+  ]);
+  await page.evaluate(value => localStorage.setItem("pacificEducationActivityResponses", value), raw);
+  await page.goto(baseURL, { waitUntil: "domcontentloaded" });
+  await page.addScriptTag({ path: "src/js/pacificEducationEvidenceStore.js" });
+  await page.addScriptTag({ path: "src/js/pacificEducationEvidenceMigration.js" });
+
+  const result = await page.evaluate(async rawPayload => {
+    const store = window.PacificEducationEvidenceStore.create();
+    const migration = window.PacificEducationEvidenceMigration.create({ store, batchSize: 25 });
+    const sourceKey = "pacificEducationActivityResponses";
+    const runId = "interrupted-recovery-regression";
+    await migration.prepareMigration({ runId, sourceKey, rawPayload });
+    const originalAppend = store.appendEvidence;
+    let calls = 0;
+    store.appendEvidence = async function (record, media) {
+      calls += 1;
+      const saved = await originalAppend(record, media);
+      if (calls === 1) throw new Error("simulated interruption after first durable record");
+      return saved;
+    };
+    let interruption = "";
+    try { await migration.resumeMigration(runId, rawPayload); }
+    catch (error) { interruption = error.message; }
+    const checkpointAfterInterruption = await migration.getRun(runId);
+    store.appendEvidence = originalAppend;
+    const resumed = await migration.resumeMigration(runId, rawPayload);
+    const checkpointAfterResume = await migration.getRun(runId);
+    const records = await store.listEvidence({ sourceFeature: "legacy-migration", limit: 100 });
+    const sourceUnchanged = localStorage.getItem(sourceKey) === rawPayload;
+    store.close();
+    return {
+      interruption,
+      checkpointAfterInterruption: {
+        cursor: checkpointAfterInterruption.cursor,
+        importedCount: checkpointAfterInterruption.importedCount
+      },
+      resumed,
+      checkpointAfterResume: {
+        cursor: checkpointAfterResume.cursor,
+        importedCount: checkpointAfterResume.importedCount,
+        status: checkpointAfterResume.status
+      },
+      recordCount: records.records.length,
+      responseIds: records.records.map(row => row.payload.legacyRecord.responseId).sort(),
+      sourceUnchanged
+    };
+  }, raw);
+
+  expect(result.interruption).toBe("simulated interruption after first durable record");
+  expect(result.checkpointAfterInterruption).toEqual({ cursor: 0, importedCount: 0 });
+  expect(result.resumed.status).toBe("imported");
+  expect(result.checkpointAfterResume).toEqual({ cursor: 2, importedCount: 2, status: "imported" });
+  expect(result.recordCount).toBe(2);
+  expect(result.responseIds).toEqual(["recovery-1", "recovery-2"]);
+  expect(result.sourceUnchanged).toBe(true);
+});
