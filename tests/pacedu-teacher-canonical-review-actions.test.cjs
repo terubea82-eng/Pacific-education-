@@ -49,7 +49,7 @@ function harness(options) {
     },
     crypto: { randomUUID: () => "stable-test-token" },
     PacificEducationTeacherClassRosterContext: {
-      getClass(classId) { return classId === "class-1" ? { classId, teacherRef: "teacher-ref-1" } : null; }
+      getClass(classId) { return classId === "class-1" ? { classId, teacherRef: options && options.noTeacher ? "" : "teacher-ref-1" } : null; }
     },
     PacificEducationEvidenceStore: { create() { return store; } },
     PacificEducationTeacherReviewSubmission: {
@@ -112,10 +112,9 @@ test("linked review fails closed when the canonical evidence or teacher referenc
   assert.equal(await missingEvidence.api.review(0, "approved"), false);
   assert.equal(JSON.parse(missingEvidence.values.get("pacificEducationActivityResponses"))[0].reviewStatus, "pending-teacher-review");
 
-  const noTeacher = harness();
-  noTeacher.api.review = noTeacher.api.review.bind(noTeacher.api);
-  noTeacher.values.set("pacificEducationActivityResponses", JSON.stringify([{
-    recordId: "learner-record-001", classId: "class-1", reviewStatus: "pending-teacher-review"
-  }]));
-  // The class context is deliberately unavailable in this isolated test.
+  const noTeacher = harness({ noTeacher: true });
+  assert.equal(await noTeacher.api.review(0, "approved"), false);
+  assert.equal(noTeacher.getSubmitted(), null);
+  assert.equal(noTeacher.session.size, 0);
+  assert.equal(JSON.parse(noTeacher.values.get("pacificEducationActivityResponses"))[0].reviewStatus, "pending-teacher-review");
 });
