@@ -67,8 +67,10 @@
         // mirror finishes. Reuse its stable ID to make the mirror retry-safe.
         const identity = row && row[identityField];
         if (identity && rows.some(item => item && item[identityField] === identity)) return true;
+        const limit = key === activityKey ? 500 : 100;
+        if (rows.length >= limit) return false;
         rows.push(row);
-        win.localStorage.setItem(key, JSON.stringify(rows.slice(key === activityKey ? -500 : -100)));
+        win.localStorage.setItem(key, JSON.stringify(rows));
         return true;
       } catch (_) {
         return false;

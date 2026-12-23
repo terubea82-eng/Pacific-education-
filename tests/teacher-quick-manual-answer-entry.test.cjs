@@ -47,3 +47,50 @@ test("teacher quick manual answer entry saves a pending response and clears fiel
   });
   expect(saved[0].originalResponse).toBe("");
 });
+
+
+test("teacher quick manual entry preserves malformed queue data instead of replacing it", async ({ page }) => {
+  await page.goto(baseURL, { waitUntil: "domcontentloaded" });
+  await page.evaluate(() => {
+    document.body.innerHTML = '<main><section id="teacherDashboard"></section></main>';
+    localStorage.setItem("pacificEducationActivityResponses", "{malformed queue");
+  });
+  await page.addScriptTag({ url: "./js/pacificEducationTeacherQuickManualAnswer.js?v=20261223-safe-evidence-write" });
+  await page.evaluate(() => window.PacificEducationTeacherQuickAnswer.build());
+  const panel = page.locator("#pacificEducationTeacherQuickAnswer");
+  await panel.locator("#peQuickAnswerLearner").fill("Learner A");
+  await panel.locator("#peQuickAnswerClass").fill("Class 4");
+  await panel.locator("#peQuickAnswerSubject").fill("Mathematics");
+  await panel.locator("#peQuickAnswerTerm").fill("Term 2");
+  await panel.locator("#peQuickAnswerDay").fill("12");
+  await panel.locator("#peQuickAnswerQuestion").fill("How many objects?");
+  await panel.locator("#peQuickAnswerResponse").fill("Eight");
+  await panel.getByRole("button", { name: "Save answer & next", exact: true }).click();
+  await expect(panel.locator("#peQuickAnswerStatus")).toContainText("could not be read safely");
+  expect(await page.evaluate(() => localStorage.getItem("pacificEducationActivityResponses"))).toBe("{malformed queue");
+});
+
+test("teacher quick manual entry preserves all response history beyond 500 rows", async ({ page }) => {
+  await page.goto(baseURL, { waitUntil: "domcontentloaded" });
+  await page.evaluate(() => {
+    document.body.innerHTML = '<main><section id="teacherDashboard"></section></main>';
+    localStorage.setItem("pacificEducationActivityResponses", JSON.stringify(
+      Array.from({ length: 501 }, (_, i) => ({ responseId: "old-" + i }))
+    ));
+  });
+  await page.addScriptTag({ url: "./js/pacificEducationTeacherQuickManualAnswer.js?v=20261223-no-truncation" });
+  await page.evaluate(() => window.PacificEducationTeacherQuickAnswer.build());
+  const panel = page.locator("#pacificEducationTeacherQuickAnswer");
+  await panel.locator("#peQuickAnswerLearner").fill("Learner A");
+  await panel.locator("#peQuickAnswerClass").fill("Class 4");
+  await panel.locator("#peQuickAnswerSubject").fill("Mathematics");
+  await panel.locator("#peQuickAnswerTerm").fill("Term 2");
+  await panel.locator("#peQuickAnswerDay").fill("12");
+  await panel.locator("#peQuickAnswerQuestion").fill("How many objects?");
+  await panel.locator("#peQuickAnswerResponse").fill("Eight");
+  await panel.getByRole("button", { name: "Save answer & next", exact: true }).click();
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("pacificEducationActivityResponses")));
+  expect(saved).toHaveLength(501);
+  expect(saved[0].responseId).toBe("old-0");
+  await expect(panel.locator("#peQuickAnswerStatus")).toContainText("safe 500-record retention limit");
+});

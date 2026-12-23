@@ -186,3 +186,32 @@ test("legacy mirrors remain idempotent when cleanup is interrupted after canonic
   assert.equal(activity[0].recordId, firstPending.recordId);
   assert.equal(home[0].submissionId, firstPending.mediaId);
 });
+
+
+test("does not evict older learner activity mirror rows at the 500-record boundary", async () => {
+  const h = harness();
+  const existing = Array.from({ length: 500 }, (_, index) => ({ recordId: "old-" + index }));
+  h.values.set("local:pacificEducationActivityResponses", JSON.stringify(existing));
+  const result = await h.service.save(input());
+  assert.equal(result.status, "committed");
+  assert.equal(result.legacyMirrored, false);
+  const after = JSON.parse(h.win.localStorage.getItem("pacificEducationActivityResponses"));
+  assert.equal(after.length, 500);
+  assert.equal(after[0].recordId, "old-0");
+  assert.ok(h.win.sessionStorage.getItem("paceduLearnerEvidencePendingV1"));
+});
+
+test("does not evict older pending audio mirror rows at the 100-record boundary", async () => {
+  const h = harness();
+  const existing = Array.from({ length: 100 }, (_, index) => ({ submissionId: "old-audio-" + index }));
+  h.values.set("local:pacificEducationHomeSubmissions", JSON.stringify(existing));
+  const result = await h.service.save(input({ response: "Spoken response", audioDataUrl: "data:audio/webm;base64,AQID" }));
+  assert.equal(result.status, "committed");
+  assert.equal(result.legacyMirrored, false);
+  const activity = JSON.parse(h.win.localStorage.getItem("pacificEducationActivityResponses"));
+  const home = JSON.parse(h.win.localStorage.getItem("pacificEducationHomeSubmissions"));
+  assert.equal(activity.length, 1);
+  assert.equal(home.length, 100);
+  assert.equal(home[0].submissionId, "old-audio-0");
+  assert.ok(h.win.sessionStorage.getItem("paceduLearnerEvidencePendingV1"));
+});

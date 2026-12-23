@@ -45,8 +45,14 @@
   };
 
   function readAll() {
-    try { var value = JSON.parse(global.localStorage.getItem(STORAGE_KEY) || "{}"); return value && typeof value === "object" ? value : {}; }
-    catch (_) { return {}; }
+    var raw;
+    try { raw = global.localStorage.getItem(STORAGE_KEY); }
+    catch (_) { return null; }
+    if (raw == null || raw === "") return {};
+    try {
+      var value = JSON.parse(raw);
+      return value && typeof value === "object" && !Array.isArray(value) ? value : null;
+    } catch (_) { return null; }
   }
   function writeAll(value) {
     try { global.localStorage.setItem(STORAGE_KEY, JSON.stringify(value)); return true; }
@@ -278,6 +284,7 @@
     var records = readAll(), matches = [], approved = {
       "APPROVED": true, "TEACHER_APPROVED": true, "TEACHER_REVIEWED": true, "REVIEWED": true
     };
+    if (!records) return { status: "INSUFFICIENT_EVIDENCE", level: "Insufficient evidence", evidenceCount: 0, message: "Saved activity evidence could not be read safely; no ability level was inferred." };
     Object.keys(records).forEach(function (key) {
       var record = records[key] || {};
       var role = String(record.role || "").toLowerCase();
@@ -715,8 +722,11 @@
        or appear as another role's saved work. Migrate only a legacy record whose
        stored role exactly matches the current role. */
     var key = ["role:" + role, legacyKey].join("|");
-    var all = readAll(); var prior = all[key];
-    if (!prior && all[legacyKey] && all[legacyKey].role === role) {
+    var all = readAll(); var prior = all && all[key];
+    if (!all) {
+      live.textContent = "Saved activity could not be read safely. Nothing was overwritten; ask your pilot coordinator to recover the original record.";
+      save.disabled = true;
+    } else if (!prior && all[legacyKey] && all[legacyKey].role === role) {
       prior = all[legacyKey];
       all[key] = prior;
       delete all[legacyKey];
@@ -728,6 +738,10 @@
       if (!response) { live.textContent = "Please enter your response or work note before saving."; input.focus(); return; }
       if (!done.checked) { live.textContent = "Please confirm that you attempted or completed the task before saving."; done.focus(); return; }
       var records = readAll();
+      if (!records) {
+        live.textContent = "Saved activity could not be read safely. Your new response was not written; the original data remains unchanged.";
+        return;
+      }
       var learnerRegistration = null;
       try { learnerRegistration = JSON.parse(global.sessionStorage.getItem("pacificEducationPilotRegistration") || "null"); } catch (_) {}
       var preparedAt = new Date().toISOString();
@@ -754,10 +768,13 @@
       };
       if (writeAll(records)) {
         var reviewLinked = false;
+        var reviewLinkError = "";
         try {
           var reviewKey = "pacificEducationActivityResponses";
-          var reviewRows = JSON.parse(global.localStorage.getItem(reviewKey) || "[]");
-          if (!Array.isArray(reviewRows)) reviewRows = [];
+          var reviewRaw = global.localStorage.getItem(reviewKey);
+          var reviewRows = reviewRaw == null || reviewRaw === "" ? [] : JSON.parse(reviewRaw);
+          if (!Array.isArray(reviewRows)) throw new Error("Teacher review queue is not an array.");
+          if (reviewRows.length >= 500) throw new Error("Teacher review queue reached its safe retention limit; archive/export is required before another item can be linked.");
           reviewRows.push({
             responseId:"pe-response-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,8),
             assignmentId:assignmentId, activityId:activity.id, title:activity.title,
@@ -773,12 +790,14 @@
             reviewStatus:"pending-teacher-review", evidenceType:activity.evidence,
             source:"PacEdu learner workspace; local pilot"
           });
-          global.localStorage.setItem(reviewKey, JSON.stringify(reviewRows.slice(-500)));
+          global.localStorage.setItem(reviewKey, JSON.stringify(reviewRows));
           reviewLinked = true;
-        } catch (_) {}
+        } catch (error) {
+          reviewLinkError = error && error.message ? String(error.message) : "The teacher review queue could not be updated.";
+        }
         live.textContent = reviewLinked
           ? "Saved on this device and added to the teacher review queue. Learner identity remains subject to verification; this is not teacher approval or an official curriculum result."
-          : "Saved on this device, but the teacher review queue could not be updated. Tell your teacher or pilot coordinator; do not assume the submission was received.";
+          : "Saved on this device, but the teacher review queue could not be updated. " + reviewLinkError + " Tell your teacher or pilot coordinator; do not assume the submission was received.";
         try {
           var progressKey = "pacificEducationStudentDailyActivityProgressV1";
           if (role === "student" || role === "blind-learner" || role === "deaf-learner") {
