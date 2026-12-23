@@ -309,23 +309,31 @@ test("interrupted migration resumes idempotently without duplicate evidence or s
 
   const result = await page.evaluate(async rawPayload => {
     const store = window.PacificEducationEvidenceStore.create();
-    const migration = window.PacificEducationEvidenceMigration.create({ store, batchSize: 25 });
+    let interruptAfterFirstAppend = false;
+    const migrationStore = new Proxy(store, {
+      get(target, property, receiver) {
+        if (property === "appendEvidence") {
+          return async function (record, media) {
+            const saved = await target.appendEvidence(record, media);
+            if (interruptAfterFirstAppend) {
+              interruptAfterFirstAppend = false;
+              throw new Error("simulated interruption after first durable record");
+            }
+            return saved;
+          };
+        }
+        return Reflect.get(target, property, receiver);
+      }
+    });
+    const migration = window.PacificEducationEvidenceMigration.create({ store: migrationStore, batchSize: 25 });
     const sourceKey = "pacificEducationActivityResponses";
     const runId = "interrupted-recovery-regression";
     await migration.prepareMigration({ runId, sourceKey, rawPayload });
-    const originalAppend = store.appendEvidence;
-    let calls = 0;
-    store.appendEvidence = async function (record, media) {
-      calls += 1;
-      const saved = await originalAppend(record, media);
-      if (calls === 1) throw new Error("simulated interruption after first durable record");
-      return saved;
-    };
+    interruptAfterFirstAppend = true;
     let interruption = "";
     try { await migration.resumeMigration(runId, rawPayload); }
     catch (error) { interruption = error.message; }
     const checkpointAfterInterruption = await migration.getRun(runId);
-    store.appendEvidence = originalAppend;
     const resumed = await migration.resumeMigration(runId, rawPayload);
     const checkpointAfterResume = await migration.getRun(runId);
     const records = await store.listEvidence({ sourceFeature: "legacy-migration", limit: 100 });
