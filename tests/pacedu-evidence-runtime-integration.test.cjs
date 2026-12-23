@@ -246,3 +246,52 @@ test("blocked legacy media exposes a diagnostic and preserves the original sourc
   expect(source.diagnostic).toContain("could not be decoded");
   expect(result.original).toBe(invalidMedia);
 });
+
+
+test("invalid media later in a migration batch is rejected before any batch records are written", async ({ page }) => {
+  await resetEvidence(page);
+  const source = JSON.stringify([
+    { responseId: "valid-before-invalid", response: "Keep this learner work" },
+    {
+      responseId: "invalid-media-after-valid",
+      response: "Attachment",
+      photoDataUrl: "data:image/jpeg;base64,%%%NOT_BASE64%%%"
+    }
+  ]);
+  await page.evaluate(value => localStorage.setItem("pacificEducationActivityResponses", value), source);
+  await loadRuntime(page);
+
+  const result = await page.evaluate(async () => {
+    const db = await new Promise((resolve, reject) => {
+      const request = indexedDB.open("pacedu-evidence");
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    const tx = db.transaction(["evidenceRecords", "migrationRuns"], "readonly");
+    const records = await new Promise((resolve, reject) => {
+      const request = tx.objectStore("evidenceRecords").getAll();
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    const runs = await new Promise((resolve, reject) => {
+      const request = tx.objectStore("migrationRuns").getAll();
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    const runtime = window.PacificEducationEvidenceRuntime.status();
+    db.close();
+    return {
+      runtime,
+      records: records.filter(row => row.legacySourceKey === "pacificEducationActivityResponses"),
+      run: runs.find(row => row.sourceKey === "pacificEducationActivityResponses"),
+      original: localStorage.getItem("pacificEducationActivityResponses")
+    };
+  });
+
+  expect(result.runtime.status).toBe("blocked");
+  expect(result.runtime.sources[0].reason).toBe("INVALID_LEGACY_MEDIA");
+  expect(result.records).toHaveLength(0);
+  expect(result.run.cursor).toBe(0);
+  expect(result.run.importedCount).toBe(0);
+  expect(result.original).toBe(source);
+});
