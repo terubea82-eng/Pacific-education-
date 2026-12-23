@@ -54,7 +54,7 @@ test("teacher queue renders submitted text as text and avoids HTML injection sin
 });
 
 test("camera evidence module is loaded after the learner activity runtime", () => {
-  assert.match(index, /pacificEducationLearnerActivityRuntime\.js[^<]*<\/script><script src="js\/pacificEducationCameraEvidence\.js\?v=20261025-camera-optional-privacy-v2"/);
+  assert.match(index, /pacificEducationLearnerActivityRuntime\.js[^<]*<\/script><script src="js\/pacificEducationCameraEvidence\.js\?v=20261223-canonical-camera-evidence-v1"/);
 });
 
 
@@ -87,7 +87,7 @@ test("camera photos commit metadata and verified Blob media to canonical evidenc
   assert.match(camera, /blob: blob/);
   assert.match(camera, /sourceFeature: "pacificEducationCameraEvidence"/);
   assert.ok(camera.indexOf("store.appendEvidence(canonicalRecord") < camera.indexOf("var rows = readItems();"));
-  assert.match(camera, /status: "committed", "already_committed"/);
+  assert.match(camera, /\\["committed", "already_committed"\\]/);
 });
 
 test("camera retries retain stable IDs and reject changed media through the canonical checksum path", () => {
