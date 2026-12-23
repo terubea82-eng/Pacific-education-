@@ -112,7 +112,8 @@ function render(){
   wrap.appendChild(article);
  });
  var audioLine=node("p");audioLine.appendChild(node("strong","Audio/special-education submissions: "+audio.length));wrap.appendChild(audioLine);
- root.replaceChildren(wrap);\n renderCanonicalInbox(root);
+ root.replaceChildren(wrap);
+ renderCanonicalInbox(root);
 }
 function applyAdaptiveReview(item,status){
  /* A single reviewed activity is evidence, not a complete ability classification.
