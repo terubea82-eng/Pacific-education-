@@ -202,12 +202,18 @@
         sourceDataDeleted: false,
         legacyMediaDeleted: false
       };
+      // Keep successful readiness memoized, but allow an explicit retry after a
+      // blocked migration (for example, temporary storage/IndexedDB unavailability).
+      // The in-flight promise remains shared, so concurrent callers cannot start
+      // duplicate migration workers.
+      if (!lastResult.ready) started = null;
       try {
         document.dispatchEvent(new CustomEvent("pacificEducationEvidenceMigrationComplete", { detail: lastResult }));
       } catch (_) {}
       return lastResult;
     }).catch(function (error) {
       lastResult = { status: "failed", ready: false, reason: error.code || "MIGRATION_FAILED" };
+      started = null;
       return lastResult;
     });
     return started;
