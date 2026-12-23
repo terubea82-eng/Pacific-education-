@@ -137,7 +137,7 @@ function review(index,status,statusNode){
  var a=read(KEY);if(!Array.isArray(a)||!a[index])return Promise.resolve(false);
  var item=a[index];
  if(typeof item.recordId==="string"&&item.recordId.trim()){
-  return reviewCanonical(item,status,statusNode).then(function(result){
+  return reviewCanonical(item,status,statusNode,index).then(function(result){
    if(!result)return false;
    var current=read(KEY);
    var mirrorUpdated=false;
@@ -178,7 +178,7 @@ function review(index,status,statusNode){
  render();
  return Promise.resolve(true);
 }
-function reviewCanonical(item,status,statusNode){
+function reviewCanonical(item,status,statusNode,index){
  var roster=window.PacificEducationTeacherClassRosterContext;
  if(!roster||typeof roster.getClass!=="function")return Promise.reject(new Error("Teacher class context is unavailable."));
  if(!item.classId)return Promise.reject(new Error("A class reference is required; no review event was written."));
@@ -188,7 +188,7 @@ function reviewCanonical(item,status,statusNode){
  var submission=window.PacificEducationTeacherReviewSubmission;
  var storeApi=window.PacificEducationEvidenceStore;
  if(!submission||typeof submission.create!=="function"||!storeApi||typeof storeApi.create!=="function")return Promise.reject(new Error("Canonical teacher review modules are unavailable."));
- var commentNode=document.getElementById("trq-"+item.__index);
+ var commentNode=document.getElementById("trq-"+index);
  var comment=commentNode?String(commentNode.value||""):"";
  var action=status==="approved"?"approved":"returned";
  var fingerprint=JSON.stringify({recordId:item.recordId,action:action,reviewerId:reviewerId,classId:String(item.classId),comment:comment});
