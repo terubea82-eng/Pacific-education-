@@ -273,8 +273,7 @@ test("role activity retains retry identity when teacher review queue is full, th
 
   h.win.localStorage.setItem("pacificEducationActivityResponses", JSON.stringify(full.slice(1)));
   const second = await h.service.saveRoleActivity(submitted);
-  const pendingSecond = JSON.parse(h.win.sessionStorage.getItem("paceduRoleActivityEvidencePendingV1"));
-  assert.equal(pendingSecond.recordId, pendingFirst.recordId);
+  assert.equal(second.recordId, pendingFirst.recordId);
   assert.equal(second.mirrors.allMirrored, true);
   const review = JSON.parse(h.win.localStorage.getItem("pacificEducationActivityResponses"));
   assert.equal(review.length, 500);
