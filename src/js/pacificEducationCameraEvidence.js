@@ -77,6 +77,120 @@
       reader.readAsDataURL(file);
     });
   }
+  function commitPhotoEvidence(metadata, dataUrl, learner) {
+    var runtime = window.PacificEducationEvidenceRuntime;
+    var storeApi = window.PacificEducationEvidenceStore;
+    var adapterApi = window.PacificEducationEvidenceAdapter;
+    if (!runtime || typeof runtime.start !== "function" ||
+        !storeApi || typeof storeApi.create !== "function" ||
+        !adapterApi || typeof adapterApi.dataUrlToBlob !== "function") {
+      return Promise.reject(new Error("Canonical evidence modules are unavailable. The photo has not been confirmed as submitted."));
+    }
+    var blob;
+    try {
+      blob = adapterApi.dataUrlToBlob(dataUrl, window.Blob, window.atob);
+      if (!blob || !/^image\/(jpeg|png|webp)$/i.test(blob.type || "")) {
+        throw new Error("The selected photo could not be converted to a supported image safely.");
+      }
+    } catch (error) {
+      return Promise.reject(error);
+    }
+    if (!window.crypto || !window.crypto.subtle || typeof window.crypto.randomUUID !== "function") {
+      return Promise.reject(new Error("Secure photo identity and integrity checks are unavailable. The photo has not been submitted."));
+    }
+    return blob.arrayBuffer().then(function(bytes) {
+      return window.crypto.subtle.digest("SHA-256", bytes);
+    }).then(function(hash) {
+      var fingerprint = Array.prototype.map.call(new Uint8Array(hash), function(byte) {
+        return byte.toString(16).padStart(2, "0");
+      }).join("");
+      var pendingKey = "paceduCameraEvidencePendingV1";
+      var pending;
+      try { pending = JSON.parse(window.sessionStorage.getItem(pendingKey) || "null"); }
+      catch (_) { throw new Error("The pending photo identity is unreadable. Keep the photo selected and ask the PacEdu administrator for help."); }
+      if (!pending || pending.fingerprint !== fingerprint ||
+          pending.studentId !== learner.studentId || pending.classId !== learner.classId ||
+          pending.activityId !== metadata.activityId) {
+        pending = {
+          fingerprint: fingerprint,
+          studentId: learner.studentId,
+          classId: learner.classId,
+          activityId: metadata.activityId,
+          recordId: "photo-evidence-record-" + window.crypto.randomUUID(),
+          eventId: "photo-evidence-event-" + window.crypto.randomUUID(),
+          mediaId: "photo-evidence-media-" + window.crypto.randomUUID(),
+          createdAt: new Date().toISOString()
+        };
+        try { window.sessionStorage.setItem(pendingKey, JSON.stringify(pending)); }
+        catch (_) { throw new Error("PacEdu could not retain a safe retry identity. The photo has not been submitted."); }
+      }
+      return runtime.start().then(function(readiness) {
+        if (!readiness || readiness.ready !== true) {
+          throw new Error("Existing learner evidence needs recovery before a new photo can be submitted. The original data has been preserved.");
+        }
+        var store = storeApi.create();
+        var canonicalRecord = {
+          recordId: pending.recordId,
+          eventId: pending.eventId,
+          recordType: "camera-evidence",
+          activityId: metadata.activityId,
+          studentId: metadata.studentId,
+          studentReference: metadata.studentReference,
+          identityStatus: metadata.identityStatus,
+          classId: metadata.classId,
+          classLevel: metadata.classLevel,
+          subject: metadata.subject,
+          term: metadata.term,
+          day: metadata.day,
+          questionText: metadata.questionText,
+          response: metadata.response,
+          responseMode: "photo-evidence",
+          reviewStatus: "pending-teacher-review",
+          autoMarkStatus: "not-auto-marked",
+          sourceFeature: "pacificEducationCameraEvidence",
+          createdAt: pending.createdAt,
+          payload: { studentName: metadata.studentName, teacherGuidance: "" }
+        };
+        return store.appendEvidence(canonicalRecord, [{
+          mediaId: pending.mediaId,
+          recordId: pending.recordId,
+          mediaType: "photo",
+          blob: blob,
+          mimeType: blob.type,
+          createdAt: pending.createdAt
+        }]).then(function(result) {
+          if (!result || ["committed", "already_committed"].indexOf(result.status) < 0) {
+            throw new Error("PacEdu did not confirm the canonical photo commit. Keep the photo selected and retry.");
+          }
+          var rows = readItems();
+          if (!Array.isArray(rows)) {
+            return { legacyMirrored: false, record: metadata, canonicalStatus: result.status };
+          }
+          var existing = rows.find(function(item) {
+            return item && (item.recordId === pending.recordId || item.responseId === pending.recordId);
+          });
+          if (!existing) {
+            var legacyRecord = Object.assign({}, metadata, {
+              responseId: pending.recordId,
+              recordId: pending.recordId,
+              eventId: pending.eventId,
+              photoDataUrl: dataUrl,
+              date: pending.createdAt
+            });
+            rows.push(legacyRecord);
+            try { window.localStorage.setItem(RESPONSE_KEY, JSON.stringify(rows)); }
+            catch (_) { return { legacyMirrored: false, record: legacyRecord, canonicalStatus: result.status }; }
+            existing = legacyRecord;
+          }
+          try { window.sessionStorage.removeItem(pendingKey); } catch (_) {}
+          return { legacyMirrored: true, record: existing, canonicalStatus: result.status };
+        }).finally(function() {
+          if (store && typeof store.close === "function") store.close();
+        });
+      });
+    });
+  }
+
   function inject() {
     var panel = document.getElementById(PANEL_ID);
     if (!panel || !window.PacificEducationActivity || typeof window.PacificEducationActivity.currentContext !== "function") return;
@@ -131,7 +245,7 @@
       });
     });
     submit.addEventListener("click", function() {
-      if (!photoData) return;
+      if (!photoData || submit.disabled) return;
       var learner = learnerContext();
       var ctx = window.PacificEducationActivity.currentContext() || {};
       if (!learner) {
@@ -155,7 +269,6 @@
       var day = Number(ctx.dayNumber) || 1;
       var activityId = String(ctx.activityId || ("daily-activity-" + activityType + "-day-" + day));
       var record = {
-        responseId: "photo-evidence-" + Date.now(),
         type: activityType,
         activityId: activityId,
         studentId: learner.studentId,
@@ -169,38 +282,41 @@
         day: day,
         questionText: String(ctx.questionText || panel.querySelector("p") && panel.querySelector("p").textContent || "Daily activity"),
         response: "Photo evidence submitted; teacher marking required.",
-        photoDataUrl: photoData,
         responseMode: "photo-evidence",
         reviewStatus: "pending-teacher-review",
         autoMarkStatus: "not-auto-marked",
-        teacherGuidance: "",
-        date: new Date().toISOString()
+        teacherGuidance: ""
       };
-      items.push(record);
-      try {
-        window.localStorage.setItem(RESPONSE_KEY, JSON.stringify(items));
-      } catch (e) {
-        status.textContent = "PacEdu could not save this photo on the device. Free storage and try a smaller photo. It has not been submitted.";
-        return;
-      }
-      document.dispatchEvent(new CustomEvent("pacificEducationDailyProgressRecorded", { detail: {
-        status: "practised", evidenceType: "photo-evidence", activityId: activityId,
-        classId: learner.classId, subjectId: record.subject, term: record.term, dayNumber: day,
-        notes: "Photo evidence pending teacher review; not auto-marked."
-      }}));
-      document.dispatchEvent(new CustomEvent("pacificEducationCameraEvidenceSubmitted", { detail: {
-        responseId: record.responseId, studentId: record.studentId, classId: record.classId,
-        subject: record.subject, term: record.term, day: day, status: record.reviewStatus
-      }}));
-      photoData = "";
-      input.value = "";
-      preview.removeAttribute("src");
-      preview.hidden = true;
       submit.disabled = true;
-      status.textContent = "Photo saved to this device's teacher review queue. It remains unmarked until a teacher reviews it. This pilot does not sync the photo to another device.";
-      if (window.PacificEducationTeacherReview && typeof window.PacificEducationTeacherReview.render === "function") {
-        window.PacificEducationTeacherReview.render();
-      }
+      status.textContent = "Saving photo evidence safely. Please keep PacEdu open until confirmation.";
+      commitPhotoEvidence(record, photoData, learner).then(function(saved) {
+        if (!saved.legacyMirrored) {
+          status.textContent = "The photo is safely stored in PacEdu's evidence store, but the teacher queue could not be updated. Keep this page open and retry; do not delete this photo or clear app data.";
+          submit.disabled = false;
+          return;
+        }
+        document.dispatchEvent(new CustomEvent("pacificEducationDailyProgressRecorded", { detail: {
+          status: "practised", evidenceType: "photo-evidence", activityId: activityId,
+          classId: learner.classId, subjectId: record.subject, term: record.term, dayNumber: day,
+          notes: "Photo evidence pending teacher review; not auto-marked."
+        }}));
+        document.dispatchEvent(new CustomEvent("pacificEducationCameraEvidenceSubmitted", { detail: {
+          responseId: saved.record.responseId, studentId: record.studentId, classId: record.classId,
+          subject: record.subject, term: record.term, day: day, status: record.reviewStatus
+        }}));
+        photoData = "";
+        input.value = "";
+        preview.removeAttribute("src");
+        preview.hidden = true;
+        submit.disabled = true;
+        status.textContent = "Photo saved to this device's teacher review queue and canonical evidence store. It remains unmarked until a teacher reviews it. This pilot does not sync the photo to another device.";
+        if (window.PacificEducationTeacherReview && typeof window.PacificEducationTeacherReview.render === "function") {
+          window.PacificEducationTeacherReview.render();
+        }
+      }).catch(function(error) {
+        submit.disabled = false;
+        status.textContent = error && error.message ? error.message : "PacEdu could not confirm a safe photo save. Keep the photo selected and retry.";
+      });
     });
     panel.appendChild(section);
   }

@@ -54,7 +54,7 @@ test("teacher queue renders submitted text as text and avoids HTML injection sin
 });
 
 test("camera evidence module is loaded after the learner activity runtime", () => {
-  assert.match(index, /pacificEducationLearnerActivityRuntime\.js[^<]*<\/script><script src="js\/pacificEducationCameraEvidence\.js\?v=20261025-camera-optional-privacy-v2"/);
+  assert.match(index, /pacificEducationLearnerActivityRuntime\.js[^<]*<\/script><script src="js\/pacificEducationCameraEvidence\.js\?v=20261223-canonical-camera-evidence-v1"/);
 });
 
 
@@ -75,5 +75,37 @@ test("camera evidence refuses to overwrite an unreadable learner response store"
   assert.match(camera, /return Array\.isArray\(value\) \? value : null/);
   assert.match(camera, /Cannot save this photo safely: existing learner evidence is unreadable/);
   assert.match(camera, /var items = readItems\(\);/);
+  assert.match(camera, /if \(!Array\.isArray\(items\)\)/);
+});
+
+test("camera photos commit metadata and verified Blob media to canonical evidence before legacy mirroring", () => {
+  assert.match(camera, /function commitPhotoEvidence\(metadata, dataUrl, learner\)/);
+  assert.match(camera, /runtime\.start\(\)/);
+  assert.match(camera, /store\.appendEvidence\(canonicalRecord, \[\{/);
+  assert.match(camera, /recordType: "camera-evidence"/);
+  assert.match(camera, /mediaType: "photo"/);
+  assert.match(camera, /blob: blob/);
+  assert.match(camera, /sourceFeature: "pacificEducationCameraEvidence"/);
+  assert.ok(camera.indexOf("store.appendEvidence(canonicalRecord") < camera.indexOf("var rows = readItems();"));
+  assert.ok(camera.includes('["committed", "already_committed"]'));
+});
+
+test("camera retries retain stable IDs and reject changed media through the canonical checksum path", () => {
+  assert.match(camera, /paceduCameraEvidencePendingV1/);
+  assert.match(camera, /fingerprint: fingerprint/);
+  assert.match(camera, /recordId: "photo-evidence-record-" \+ window\.crypto\.randomUUID\(\)/);
+  assert.match(camera, /eventId: "photo-evidence-event-" \+ window\.crypto\.randomUUID\(\)/);
+  assert.match(camera, /mediaId: "photo-evidence-media-" \+ window\.crypto\.randomUUID\(\)/);
+  assert.match(camera, /already_committed/);
+  assert.match(camera, /legacyMirrored: false/);
+});
+
+test("camera canonical media metadata excludes the data URL and legacy evidence is retained", () => {
+  const canonicalStart = camera.indexOf("var canonicalRecord = {");
+  const canonicalEnd = camera.indexOf("store.appendEvidence(canonicalRecord");
+  const canonicalRecord = camera.slice(canonicalStart, canonicalEnd);
+  assert.doesNotMatch(canonicalRecord, /photoDataUrl|dataUrl/);
+  assert.match(camera, /photoDataUrl: dataUrl/);
+  assert.match(camera, /window\.localStorage\.setItem\(RESPONSE_KEY, JSON\.stringify\(rows\)\)/);
   assert.match(camera, /if \(!Array\.isArray\(items\)\)/);
 });
