@@ -260,6 +260,31 @@
         });
       }
       for (const prepared of preparedRecords) {
+        // A previous attempt may have durably appended this record before the
+        // migration checkpoint was advanced. Verify the immutable source
+        // evidence before treating that record as already imported.
+        const existing = await store.getEvidence(prepared.record.recordId);
+        if (existing) {
+          const expected = prepared.record;
+          const matches = existing.recordId === expected.recordId &&
+            existing.eventId === expected.eventId &&
+            existing.recordType === expected.recordType &&
+            existing.sourceFeature === expected.sourceFeature &&
+            existing.legacySourceKey === expected.legacySourceKey &&
+            existing.legacySourceRecordId === expected.legacySourceRecordId &&
+            existing.createdAt === expected.createdAt &&
+            JSON.stringify(existing.payload) === JSON.stringify(expected.payload) &&
+            JSON.stringify(existing.provenance) === JSON.stringify(expected.provenance);
+          if (!matches) {
+            throw fail("MIGRATION_RECORD_COLLISION", "An existing record at this source position does not match the prepared legacy evidence; migration is blocked.");
+          }
+          // appendEvidence performs checksum and manifest verification for
+          // media-bearing retries. Metadata-only retries are complete here.
+          if (prepared.mediaRows.length) {
+            await store.appendEvidence(prepared.record, prepared.mediaRows);
+          }
+          continue;
+        }
         await store.appendEvidence(prepared.record, prepared.mediaRows);
       }
       const next = await saveCheckpoint(runId, run.revision, run.cursor, {
