@@ -310,20 +310,20 @@ test("interrupted migration resumes idempotently without duplicate evidence or s
   const result = await page.evaluate(async rawPayload => {
     const store = window.PacificEducationEvidenceStore.create();
     let interruptAfterFirstAppend = false;
-    const migrationStore = new Proxy(store, {
-      get(target, property, receiver) {
-        if (property === "appendEvidence") {
-          return async function (record, media) {
-            const saved = await target.appendEvidence(record, media);
-            if (interruptAfterFirstAppend) {
-              interruptAfterFirstAppend = false;
-              throw new Error("simulated interruption after first durable record");
-            }
-            return saved;
-          };
+    // The production store is frozen. Use a narrow adapter rather than a Proxy
+    // that violates Proxy invariants for its non-configurable appendEvidence method.
+    const migrationStore = Object.freeze({
+      appendEvidence: async (record, media) => {
+        const saved = await store.appendEvidence(record, media);
+        if (interruptAfterFirstAppend) {
+          interruptAfterFirstAppend = false;
+          throw new Error("simulated interruption after first durable record");
         }
-        return Reflect.get(target, property, receiver);
-      }
+        return saved;
+      },
+      quarantineLegacySource: store.quarantineLegacySource.bind(store),
+      getEvidence: store.getEvidence.bind(store),
+      openDatabase: store.openDatabase.bind(store)
     });
     const migration = window.PacificEducationEvidenceMigration.create({ store: migrationStore, batchSize: 25 });
     const sourceKey = "pacificEducationActivityResponses";
