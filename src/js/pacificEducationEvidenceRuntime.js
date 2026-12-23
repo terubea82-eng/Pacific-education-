@@ -226,6 +226,10 @@
     sourceKeys: SOURCE_KEYS.slice()
   });
 
-  if (document.readyState === "complete") start();
-  else window.addEventListener("load", start, { once: true });
+  // Tests can seed isolated legacy snapshots before explicitly starting migration.
+  // Normal pilot startup remains automatic unless this test-only guard is set.
+  if (!window.__PACEDU_DISABLE_EVIDENCE_AUTOSTART__) {
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+  }
 })(window);
