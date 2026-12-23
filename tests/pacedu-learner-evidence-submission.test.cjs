@@ -359,3 +359,32 @@ test("repairs incomplete mirrors with an existing matching evidence ID before cl
   assert.equal(progress.recordId, committed.recordId);
   assert.equal(h.win.sessionStorage.getItem(pendingKey), null);
 });
+
+
+test("repairs a damaged learner mirror with a matching record ID and removes duplicate retry rows", async () => {
+  const h = harness();
+  h.win.sessionStorage.removeItem = () => { throw new Error("simulated cleanup interruption"); };
+  const submitted = input();
+  const first = await h.service.save(submitted);
+  assert.equal(first.legacyMirrored, true);
+  const pending = JSON.parse(h.win.sessionStorage.getItem("paceduLearnerEvidencePendingV1"));
+  const key = "pacificEducationActivityResponses";
+  h.win.localStorage.setItem(key, JSON.stringify([
+    { recordId: pending.recordId, response: "damaged" },
+    { recordId: pending.recordId, response: "duplicate damaged row" },
+    { recordId: "unrelated-record", response: "keep me" }
+  ]));
+  h.win.PacificEducationEvidenceAdapter.create = () => ({
+    async submitActivity(value) {
+      assert.equal(value.recordId, pending.recordId);
+      return { status: "already_committed", ready: true, recordId: value.recordId, revision: 1, mediaCount: 0 };
+    }
+  });
+  const retried = await h.service.save(submitted);
+  assert.equal(retried.legacyMirrored, true);
+  const rows = JSON.parse(h.win.localStorage.getItem(key));
+  assert.equal(rows.length, 2);
+  assert.equal(rows.filter(row => row.recordId === pending.recordId).length, 1);
+  assert.equal(rows.find(row => row.recordId === pending.recordId).response, submitted.response);
+  assert.equal(rows.find(row => row.recordId === "unrelated-record").response, "keep me");
+});
