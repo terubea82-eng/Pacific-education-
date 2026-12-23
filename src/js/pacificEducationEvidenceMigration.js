@@ -111,6 +111,7 @@
     if (!store || typeof store.appendEvidence !== "function" ||
         typeof store.quarantineLegacySource !== "function" ||
         typeof store.getEvidence !== "function" ||
+        typeof store.getEvidenceMedia !== "function" ||
         typeof store.openDatabase !== "function") {
       throw fail("INVALID_STORE", "A compatible isolated evidence store is required.");
     }
@@ -320,6 +321,38 @@
         if (!saved || saved.provenance?.sourceFingerprint !== run.sourceFingerprint ||
             saved.provenance?.sourceIndex !== index) {
           throw fail("MIGRATION_INTEGRITY_FAILED", "An imported record is missing or does not match its source position.");
+        }
+
+        // Verify every migrated attachment, not just its metadata pointer.
+        // getEvidenceMedia validates the committed SHA-256 checksum and byte
+        // length; comparing against the source snapshot also detects a validly
+        // checksummed but wrong attachment being linked to this record.
+        const expectedMedia = [];
+        sanitizeLegacyRecord(source.records[index], "records[" + index + "]", expectedMedia);
+        const expectedIds = await Promise.all(expectedMedia.map(async item =>
+          "legacy-media-" + run.sourceToken.slice(0, 24) + "-" + index + "-" +
+          (await digest(item.path)).slice(0, 16)
+        ));
+        const savedIds = Array.isArray(saved.mediaIds) ? saved.mediaIds : [];
+        if (savedIds.length !== expectedMedia.length ||
+            savedIds.some((id, mediaIndex) => id !== expectedIds[mediaIndex])) {
+          throw fail("MIGRATION_MEDIA_MANIFEST_FAILED", "An imported record's media manifest does not match its legacy source.");
+        }
+        for (let mediaIndex = 0; mediaIndex < expectedMedia.length; mediaIndex += 1) {
+          const expected = expectedMedia[mediaIndex];
+          const stored = await store.getEvidenceMedia(savedIds[mediaIndex]);
+          if (!stored || stored.recordId !== recordId ||
+              stored.mediaType !== expected.mimeType.split("/")[0] ||
+              stored.mimeType !== expected.mimeType ||
+              stored.byteLength !== expected.blob.size) {
+            throw fail("MIGRATION_MEDIA_INTEGRITY_FAILED", "A migrated attachment is missing or its metadata does not match the legacy source.");
+          }
+          const expectedBytes = new Uint8Array(await expected.blob.arrayBuffer());
+          const storedBytes = new Uint8Array(await stored.blob.arrayBuffer());
+          if (expectedBytes.length !== storedBytes.length ||
+              expectedBytes.some((byte, byteIndex) => byte !== storedBytes[byteIndex])) {
+            throw fail("MIGRATION_MEDIA_INTEGRITY_FAILED", "A migrated attachment's bytes do not match the legacy source snapshot.");
+          }
         }
       }
       const verified = await saveCheckpoint(runId, run.revision, run.cursor, {
