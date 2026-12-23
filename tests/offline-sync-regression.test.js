@@ -27,7 +27,9 @@ function loadPrototype() {
     localStorage: {
       getItem(key) { return storage.has(key) ? storage.get(key) : null; },
       setItem(key, value) { storage.set(key, String(value)); },
-      removeItem(key) { storage.delete(key); }
+      removeItem(key) { storage.delete(key); },
+      get length() { return storage.size; },
+      key(index) { return Array.from(storage.keys())[index] || null; }
     },
     addEventListener(type, fn) {
       (listeners[type] ||= []).push(fn);
@@ -138,4 +140,60 @@ test("malformed offline queue is preserved and all queue mutations fail closed",
   assert.equal(cleared.reason, "QUEUE_STORAGE_CORRUPT");
   assert.equal(state.storageError, "QUEUE_STORAGE_CORRUPT");
   assert.equal(storage.get("pacificEducationOfflineProgressQueue"), before);
+});
+
+
+test("offline queue appends independent event keys without rewriting the shared legacy array", () => {
+  const { window, storage } = loadPrototype();
+  const runtime = window.PacificEducationOfflineRuntime;
+  const legacy = JSON.stringify([{ type: "progress", lessonId: "legacy-1", dayNumber: 1, completed: true, queuedAt: "2026-01-01T00:00:00.000Z" }]);
+  storage.set("pacificEducationOfflineProgressQueue", legacy);
+  const first = runtime.queueProgress({ type: "progress", lessonId: "math-10", dayNumber: 10, completed: true });
+  const second = runtime.queueProgress({ type: "progress", lessonId: "math-11", dayNumber: 11, completed: false });
+  assert.equal(first.success, true);
+  assert.equal(second.success, true);
+  assert.equal(storage.get("pacificEducationOfflineProgressQueue"), legacy);
+  assert.equal(runtime.getQueueStatus().count, 3);
+  assert.equal(Array.from(storage.keys()).filter(key => key.startsWith("pacificEducationOfflineProgressQueue:item:")).length, 2);
+});
+
+test("offline queue preserves distinct concurrent additions as separate atomic keys", () => {
+  const { window, storage } = loadPrototype();
+  const runtime = window.PacificEducationOfflineRuntime;
+  const first = runtime.queueProgress({ type: "progress", lessonId: "math-a", dayNumber: 20, completed: true });
+  const second = runtime.queueProgress({ type: "progress", lessonId: "math-b", dayNumber: 21, completed: true });
+  const third = runtime.queueProgress({ type: "lesson_completion", lessonId: "reading-c", dayNumber: 22, completed: true });
+  assert.equal(first.success, true);
+  assert.equal(second.success, true);
+  assert.equal(third.success, true);
+  assert.equal(runtime.getQueueStatus().count, 3);
+  assert.equal(Array.from(storage.keys()).filter(key => key.startsWith("pacificEducationOfflineProgressQueue:item:")).length, 3);
+});
+
+test("non-array legacy queue remains byte-for-byte preserved and blocks append", () => {
+  const { window, storage } = loadPrototype();
+  const raw = JSON.stringify({ unexpected: "shape" });
+  storage.set("pacificEducationOfflineProgressQueue", raw);
+  const result = window.PacificEducationOfflineRuntime.queueProgress({ type: "progress", lessonId: "math-12", dayNumber: 12, completed: true });
+  assert.equal(result.success, false);
+  assert.equal(result.reason, "QUEUE_STORAGE_CORRUPT");
+  assert.equal(storage.get("pacificEducationOfflineProgressQueue"), raw);
+  assert.equal(storage.size, 1);
+});
+
+test("failed atomic queue item write reports failure and leaves existing entries intact", () => {
+  const { window, storage } = loadPrototype();
+  const runtime = window.PacificEducationOfflineRuntime;
+  const first = runtime.queueProgress({ type: "progress", lessonId: "math-safe", dayNumber: 23, completed: true });
+  assert.equal(first.success, true);
+  const before = runtime.getQueueStatus().items;
+  const originalSet = window.localStorage.setItem;
+  window.localStorage.setItem = function(key, value) {
+    if (key.indexOf("pacificEducationOfflineProgressQueue:item:") === 0 && key.indexOf("math-fail") >= 0) throw new Error("quota");
+    return originalSet.call(this, key, value);
+  };
+  const failed = runtime.queueProgress({ type: "progress", lessonId: "math-fail", dayNumber: 24, completed: true });
+  assert.equal(failed.success, false);
+  assert.equal(failed.reason, "QUEUE_WRITE_FAILED");
+  assert.deepEqual(runtime.getQueueStatus().items, before);
 });
