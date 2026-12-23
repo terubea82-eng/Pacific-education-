@@ -34,6 +34,17 @@ after(async () => {
   await testEnv?.cleanup();
 });
 
+test("clients cannot read or write server-managed accounts or security audit events", async () => {
+  const db = testEnv.authenticatedContext("learner-a").firestore();
+  await assertFails(getDoc(doc(db, "accounts/learner-a")));
+  await assertFails(setDoc(doc(db, "accounts/learner-a"), { status: "ACTIVE" }));
+  await assertFails(getDoc(doc(db, "securityAuditEvents/event-a")));
+  await assertFails(setDoc(doc(db, "securityAuditEvents/event-a"), {
+    actorUid: "learner-a",
+    eventType: "FORGED",
+  }));
+});
+
 test("unauthenticated users cannot read or write protected collections", async () => {
   const db = testEnv.unauthenticatedContext().firestore();
   await assertFails(getDoc(doc(db, "users/learner-a")));

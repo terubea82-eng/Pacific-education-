@@ -11,6 +11,16 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/classes/$(classId)/members/$(request.auth.uid)).data.active == true;
     }
 
+    // Account lifecycle and security audit records are server-only.
+    // The Admin SDK used by trusted Functions bypasses these client rules.
+    match /accounts/{uid} {
+      allow read, write: if false;
+    }
+
+    match /securityAuditEvents/{eventId} {
+      allow read, write: if false;
+    }
+
     match /classes/{classId}/members/{memberUid} {
       // Users can read their own membership only. Trusted admin/server writes
       // use the Admin SDK and are not granted by these client rules.
