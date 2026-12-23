@@ -6,7 +6,8 @@
     "node": "22"
   },
   "scripts": {
-    "test": "node --test test/*.test.cjs"
+    "test": "node --test test/authorization.test.cjs",
+    "test:integration": "node --test test/*.integration.test.cjs"
   },
   "dependencies": {
     "firebase-admin": "^13.6.0",
