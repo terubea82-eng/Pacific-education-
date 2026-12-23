@@ -723,6 +723,16 @@
        stored role exactly matches the current role. */
     var key = ["role:" + role, legacyKey].join("|");
     var all = readAll(); var prior = all && all[key];
+    if (all) {
+      /* Canonical retries preserve older role attempts under stable record-specific
+         keys. Reopen the newest compatible mirror instead of hiding later attempts. */
+      Object.keys(all).forEach(function (storedKey) {
+        if (storedKey.indexOf(key + "|") !== 0) return;
+        var candidate = all[storedKey];
+        if (!candidate || candidate.role !== role) return;
+        if (!prior || String(candidate.savedAt || candidate.preparedDate || "") >= String(prior.savedAt || prior.preparedDate || "")) prior = candidate;
+      });
+    }
     if (!all) {
       live.textContent = "Saved activity could not be read safely. Nothing was overwritten; ask your pilot coordinator to recover the original record.";
       save.disabled = true;
