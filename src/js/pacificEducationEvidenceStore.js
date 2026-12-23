@@ -486,8 +486,24 @@
       const db = await database();
       const tx = db.transaction("evidenceQuarantine", "readwrite");
       return transactionPromise(tx, (setValue, abort) => {
-        tx.objectStore("evidenceQuarantine").add(row);
-        setValue({ status: "quarantined", quarantineId: row.quarantineId });
+        const rows = tx.objectStore("evidenceQuarantine");
+        const existingRequest = rows.get(row.quarantineId);
+        existingRequest.onsuccess = () => {
+          const existing = existingRequest.result;
+          if (existing) {
+            if (existing.sourceKey === row.sourceKey &&
+                existing.rawPayload === row.rawPayload &&
+                existing.reasonCode === row.reasonCode) {
+              setValue({ status: "quarantined", quarantineId: row.quarantineId, idempotent: true });
+            } else {
+              abort(fail("QUARANTINE_ID_CONFLICT", "An existing quarantine ID refers to different source bytes; no record was overwritten."));
+            }
+            return;
+          }
+          rows.add(row);
+          setValue({ status: "quarantined", quarantineId: row.quarantineId, idempotent: false });
+        };
+        existingRequest.onerror = () => abort(existingRequest.error || fail("QUARANTINE_READ_FAILED", "Could not verify an existing quarantine record."));
       });
     }
 
