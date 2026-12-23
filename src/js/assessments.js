@@ -40,7 +40,7 @@ function saveFormalAssessmentEvidence(type, questionNumber, questionText, select
     try {
         raw=localStorage.getItem(key);
         items=raw==null||raw===""?[]:JSON.parse(raw);
-        if(!Array.isArray(items)) return false;
+        if(!Array.isArray(items) || items.length >= 100) return false;
     } catch(e) { return false; }
     var state=window.PacificEducationCore&&typeof window.PacificEducationCore.getState==="function"?window.PacificEducationCore.getState():{};
     var student=state&&state.student?state.student:{};
