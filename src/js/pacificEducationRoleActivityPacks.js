@@ -766,6 +766,58 @@
         evidenceType:activity.evidence, reviewStatus:activity.verificationStatus,
         savedAt:new Date().toISOString(), storage:"local-device-pilot"
       };
+      var canonicalSubmission = global.PacificEducationLearnerEvidenceSubmission;
+      if (canonicalSubmission && typeof canonicalSubmission.saveRoleActivity === "function") {
+        var reviewRow = {
+          assignmentId:assignmentId, activityId:activity.id, title:activity.title,
+          studentName:learnerRegistration && learnerRegistration.name || "",
+          learnerNameOrReference:learnerRegistration && learnerRegistration.name || "",
+          learnerReference:learnerRegistration && learnerRegistration.learnerReference || "",
+          learnerIdentityStatus:learnerRegistration && learnerRegistration.identityStatus || "identity-not-available",
+          learnerIdentityPending:!!(learnerRegistration && learnerRegistration.identityPending),
+          classReference:context.classReference, classLevel:context.level, subject:context.subject,
+          term:context.term, capability:context.capability, day:Math.max(1,Number(day)||1),
+          type:"daily-activity", questionText:activity.title, response:response,
+          preparedDate:preparedAt.slice(0,10), reviewStatus:"pending-teacher-review",
+          evidenceType:activity.evidence, source:"PacEdu learner workspace; local pilot"
+        };
+        var isLearnerRole = role === "student" || role === "blind-learner" || role === "deaf-learner";
+        var progressMirror = isLearnerRole ? {
+          learnerReference:learnerRegistration && learnerRegistration.learnerReference || "",
+          classReference:context.classReference || "", level:context.level || "",
+          subject:context.subject || "", term:context.term || "",
+          academicYear:context.academicYear || "", day:Math.max(1,Number(day)||1),
+          activityId:activity.id, reviewStatus:activity.verificationStatus
+        } : null;
+        canonicalSubmission.saveRoleActivity({
+          record:records[key],
+          storageKey:key,
+          reviewRow:reviewRow,
+          progress:progressMirror
+        }).then(function(result) {
+          if (result && result.mirrors && result.mirrors.allMirrored) {
+            live.textContent = "Saved to canonical evidence and linked to teacher review. Learner identity remains subject to verification; this is not teacher approval or an official curriculum result.";
+            try {
+              if (isLearnerRole && typeof global.dispatchEvent === "function" && typeof global.CustomEvent === "function") {
+                global.dispatchEvent(new global.CustomEvent("pacificEducationDailyActivitySaved", { detail: { day: Number(day) || 1, subject: context.subject } }));
+              }
+            } catch (_) {}
+          } else {
+            var mirrors = result && result.mirrors || {};
+            live.textContent = "Canonical evidence was committed, but a local compatibility mirror is still pending (role: " +
+              !!mirrors.roleMirrored + ", teacher review: " + !!mirrors.reviewMirrored + ", daily progress: " +
+              !!mirrors.progressMirrored + "). Keep this page open and retry Save Activity; the same evidence ID will be reused.";
+          }
+        }).catch(function(error) {
+          live.textContent = "Activity was not confirmed. " + (error && error.message ? error.message : "Canonical evidence could not be saved.") +
+            " Keep your response and retry after the issue is resolved.";
+        });
+        return;
+      }
+      if (global.PacificEducationEvidenceRuntime) {
+        live.textContent = "Canonical evidence submission is unavailable. Nothing was saved; keep your response and contact the pilot coordinator.";
+        return;
+      }
       if (writeAll(records)) {
         var reviewLinked = false;
         var reviewLinkError = "";
