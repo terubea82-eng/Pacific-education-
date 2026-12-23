@@ -139,6 +139,9 @@ test("malformed offline queue is preserved and all queue mutations fail closed",
   assert.equal(cleared.success, false);
   assert.equal(cleared.reason, "QUEUE_STORAGE_CORRUPT");
   assert.equal(state.storageError, "QUEUE_STORAGE_CORRUPT");
+  assert.equal(window.PacificEducationOfflineSyncController.inspect().reason, "QUEUE_STORAGE_CORRUPT");
+  assert.equal(window.PacificEducationOfflineSyncController.canRetrySync(0).reason, "QUEUE_STORAGE_CORRUPT");
+  assert.equal(window.PacificEducationOfflineSyncController.buildSyncBatch().reason, "QUEUE_STORAGE_CORRUPT");
   assert.equal(storage.get("pacificEducationOfflineProgressQueue"), before);
 });
 
@@ -208,6 +211,8 @@ test("corrupt append-only queue entry blocks reads and writes without deleting i
   const read = runtime.getQueue();
   const write = runtime.queueProgress({ type: "progress", lessonId: "math-26", dayNumber: 26, completed: true });
   assert.equal(read.storageError, "QUEUE_STORAGE_CORRUPT");
+  assert.equal(window.PacificEducationOfflineSyncController.inspect().reason, "QUEUE_STORAGE_CORRUPT");
+  assert.equal(window.PacificEducationOfflineSyncController.buildSyncBatch().reason, "QUEUE_STORAGE_CORRUPT");
   assert.equal(write.success, false);
   assert.equal(write.reason, "QUEUE_STORAGE_CORRUPT");
   assert.equal(storage.get(key), raw);
