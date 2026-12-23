@@ -9,11 +9,15 @@
   var RESPONSES_KEY = "pacificEducationActivityResponses";
   var VERSION = "1.0.0";
 
-  function read(key, fallback) {
+  function readResponseRows() {
+    var raw;
+    try { raw = window.localStorage.getItem(RESPONSES_KEY); }
+    catch (_) { return null; }
+    if (raw == null || raw === "") return [];
     try {
-      var value = JSON.parse(window.localStorage.getItem(key) || "null");
-      return value == null ? fallback : value;
-    } catch (_) { return fallback; }
+      var value = JSON.parse(raw);
+      return Array.isArray(value) ? value : null;
+    } catch (_) { return null; }
   }
 
   function text(value) {
@@ -159,8 +163,11 @@
         return;
       }
 
-      var responses = read(RESPONSES_KEY, []);
-      if (!Array.isArray(responses)) responses = [];
+      var responses = readResponseRows();
+      if (!responses) {
+        status.textContent = "The saved teacher review queue could not be read safely. Nothing was overwritten; ask your pilot coordinator to recover it.";
+        return;
+      }
       var now = new Date().toISOString();
       var assignment = resolveAssignment(classValue, learnerName);
       responses.push({
@@ -196,7 +203,7 @@
         prototype: true
       });
       try {
-        window.localStorage.setItem(RESPONSES_KEY, JSON.stringify(responses.slice(-500)));
+        window.localStorage.setItem(RESPONSES_KEY, JSON.stringify(responses));
       } catch (_) {
         status.textContent = "Could not save on this device. Check available storage and try again.";
         return;
@@ -230,8 +237,8 @@
   function annotateManualLearners() {
     var root = document.getElementById("pacificEducationTeacherSubmissionQueue");
     if (!root) return;
-    var all = read(RESPONSES_KEY, []);
-    if (!Array.isArray(all)) return;
+    var all = readResponseRows();
+    if (!all) return;
     var pending = all.map(function (item, index) {
       item = item || {};
       item.__quickIndex = index;
