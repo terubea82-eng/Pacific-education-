@@ -3,10 +3,10 @@
 const ALLOWED_CLASS_ROLES = new Set(["student", "teacher"]);
 
 function evaluateClassAccess({ uid, classId, account, membership, requestedRole }) {
-  if (typeof uid !== "string" || uid.length === 0 || uid.length > 128) {
+  if (typeof uid !== "string" || uid.length === 0 || uid.length > 128 || uid.includes("/")) {
     return { allowed: false, reason: "INVALID_AUTHENTICATED_UID" };
   }
-  if (typeof classId !== "string" || classId.length === 0 || classId.length > 128) {
+  if (typeof classId !== "string" || classId.length === 0 || classId.length > 128 || classId.includes("/")) {
     return { allowed: false, reason: "INVALID_CLASS_ID" };
   }
   if (!account || account.status !== "ACTIVE") {
