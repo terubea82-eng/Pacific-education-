@@ -98,7 +98,7 @@
     if (!window.crypto || !window.crypto.subtle || typeof window.crypto.randomUUID !== "function") {
       return Promise.reject(new Error("Secure photo identity and integrity checks are unavailable. The photo has not been submitted."));
     }
-    return window.crypto.subtle.digest("SHA-256", blob.arrayBuffer()).then(function(hash) {
+    return blob.arrayBuffer().then(function(bytes) {\n      return window.crypto.subtle.digest("SHA-256", bytes);\n    }).then(function(hash) {
       var fingerprint = Array.prototype.map.call(new Uint8Array(hash), function(byte) {
         return byte.toString(16).padStart(2, "0");
       }).join("");
