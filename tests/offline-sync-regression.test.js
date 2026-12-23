@@ -197,3 +197,19 @@ test("failed atomic queue item write reports failure and leaves existing entries
   assert.equal(failed.reason, "QUEUE_WRITE_FAILED");
   assert.deepEqual(runtime.getQueueStatus().items, before);
 });
+
+
+test("corrupt append-only queue entry blocks reads and writes without deleting its raw bytes", () => {
+  const { window, storage } = loadPrototype();
+  const key = "pacificEducationOfflineProgressQueue:item:progress|bad-entry|25|1";
+  const raw = "{malformed queue item";
+  storage.set(key, raw);
+  const runtime = window.PacificEducationOfflineRuntime;
+  const read = runtime.getQueue();
+  const write = runtime.queueProgress({ type: "progress", lessonId: "math-26", dayNumber: 26, completed: true });
+  assert.equal(read.storageError, "QUEUE_STORAGE_CORRUPT");
+  assert.equal(write.success, false);
+  assert.equal(write.reason, "QUEUE_STORAGE_CORRUPT");
+  assert.equal(storage.get(key), raw);
+  assert.equal(storage.has("pacificEducationOfflineProgressQueue:item:progress|math-26|26|1"), false);
+});
