@@ -171,7 +171,7 @@
           });
         }).catch(function (error) {
           store.close();
-          return { sourceKey: key, status: "blocked", reason: error.code || "MIGRATION_FAILED" };
+          return { sourceKey: key, status: "blocked", reason: error.code || "MIGRATION_FAILED", diagnostic: error.message || String(error) };
         });
       });
     });
