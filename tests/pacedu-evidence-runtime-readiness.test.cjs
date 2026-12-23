@@ -40,7 +40,7 @@ test("evidence runtime is ready only when every legacy source is empty or verifi
   const result = await runtime.start();
   assert.equal(result.status, "completed");
   assert.equal(result.ready, true);
-  assert.deepEqual(Array.from(result.sources, source => source.status), ["empty", "empty", "empty"]);
+  assert.deepEqual(Array.from(result.sources, source => source.status), ["empty", "empty", "empty", "empty", "empty", "empty", "empty"]);
   assert.deepEqual(Array.from(result.blockedSources), []);
   assert.equal(events.length, 1);
   assert.equal(events[0].detail.ready, true);

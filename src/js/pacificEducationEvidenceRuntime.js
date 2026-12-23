@@ -9,7 +9,11 @@
   var SOURCE_KEYS = [
     "pacificEducationActivityResponses",
     "pacificEducationHomeSubmissions",
-    "pacificEducationOfflineProgressQueue"
+    "pacificEducationOfflineProgressQueue",
+    "pacificEducationRoleActivityEvidenceV1",
+    "pacificEducationStudentDailyActivityProgressV1",
+    "pacificEducationTermBaselineAssessments",
+    "pacificEducationAssessments"
   ];
   var started = null;
   var lastResult = null;
@@ -61,13 +65,23 @@
   }
 
   function normalize(raw) {
-    var records;
-    try { records = JSON.parse(raw); }
+    var parsed;
+    try { parsed = JSON.parse(raw); }
     catch (_) { throw fail("MALFORMED_SOURCE", "Legacy evidence is not valid JSON."); }
-    if (!Array.isArray(records) || records.some(function (item) {
-      return !item || typeof item !== "object" || Array.isArray(item);
-    })) {
-      throw fail("INVALID_SOURCE_SHAPE", "Legacy evidence must be an array of records.");
+    var records;
+    if (Array.isArray(parsed)) {
+      if (parsed.some(function (item) { return !item || typeof item !== "object" || Array.isArray(item); })) {
+        throw fail("INVALID_SOURCE_SHAPE", "Legacy evidence arrays must contain only record objects.");
+      }
+      records = parsed;
+    } else if (parsed && typeof parsed === "object") {
+      var keys = Object.keys(parsed);
+      if (keys.some(function (key) { return !parsed[key] || typeof parsed[key] !== "object" || Array.isArray(parsed[key]); })) {
+        throw fail("INVALID_SOURCE_SHAPE", "Legacy evidence object maps must contain only record objects.");
+      }
+      records = keys.map(function (key) { return parsed[key]; });
+    } else {
+      throw fail("INVALID_SOURCE_SHAPE", "Legacy evidence must be an array or object map of records.");
     }
     var deferredMedia = [];
     var normalized = records.map(function (record, index) {

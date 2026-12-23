@@ -12,9 +12,15 @@ async function resetEvidence(page) {
     request.onblocked = () => reject(new Error("Evidence database deletion blocked"));
   }), databaseName);
   await page.evaluate(() => {
-    localStorage.removeItem("pacificEducationActivityResponses");
-    localStorage.removeItem("pacificEducationHomeSubmissions");
-    localStorage.removeItem("pacificEducationOfflineProgressQueue");
+    [
+      "pacificEducationActivityResponses",
+      "pacificEducationHomeSubmissions",
+      "pacificEducationOfflineProgressQueue",
+      "pacificEducationRoleActivityEvidenceV1",
+      "pacificEducationStudentDailyActivityProgressV1",
+      "pacificEducationTermBaselineAssessments",
+      "pacificEducationAssessments"
+    ].forEach(key => localStorage.removeItem(key));
   });
 }
 
@@ -90,7 +96,7 @@ test("live runtime migration imports learner, home and offline snapshots without
   });
 
   expect(result.runtime.status).toBe("completed");
-  expect(result.runtime.sources.map(item => item.status)).toEqual(["verified", "verified", "verified"]);
+  expect(result.runtime.sources.map(item => item.status)).toEqual(["verified", "verified", "verified", "empty", "empty", "empty", "empty"]);
   expect(result.recordCount).toBe(4);
   expect(result.mediaCount).toBe(2);
   expect(result.quarantineCount).toBe(0);
@@ -150,4 +156,69 @@ test("oversized legacy record is blocked without rewriting or truncating its sou
   expect(result.status).toBe("blocked");
   expect(result.reason).toBe("LEGACY_RECORD_TOO_LARGE");
   expect(result.original).toBe(oversized);
+});
+
+
+test("live runtime migrates object-map role evidence and daily progress plus assessment arrays without changing source keys", async ({ page }) => {
+  await resetEvidence(page);
+  const source = {
+    role: JSON.stringify({
+      "role:student|activity-a": { role: "student", response: "Learner work", completed: true },
+      "role:teacher|activity-b": { role: "teacher", response: "Teacher work", completed: true }
+    }),
+    progress: JSON.stringify({
+      "1:English": { completed: true, day: 1, subject: "English" },
+      "2:Mathematics": { completed: true, day: 2, subject: "Mathematics" }
+    }),
+    baseline: JSON.stringify([{ id: "baseline-a", studentId: "student-a", percentage: 25 }]),
+    assessments: JSON.stringify([{ assessment: "phonics", score: 3, total: 5, percentage: 60 }])
+  };
+  await page.evaluate(values => {
+    localStorage.setItem("pacificEducationRoleActivityEvidenceV1", values.role);
+    localStorage.setItem("pacificEducationStudentDailyActivityProgressV1", values.progress);
+    localStorage.setItem("pacificEducationTermBaselineAssessments", values.baseline);
+    localStorage.setItem("pacificEducationAssessments", values.assessments);
+  }, source);
+
+  await loadRuntime(page);
+  const result = await page.evaluate(async () => {
+    const store = window.PacificEducationEvidenceStore.create();
+    const db = await store.openDatabase();
+    const tx = db.transaction("evidenceRecords", "readonly");
+    const records = await new Promise((resolve, reject) => {
+      const request = tx.objectStore("evidenceRecords").getAll();
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    const roleRows = records.filter(row => row.legacySourceKey === "pacificEducationRoleActivityEvidenceV1");
+    const progressRows = records.filter(row => row.legacySourceKey === "pacificEducationStudentDailyActivityProgressV1");
+    const baselineRows = records.filter(row => row.legacySourceKey === "pacificEducationTermBaselineAssessments");
+    const assessmentRows = records.filter(row => row.legacySourceKey === "pacificEducationAssessments");
+    const runtime = window.PacificEducationEvidenceRuntime.status();
+    db.close();
+    store.close();
+    return {
+      runtime,
+      roleIds: roleRows.map(row => row.legacySourceRecordId).sort(),
+      rolePayloads: roleRows.map(row => row.payload.legacyRecord).sort((a,b) => a.role.localeCompare(b.role)),
+      progressIds: progressRows.map(row => row.legacySourceRecordId).sort(),
+      baselineCount: baselineRows.length,
+      assessmentCount: assessmentRows.length,
+      originals: {
+        role: localStorage.getItem("pacificEducationRoleActivityEvidenceV1"),
+        progress: localStorage.getItem("pacificEducationStudentDailyActivityProgressV1"),
+        baseline: localStorage.getItem("pacificEducationTermBaselineAssessments"),
+        assessments: localStorage.getItem("pacificEducationAssessments")
+      }
+    };
+  });
+
+  expect(result.runtime.status).toBe("completed");
+  expect(result.runtime.sources.slice(3).map(item => item.status)).toEqual(["verified", "verified", "verified", "verified"]);
+  expect(result.roleIds).toEqual(["role:student|activity-a", "role:teacher|activity-b"]);
+  expect(result.rolePayloads.map(item => item.response).sort()).toEqual(["Learner work", "Teacher work"]);
+  expect(result.progressIds).toEqual(["1:English", "2:Mathematics"]);
+  expect(result.baselineCount).toBe(1);
+  expect(result.assessmentCount).toBe(1);
+  expect(result.originals).toEqual(source);
 });
