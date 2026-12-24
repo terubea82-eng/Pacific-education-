@@ -444,7 +444,7 @@ test("AI Playback completes the Pacific Education welcome with one narrator voic
   const question = calls.findIndex(call => call.text === "Why was Pacific Education built?");
   const answer = calls.findIndex(call => call.text.startsWith("Because it grew from real classroom experience"));
   expect(calls.length).toBeGreaterThanOrEqual(10);
-  expect(calls[0].text).toMatch(/^Jeremiah 29:11, King James Version\\. For I know the thoughts/);
+  expect(calls[0].text.startsWith("Jeremiah 29:11, King James Version. For I know the thoughts")).toBe(true);
   expect(calls[0].text).toContain("Welcome to Pacific Education.");
   expect(question).toBeGreaterThanOrEqual(0);
   expect(answer).toBeGreaterThan(question);
