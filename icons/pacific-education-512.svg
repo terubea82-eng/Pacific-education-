@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#0b5d7a"/><circle cx="256" cy="205" r="120" fill="#eefaf2"/><path d="M144 220c68-46 156-46 224 0v128c-68-46-156-46-224 0z" fill="#fff"/><path d="M256 220v128" stroke="#0b5d7a" stroke-width="16"/><text x="256" y="455" text-anchor="middle" font-family="Arial,sans-serif" font-size="48" font-weight="700" fill="#fff">PACIFIC</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Pacific Education app icon">
+<defs><linearGradient id="o" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#073b55"/><stop offset="1" stop-color="#087f8c"/></linearGradient></defs>
+<rect width="512" height="512" rx="100" fill="url(#o)"/>
+<circle cx="256" cy="192" r="116" fill="#f5c85a"/>
+<path d="M56 265c48-33 91-33 136 0s90 33 135 0 85-33 129 0v151H56z" fill="#36b8b1"/>
+<path d="M56 321c48-33 91-33 136 0s90 33 135 0 85-33 129 0v95H56z" fill="#e8f5f0"/>
+<path d="M131 244c48-27 87-27 125 0 38-27 77-27 125 0v114c-48-27-87-27-125 0-38-27-77-27-125 0z" fill="#fff" stroke="#0b5368" stroke-width="11" stroke-linejoin="round"/>
+<path d="M256 244v114" stroke="#0b5368" stroke-width="8"/>
+<path d="M96 430h320" stroke="#f5c85a" stroke-width="14" stroke-linecap="round"/>
+</svg>
