@@ -30,7 +30,7 @@ test("introduction speech has explicit Hear and Stop controls and remains user a
   assert.match(experience, /Hear Jeremiah 29:11/);
   assert.match(experience, /Stop Speech/);
   assert.match(experience, /aria-label/);
-  assert.match(experience, /speechText/);
+  assert.match(experience, /speakText/);
 });
 
 test("guided controls and page transitions use calm motion without removing navigation controls", () => {
