@@ -22,14 +22,14 @@ const evidenceScripts = [
 ];
 
 function entryScriptUrls() {
-  return Array.from(index.matchAll(/<script\\b[^>]*\\bsrc=["']([^"']+)["'][^>]*>/gi), match =>
-    new URL(match[1], "https://pacedu.invalid/Pacific-education-/src/index.html").pathname +
-    new URL(match[1], "https://pacedu.invalid/Pacific-education-/src/index.html").search
-  );
+  return Array.from(index.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi), match => {
+    const url = new URL(match[1], "https://pacedu.invalid/Pacific-education-/src/index.html");
+    return url.pathname + url.search;
+  });
 }
 
 function coreAssetUrls() {
-  const match = serviceWorker.match(/const CORE_ASSETS=\\[([\\s\\S]*?)\\];/);
+  const match = serviceWorker.match(/const CORE_ASSETS=\[([\s\S]*?)\];/);
   assert.ok(match, "service worker must expose its core precache manifest");
   return Array.from(match[1].matchAll(/["']([^"']+)["']/g), item => item[1]);
 }
