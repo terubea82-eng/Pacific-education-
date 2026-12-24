@@ -201,7 +201,7 @@
     aids.setAttribute("aria-label", "Lesson-linked teacher resources and teaching aids");
     aids.style.cssText = "margin-top:14px;padding-top:12px;border-top:1px solid #c8d7e2;";
     aids.appendChild(node("h4", "3. Lesson-linked Teacher Resources & Teaching Aids"));
-    aids.appendChild(node("p", "Choose the selected lesson and download its separate teacher plan, notes, answer guide or teaching-aid pack. Content is drawn from the matching daily lesson where available; missing examples and unverified curriculum sources are clearly flagged."));
+    aids.appendChild(node("p", "Choose the selected lesson and download its separate teacher plan, notes, answer guide or teaching-aid pack. Content is drawn from the matching daily lesson where available; missing examples and unverified curriculum sources are clearly flagged. All generated resources remain PENDING_TEACHER_REVIEW until a teacher checks them."));
     var dailyDownloadsHost=node("div");
     var dailyDownloadsApi=window.PacEduSeparateDailyResourceDownloads;
     if(dailyDownloadsApi&&typeof dailyDownloadsApi.renderControls==="function"){
