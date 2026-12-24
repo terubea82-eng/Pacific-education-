@@ -17,6 +17,12 @@
       card.setAttribute("aria-labelledby","paceduJeremiahVerseHeading");
       card.className="pacedu-entry-card";
       card.style.cssText="margin:0 0 18px;padding:18px 20px;border:2px solid #c79b28;border-radius:14px;background:#fffdf4;color:#17324d;text-align:center;";
+      var brand=document.createElement("img");
+      brand.src="../icons/pacific-education-192.svg";
+      brand.alt="Pacific Education — Learn, Discover, Practise and Grow";
+      brand.width=88;brand.height=88;
+      brand.style.cssText="display:block;width:88px;height:88px;object-fit:contain;margin:0 auto 10px;";
+      card.appendChild(brand);
       var heading=document.createElement("h2");
       heading.id="paceduJeremiahVerseHeading";
       heading.textContent="A Promise of Hope";
