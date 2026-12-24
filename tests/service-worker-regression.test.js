@@ -35,7 +35,7 @@ test("install rejects incomplete core precache and preserves the previous shell"
   assert.match(serviceWorker, /await caches\.delete\(CACHE_NAME\);\s*throw error;/);
   assert.match(serviceWorker, /await self\.skipWaiting\(\);/);
   assert.ok(serviceWorker.indexOf("await Promise.all(responses.map") < serviceWorker.indexOf("await self.skipWaiting()"));
-  assert.match(serviceWorker, /CACHE_NAME="pacific-education-shell-v42"/);
+  assert.match(serviceWorker, /CACHE_NAME="pacific-education-shell-v43"/);
 });
 
 
@@ -44,5 +44,5 @@ test("install rejects HTML fallback responses served for JavaScript core assets"
   assert.match(serviceWorker, /PACEDU_CORE_ASSET_CONTENT_TYPE_INVALID/);
   assert.match(serviceWorker, /const validHtml=contentType==="text\/html"/);
   assert.match(serviceWorker, /const validScript=contentType==="text\/javascript"\|\|contentType==="application\/javascript"/);
-  assert.match(serviceWorker, /CACHE_NAME="pacific-education-shell-v42"/);
+  assert.match(serviceWorker, /CACHE_NAME="pacific-education-shell-v43"/);
 });
