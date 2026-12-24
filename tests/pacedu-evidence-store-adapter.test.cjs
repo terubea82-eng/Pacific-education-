@@ -758,3 +758,50 @@ test("valid legacy object-map records are not incorrectly quarantined", async ({
     sourceUnchanged: true
   });
 });
+
+
+test("competing teacher reviews cannot both commit against the same evidence revision", async ({ page }) => {
+  await resetDatabase(page);
+  const result = await page.evaluate(async () => {
+    const store = window.PacificEducationEvidenceStore.create();
+    await store.appendEvidence({
+      recordId: "record-review-race",
+      eventId: "event-review-race",
+      recordType: "learner-response",
+      classId: "class-review-race",
+      payload: { answer: "original" },
+      createdAt: "2026-12-24T00:00:00.000Z"
+    }, []);
+    const base = {
+      evidenceRecordId: "record-review-race",
+      expectedEvidenceRevision: 1,
+      reviewerRole: "teacher",
+      reviewerId: "teacher-1",
+      classId: "class-review-race",
+      createdAt: "2026-12-24T00:01:00.000Z"
+    };
+    const attempts = await Promise.allSettled([
+      store.appendReviewEvent(Object.assign({}, base, {
+        reviewEventId: "review-race-a",
+        eventId: "review-event-race-a",
+        action: "approved"
+      })),
+      store.appendReviewEvent(Object.assign({}, base, {
+        reviewEventId: "review-race-b",
+        eventId: "review-event-race-b",
+        action: "returned"
+      }))
+    ]);
+    const evidence = await store.getEvidence("record-review-race");
+    const reviews = await store.listReviewEvents({ evidenceRecordId: "record-review-race", limit: 10 });
+    store.close();
+    return {
+      statuses: attempts.map(item => item.status === "fulfilled" ? item.value.status : item.reason.code).sort(),
+      evidenceRevision: evidence.revision,
+      reviewCount: reviews.events.length
+    };
+  });
+  expect(result.statuses).toEqual(["REVIEW_REVISION_CONFLICT", "committed"]);
+  expect(result.evidenceRevision).toBe(2);
+  expect(result.reviewCount).toBe(1);
+});
