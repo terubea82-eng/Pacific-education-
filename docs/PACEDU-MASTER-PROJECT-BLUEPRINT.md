@@ -309,3 +309,74 @@ Do not mark a stage complete because its screen or button exists. Completion req
 
 ---
 **Owner's product direction:** PacEdu should feel like one coherent, accessible education platform with a separate business advertising entrance, not a collection of disconnected pages. This blueprint is the shared reference for that direction.
+
+
+## 16. Owner-approved pilot improvements — workspace continuity, navigation stability, introduction and app presentation
+
+These requirements were added on 24 December 2026. They are product requirements and acceptance criteria, not a claim that the features are already implemented or verified.
+
+### 16.1 Returning users resume in their authorised workspace
+- After a user completes registration and required first-time setup, a returning user should resume directly in the correct role-appropriate workspace, not restart at the business advertising page or the first-time introduction.
+- Keep the Page 1 business advertising entrance separate from education-user return routing.
+- Restore only safe, non-sensitive navigation/progress state. Revalidate the current account, session and role before showing protected workspace content; never trust a stored role or local browser value as authorization.
+- If the session has expired, the account is unavailable, or role verification fails, show a clear sign-in/recovery route and do not expose workspace data.
+- First-time users still receive the introduction and required rules/registration journey. Provide an accessible way to revisit the introduction later.
+- Test fresh registration, normal return, browser refresh, tab close/reopen, sign-out, expired session, role change, shared-device use and offline/online recovery.
+
+### 16.2 Protect controls on every page and during transitions
+- Next, Back, Stop Speech, Hear This Page, mute/sound, help, accessibility settings and other essential controls must remain visible, reachable, labelled and operable.
+- No card, image, banner, sticky header, modal, loading layer or transition may cover or intercept an essential control.
+- Keep focus order logical and preserve keyboard, screen-reader, switch and touch access. Do not create competing navigation controllers or bypass the existing single-navigation controller.
+- Prevent accidental double activation, lost input, focus loss and scroll jumps. Provide clear disabled/loading states only when an action genuinely cannot proceed.
+- Verify controls at small Android viewport sizes, zoom/text enlargement and landscape/portrait layouts.
+
+### 16.3 Smooth, stable page presentation
+- Use consistent spacing, typography, button placement, page widths and predictable alignment.
+- Use short, restrained transitions only where they do not delay navigation, trigger vestibular discomfort or interfere with assistive technology.
+- Avoid flashing, layout shifts, sudden resizing, unexpected automatic scrolling, bouncing controls, content jumping after images/fonts load and decorative motion that competes with learning.
+- Reserve media dimensions, keep stable content containers, show understandable loading/recovery states and respect reduced-motion preferences.
+- A transition must never be the only indication that the page changed. Announce the new page/heading accessibly and move focus deliberately without stealing it from user controls.
+
+### 16.4 Introduction and workspace sound
+- On the first introduction page, provide a clear, user-initiated voice introduction after the user activates the accessible Start/Listen control. Browser and mobile operating systems may block audible autoplay; do not depend on forced autoplay.
+- Provide visible Hear This Page, Stop Speech and mute controls. Text remains available when sound is unavailable or disabled.
+- In Student and Teacher workspaces, offer short contextual voice guidance where it improves task understanding, with the same single-narrator and stop/mute behavior.
+- Do not start overlapping speech, unexpectedly resume muted speech, or speak over user-entered content. Respect device accessibility settings and saved user preference.
+- Test supported Android speech behavior, language/voice availability, interruption, screen-reader coexistence and offline fallback. Do not claim a native voice bridge works unless tested on the preserved Android build.
+
+### 16.5 Professional first introduction page and Bible verse
+- Create a dedicated education-first introduction page, separate from Page 1 business advertising.
+- Display **Jeremiah 29:11** clearly and prominently at the top of the introduction page, before the introductory message.
+- Use the King James Version (KJV) wording unless the owner approves another translation, and visibly identify the translation: “For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end.” — Jeremiah 29:11 (KJV).
+- The first spoken introduction should read the verse clearly before the PacEdu welcome message. Include an accessible replay/stop control and keep the complete verse visible as text.
+- Keep the tone welcoming and respectful; do not make religious participation a condition of registration or access. The verse is an introduction selected by the owner, not a claim that users must share a belief.
+
+### 16.6 Professional PacEdu identity and pilot presentation
+- Establish a consistent, recognisable PacEdu visual identity: professional app icon, launch/splash screen, introductory hero artwork, typography, colours and accessible contrast.
+- Prepare genuine, current app screenshots for the real implemented screens; do not use mockups that imply unavailable features.
+- Present a clear app name, short description, longer pilot description, version/build details, supported Android requirements, installation instructions, support/contact route and privacy/safeguarding notices.
+- Make the controlled pilot invitation clear: no-fee pilot through 31 January 2027, payments disabled, prototype limitations disclosed, and no entry of real children's sensitive data.
+- Provide a safe, verifiable Android download route and integrity/version information. Do not present a test APK as a public Play Store release or imply Google Play approval. Preserve the existing Android package, signing arrangements, native voice bridge and working pilot APK unless a separately tested and approved change is made.
+- Check icon and screenshot legibility on low-cost Android phones, small screens and high text scaling.
+
+### 16.7 Additional professional safeguards and quality improvements
+- Add a consistent help/recovery pattern on every page: where am I, what is the next step, how do I go back, and how do I get help?
+- Show clear save/sync status and protect entered work from accidental loss; never imply that a local draft has been securely saved to a server.
+- Keep Student, Teacher, Parent/Family, Education Officer and Owner permissions separate, least-privilege and server-enforced before production.
+- Include accessible empty, loading, success, offline, retry and error states; errors should explain a safe next action without exposing private technical details.
+- Maintain a single narrator, predictable Next/Back journey, screen-reader semantics, large touch targets, text alternatives, reduced motion and no unnecessary timed actions.
+- Add regression tests for route restoration, unauthorized role changes, control hit-testing, focus order, transition stability, sound stop/mute, reduced motion, viewport scaling and offline recovery.
+- Complete a real-device Android pilot checklist with owner/teacher/learner feedback before declaring the journey ready. Automated browser tests are useful but do not replace physical-device testing.
+- Keep production, payments and sensitive child-data collection disabled until the existing independent release gates are genuinely satisfied.
+
+### 16.8 Acceptance and implementation order
+1. Inspect the current main branch and preserve the existing single-navigation and protected voice architecture.
+2. Audit the current entry route, session restoration, registration state and role authorization before changing routing.
+3. Implement and test secure return-to-workspace behavior.
+4. Audit every page for control overlap, hit targets, focus, layout shifts and stable responsive rendering.
+5. Implement restrained transitions and reduced-motion behavior.
+6. Add the dedicated introduction page, Jeremiah 29:11 (KJV), and user-initiated single-narrator voice.
+7. Add contextual student/teacher voice guidance and verify stop/mute behavior.
+8. Prepare the visual identity, app icon, launch artwork, real screenshots and honest pilot download information.
+9. Run regression tests, security/accessibility checks and physical Android testing; fix failures before merge.
+10. Merge only after required checks and independent review are genuinely satisfied. These additions do not change production authorization or enable payments.
