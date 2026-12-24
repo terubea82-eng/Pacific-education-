@@ -70,8 +70,7 @@
       "@media(prefers-reduced-motion:reduce){.pacedu-guided-page-enter,*{scroll-behavior:auto!important;animation:none!important;transition:none!important;}}";
     (document.head||document.documentElement).appendChild(style);
   }
-  function init(){addVerse();installStableMotion();}
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
-  else init();
+  /* The script is loaded after the Welcome markup and voice controller. Apply before DOMContentLoaded so the first automatic welcome narration already includes the verse. */
+  addVerse();installStableMotion();
   window.PaceduIntroductionExperience={version:"1.0.0",addVerse:addVerse,verse:VERSE,reference:REFERENCE};
 })(window,document);
