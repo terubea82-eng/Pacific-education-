@@ -6,7 +6,7 @@
 
 ## 1. Pilot boundary
 
-The current repository defines the no-fee controlled school pilot as **November 1, 2026 to December 1, 2026**, with payments disabled. Any extension requires documented genuine need and explicit Owner approval, up to a maximum total duration of three months.
+The current repository defines the no-fee controlled school pilot as **November 1, 2026 to January 31, 2027**, with payments disabled. The owner has explicitly approved this extension through January 31, 2027, within the maximum total duration of three months.
 
 The pilot is for demonstration, testing, curriculum-alignment work and authorized feedback. It is not a production education service.
 
@@ -116,9 +116,9 @@ Before the pilot can support production-readiness decisions, evidence should dem
 
 ## 9. Pilot extension
 
-Any extension beyond the initial one-month period must be explicitly approved by the owner and documented.
+**Owner approval recorded: December 24, 2026.** The controlled no-fee pilot is extended through **January 31, 2027**, within the maximum total duration of three months from November 1, 2026.
 
-An extension does not itself authorize production release or remove any production gate.
+This extension does not authorize production release, payment collection or removal of any production gate.
 
 ## 10. Required Stage 27 evidence
 

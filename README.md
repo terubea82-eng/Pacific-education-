@@ -1,16 +1,16 @@
-# Pacific Education — 1-Month Controlled Pilot
+# Pacific Education — Extended Controlled Pilot
 
 ## PacEdu master project blueprint
 
 The consolidated product requirements, decisions, safeguards, current implementation status and development order are maintained in [docs/PACEDU-MASTER-PROJECT-BLUEPRINT.md](docs/PACEDU-MASTER-PROJECT-BLUEPRINT.md). This is the shared reference for the business advertising portal and the education platform. It distinguishes implemented prototype features from work still requiring implementation and verification.
 
-**Pilot period:** November 1, 2026 – December 1, 2026 (no-fee controlled school pilot; payments remain disabled)
+**Pilot period:** November 1, 2026 – January 31, 2027 (no-fee controlled school pilot; payments remain disabled)
 
-Pacific Education is being prepared as a **controlled one-month prototype pilot** covering learning, assessment, dashboards, curriculum-alignment workflows, accessibility, offline/low-bandwidth prototype behavior, and education relationship services.
+Pacific Education is being prepared as a **controlled prototype pilot, extended through January 31, 2027** covering learning, assessment, dashboards, curriculum-alignment workflows, accessibility, offline/low-bandwidth prototype behavior, and education relationship services.
 
-The initial pilot term is one month. **If a genuine need arises, the owner may extend the controlled pilot for up to a total of three months by explicit owner approval; an extension does not authorize production release.**
+**Owner-approved extension (December 24, 2026):** the no-fee controlled pilot is extended through January 31, 2027, within the three-month maximum total duration from November 1, 2026. This extension does not authorize production release or payment collection.
 
-**Post-pilot plan:** December 2026 is reserved for reviewing feedback and improving the prototype. January 1, 2027 is a target for payment-readiness planning only; it does not enable payment collection or authorize production. All production, privacy, safeguarding, security, curriculum and independent-review gates remain fail-closed until their evidence is verified and the required approvals are recorded.
+**Post-pilot plan:** December 2026 and January 2027 are reserved for controlled pilot testing, feedback review and prototype improvement. This date change does not enable payment collection or authorize production. All production, privacy, safeguarding, security, curriculum and independent-review gates remain fail-closed until their evidence is verified and the required approvals are recorded.
 
 
 ## Pilot access
@@ -18,7 +18,7 @@ The initial pilot term is one month. **If a genuine need arises, the owner may e
 - **Web pilot:** https://terubea82-eng.github.io/Pacific-education-/src/index.html
 - **Android pilot build workflow:** https://github.com/terubea82-eng/Pacific-education-/actions/workflows/android-pilot-build.yml
 - **Repository:** https://github.com/terubea82-eng/Pacific-education-/
-- **Pilot scope:** controlled 1-month pilot; production approval remains blocked until required independent verification and production gates are completed.
+- **Pilot scope:** controlled pilot through January 31, 2027; production approval remains blocked until required independent verification and production gates are completed.
 
 ## Pilot status
 

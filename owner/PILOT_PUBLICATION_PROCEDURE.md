@@ -1,14 +1,14 @@
-# Pacific Education — 1-Month Controlled Pilot Publication Procedure
+# Pacific Education — Extended Controlled Pilot Publication Procedure
 
 **Release type:** Controlled prototype pilot  
-**Pilot period:** November 1, 2026 – December 1, 2026 (no-fee; payments disabled)  
+**Pilot period:** November 1, 2026 – January 31, 2027 (no-fee; payments disabled)  
 **Repository:** terubea82-eng/Pacific-education-  
 **Default branch:** main  
-**Extension rule:** The initial pilot is one month. If a genuine need arises, the owner may explicitly extend the controlled pilot, up to a maximum total duration of three months.
+**Extension rule:** The owner has explicitly approved the controlled pilot extension through January 31, 2027, within the three-month maximum total duration.
 
 ## 1. Publication boundary
 
-The initial controlled pilot term is one month. An extension to a maximum total of three months is permitted only when a genuine need arises and the owner explicitly approves the extension. An extension does not change the production boundary.
+The owner explicitly approved extending the controlled pilot through January 31, 2027, within the three-month maximum total duration. This extension does not change the production boundary.
 
 This procedure authorizes publication of the repository as a **controlled prototype pilot demonstration only**. It does not authorize production education services, production authentication, production child-data collection, production payments, or production security claims.
 
@@ -21,7 +21,7 @@ Before opening the pilot to testers, confirm:
 - Repository visibility is Public.
 - Default branch is main.
 - The root `index.html` exists and routes to `src/index.html`.
-- `src/index.html` contains the 1-month controlled-pilot notice.
+- `src/index.html` contains the controlled-pilot notice showing the approved January 31, 2027 end date.
 - The notice states that real sensitive child information, passwords, payment credentials and exact child location data must not be entered.
 - Production status remains explicitly blocked.
 - Prototype authorization is not described as production authentication.
@@ -104,7 +104,7 @@ Client-side JavaScript, localStorage, GitHub Pages, prototype gates, or this doc
 
 ## 7. Pilot close-out and automatic transition check
 
-At the end of the pilot:
+At the end of the extended pilot, on January 31, 2027:
 
 1. The application automatically detects that the pilot end date has passed and records the pilot as closed.
 2. Freeze the pilot evidence and issue/defect record.

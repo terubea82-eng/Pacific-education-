@@ -260,9 +260,9 @@ Required production architecture:
 
 Agreed planning target:
 - November 2026: free controlled school pilot.
-- December 1, 2026: close the initial one-month pilot unless the owner explicitly approves an extension.
-- December 2026: review feedback and improve for 2–3 weeks.
-- January 1, 2027: target for payment-readiness planning only.
+- December 24, 2026: the owner explicitly approves extension of the no-fee controlled pilot.
+- January 31, 2027: close the extended controlled pilot and begin formal close-out/evidence review.
+- Payment collection and production remain unauthorized; all production gates remain fail-closed.
 
 This schedule does not itself authorize paid operation or production release. Payment collection remains disabled until all required checks and owner approvals are complete.
 

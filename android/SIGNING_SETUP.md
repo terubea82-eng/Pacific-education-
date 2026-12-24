@@ -6,7 +6,7 @@
 - Version name: `1.0.1-pilot`
 - Version code: `2`
 - Compile/target SDK: `36`
-- Controlled pilot: 1 November 2026 to 1 December 2026 (no-fee; payments disabled). Any extension requires documented need and explicit Owner approval, with a maximum total pilot duration of three months.
+- Controlled pilot: 1 November 2026 to 31 January 2027 (no-fee; payments disabled). The owner explicitly approved extension through 31 January 2027, within the maximum total pilot duration of three months.
 
 Google Play requires submitted new apps and updates to target Android 16 (API 36) or higher from 31 August 2026. citeturn0search0
 

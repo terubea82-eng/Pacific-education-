@@ -52,8 +52,8 @@ Pacific Education remains owner-controlled. Signing, testing, distribution, infr
 
 ## Pilot boundary
 
-Initial controlled pilot period: 1 November 2026 – 1 December 2026 (no-fee; payments disabled).
+Initial controlled pilot period: 1 November 2026 – 31 January 2027 (no-fee; payments disabled).
 
-The owner may explicitly extend the controlled pilot up to a total of three months if genuine need arises. An extension does not authorize production release.
+The owner explicitly approved extension through 31 January 2027 on 24 December 2026, within the maximum total duration of three months. This extension does not authorize production release.
 
 During the prototype pilot, do not enter real child sensitive information, passwords, payment credentials, or exact child location.
