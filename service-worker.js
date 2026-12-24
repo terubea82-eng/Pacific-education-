@@ -1,7 +1,7 @@
 /* PACIFIC EDUCATION — PERFORMANCE/OFFLINE SERVICE WORKER */
 "use strict";
 
-const CACHE_NAME="pacific-education-shell-v42";
+const CACHE_NAME="pacific-education-shell-v43";
 const ENTRY="/Pacific-education-/src/index.html";
 const CACHE_STATUS_MESSAGE="PACIFIC_CACHE_STATUS";
 const NAVIGATION_TIMEOUT_MS=6000;
@@ -17,6 +17,15 @@ const CORE_ASSETS=[
   "/Pacific-education-/src/js/pacificEducationAccessibilityRuntime.js",
   "/Pacific-education-/src/js/pacificEducationOfflineRuntime.js",
   "/Pacific-education-/src/js/pacificEducationOfflineSyncController.js",
+  "/Pacific-education-/src/js/pacificEducationEvidenceStore.js?v=20261223-quarantine-idempotent-v3",
+  "/Pacific-education-/src/js/pacificEducationTeacherReviewSubmission.js?v=20261223-teacher-review-events-v1",
+  "/Pacific-education-/src/js/pacificEducationEvidenceMigration.js?v=20261223-runtime-evidence-v1",
+  "/Pacific-education-/src/js/pacificEducationEvidenceRuntime.js?v=20261223-runtime-evidence-v2",
+  "/Pacific-education-/src/js/pacificEducationEvidenceAdapter.js?v=20261223-async-evidence-adapter-v1",
+  "/Pacific-education-/src/js/pacificEducationTermBaselineAssessment.js?v=20261223-canonical-baseline-v1",
+  "/Pacific-education-/src/js/pacificEducationLearnerEvidenceSubmission.js?v=20261223-role-evidence-mirrors-v2",
+  "/Pacific-education-/src/js/pacificEducationLearnerActivityRuntime.js?v=20261223-learner-evidence-commit-v3",
+  "/Pacific-education-/src/js/pacificEducationCameraEvidence.js?v=20261223-canonical-camera-evidence-v1",
   "/Pacific-education-/src/js/pacificEducationConnectivity.js",
   "/Pacific-education-/src/js/pacificEducationPerformanceMonitor.js",
   "/Pacific-education-/src/js/pacificEducationPilotRuntimeRepair.js",
