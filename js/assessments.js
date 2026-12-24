@@ -1205,9 +1205,8 @@
 
         if (!(await saveResult(result))) {
 
-            window.currentAssessment =
-                null;
-
+            // Keep the current assessment and stable session ID available so
+            // the learner can retry the canonical save without re-answering.
             return block(
 
                 "The assessment result could not be securely recorded. No progression was unlocked."
