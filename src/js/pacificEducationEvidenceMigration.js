@@ -371,8 +371,11 @@
         if (error && error.code === "INVALID_SOURCE") throw error;
         return store.quarantineLegacySource(sourceKey, rawPayload, reasonCode || "MALFORMED_JSON", quarantineId);
       }
-      const validShape = Array.isArray(parsed) &&
-        parsed.every(item => item && typeof item === "object" && !Array.isArray(item));
+      const isRecord = item => !!item && typeof item === "object" && !Array.isArray(item);
+      const validArray = Array.isArray(parsed) && parsed.every(isRecord);
+      const validObjectMap = !!parsed && typeof parsed === "object" && !Array.isArray(parsed) &&
+        Object.keys(parsed).every(key => isRecord(parsed[key]));
+      const validShape = validArray || validObjectMap;
       if (!validShape) {
         return store.quarantineLegacySource(sourceKey, rawPayload, reasonCode || "INVALID_SOURCE_SHAPE", quarantineId);
       }

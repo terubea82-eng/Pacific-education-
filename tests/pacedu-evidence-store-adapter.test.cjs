@@ -696,3 +696,65 @@ test("media reads fail closed when a legacy row has no checksum manifest", async
 
   expect(result.readError).toBe("MEDIA_INTEGRITY_UNVERIFIABLE");
 });
+
+
+test("valid legacy object-map records are not incorrectly quarantined", async ({ page }) => {
+  await resetDatabase(page);
+  await page.addScriptTag({ path: "src/js/pacificEducationEvidenceMigration.js" });
+  const result = await page.evaluate(async () => {
+    const raw = JSON.stringify({
+      "legacy-response-a": { answer: "A" },
+      "legacy-response-b": { answer: "B" }
+    });
+    localStorage.setItem("legacy-object-map", raw);
+    const store = window.PacificEducationEvidenceStore.create();
+    const migration = window.PacificEducationEvidenceMigration.create({ store, batchSize: 1 });
+    let quarantineError = null;
+    try {
+      await migration.quarantineMalformedSource("legacy-object-map", raw, undefined, "quarantine-object-map-1");
+    } catch (error) {
+      quarantineError = error.code;
+    }
+    const prepared = await migration.prepareMigration({
+      runId: "migration-object-map-1",
+      sourceKey: "legacy-object-map",
+      rawPayload: raw
+    });
+    const first = await migration.resumeMigration("migration-object-map-1", raw);
+    const second = await migration.resumeMigration("migration-object-map-1", raw);
+    const verified = await migration.verifyMigration("migration-object-map-1", raw);
+    const run = await migration.getRun("migration-object-map-1");
+    const db = await store.openDatabase();
+    const tx = db.transaction("evidenceQuarantine", "readonly");
+    const quarantineCount = await new Promise((resolve, reject) => {
+      const request = tx.objectStore("evidenceQuarantine").count();
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    db.close();
+    const sourceUnchanged = localStorage.getItem("legacy-object-map") === raw;
+    store.close();
+    return {
+      quarantineError,
+      prepared: prepared.status,
+      first: first.status,
+      second: second.status,
+      verified: verified.status,
+      cursor: run.cursor,
+      importedCount: run.importedCount,
+      quarantineCount,
+      sourceUnchanged
+    };
+  });
+  expect(result).toEqual({
+    quarantineError: "SOURCE_NOT_MALFORMED",
+    prepared: "prepared",
+    first: "in_progress",
+    second: "imported",
+    verified: "verified",
+    cursor: 2,
+    importedCount: 2,
+    quarantineCount: 0,
+    sourceUnchanged: true
+  });
+});
