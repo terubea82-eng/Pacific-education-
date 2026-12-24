@@ -5,6 +5,7 @@ const fs = require("node:fs");
 const html = fs.readFileSync("src/index.html", "utf8");
 const experience = fs.readFileSync("src/js/paceduIntroductionExperience.js", "utf8");
 const voice = fs.readFileSync("src/js/pacificEducationMandatoryVoiceNavigation.js", "utf8");
+const globalVoice = fs.readFileSync("src/js/pacificEducationGlobalEducationVoice.js", "utf8");
 const entry = fs.readFileSync("src/js/pacificEducationSinglePilotEntry.js", "utf8");
 const sequential = fs.readFileSync("src/js/pacificEducationSequentialRoleWorkspaces.js", "utf8");
 
@@ -22,6 +23,8 @@ test("the existing protected welcome narrator speaks the verse before its welcom
   assert.match(experience, /navigationVoice\.pages/);
   assert.match(experience, /first\.text=REFERENCE\+"\. "\+VERSE\+" "\+first\.text/);
   assert.match(voice, /PacificEducationMandatoryVoiceNavigation/);
+  assert.match(globalVoice, /var WELCOME_VOICE_TEXT = "Jeremiah 29:11, King James Version\\. For I know the thoughts that I think toward you/);
+  assert.match(globalVoice, /speakConversation\(GLOBAL_LINES\)/);
   assert.match(experience, /PacificEducationMandatoryVoiceNavigation/);
   assert.match(experience, /typeof voice\.stop==="function"/);
 });
