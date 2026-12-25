@@ -109,6 +109,7 @@ function loadDailyRecorder(batchResult) {
       generateDailyLesson() { return { success: true, lesson: { learningAreas: [{ id: "ind-1" }] } }; }
     },
     PacificEducationCurriculumCoverageEngine: {
+      record() { return { success: true }; },
       recordBatch() { return batchResult; }
     },
     PacificEducationFirebase: {
