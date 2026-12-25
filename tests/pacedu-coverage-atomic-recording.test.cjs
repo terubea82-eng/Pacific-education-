@@ -79,3 +79,68 @@ test("reset refuses to remove evidence until an archive workflow is available", 
   assert.equal(result.success, false);
   assert.equal(values.get("pacificEducationCurriculumCoverage"), raw);
 });
+
+
+function loadDailyRecorder(batchResult) {
+  const values = new Map();
+  const storage = {
+    getItem(key) { return values.has(key) ? values.get(key) : null; },
+    setItem(key, value) { values.set(key, String(value)); },
+    removeItem(key) { values.delete(key); }
+  };
+  let events = 0;
+  let firebaseCalls = 0;
+  const document = {
+    readyState: "complete",
+    head: { appendChild() {} },
+    getElementById() { return null; },
+    createElement() { return { id: "", src: "", async: false }; },
+    addEventListener() {},
+    dispatchEvent() { events++; return true; }
+  };
+  const window = {
+    localStorage: storage,
+    PacificEducationTeacherClassRosterContext: {
+      getClassId() { return "class-1"; },
+      getClass() { return { level: "Class 1" }; }
+    },
+    PacificEducationStudentCoverageContext: { getStudentId() { return "student-1"; } },
+    PacificEducationCurriculumDailyLessonsBridge: {
+      generateDailyLesson() { return { success: true, lesson: { learningAreas: [{ id: "ind-1" }] } }; }
+    },
+    PacificEducationCurriculumCoverageEngine: {
+      recordBatch() { return batchResult; }
+    },
+    PacificEducationFirebase: {
+      saveProgress() { firebaseCalls++; return Promise.resolve({ success: true }); }
+    }
+  };
+  function CustomEvent(type, init) { this.type = type; this.detail = init && init.detail; }
+  vm.runInNewContext(fs.readFileSync("src/js/pacificEducationDailyProgressRecorder.js", "utf8"), {
+    window, document, localStorage: storage, CustomEvent, console, Number, String, Date, Promise
+  });
+  return { recorder: window.PacificEducationDailyProgressRecorder, events: () => events, firebaseCalls: () => firebaseCalls };
+}
+
+test("daily recorder emits no completion event and performs no Firebase sync when batch persistence fails", () => {
+  const { recorder, events, firebaseCalls } = loadDailyRecorder({
+    success: false,
+    error: "COVERAGE_STORAGE_WRITE_FAILED",
+    storageStatus: "recovery-required"
+  });
+  const result = recorder.record({ evidenceType: "daily-lesson-completion" });
+  assert.equal(result.success, false);
+  assert.equal(events(), 0);
+  assert.equal(firebaseCalls(), 0);
+});
+
+test("daily recorder dispatches completion only after a successful verified batch", () => {
+  const { recorder, events, firebaseCalls } = loadDailyRecorder({
+    success: true,
+    records: [{ indicatorId: "ind-1" }]
+  });
+  const result = recorder.record({ evidenceType: "daily-lesson-completion" });
+  assert.equal(result.success, true);
+  assert.equal(events(), 2);
+  assert.equal(firebaseCalls(), 1);
+});
