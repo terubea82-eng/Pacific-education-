@@ -111,10 +111,10 @@
         }).map(copy);
     }
 
-    function getCoverage(item, studentId) {
+    function getCoverage(item, studentId, classId) {
         var engine = window.PacificEducationCurriculumCoverageEngine;
         if (!engine || typeof engine.get !== "function") return null;
-        return engine.get(item.indicatorId, studentId) || null;
+        return engine.get(item.indicatorId, studentId, classId) || null;
     }
 
     function evaluate(filters) {
@@ -142,7 +142,7 @@
         var missing = [];
 
         prerequisites.forEach(function(item) {
-            var record = getCoverage(item, studentId);
+            var record = getCoverage(item, studentId, classId);
             if (record && String(record.classId || "") !== String(classId)) record = null;
             if (record && record.status === "covered") covered++;
             else missing.push(copy(item));
