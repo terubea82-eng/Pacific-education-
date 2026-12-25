@@ -1159,6 +1159,14 @@
             ].day;
 
 
+        // Keep the completion timestamp stable across save retries. The
+        // submission service fingerprints the result to prevent assessment-ID
+        // reuse with changed data; generating a new timestamp on every retry
+        // would incorrectly turn a safe retry into an identity collision.
+        if (!assessment.completedAt) {
+            assessment.completedAt = new Date().toISOString();
+        }
+
         const result = {
 
             assessmentId:
