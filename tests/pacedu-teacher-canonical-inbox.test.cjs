@@ -78,3 +78,14 @@ test("canonical inbox fails closed for invalid limits and missing readers", () =
   const valid = { listEvidence() {}, listReviewEvents() {} };
   assert.throws(() => Inbox.create({ store: valid, pageSize: 101 }), error => error.code === "INVALID_INBOX_LIMIT");
 });
+
+test("canonical inbox includes teacher-entered answers with unverified identity and pending review", async () => {
+  const store = makeStore([{ recordId: "teacher-record-1", eventId: "teacher-event-1", revision: 1, recordType: "teacher-manual-answer", source: "pacedu-teacher-manual-answer", sourceFeature: "pacedu-teacher-manual-answer", responseSource: "teacher-entered-on-behalf-of-learner", teacherEnteredAnswer: true, identityStatus: "unverified-manual-learner-reference", createdAt: "2026-12-25T10:00:00Z", classId: "Class 4", classLevel: "Class 4", subject: "Mathematics", term: "Term 2", day: 12, response: "Eight", questionText: "How many objects?", curriculumContext: { learnerNameOrReference: "Learner A" }, reviewStatus: "pending-teacher-review", assessed: false, score: null }], []);
+  const result = await Inbox.create({ store }).load();
+  assert.equal(result.items.length, 1);
+  assert.equal(result.items[0].teacherEnteredAnswer, true);
+  assert.equal(result.items[0].response, "Eight");
+  assert.equal(result.items[0].studentName, "Learner A");
+  assert.equal(result.items[0].identityVerification, "unverified-manual-learner-reference");
+  assert.equal(result.items[0].reviewStatus, "pending-teacher-review");
+});

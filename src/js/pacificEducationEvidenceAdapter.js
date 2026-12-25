@@ -100,7 +100,7 @@
         passingScore: input.passingScore == null ? null : input.passingScore,
         assessmentId: input.assessmentId || null,
         createdAt: input.createdAt,
-        source: "pacedu-learner-activity"
+        source: input.recordType === "teacher-manual-answer" ? "pacedu-teacher-manual-answer" : "pacedu-learner-activity", sourceFeature: input.recordType === "teacher-manual-answer" ? "pacedu-teacher-manual-answer" : "pacedu-learner-activity", responseSource: input.recordType === "teacher-manual-answer" ? "teacher-entered-on-behalf-of-learner" : "learner-entered", teacherEnteredAnswer: input.recordType === "teacher-manual-answer"
       };
       // The store commits record metadata and all media in one transaction.
       // No success is returned until the transaction has completed.
@@ -117,7 +117,13 @@
       });
     }
 
-    return Object.freeze({ submitActivity });
+    async function submitTeacherManualAnswer(input) {
+      if (!input || typeof input !== "object" || Array.isArray(input)) throw fail("INVALID_TEACHER_MANUAL_ANSWER", "Teacher-entered evidence must be supplied as an object.");
+      const required = ["recordId", "eventId", "activityId", "questionText", "createdAt", "response", "learnerNameOrReference", "classId", "subject", "term"];
+      if (required.some(key => typeof input[key] !== "string" || !input[key].trim()) || typeof input.day !== "number" || !Number.isInteger(input.day) || input.day < 1 || input.day > 365) throw fail("INCOMPLETE_TEACHER_MANUAL_ANSWER", "Stable IDs, learner reference, class, subject, term, day, question, answer and timestamp are required.");
+      return submitActivity({ recordId: input.recordId, eventId: input.eventId, activityId: input.activityId, recordType: "teacher-manual-answer", response: input.response, questionText: input.questionText, createdAt: input.createdAt, studentId: null, identityStatus: "unverified-manual-learner-reference", classId: input.classId, classLevel: input.classLevel || input.classId, subject: input.subject, term: input.term, day: input.day, type: "teacher-manual-answer", activityTitle: "Teacher-entered learner response", curriculumContext: Object.assign({}, input.curriculumContext || {}, { learnerNameOrReference: input.learnerNameOrReference.trim(), assignmentStatus: "unverified-manual-reference", teacherIdentityStatus: "unverified-prototype-context", responseMode: "teacher-manual-entry" }), reviewStatus: "pending-teacher-review", score: null, assessed: false, passingScore: null, assessmentId: null });
+    }
+    return Object.freeze({ submitActivity, submitTeacherManualAnswer });
   }
 
   return Object.freeze({ create, dataUrlToBlob });

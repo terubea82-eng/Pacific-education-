@@ -121,3 +121,23 @@ test("adapter accepts audio-only evidence and preserves assessment context", asy
   assert.equal(received.record.assessed, false);
   assert.equal(received.media.length, 1);
 });
+
+test("teacher manual answer uses a distinct canonical type and explicitly unverified provenance", async () => {
+  let received;
+  const adapter = Adapter.create({ store: { async appendEvidence(record, media) { received = { record, media }; return { status: "committed", recordId: record.recordId, revision: 1 }; } }, crypto, Blob, atob });
+  const result = await adapter.submitTeacherManualAnswer({ recordId: "teacher-record-001", eventId: "teacher-event-001", activityId: "teacher-manual-day-12", response: "Eight", questionText: "How many objects?", createdAt: "2026-12-25T00:00:00.000Z", learnerNameOrReference: "Learner A", classId: "Class 4", subject: "Mathematics", term: "Term 2", day: 12 });
+  assert.equal(result.status, "committed");
+  assert.equal(received.record.recordType, "teacher-manual-answer");
+  assert.equal(received.record.source, "pacedu-teacher-manual-answer");
+  assert.equal(received.record.responseSource, "teacher-entered-on-behalf-of-learner");
+  assert.equal(received.record.teacherEnteredAnswer, true);
+  assert.equal(received.record.identityStatus, "unverified-manual-learner-reference");
+  assert.equal(received.record.assessed, false);
+  assert.equal(received.record.score, null);
+  assert.equal(received.record.reviewStatus, "pending-teacher-review");
+  assert.equal(received.media.length, 0);
+});
+test("teacher manual answer rejects incomplete learner context", async () => {
+  const adapter = Adapter.create({ store: { async appendEvidence() { throw new Error("must not write"); } }, crypto, Blob, atob });
+  await assert.rejects(adapter.submitTeacherManualAnswer({ recordId: "", eventId: "" }), error => error.code === "INCOMPLETE_TEACHER_MANUAL_ANSWER");
+});
