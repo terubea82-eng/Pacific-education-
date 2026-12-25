@@ -38,7 +38,9 @@
         row = payload;
         identityVerification = record.payload.identityVerification || "unverified";
       } else if (record.recordType !== "daily-practice" &&
-                 record.sourceFeature !== "pacedu-learner-activity") {
+                 record.recordType !== "teacher-manual-answer" &&
+                 record.sourceFeature !== "pacedu-learner-activity" &&
+                 record.sourceFeature !== "pacedu-teacher-manual-answer") {
         return null;
       }
       const hasResponse = typeof row.response === "string" && row.response.length > 0;
@@ -51,7 +53,7 @@
         eventId: record.eventId,
         createdAt: record.createdAt || row.date || row.savedAt || "",
         studentId: row.studentId || null,
-        studentName: row.studentName || row.displayName || row.learnerNameOrReference || "",
+        studentName: row.studentName || row.displayName || row.learnerNameOrReference || (row.curriculumContext && row.curriculumContext.learnerNameOrReference) || "",
         studentReference: row.studentReference || row.learnerReference || "",
         classId: row.classId || null,
         classLevel: row.classLevel || row.classLevelName || "",
@@ -63,6 +65,9 @@
         response: row.response || "",
         hasAudio,
         identityVerification,
+        teacherEnteredAnswer: record.recordType === "teacher-manual-answer" || record.teacherEnteredAnswer === true,
+        responseSource: record.responseSource || null,
+        teacherIdentityStatus: record.teacherIdentityStatus || (record.recordType === "teacher-manual-answer" ? "unverified-prototype-context" : null),
         legacySourceKey: record.legacySourceKey || null,
         reviewStatus: "pending-teacher-review",
         latestReviewEvent: null
