@@ -148,7 +148,7 @@
       question.control.focus();
     });
 
-    form.addEventListener("submit", function (event) {
+    form.addEventListener("submit", async function (event) {
       event.preventDefault();
       var learnerName = text(learner.control.value);
       var classValue = text(cls.control.value);
@@ -162,7 +162,6 @@
         status.textContent = "Complete the learner, class, subject, term, valid day, question and answer before saving.";
         return;
       }
-
       var responses = readResponseRows();
       if (!responses) {
         status.textContent = "The saved teacher review queue could not be read safely. Nothing was overwritten; ask your pilot coordinator to recover it.";
@@ -174,56 +173,104 @@
       }
       var now = new Date().toISOString();
       var assignment = resolveAssignment(classValue, learnerName);
-      responses.push({
-        responseId: "teacher-manual-" + Date.now(),
-        type: "short_answer",
-        day: dayValue,
-        response: answerValue,
-        originalResponse: "",
-        questionText: questionValue,
-        responseSource: "teacher-entered-on-behalf-of-learner",
-        teacherEnteredAnswer: true,
-        teacherEnteredAt: now,
-        learnerNameOrReference: learnerName,
-        classId: classValue,
-        classLevel: classLevel || classValue,
-        assignmentStatus: assignment.assignmentStatus,
-        verifiedClassId: assignment.verifiedClassId,
-        verifiedStudentRef: assignment.verifiedStudentRef,
-        subject: subjectValue,
-        term: termValue,
-        curriculumContext: {
-          classId: classValue,
-          level: classLevel || classValue,
-          subjectId: subjectValue,
-          term: termValue,
-          dayNumber: dayValue,
-          questionText: questionValue,
-          responseMode: "teacher-manual-entry"
-        },
-        reviewStatus: "pending-teacher-review",
-        date: now,
-        productionEligible: false,
-        prototype: true
-      });
+      var submission = {
+        learnerNameOrReference: learnerName, classId: classValue, subject: subjectValue,
+        term: termValue, day: dayValue, questionText: questionValue, response: answerValue,
+        classLevel: classLevel || classValue, assignmentStatus: assignment.assignmentStatus
+      };
+      var fingerprint = JSON.stringify(submission);
+      var pendingKey = "paceduTeacherManualAnswerPendingV1";
+      var pending;
       try {
-        window.localStorage.setItem(RESPONSES_KEY, JSON.stringify(responses));
+        pending = JSON.parse(window.sessionStorage.getItem(pendingKey) || "null");
+        if (!pending || pending.fingerprint !== fingerprint || !pending.recordId || !pending.eventId || !pending.createdAt) {
+          if (!window.crypto || typeof window.crypto.randomUUID !== "function") throw new Error("Secure retry IDs are unavailable.");
+          pending = {
+            fingerprint: fingerprint,
+            recordId: "teacher-manual-record-" + window.crypto.randomUUID(),
+            eventId: "teacher-manual-event-" + window.crypto.randomUUID(),
+            createdAt: now
+          };
+          window.sessionStorage.setItem(pendingKey, JSON.stringify(pending));
+        }
       } catch (_) {
-        status.textContent = "Could not save on this device. Check available storage and try again.";
+        status.textContent = "A safe retry identity could not be retained. Nothing was saved; keep the answer and try again when secure storage is available.";
         return;
       }
-
-      status.textContent = "Answer saved to the local Teacher Review Queue as pending teacher review. No automatic mark was awarded.";
-      question.control.value = "";
-      answer.control.value = "";
-      question.control.focus();
-      if (window.PacificEducationTeacherReview && typeof window.PacificEducationTeacherReview.render === "function") {
-        window.PacificEducationTeacherReview.render();
+      var runtime = window.PacificEducationEvidenceRuntime;
+      var storeApi = window.PacificEducationEvidenceStore;
+      var adapterApi = window.PacificEducationEvidenceAdapter;
+      if (!runtime || typeof runtime.start !== "function" || !storeApi || typeof storeApi.create !== "function" ||
+          !adapterApi || typeof adapterApi.create !== "function") {
+        status.textContent = "Canonical evidence is unavailable. Nothing was saved; keep the answer and contact the pilot coordinator.";
+        return;
       }
-      document.dispatchEvent(new CustomEvent("pacificEducationTeacherManualAnswerSaved", {
-        detail: { responseSource: "teacher-entered-on-behalf-of-learner", reviewStatus: "pending-teacher-review", prototype: true }
-      }));
-    });
+      save.disabled = true;
+      status.textContent = "Saving to canonical evidence. Please wait…";
+      var store = null;
+      try {
+        var readiness = await runtime.start();
+        if (!readiness || readiness.ready !== true) throw new Error("Existing evidence recovery is incomplete; the answer was not saved.");
+        store = storeApi.create();
+        var adapter = adapterApi.create({ store: store, crypto: window.crypto, Blob: window.Blob, atob: window.atob });
+        var committed = await adapter.submitTeacherManualAnswer({
+          recordId: pending.recordId, eventId: pending.eventId,
+          activityId: "teacher-manual-day-" + dayValue,
+          createdAt: pending.createdAt, learnerNameOrReference: learnerName,
+          classId: classValue, classLevel: classLevel || classValue,
+          subject: subjectValue, term: termValue, day: dayValue,
+          questionText: questionValue, response: answerValue
+        });
+        if (!committed || committed.ready !== true) throw new Error("Canonical evidence commit was not confirmed.");
+        var latestRows = readResponseRows();
+        if (!latestRows) throw new Error("Canonical evidence is saved, but the device review mirror is malformed. Retry will retain the same evidence identity.");
+        var row = {
+          responseId: "teacher-manual-" + pending.recordId,
+          recordId: pending.recordId, eventId: pending.eventId,
+          type: "short_answer", day: dayValue, response: answerValue, originalResponse: "",
+          questionText: questionValue, responseSource: "teacher-entered-on-behalf-of-learner",
+          teacherEnteredAnswer: true, teacherEnteredAt: pending.createdAt,
+          learnerNameOrReference: learnerName, classId: classValue,
+          classLevel: classLevel || classValue,
+          assignmentStatus: "unverified-manual-reference",
+          verifiedClassId: null, verifiedStudentRef: null,
+          teacherIdentityStatus: "unverified-prototype-context",
+          subject: subjectValue, term: termValue,
+          curriculumContext: {
+            classId: classValue, level: classLevel || classValue,
+            subjectId: subjectValue, term: termValue, dayNumber: dayValue,
+            questionText: questionValue, responseMode: "teacher-manual-entry",
+            teacherIdentityStatus: "unverified-prototype-context"
+          },
+          reviewStatus: "pending-teacher-review", date: pending.createdAt,
+          evidenceStoreStatus: committed.status, productionEligible: false,
+          prototype: true
+        };
+        var existingIndex = latestRows.findIndex(function (item) {
+          return item && (item.recordId === pending.recordId || item.responseId === row.responseId);
+        });
+        if (existingIndex >= 0) latestRows[existingIndex] = row;
+        else if (latestRows.length < 500) latestRows.push(row);
+        else throw new Error("Canonical evidence is saved, but the compatibility queue is full. The retry identity is retained.");
+        var serialized = JSON.stringify(latestRows);
+        window.localStorage.setItem(RESPONSES_KEY, serialized);
+        if (window.localStorage.getItem(RESPONSES_KEY) !== serialized) throw new Error("Canonical evidence is saved, but the compatibility mirror could not be verified. Retry will reuse the same evidence identity.");
+        window.sessionStorage.removeItem(pendingKey);
+        status.textContent = "Answer saved to canonical evidence and marked pending teacher review. No automatic mark was awarded.";
+        question.control.value = "";
+        answer.control.value = "";
+        question.control.focus();
+        if (window.PacificEducationTeacherReview && typeof window.PacificEducationTeacherReview.render === "function") window.PacificEducationTeacherReview.render();
+        document.dispatchEvent(new CustomEvent("pacificEducationTeacherManualAnswerSaved", {
+          detail: { recordId: pending.recordId, responseSource: "teacher-entered-on-behalf-of-learner", reviewStatus: "pending-teacher-review", canonicalCommitted: true, teacherIdentityStatus: "unverified-prototype-context" }
+        }));
+      } catch (error) {
+        status.textContent = String(error && error.message || "Canonical evidence save was not confirmed. Keep the answer and retry.");
+      } finally {
+        if (store && typeof store.close === "function") store.close();
+        save.disabled = false;
+      }
+    });;
   }
 
   function enhanceReviewQueue() {
