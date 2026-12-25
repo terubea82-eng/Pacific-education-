@@ -50,6 +50,11 @@
             return { success: false, error: "Coverage engine unavailable" };
         }
 
+        if (typeof e.storageStatus === "function" && e.storageStatus().status === "unreadable") {
+            target.innerHTML = "<p role=\"status\">Curriculum evidence is unavailable. Recovery is required before coverage can be displayed.</p>";
+            return { success: false, error: "COVERAGE_STORAGE_RECOVERY_REQUIRED", storageStatus: "unreadable" };
+        }
+
         var roster = window.PacificEducationTeacherClassRosterContext || null;
         var classContext = roster && typeof roster.getContext === "function" ? roster.getContext() : null;
         if (!classContext || !classContext.classId) {

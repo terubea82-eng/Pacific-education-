@@ -1,91 +1,104 @@
 /*
  * Pacific Education — Curriculum Coverage Engine
- * Version 1.0.0
+ * Version 1.2.0
+ * PROTOTYPE ONLY: browser storage is not production authority.
  *
- * Tracks prototype curriculum coverage without granting production
- * eligibility. Coverage is evidence-based and teacher-confirmed.
+ * Coverage writes are fail-closed, batched per storage key, and read-back
+ * verified. Cross-tab transactions and production authorization remain
+ * outside this localStorage prototype.
  */
 (function(window) {
     "use strict";
 
-    var VERSION = "1.1.0";
+    var VERSION = "1.2.0";
     var STORAGE_KEY = "pacificEducationCurriculumCoverage";
-    var MAX_RECORDS = 5000;
     var STATES = ["not-started", "taught", "practised", "assessed", "covered"];
     var STAGE_TYPES = ["teach", "guided-practice", "independent-practice", "application", "check-assessment", "remedial-extension"];
 
     function getClassId(input) {
         if (input && input.classId) return String(input.classId).trim();
-        var r = window.PacificEducationTeacherClassRosterContext;
-        return r && typeof r.getClassId === "function" ? r.getClassId() : null;
+        var roster = window.PacificEducationTeacherClassRosterContext;
+        return roster && typeof roster.getClassId === "function" ? roster.getClassId() : null;
     }
 
-    function copy(v) {
-        return JSON.parse(JSON.stringify(v));
+    function copy(value) {
+        return JSON.parse(JSON.stringify(value));
     }
 
-    function load() {
+    function readState() {
+        var raw;
         try {
-            var raw = window.localStorage.getItem(STORAGE_KEY);
-            var data = raw ? JSON.parse(raw) : [];
-            return Array.isArray(data) ? data : [];
-        } catch (e) {
-            return [];
+            raw = window.localStorage.getItem(STORAGE_KEY);
+        } catch (error) {
+            return { status: "unreadable", error: "COVERAGE_STORAGE_READ_FAILED", raw: null, records: null };
+        }
+        if (raw === null || raw === "") {
+            return { status: "empty", raw: raw, records: [] };
+        }
+        try {
+            var parsed = JSON.parse(raw);
+            if (!Array.isArray(parsed) || parsed.some(function(item) {
+                return !item || typeof item !== "object" || Array.isArray(item);
+            })) {
+                return { status: "unreadable", error: "COVERAGE_STORAGE_INVALID_SHAPE", raw: raw, records: null };
+            }
+            return { status: parsed.length ? "ready" : "empty", raw: raw, records: parsed };
+        } catch (error) {
+            return { status: "unreadable", error: "COVERAGE_STORAGE_INVALID_JSON", raw: raw, records: null };
         }
     }
 
-    function save(records) {
-        try {
-            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(records.slice(-MAX_RECORDS)));
-        } catch (e) {
-            /* Prototype fallback: memory is not a security boundary. */
-        }
+    function storageStatus() {
+        var state = readState();
+        return {
+            status: state.status,
+            error: state.error || null,
+            recordCount: state.records ? state.records.length : null,
+            prototype: true
+        };
     }
 
     function find(records, indicatorId, studentId, classId) {
-        return records.find(function(r) {
-            return r.evidenceType !== "indicator-stage" && r.classId === String(classId || "") && r.indicatorId === indicatorId &&
-                (r.studentId || null) === (studentId || null);
+        return records.find(function(record) {
+            return record.evidenceType !== "indicator-stage" &&
+                record.classId === String(classId || "") &&
+                record.indicatorId === indicatorId &&
+                (record.studentId || null) === (studentId || null);
         });
     }
 
-    function record(input) {
-        input = input || {};
+    function buildRecord(input, records, now) {
         var classId = getClassId(input);
-        if (!classId) return { success: false, error: "Class Reference required" };
-        if (!input.indicatorId) {
-            return { success: false, error: "indicatorId required" };
-        }
+        if (!classId) return { error: "Class Reference required" };
+        if (!input.indicatorId) return { error: "indicatorId required" };
 
-        var state = STATES.indexOf(input.status) >= 0 ?
-            input.status : "taught";
+        var status = input.status || "taught";
+        if (STATES.indexOf(status) < 0) return { error: "Valid coverage status required" };
 
-        var records = load();
-        var existing = find(records, input.indicatorId, input.studentId, classId);
         var isStage = input.evidenceType === "indicator-stage";
         var stageType = input.stageType || input.activityType || null;
         if (isStage && STAGE_TYPES.indexOf(stageType) < 0) {
-            return { success: false, error: "Valid indicator stage type required" };
+            return { error: "Valid indicator stage type required" };
         }
-        var now = new Date().toISOString();
+        if (status === "covered" && input.teacherConfirmed !== true) {
+            return { error: "Teacher confirmation is required for covered status" };
+        }
 
+        var existing = isStage ? null : find(records, input.indicatorId, input.studentId, classId);
         if (isStage) {
-            var stageRecord = {
+            return { record: {
                 indicatorId: input.indicatorId,
                 classId: classId,
                 studentId: input.studentId || null,
                 firstRecordedAt: now,
                 prototype: true,
-                status: state,
+                status: status,
                 date: input.date || now,
                 assessmentId: input.assessmentId || null,
                 level: input.level || null,
                 subjectId: input.subjectId || null,
                 term: input.term || null,
                 activityId: input.activityId || null,
-                level: input.level || null,
-                subjectId: input.subjectId || null,
-                term: input.term || null,
                 dayNumber: input.dayNumber || null,
                 evidenceType: "indicator-stage",
                 stageType: stageType,
@@ -96,21 +109,17 @@
                 passingScore: Number.isFinite(Number(input.passingScore)) ? Number(input.passingScore) : null,
                 productionEligible: false,
                 updatedAt: now
-            };
-            records.push(stageRecord);
-            save(records);
-            return { success: true, record: copy(stageRecord), prototype: true };
+            }, append: true };
         }
 
-        var item = existing || {
+        var item = existing ? copy(existing) : {
             indicatorId: input.indicatorId,
             classId: classId,
             studentId: input.studentId || null,
             firstRecordedAt: now,
             prototype: true
         };
-
-        item.status = state;
+        item.status = status;
         item.date = input.date || now;
         item.assessmentId = input.assessmentId || item.assessmentId || null;
         item.level = input.level || item.level || null;
@@ -121,133 +130,150 @@
         item.notes = input.notes || item.notes || "";
         item.productionEligible = false;
         item.updatedAt = now;
+        return { record: item, existing: existing };
+    }
 
-        if (state === "covered" && !item.teacherConfirmed) {
-            return {
-                success: false,
-                error: "Teacher confirmation is required for covered status",
-                record: copy(item)
-            };
+    function recordBatch(inputs) {
+        if (!Array.isArray(inputs) || !inputs.length) {
+            return { success: false, error: "At least one coverage record is required" };
+        }
+        var state = readState();
+        if (!state.records) {
+            return { success: false, error: state.error || "COVERAGE_STORAGE_RECOVERY_REQUIRED", storageStatus: state.status };
         }
 
-        if (!existing) records.push(item);
-        save(records);
+        var records = copy(state.records);
+        var results = [];
+        var now = new Date().toISOString();
+        for (var i = 0; i < inputs.length; i++) {
+            var input = inputs[i] || {};
+            var built = buildRecord(input, records, now);
+            if (built.error) {
+                return { success: false, error: built.error, failedIndex: i, storageStatus: state.status };
+            }
+            if (built.append) records.push(built.record);
+            else if (built.existing) {
+                var index = records.indexOf(built.existing);
+                records[index] = built.record;
+            } else records.push(built.record);
+            results.push(copy(built.record));
+        }
 
-        return { success: true, record: copy(item), prototype: true };
+        var serialized;
+        try {
+            serialized = JSON.stringify(records);
+            window.localStorage.setItem(STORAGE_KEY, serialized);
+            var verified = window.localStorage.getItem(STORAGE_KEY);
+            if (verified !== serialized) {
+                return { success: false, error: "COVERAGE_STORAGE_READBACK_MISMATCH", storageStatus: "recovery-required" };
+            }
+            var parsed = JSON.parse(verified);
+            if (!Array.isArray(parsed) || parsed.length !== records.length) {
+                return { success: false, error: "COVERAGE_STORAGE_READBACK_INVALID", storageStatus: "recovery-required" };
+            }
+        } catch (error) {
+            return { success: false, error: "COVERAGE_STORAGE_WRITE_FAILED", detail: String(error && error.message || error), storageStatus: "recovery-required" };
+        }
+
+        return { success: true, records: results, recordCount: records.length, prototype: true, storageStatus: records.length ? "ready" : "empty" };
+    }
+
+    function record(input) {
+        var result = recordBatch([input || {}]);
+        if (!result.success) return result;
+        return { success: true, record: result.records[0], prototype: true };
     }
 
     function get(indicatorId, studentId, classId) {
-        var item = find(load(), indicatorId, studentId, arguments[2]);
+        var state = readState();
+        if (!state.records) return null;
+        var item = find(state.records, indicatorId, studentId, classId);
         return item ? copy(item) : null;
     }
 
     function list(filters) {
         filters = filters || {};
+        var state = readState();
+        if (!state.records) return [];
         var classId = getClassId(filters);
-        return load().filter(function(r) {
-            return classId && r.classId === String(classId) &&
-                (!filters.indicatorId || r.indicatorId === filters.indicatorId) &&
-                (!filters.studentId || r.studentId === filters.studentId) &&
-                (!filters.level || r.level === filters.level) &&
-                (!filters.subjectId || r.subjectId === filters.subjectId) &&
-                (!filters.term || r.term === filters.term) &&
-                (!filters.status || r.status === filters.status);
+        return state.records.filter(function(record) {
+            return classId && record.classId === String(classId) &&
+                (!filters.indicatorId || record.indicatorId === filters.indicatorId) &&
+                (!filters.studentId || record.studentId === filters.studentId) &&
+                (!filters.level || record.level === filters.level) &&
+                (!filters.subjectId || record.subjectId === filters.subjectId) &&
+                (!filters.term || record.term === filters.term) &&
+                (!filters.status || record.status === filters.status);
         }).map(copy);
     }
 
     function summarize(filters) {
+        var state = readState();
+        if (!state.records) {
+            return { success: false, storageStatus: "unreadable", error: state.error, totalIndicators: null, notStarted: null, taught: null, practised: null, assessed: null, covered: null, remaining: null, prototype: true };
+        }
         var records = list(filters);
-        var out = {
-            totalIndicators: 0,
-            notStarted: 0,
-            taught: 0,
-            practised: 0,
-            assessed: 0,
-            covered: 0,
-            remaining: 0,
-            prototype: true
-        };
-
-        var reg = window.PacificEducationCurriculumAlignmentRegistry;
-        var indicators = reg && typeof reg.list === "function" ?
-            reg.list(filters || {}) : [];
-
+        var out = { success: true, storageStatus: state.status, totalIndicators: 0, notStarted: 0, taught: 0, practised: 0, assessed: 0, covered: 0, remaining: 0, prototype: true };
+        var registry = window.PacificEducationCurriculumAlignmentRegistry;
+        var indicators = registry && typeof registry.list === "function" ? registry.list(filters || {}) : [];
         out.totalIndicators = indicators.length;
-
         indicators.forEach(function(indicator) {
             var item = find(records, indicator.id, filters && filters.studentId, filters && filters.classId);
-            if (!item) {
-                out.notStarted++;
-                return;
-            }
-
-            if (item.status === "taught") out.taught++;
+            if (!item) out.notStarted++;
+            else if (item.status === "taught") out.taught++;
             else if (item.status === "practised") out.practised++;
             else if (item.status === "assessed") out.assessed++;
             else if (item.status === "covered") out.covered++;
             else out.notStarted++;
         });
-
-        out.remaining = Math.max(
-            0,
-            out.totalIndicators - out.covered
-        );
-
+        out.remaining = Math.max(0, out.totalIndicators - out.covered);
         return out;
     }
 
     function getRemaining(filters) {
         filters = filters || {};
-        var reg = window.PacificEducationCurriculumAlignmentRegistry;
-        if (!reg || typeof reg.list !== "function") return [];
-
-        return reg.list(filters).filter(function(indicator) {
+        var state = readState();
+        if (!state.records) return [];
+        var registry = window.PacificEducationCurriculumAlignmentRegistry;
+        if (!registry || typeof registry.list !== "function") return [];
+        return registry.list(filters).filter(function(indicator) {
             var item = get(indicator.id, filters.studentId, filters.classId);
             return !item || item.status !== "covered";
         }).map(copy);
     }
 
     function validate() {
+        var state = readState();
+        if (!state.records) {
+            return { valid: false, errors: [state.error || "Coverage storage unreadable"], recordCount: null, storageStatus: "unreadable", prototype: true };
+        }
         var errors = [];
-        load().forEach(function(r) {
-            if (!r.classId) errors.push(r.indicatorId + ": Coverage record missing Class Reference");
-            if (!r.indicatorId) errors.push("Coverage record missing indicatorId");
-            if (STATES.indexOf(r.status) < 0) {
-                errors.push(r.indicatorId + ": invalid coverage status");
-            }
-            if (r.status === "covered" && r.teacherConfirmed !== true) {
-                errors.push(r.indicatorId + ": covered record lacks teacher confirmation");
-            }
-            if (r.productionEligible === true) {
-                errors.push(r.indicatorId + ": production eligibility cannot be granted here");
-            }
+        state.records.forEach(function(record) {
+            if (!record.classId) errors.push(record.indicatorId + ": Coverage record missing Class Reference");
+            if (!record.indicatorId) errors.push("Coverage record missing indicatorId");
+            if (STATES.indexOf(record.status) < 0) errors.push(record.indicatorId + ": invalid coverage status");
+            if (record.status === "covered" && record.teacherConfirmed !== true) errors.push(record.indicatorId + ": covered record lacks teacher confirmation");
+            if (record.productionEligible === true) errors.push(record.indicatorId + ": production eligibility cannot be granted here");
         });
-
-        return {
-            valid: errors.length === 0,
-            errors: errors,
-            recordCount: load().length,
-            prototype: true
-        };
+        return { valid: errors.length === 0, errors: errors, recordCount: state.records.length, storageStatus: state.status, prototype: true };
     }
 
     function reset() {
-        try {
-            window.localStorage.removeItem(STORAGE_KEY);
-        } catch (e) {}
+        return { success: false, error: "COVERAGE_ARCHIVE_REQUIRED_BEFORE_RESET", prototype: true };
     }
 
-    window.PacificEducationCurriculumCoverageEngine =
-        Object.freeze({
-            name: "PacificEducationCurriculumCoverageEngine",
-            version: VERSION,
-            states: STATES,
-            record: record,
-            get: get,
-            list: list,
-            summarize: summarize,
-            getRemaining: getRemaining,
-            validate: validate,
-            reset: reset
-        });
+    window.PacificEducationCurriculumCoverageEngine = Object.freeze({
+        name: "PacificEducationCurriculumCoverageEngine",
+        version: VERSION,
+        states: STATES,
+        record: record,
+        recordBatch: recordBatch,
+        storageStatus: storageStatus,
+        get: get,
+        list: list,
+        summarize: summarize,
+        getRemaining: getRemaining,
+        validate: validate,
+        reset: reset
+    });
 })(window);

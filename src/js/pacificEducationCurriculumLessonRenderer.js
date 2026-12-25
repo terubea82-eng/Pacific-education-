@@ -245,8 +245,17 @@
             var indicatorId=x.indicatorId||x.id;
             var existingRecords=[];
             var coverage=window.PacificEducationCurriculumCoverageEngine;
-            if(coverage&&typeof coverage.list==="function"){var coreUser=window.PacificEducationCore&&typeof window.PacificEducationCore.getCurrentUser==="function" ? window.PacificEducationCore.getCurrentUser() : null;existingRecords=coverage.list({studentId:coreUser&&coreUser.userId});}
-            var priorComplete=stageOrder.slice(0,currentIndex).every(function(s){return existingRecords.some(function(r){return r&&r.evidenceType==="indicator-stage"&&r.indicatorId===indicatorId&&(r.stageType===s||r.activityType===s);});});
+            var coverageUnreadable=!!(coverage&&typeof coverage.storageStatus==="function"&&coverage.storageStatus().status==="unreadable");
+            if(coverageUnreadable){
+                var recovery=document.createElement("p");
+                recovery.textContent="Evidence unavailable. Recovery is required before lesson stages can continue.";
+                recovery.setAttribute("role","status");
+                card.appendChild(recovery);
+            } else if(coverage&&typeof coverage.list==="function"){
+                var coreUser=window.PacificEducationCore&&typeof window.PacificEducationCore.getCurrentUser==="function" ? window.PacificEducationCore.getCurrentUser() : null;
+                existingRecords=coverage.list({studentId:coreUser&&coreUser.userId});
+            }
+            var priorComplete=!coverageUnreadable&&stageOrder.slice(0,currentIndex).every(function(s){return existingRecords.some(function(r){return r&&r.evidenceType==="indicator-stage"&&r.indicatorId===indicatorId&&(r.stageType===s||r.activityType===s);});});
             if(currentIndex>0&&!priorComplete){var locked=document.createElement("p");locked.textContent="Complete the previous stage first.";locked.setAttribute("aria-live","polite");card.appendChild(locked);}
             var startStage=document.createElement("button");
             startStage.type="button";
@@ -262,7 +271,7 @@
             });
             card.appendChild(startStage);
             var action=document.createElement("button");action.type="button";action.textContent="Mark "+(labels[type]||"Stage")+" Complete";
-            action.setAttribute("data-pacific-action", "complete-stage-"+String(type));action.disabled=currentIndex>0&&!priorComplete;
+            action.setAttribute("data-pacific-action", "complete-stage-"+String(type));action.disabled=coverageUnreadable||(currentIndex>0&&!priorComplete);
             action.addEventListener("click",function(){
                 var recorder=window.PacificEducationDailyProgressRecorder;
                 if(!recorder||typeof recorder.record!=="function"){action.textContent="Recorder unavailable";return;}

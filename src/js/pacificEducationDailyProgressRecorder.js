@@ -85,8 +85,12 @@
             };
         }
 
-        var records = [];
-        var activityId = input.activityId || ("daily-"+String(config.dayNumber)+"-"+String(config.subjectId));
+        if (typeof coverage.recordBatch !== "function") {
+            return { success: false, error: "Atomic coverage batch API unavailable" };
+        }
+
+        var batchInputs = [];
+        var activityId = input.activityId || ("daily-" + String(config.dayNumber) + "-" + String(config.subjectId));
         var automaticStage = null;
         var assessmentPassed = true;
         var assessmentScore = Number(input.score);
@@ -98,44 +102,56 @@
             automaticStage = "check-assessment";
             if (Number.isFinite(assessmentScore)) assessmentPassed = assessmentScore >= passingScore;
         }
+
         indicators.forEach(function(item) {
             var indicator = item.indicator || item;
             if (!indicator || !indicator.id) return;
 
-            records.push(coverage.record({
+            batchInputs.push({
                 indicatorId: indicator.id,
                 classId: config.classId,
                 studentId: config.studentId,
+                level: config.level,
+                subjectId: config.subjectId,
+                term: config.term,
+                dayNumber: config.dayNumber,
+                activityId: activityId,
                 status: input.status || "taught",
                 evidenceType: input.evidenceType || "daily-lesson",
                 teacherConfirmed: input.teacherConfirmed === true,
                 notes: input.notes || ("Daily lesson completed — Day " + config.dayNumber),
                 date: input.date || new Date().toISOString().slice(0, 10)
-            }));
+            });
+
             if (automaticStage) {
-                records.push(coverage.record({
+                batchInputs.push({
                     indicatorId: indicator.id,
                     classId: config.classId,
                     studentId: config.studentId,
-                    status: input.status || "taught",
-                    evidenceType: "indicator-stage",
-                    activityId: activityId,
                     level: config.level,
                     subjectId: config.subjectId,
                     term: config.term,
                     dayNumber: config.dayNumber,
+                    activityId: activityId,
+                    status: input.status || "taught",
+                    evidenceType: "indicator-stage",
                     stageType: automaticStage,
                     activityType: automaticStage,
                     assessmentId: input.assessmentId || null,
                     teacherConfirmed: input.teacherConfirmed === true,
                     notes: "Automatic stage evidence from " + String(input.evidenceType) + " — Day " + config.dayNumber + (Number.isFinite(assessmentScore) ? " — Score " + assessmentScore + "% / Pass " + passingScore + "%" : ""),
                     date: input.date || new Date().toISOString().slice(0, 10)
-                }));
+                });
                 if (input.evidenceType === "daily-assessment" && Number.isFinite(assessmentScore) && !assessmentPassed) {
-                    records.push(coverage.record({
+                    batchInputs.push({
                         indicatorId: indicator.id,
                         classId: config.classId,
                         studentId: config.studentId,
+                        level: config.level,
+                        subjectId: config.subjectId,
+                        term: config.term,
+                        dayNumber: config.dayNumber,
+                        activityId: activityId,
                         status: "practised",
                         evidenceType: "indicator-stage",
                         stageType: "remedial-extension",
@@ -144,10 +160,27 @@
                         teacherConfirmed: input.teacherConfirmed === true,
                         notes: "Automatic remedial trigger: score " + assessmentScore + "% below passing score " + passingScore + "%",
                         date: input.date || new Date().toISOString().slice(0, 10)
-                    }));
+                    });
                 }
             }
         });
+
+        if (!batchInputs.length) {
+            return { success: false, error: "Daily plan contains no valid curriculum indicator" };
+        }
+
+        var batchResult = coverage.recordBatch(batchInputs);
+        if (!batchResult || batchResult.success !== true) {
+            return {
+                success: false,
+                status: "not-recorded",
+                error: batchResult && batchResult.error ? batchResult.error : "Coverage evidence batch was not confirmed",
+                storageStatus: batchResult && batchResult.storageStatus ? batchResult.storageStatus : "recovery-required",
+                activityId: activityId,
+                prototype: true
+            };
+        }
+        var records = batchResult.records;
 
         document.dispatchEvent(new CustomEvent("pacificEducationDailyProgressRecorded", { detail: { classId: config.classId, studentId: config.studentId, dayNumber: config.dayNumber, activityId: activityId, subjectId: config.subjectId, term: config.term } }));
         document.dispatchEvent(new CustomEvent("pacificEducationCoverageRefresh"));
