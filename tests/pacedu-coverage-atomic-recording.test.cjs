@@ -144,3 +144,28 @@ test("daily recorder dispatches completion only after a successful verified batc
   assert.equal(events(), 2);
   assert.equal(firebaseCalls(), 1);
 });
+
+
+test("term progression fails closed when prerequisite storage is malformed", () => {
+  const values = new Map([["pacificEducationTerm1Prerequisites", "{invalid prerequisites"]]);
+  const storage = {
+    getItem(key) { return values.has(key) ? values.get(key) : null; },
+    setItem(key, value) { values.set(key, String(value)); },
+    removeItem(key) { values.delete(key); }
+  };
+  const window = {
+    localStorage: storage,
+    PacificEducationTeacherClassRosterContext: { getContext() { return { classId: "class-1" }; } },
+    PacificEducationCurriculumCoverageEngine: { storageStatus() { return { status: "empty" }; }, get() { return null; } }
+  };
+  vm.runInNewContext(fs.readFileSync("src/js/pacificEducationTermProgressionGate.js", "utf8"), {
+    window, localStorage: storage, console
+  });
+  const gate = window.PacificEducationTermProgressionGate;
+  assert.equal(gate.storageStatus().status, "unreadable");
+  assert.equal(gate.evaluate({ classId: "class-1" }).success, false);
+  assert.equal(gate.canEnterTerm2({ classId: "class-1" }), false);
+  assert.equal(gate.registerPrerequisite({ indicatorId: "ind-1" }).success, false);
+  assert.equal(gate.clear().success, false);
+  assert.equal(values.get("pacificEducationTerm1Prerequisites"), "{invalid prerequisites");
+});
