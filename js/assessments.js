@@ -1213,13 +1213,23 @@
 
         if (!(await saveResult(result))) {
 
-            // Keep the current assessment and stable session ID available so
-            // the learner can retry the canonical save without re-answering.
-            return block(
-
-                "The assessment result could not be securely recorded. No progression was unlocked."
-
+            // Keep the current assessment and stable result identity available.
+            // Provide a real retry action; otherwise the learner would be stranded
+            // at the final question with no way to retry the canonical save.
+            show(
+                '<div class="activity">' +
+                    '<h2>🔒 Assessment save needs retry</h2>' +
+                    '<p>The result was not confirmed. No progression was unlocked. Please retry saving before leaving this assessment.</p>' +
+                    '<button type="button" id="retryAssessmentSaveButton">Retry saving assessment</button>' +
+                '</div>'
             );
+            const retryButton = document.getElementById("retryAssessmentSaveButton");
+            if (retryButton) {
+                retryButton.addEventListener("click", function () {
+                    finishAssessment();
+                }, { once: true });
+            }
+            return false;
 
         }
 
