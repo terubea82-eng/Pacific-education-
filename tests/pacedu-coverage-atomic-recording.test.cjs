@@ -192,7 +192,7 @@ test("term progression checks coverage against the selected class reference", ()
     }
   };
   vm.runInNewContext(fs.readFileSync("src/js/pacificEducationTermProgressionGate.js", "utf8"), {
-    window, localStorage: storage, console
+    window, document: {}, localStorage: storage, console
   });
   const result = window.PacificEducationTermProgressionGate.evaluate({ classId: "class-1" });
   assert.equal(result.success, true);
@@ -209,7 +209,7 @@ test("term progression blocks when coverage evidence storage is unreadable", () 
     PacificEducationCurriculumCoverageEngine: { storageStatus() { return { status: "unreadable" }; }, get() { return null; } }
   };
   vm.runInNewContext(fs.readFileSync("src/js/pacificEducationTermProgressionGate.js", "utf8"), {
-    window, localStorage: storage, console
+    window, document: {}, localStorage: storage, console
   });
   const result = window.PacificEducationTermProgressionGate.evaluate({ classId: "class-1" });
   assert.equal(result.success, false);
