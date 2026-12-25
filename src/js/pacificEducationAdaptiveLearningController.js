@@ -215,10 +215,15 @@
     if (typeof window.finishAssessment !== "function") return false;
 
     var original = window.finishAssessment;
-    window.finishAssessment = function adaptiveFinishAssessment() {
-      var result = original.apply(this, arguments);
+    window.finishAssessment = async function adaptiveFinishAssessment() {
+      // Do not derive adaptive updates from a stale Core result while the
+      // canonical assessment save is still pending or has failed.
+      var result = await original.apply(this, arguments);
+      if (!result || typeof result !== "object" || !result.assessmentId) return result;
       var latest = getLatestAssessment();
-      if (latest) saveAdaptation(latest);
+      if (latest && latest.assessmentId === result.assessmentId) {
+        saveAdaptation(latest);
+      }
       return result;
     };
     window.__pacificEducationAdaptiveFinishConnected = true;

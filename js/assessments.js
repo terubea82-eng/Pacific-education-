@@ -597,6 +597,15 @@
 
         }
 
+        // Never replace a learner's live assessment session with a second start.
+        // The save lock belongs to window.currentAssessment, not the frozen
+        // assessment definition above.
+        if (window.currentAssessment) {
+            return block(
+                "An assessment is already in progress. Complete or retry that assessment before starting another."
+            );
+        }
+
 
         if (!isAuthorized()) {
 
@@ -710,7 +719,16 @@
         }
 
 
+        if (!window.crypto || typeof window.crypto.randomUUID !== "function") {
+            return block("Secure assessment identity is unavailable. No assessment was started.");
+        }
+
+        const assessmentSessionId = "assessment-" + type + "-day-" + assessment.day + "-" + window.crypto.randomUUID();
+
         window.currentAssessment = {
+
+            assessmentId:
+                assessmentSessionId,
 
             type:
                 type,
@@ -937,7 +955,7 @@
        ANSWER QUESTION
     ========================================= */
 
-    function answerAssessment(answer) {
+    async function answerAssessment(answer) {
 
         const assessment =
             window.currentAssessment;
@@ -972,7 +990,7 @@
 
         if (!question) {
 
-            return finishAssessment();
+            return await finishAssessment();
 
         }
 
@@ -1001,7 +1019,7 @@
 
         ) {
 
-            finishAssessment();
+            await finishAssessment();
 
         } else {
 
@@ -1016,118 +1034,74 @@
        SAVE RESULT THROUGH CORE
     ========================================= */
 
-    function saveResult(result) {
+    async function saveResult(result) {
+        const core = getCore();
+        if (!isAuthorized() || !core || !core.assessments ||
+            typeof core.assessments.add !== "function") return false;
 
-        const core =
-            getCore();
+        const module = window.PacificEducationFormalAssessmentSubmissionModule;
+        if (!module || typeof module.create !== "function") return false;
 
-
-        if (!isAuthorized()) {
-
-            return false;
-
-        }
-
-
-        if (
-
-            !core ||
-
-            !core.assessments ||
-
-            typeof core.assessments.add !==
-                "function"
-
-        ) {
-
-            return false;
-
-        }
-
-
-        const saved =
-            core.assessments.add(Object.assign({}, result, { classId: getSelectedClassId() }));
-
-
-        if (!saved) {
-
-            return false;
-
-        }
-
-
-        /*
-         * Compatibility cache only.
-         */
-
-        let history =
-            [];
-
-
+        const state = typeof core.getState === "function" ? core.getState() : {};
+        const roster = window.PacificEducationTeacherClassRosterContext;
+        const selectedClass = roster && typeof roster.getClass === "function"
+            ? roster.getClass(result.classId) : null;
+        const context = {
+            studentId: state && state.student
+                ? (state.student.studentId || state.student.id || null) : null,
+            classLevel: selectedClass && selectedClass.level ? String(selectedClass.level) : "",
+            subject: state && state.lesson && state.lesson.subject
+                ? String(state.lesson.subject) : "",
+            term: state && state.lesson && state.lesson.term
+                ? String(state.lesson.term) : ""
+        };
+        const submission = module.create({ window: window });
         try {
+            const committed = await submission.submitResult({ result: result, context: context });
+            if (!committed || committed.ready !== true ||
+                !["committed", "already_committed"].includes(committed.status)) return false;
+        } catch (error) {
+            console.warn("Canonical formal assessment evidence was not confirmed:", error);
+            return false;
+        }
 
-            const parsed =
-                JSON.parse(
-
-                    window.localStorage.getItem(
-                        RESULTS_KEY
-                    ) || "[]"
-
-                );
-
-
-            if (
-                Array.isArray(parsed)
-            ) {
-
-                history =
-                    parsed;
-
+        // Core remains the protected progression gate. Reuse an existing result
+        // by its stable session ID if a page interruption happened after Core saved.
+        let saved = null;
+        try {
+            if (typeof core.assessments.getById === "function") {
+                saved = core.assessments.getById(result.assessmentId);
             }
-
+            if (!saved) {
+                saved = core.assessments.add(Object.assign({}, result, { classId: getSelectedClassId() }));
+            }
         } catch (error) {
-
-            history =
-                [];
-
+            console.warn("Core could not accept the canonical assessment result yet:", error);
+            return false;
         }
+        if (!saved) return false;
 
-
-        history.push(result);
-
-
+        // Compatibility cache only. Never replace malformed legacy bytes with an
+        // empty array; canonical evidence and Core remain the authoritative pilot paths.
         try {
-
-            window.localStorage.setItem(
-
-                RESULTS_KEY,
-
-                JSON.stringify(history)
-
-            );
-
-
-            window.localStorage.setItem(
-
-                result.type +
-                "Assessment",
-
-                result.percentage +
-                "%"
-
-            );
-
+            const raw = window.localStorage.getItem(RESULTS_KEY);
+            let history = [];
+            if (raw != null && raw !== "") {
+                const parsed = JSON.parse(raw);
+                if (!Array.isArray(parsed)) throw new Error("Assessment cache is not an array.");
+                history = parsed;
+            }
+            const existing = history.findIndex(item => item && item.assessmentId === result.assessmentId);
+            if (existing >= 0) history[existing] = result;
+            else history.push(result);
+            window.localStorage.setItem(RESULTS_KEY, JSON.stringify(history));
+            window.localStorage.setItem(result.type + "Assessment", result.percentage + "%");
         } catch (error) {
-
-            console.warn(
-                "Assessment compatibility cache could not be updated."
-            );
-
+            console.warn("Assessment compatibility cache was preserved; canonical result remains saved.");
         }
 
-
+        submission.acknowledge(result.assessmentId);
         return true;
-
     }
 
 
@@ -1135,7 +1109,7 @@
        FINISH ASSESSMENT
     ========================================= */
 
-    function finishAssessment() {
+    async function finishAssessment() {
 
         const assessment =
             window.currentAssessment;
@@ -1145,6 +1119,12 @@
 
             return false;
 
+        }
+
+        // A previous finish call may still be awaiting canonical evidence
+        // persistence. Do not start a second save for the same live session.
+        if (assessment.saveInProgress === true) {
+            return false;
         }
 
 
@@ -1199,21 +1179,18 @@
             ].day;
 
 
+        // Keep the completion timestamp stable across save retries. The
+        // submission service fingerprints the result to prevent assessment-ID
+        // reuse with changed data; generating a new timestamp on every retry
+        // would incorrectly turn a safe retry into an identity collision.
+        if (!assessment.completedAt) {
+            assessment.completedAt = new Date().toISOString();
+        }
+
         const result = {
 
             assessmentId:
-
-                "assessment-" +
-
-                assessment.type +
-
-                "-day-" +
-
-                assessmentDay +
-
-                "-" +
-
-                Date.now(),
+                assessment.assessmentId,
 
 
             type:
@@ -1244,7 +1221,7 @@
 
 
             completedAt:
-                new Date().toISOString()
+                assessment.completedAt
 
         };
 
@@ -1254,16 +1231,27 @@
          * any progression is unlocked.
          */
 
-        if (!saveResult(result)) {
+        assessment.saveInProgress = true;
+        if (!(await saveResult(result))) {
+            assessment.saveInProgress = false;
 
-            window.currentAssessment =
-                null;
-
-            return block(
-
-                "The assessment result could not be securely recorded. No progression was unlocked."
-
+            // Keep the current assessment and stable result identity available.
+            // Provide a real retry action; otherwise the learner would be stranded
+            // at the final question with no way to retry the canonical save.
+            show(
+                '<div class="activity">' +
+                    '<h2>🔒 Assessment save needs retry</h2>' +
+                    '<p>The result was not confirmed. No progression was unlocked. Please retry saving before leaving this assessment.</p>' +
+                    '<button type="button" id="retryAssessmentSaveButton">Retry saving assessment</button>' +
+                '</div>'
             );
+            const retryButton = document.getElementById("retryAssessmentSaveButton");
+            if (retryButton) {
+                retryButton.addEventListener("click", function () {
+                    finishAssessment();
+                }, { once: true });
+            }
+            return false;
 
         }
 

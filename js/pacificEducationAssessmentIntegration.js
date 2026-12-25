@@ -1107,52 +1107,41 @@
 
 
         window.finishAssessment =
-            function connectedFinishAssessment() {
+            async function connectedFinishAssessment() {
 
                 /*
-                 * First let the existing assessment engine
-                 * calculate, save and finish normally.
+                 * Wait for the canonical result save and Core acceptance.
+                 * A failed save must not trigger progression from old history.
                  */
                 const result =
-                    originalFinishAssessment.apply(
+                    await originalFinishAssessment.apply(
                         this,
                         arguments
                     );
 
-
-                /*
-                 * Then inspect the newly saved assessment.
-                 */
-                const latest =
-                    getLatestAssessmentResult();
-
+                if (!result || typeof result !== "object" || !result.assessmentId) {
+                    refreshConnectedSystems();
+                    return result;
+                }
 
                 const signature =
                     createAssessmentSignature(
-                        latest
+                        result
                     );
 
-
                 if (
-                    latest &&
                     signature !==
                     lastProcessedAssessmentSignature
                 ) {
-
                     lastProcessedAssessmentSignature =
                         signature;
 
-
                     applyAlphabetAssessmentResult(
-                        latest
+                        result
                     );
-
                 } else {
-
                     refreshConnectedSystems();
-
                 }
-
 
                 return result;
 
