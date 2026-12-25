@@ -48,3 +48,11 @@ test("advanced blank-page fallback restores Registration instead of Welcome", ()
   assert.match(index, /target\.style\.setProperty\("display", "block", "important"\)/);
   assert.match(index, /body\.setAttribute\("data-pe-initial-entry-fallback", "advanced-destination-restored"\)/);
 });
+
+
+test("sequential workspace transitions do not move page content", () => {
+  const workspace = fs.readFileSync(path.join(root, "src/js/pacificEducationSequentialRoleWorkspaces.js"), "utf8");
+  assert.match(workspace, /@keyframes paceduRolePageEnter\{from\{opacity:\.82\}to\{opacity:1\}\}/);
+  assert.doesNotMatch(workspace, /@keyframes paceduRolePageEnter[^\"]*translateY/);
+  assert.match(workspace, /prefers-reduced-motion:reduce/);
+});
