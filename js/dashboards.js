@@ -445,6 +445,9 @@
         var classId = roster && typeof roster.getClassId === "function"
             ? roster.getClassId()
             : "";
+        if (engine && typeof engine.storageStatus === "function" && engine.storageStatus().status === "unreadable") {
+            return { count: null, records: null, unavailable: true, storageStatus: "unreadable" };
+        }
         if (!engine || !studentId || !classId || typeof engine.list !== "function") {
             return { count: 0, records: [] };
         }
