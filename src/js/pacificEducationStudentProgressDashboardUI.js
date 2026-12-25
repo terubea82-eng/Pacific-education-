@@ -98,6 +98,11 @@
             return { success: false, error: "Required dependencies unavailable" };
         }
 
+        if (typeof e.storageStatus === "function" && e.storageStatus().status === "unreadable") {
+            target.innerHTML = "<p role=\"status\">Student progress is unavailable. Evidence recovery is required before progress can be displayed.</p>";
+            return { success: false, error: "COVERAGE_STORAGE_RECOVERY_REQUIRED", storageStatus: "unreadable" };
+        }
+
         var studentId = c.getStudentId();
         var classContext = roster() ? roster().getContext() : { classId: null };
 
