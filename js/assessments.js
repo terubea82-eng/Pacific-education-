@@ -1116,6 +1116,12 @@
 
         }
 
+        // A previous finish call may still be awaiting canonical evidence
+        // persistence. Do not start a second save for the same live session.
+        if (assessment.saveInProgress === true) {
+            return false;
+        }
+
 
         if (!isAuthorized()) {
 
