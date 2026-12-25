@@ -6,10 +6,16 @@ test("teacher quick manual answer entry saves a pending response and clears fiel
   await page.goto(baseURL, { waitUntil: "domcontentloaded" });
   await page.evaluate(() => {
     document.body.innerHTML = '<main><section id="teacherDashboard"></section></main>';
-    try {
-      localStorage.clear();
-      sessionStorage.clear();
-    } catch (_) {}
+    try { localStorage.clear(); sessionStorage.clear(); } catch (_) {}
+    window.__canonicalTeacherRows = [];
+    window.PacificEducationEvidenceRuntime = { start: async () => ({ ready: true }) };
+    window.PacificEducationEvidenceStore = { create: () => ({
+      appendEvidence: async record => {
+        window.__canonicalTeacherRows.push(record);
+        return { status: "committed", recordId: record.recordId, revision: 1 };
+      },
+      close() {}
+    }) };
   });
   await page.addScriptTag({ url: "./js/pacificEducationTeacherQuickManualAnswer.js?v=20261021-quick-manual-answer-v1" });
   await page.evaluate(() => window.PacificEducationTeacherQuickAnswer.build());
@@ -46,6 +52,16 @@ test("teacher quick manual answer entry saves a pending response and clears fiel
     productionEligible: false
   });
   expect(saved[0].originalResponse).toBe("");
+  const canonical = await page.evaluate(() => window.__canonicalTeacherRows[0]);
+  expect(canonical).toMatchObject({
+    recordType: "teacher-manual-answer",
+    source: "pacedu-teacher-manual-answer",
+    responseSource: "teacher-entered-on-behalf-of-learner",
+    identityStatus: "unverified-manual-learner-reference",
+    reviewStatus: "pending-teacher-review",
+    assessed: false,
+    score: null
+  });
 });
 
 
@@ -53,6 +69,8 @@ test("teacher quick manual entry preserves malformed queue data instead of repla
   await page.goto(baseURL, { waitUntil: "domcontentloaded" });
   await page.evaluate(() => {
     document.body.innerHTML = '<main><section id="teacherDashboard"></section></main>';
+    window.PacificEducationEvidenceRuntime = { start: async () => ({ ready: true }) };
+    window.PacificEducationEvidenceStore = { create: () => ({ appendEvidence: async () => ({ status: "committed" }), close() {} }) };
     localStorage.setItem("pacificEducationActivityResponses", "{malformed queue");
   });
   await page.addScriptTag({ url: "./js/pacificEducationTeacherQuickManualAnswer.js?v=20261223-safe-evidence-write" });
@@ -74,6 +92,8 @@ test("teacher quick manual entry preserves all response history beyond 500 rows"
   await page.goto(baseURL, { waitUntil: "domcontentloaded" });
   await page.evaluate(() => {
     document.body.innerHTML = '<main><section id="teacherDashboard"></section></main>';
+    window.PacificEducationEvidenceRuntime = { start: async () => ({ ready: true }) };
+    window.PacificEducationEvidenceStore = { create: () => ({ appendEvidence: async () => ({ status: "committed" }), close() {} }) };
     localStorage.setItem("pacificEducationActivityResponses", JSON.stringify(
       Array.from({ length: 501 }, (_, i) => ({ responseId: "old-" + i }))
     ));
