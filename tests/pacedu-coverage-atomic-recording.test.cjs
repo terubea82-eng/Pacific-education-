@@ -169,3 +169,49 @@ test("term progression fails closed when prerequisite storage is malformed", () 
   assert.equal(gate.clear().success, false);
   assert.equal(values.get("pacificEducationTerm1Prerequisites"), "{invalid prerequisites");
 });
+
+
+test("term progression checks coverage against the selected class reference", () => {
+  const values = new Map([["pacificEducationTerm1Prerequisites", JSON.stringify({
+    indicators: [{ indicatorId: "ind-1", level: null, subjectId: null, term: "Term 1" }]
+  })]]);
+  const storage = {
+    getItem(key) { return values.has(key) ? values.get(key) : null; },
+    setItem(key, value) { values.set(key, String(value)); },
+    removeItem(key) { values.delete(key); }
+  };
+  const window = {
+    localStorage: storage,
+    PacificEducationTeacherClassRosterContext: { getContext() { return { classId: "class-1" }; } },
+    PacificEducationCurriculumCoverageEngine: {
+      storageStatus() { return { status: "ready" }; },
+      get(indicatorId, studentId, classId) {
+        return classId === "class-1" ? { classId: "class-1", status: "covered" } : null;
+      }
+    }
+  };
+  vm.runInNewContext(fs.readFileSync("src/js/pacificEducationTermProgressionGate.js", "utf8"), {
+    window, localStorage: storage, console
+  });
+  const result = window.PacificEducationTermProgressionGate.evaluate({ classId: "class-1" });
+  assert.equal(result.success, true);
+  assert.equal(result.coveredPrerequisites, 1);
+  assert.equal(result.term2Ready, true);
+});
+
+test("term progression blocks when coverage evidence storage is unreadable", () => {
+  const values = new Map([["pacificEducationTerm1Prerequisites", JSON.stringify({ indicators: [{ indicatorId: "ind-1", term: "Term 1" }] })]]);
+  const storage = { getItem(key) { return values.get(key) || null; }, setItem(key, value) { values.set(key, String(value)); } };
+  const window = {
+    localStorage: storage,
+    PacificEducationTeacherClassRosterContext: { getContext() { return { classId: "class-1" }; } },
+    PacificEducationCurriculumCoverageEngine: { storageStatus() { return { status: "unreadable" }; }, get() { return null; } }
+  };
+  vm.runInNewContext(fs.readFileSync("src/js/pacificEducationTermProgressionGate.js", "utf8"), {
+    window, localStorage: storage, console
+  });
+  const result = window.PacificEducationTermProgressionGate.evaluate({ classId: "class-1" });
+  assert.equal(result.success, false);
+  assert.equal(result.term2Ready, false);
+  assert.equal(window.PacificEducationTermProgressionGate.canEnterTerm2({ classId: "class-1" }), false);
+});
