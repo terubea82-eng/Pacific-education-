@@ -55,6 +55,11 @@
         var roster = rosterContext();
         var classCtx = roster && typeof roster.getContext === "function" ? roster.getContext() : null;
         if (!classCtx || !classCtx.classId) { target.innerHTML = "<p>Select an existing Class Reference before entering curriculum evidence.</p>"; return { success:false, error:"Class Reference required" }; }
+        var coverageEngine = coverage();
+        if (coverageEngine && typeof coverageEngine.storageStatus === "function" && coverageEngine.storageStatus().status === "unreadable") {
+            target.innerHTML = "<p role=\"status\">Teacher evidence is unavailable. Evidence recovery is required before records can be viewed or changed.</p>";
+            return { success: false, error: "COVERAGE_STORAGE_RECOVERY_REQUIRED", storageStatus: "unreadable" };
+        }
         var items = indicators();
 
         target.innerHTML =
