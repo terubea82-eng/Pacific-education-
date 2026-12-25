@@ -251,8 +251,17 @@
             if (!evidence) { abort(fail("EVIDENCE_NOT_FOUND", "The evidence being reviewed does not exist in the canonical store.")); return; }
             if (evidence.revision !== row.expectedEvidenceRevision) { abort(fail("REVIEW_REVISION_CONFLICT", "Evidence changed before review. Reload it before recording a decision.")); return; }
             if (String(evidence.classId || "") !== row.classId) { abort(fail("REVIEW_CLASS_MISMATCH", "Teacher review class does not match the evidence class.")); return; }
+            // Serialize competing decisions against one evidence revision. The
+            // append-only review event and revision advance share this transaction,
+            // so only one writer can commit against a given revision.
+            const nextEvidence = Object.assign({}, evidence, {
+              revision: evidence.revision + 1,
+              updatedAt: row.createdAt
+            });
+            try { validateRecord(nextEvidence); } catch (error) { abort(error); return; }
+            tx.objectStore("evidenceRecords").put(nextEvidence);
             reviews.add(row);
-            setValue({ status: "committed", reviewEventId: row.reviewEventId, evidenceRecordId: row.evidenceRecordId });
+            setValue({ status: "committed", reviewEventId: row.reviewEventId, evidenceRecordId: row.evidenceRecordId, evidenceRevision: nextEvidence.revision });
           };
           evidenceRequest.onerror = () => abort(evidenceRequest.error || fail("EVIDENCE_READ_FAILED", "Could not verify evidence before recording the review."));
         };
