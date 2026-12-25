@@ -84,6 +84,21 @@ test("interrupted result retry reuses stable canonical record and event IDs", as
   assert.equal(firstPayload.recordId, first.recordId);
 });
 
+test("interrupted save retry remains idempotent after the submission service is recreated", async () => {
+  const h = harness();
+  const original = input();
+  const first = await h.service.submitResult(original);
+  const firstSubmission = h.calls.find(call => call.type === "submit").input;
+  const afterReload = Module.create({ window: h.win });
+  const retried = await afterReload.submitResult(original);
+  const submissions = h.calls.filter(call => call.type === "submit");
+  assert.equal(retried.status, "committed");
+  assert.equal(submissions.length, 2);
+  assert.equal(submissions[0].input.recordId, submissions[1].input.recordId);
+  assert.equal(submissions[0].input.eventId, submissions[1].input.eventId);
+  assert.equal(first.recordId, firstSubmission.recordId);
+});
+
 test("formal assessment result fails closed when migration is not ready", async () => {
   const h = harness({
     PacificEducationEvidenceRuntime: { async start() { return { ready: false }; } }
