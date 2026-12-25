@@ -1063,11 +1063,16 @@
         // Core remains the protected progression gate. Reuse an existing result
         // by its stable session ID if a page interruption happened after Core saved.
         let saved = null;
-        if (typeof core.assessments.getById === "function") {
-            saved = core.assessments.getById(result.assessmentId);
-        }
-        if (!saved) {
-            saved = core.assessments.add(Object.assign({}, result, { classId: getSelectedClassId() }));
+        try {
+            if (typeof core.assessments.getById === "function") {
+                saved = core.assessments.getById(result.assessmentId);
+            }
+            if (!saved) {
+                saved = core.assessments.add(Object.assign({}, result, { classId: getSelectedClassId() }));
+            }
+        } catch (error) {
+            console.warn("Core could not accept the canonical assessment result yet:", error);
+            return false;
         }
         if (!saved) return false;
 
