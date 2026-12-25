@@ -18,7 +18,10 @@ const evidenceScripts = [
   "pacificEducationTermBaselineAssessment.js",
   "pacificEducationLearnerEvidenceSubmission.js",
   "pacificEducationLearnerActivityRuntime.js",
-  "pacificEducationCameraEvidence.js"
+  "pacificEducationCameraEvidence.js",
+  "pacificEducationTeacherCanonicalInbox.js",
+  "pacificEducationTeacherReviewQueue.js",
+  "pacificEducationTeacherQuickManualAnswer.js"
 ];
 
 function entryScriptUrls() {
@@ -58,5 +61,5 @@ test("every entry evidence script URL including its query string is in the core 
 });
 
 test("evidence-shell cache version advances when the core evidence precache changes", () => {
-  assert.match(serviceWorker, /CACHE_NAME="pacific-education-shell-v43"/);
+  assert.match(serviceWorker, /CACHE_NAME="pacific-education-shell-v44"/);
 });
