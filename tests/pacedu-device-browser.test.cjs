@@ -444,7 +444,7 @@ test("AI Playback completes the Pacific Education welcome with one narrator voic
   const question = calls.findIndex(call => call.text === "Why was Pacific Education built?");
   const answer = calls.findIndex(call => call.text.startsWith("Because it grew from real classroom experience"));
   expect(calls.length).toBeGreaterThanOrEqual(10);
-  expect(calls[0].text).toMatch(/^Welcome to Pacific Education/);
+  expect(calls[0].text).toMatch(/^Jeremiah 29:11, King James Version\. For I know the thoughts/);
   expect(question).toBeGreaterThanOrEqual(0);
   expect(answer).toBeGreaterThan(question);
   for (let i = 1; i < calls.length; i += 1) {
@@ -463,7 +463,7 @@ test("automatic welcome starts with single-narrator AI Playback before page guid
     window.__paceduSpeechCalls.some(call => call.text === "Press Next to continue.")
   ), { timeout: 8000 }).toBe(true);
   const calls = await page.evaluate(() => window.__paceduSpeechCalls);
-  expect(calls[0].text).toMatch(/^Welcome to Pacific Education\. I am Tion Terubea/);
+  expect(calls[0].text).toMatch(/^Jeremiah 29:11, King James Version\. For I know the thoughts/);
   expect(calls.some(call => call.text.startsWith("Registration step"))).toBe(false);
   expect(calls[calls.length - 1].text).toBe("Press Next to continue.");
   expect(await page.evaluate(() => window.__pacificEducationWelcomeCompleted)).toBe(true);
