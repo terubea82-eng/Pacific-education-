@@ -140,7 +140,7 @@ test("daily recorder dispatches completion only after a successful verified batc
     records: [{ indicatorId: "ind-1" }]
   });
   const result = recorder.record({ evidenceType: "daily-lesson-completion" });
-  assert.equal(result.success, true);
+  assert.equal(result.success, true, JSON.stringify(result));
   assert.equal(events(), 2);
   assert.equal(firebaseCalls(), 1);
 });
@@ -159,7 +159,7 @@ test("term progression fails closed when prerequisite storage is malformed", () 
     PacificEducationCurriculumCoverageEngine: { storageStatus() { return { status: "empty" }; }, get() { return null; } }
   };
   vm.runInNewContext(fs.readFileSync("src/js/pacificEducationTermProgressionGate.js", "utf8"), {
-    window, localStorage: storage, console
+    window, document: {}, localStorage: storage, console
   });
   const gate = window.PacificEducationTermProgressionGate;
   assert.equal(gate.storageStatus().status, "unreadable");
