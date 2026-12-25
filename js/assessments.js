@@ -597,8 +597,13 @@
 
         }
 
-        if (assessment.saveInProgress) {
-            return false;
+        // Never replace a learner's live assessment session with a second start.
+        // The save lock belongs to window.currentAssessment, not the frozen
+        // assessment definition above.
+        if (window.currentAssessment) {
+            return block(
+                "An assessment is already in progress. Complete or retry that assessment before starting another."
+            );
         }
 
 
