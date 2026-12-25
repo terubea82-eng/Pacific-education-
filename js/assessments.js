@@ -597,6 +597,10 @@
 
         }
 
+        if (assessment.saveInProgress) {
+            return false;
+        }
+
 
         if (!isAuthorized()) {
 
@@ -1201,7 +1205,7 @@
 
 
             completedAt:
-                new Date().toISOString()
+                assessment.completedAt
 
         };
 
@@ -1211,7 +1215,9 @@
          * any progression is unlocked.
          */
 
+        assessment.saveInProgress = true;
         if (!(await saveResult(result))) {
+            assessment.saveInProgress = false;
 
             // Keep the current assessment and stable result identity available.
             // Provide a real retry action; otherwise the learner would be stranded
