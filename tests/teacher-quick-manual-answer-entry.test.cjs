@@ -114,3 +114,50 @@ test("teacher quick manual entry preserves all response history beyond 500 rows"
   expect(saved[0].responseId).toBe("old-0");
   await expect(panel.locator("#peQuickAnswerStatus")).toContainText("safe 500-record retention limit");
 });
+
+test("teacher manual answer keeps the same canonical retry identity after a failed commit", async ({ page }) => {
+  await page.goto(baseURL, { waitUntil: "domcontentloaded" });
+  await page.evaluate(() => {
+    document.body.innerHTML = '<main><section id="teacherDashboard"></section></main>';
+    localStorage.clear();
+    sessionStorage.clear();
+    window.__teacherCommitAttempts = [];
+    window.__teacherCommitFails = true;
+    window.PacificEducationEvidenceRuntime = { start: async () => ({ ready: true }) };
+    window.PacificEducationEvidenceStore = { create: () => ({
+      appendEvidence: async record => {
+        window.__teacherCommitAttempts.push(record);
+        if (window.__teacherCommitFails) {
+          window.__teacherCommitFails = false;
+          throw new Error("simulated IndexedDB write failure");
+        }
+        return { status: "committed", recordId: record.recordId, revision: 1 };
+      },
+      close() {}
+    }) };
+  });
+  await page.addScriptTag({ url: "./js/pacificEducationTeacherQuickManualAnswer.js?v=20261225-canonical-submit-v2" });
+  await page.evaluate(() => window.PacificEducationTeacherQuickAnswer.build());
+  const panel = page.locator("#pacificEducationTeacherQuickAnswer");
+  await panel.locator("#peQuickAnswerLearner").fill("Learner B");
+  await panel.locator("#peQuickAnswerClass").fill("Class 5");
+  await panel.locator("#peQuickAnswerSubject").fill("English");
+  await panel.locator("#peQuickAnswerTerm").fill("Term 1");
+  await panel.locator("#peQuickAnswerDay").fill("3");
+  await panel.locator("#peQuickAnswerQuestion").fill("Name one noun.");
+  await panel.locator("#peQuickAnswerResponse").fill("Island");
+  await panel.getByRole("button", { name: "Save answer & next", exact: true }).click();
+  await expect(panel.locator("#peQuickAnswerStatus")).toContainText("simulated IndexedDB write failure");
+  await expect(panel.locator("#peQuickAnswerResponse")).toHaveValue("Island");
+  const firstPending = await page.evaluate(() => JSON.parse(sessionStorage.getItem("paceduTeacherManualAnswerPendingV1")));
+  await panel.getByRole("button", { name: "Save answer & next", exact: true }).click();
+  await expect(panel.locator("#peQuickAnswerStatus")).toContainText("pending teacher review");
+  const attempts = await page.evaluate(() => window.__teacherCommitAttempts);
+  expect(attempts).toHaveLength(2);
+  expect(attempts[0].recordId).toBe(firstPending.recordId);
+  expect(attempts[1].recordId).toBe(firstPending.recordId);
+  expect(attempts[0].eventId).toBe(firstPending.eventId);
+  expect(attempts[1].eventId).toBe(firstPending.eventId);
+  const rows = await page.evaluate(() => JSON.parse(localStorage.getItem("pacificEducationActivityResponses") || "[]"));
+  expect(rows.filter(row => row.recordId === firstPending.recordId)).toHaveLength(1);
+});
