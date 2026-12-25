@@ -17,7 +17,7 @@ test("teacher quick manual answer entry saves a pending response and clears fiel
       close() {}
     }) };
   });
-  await page.addScriptTag({ url: "./js/pacificEducationTeacherQuickManualAnswer.js?v=20261021-quick-manual-answer-v1" });
+  await page.addScriptTag({ url: "./js/pacificEducationTeacherQuickManualAnswer.js?v=20261225-canonical-submit-v2" });
   await page.evaluate(() => window.PacificEducationTeacherQuickAnswer.build());
 
   const panel = page.locator("#pacificEducationTeacherQuickAnswer");
@@ -73,7 +73,7 @@ test("teacher quick manual entry preserves malformed queue data instead of repla
     window.PacificEducationEvidenceStore = { create: () => ({ appendEvidence: async () => ({ status: "committed" }), close() {} }) };
     localStorage.setItem("pacificEducationActivityResponses", "{malformed queue");
   });
-  await page.addScriptTag({ url: "./js/pacificEducationTeacherQuickManualAnswer.js?v=20261223-safe-evidence-write" });
+  await page.addScriptTag({ url: "./js/pacificEducationTeacherQuickManualAnswer.js?v=20261225-canonical-submit-v2" });
   await page.evaluate(() => window.PacificEducationTeacherQuickAnswer.build());
   const panel = page.locator("#pacificEducationTeacherQuickAnswer");
   await panel.locator("#peQuickAnswerLearner").fill("Learner A");
@@ -98,7 +98,7 @@ test("teacher quick manual entry preserves all response history beyond 500 rows"
       Array.from({ length: 501 }, (_, i) => ({ responseId: "old-" + i }))
     ));
   });
-  await page.addScriptTag({ url: "./js/pacificEducationTeacherQuickManualAnswer.js?v=20261223-no-truncation" });
+  await page.addScriptTag({ url: "./js/pacificEducationTeacherQuickManualAnswer.js?v=20261225-canonical-submit-v2" });
   await page.evaluate(() => window.PacificEducationTeacherQuickAnswer.build());
   const panel = page.locator("#pacificEducationTeacherQuickAnswer");
   await panel.locator("#peQuickAnswerLearner").fill("Learner A");
