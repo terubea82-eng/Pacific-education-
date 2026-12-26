@@ -153,7 +153,7 @@ test("role workspace content is forced visible and has a recoverable blank-conte
   assert.match(sequential, /Open the final Sign Out page/);
   assert.match(sequential, /index=sequence\.length-1;\s*renderPage\(\);/);
   assert.match(sequential, /enforceWorkspaceVisibility\(\);/);
-  assert.match(html, /pacificEducationSequentialRoleWorkspaces\.js\?v=20261223-learner-scoped-progress-v6/);
+  assert.match(html, /pacificEducationSequentialRoleWorkspaces\.js\?v=20261225-opacity-only-no-layout-shift-v7/);
   assert.match(html, /pacificEducationSingleNavigationController\.js\?v=[^"']+/);
 });
 
@@ -261,7 +261,9 @@ test("Sign Out preserves saved registration and daily progress while clearing ac
 test("role workspace pages use a short reduced-motion-aware entrance transition", () => {
   const sequential = fs.readFileSync("src/js/pacificEducationSequentialRoleWorkspaces.js", "utf8");
   assert.match(sequential, /pacedu-role-page-transition-style/);
-  assert.match(sequential, /animation:paceduRolePageEnter 190ms/);
+  assert.match(sequential, /animation:paceduRolePageEnter 160ms ease-out/);
+  assert.match(sequential, /@keyframes paceduRolePageEnter\{from\{opacity:\.82\}to\{opacity:1\}\}/);
+  assert.doesNotMatch(sequential, /@keyframes paceduRolePageEnter[^\"]*translateY/);
   assert.match(sequential, /@media\(prefers-reduced-motion:reduce\)/);
   assert.match(sequential, /page\.classList\.add\("pacedu-role-page-enter"\)/);
   assert.match(sequential, /Sign Out selected\. Confirm Sign Out or Cancel/);
