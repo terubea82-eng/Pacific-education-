@@ -45,17 +45,28 @@ function q(){
 function safeString(v,max){if(typeof v!=="string")return null;var t=v.trim();if(!t||t.length>max||/[<>"'\`\r\n]/.test(t))return null;return t;}
 function safeDay(v){var n=Number(v);return Number.isInteger(n)&&n>=1&&n<=365?n:null;}
 function itemKey(item){
+ if(item.eventId)return ITEM_PREFIX+"event:"+encodeURIComponent(item.eventId);
  return ITEM_PREFIX+encodeURIComponent(item.type)+"|"+encodeURIComponent(item.lessonId||"")+"|"+item.dayNumber+"|"+(item.completed?"1":"0");
 }
 function queueProgress(item){
  item=item&&typeof item==="object"?item:{};
  var type=safeString(item.type,32)||"progress",lessonId=safeString(item.lessonId,128),dayNumber=safeDay(item.dayNumber);
- if(!ALLOWED_TYPES[type]||dayNumber===null)return{success:false,reason:"INVALID_PROTOTYPE_QUEUE_ITEM",prototype:true};
+ var eventId=item.eventId==null?null:safeString(item.eventId,128);
+ if(!ALLOWED_TYPES[type]||dayNumber===null||(item.eventId!=null&&!eventId))return{success:false,reason:"INVALID_PROTOTYPE_QUEUE_ITEM",prototype:true};
  var safe={type:type,lessonId:lessonId,dayNumber:dayNumber,completed:Boolean(item.completed),queuedAt:new Date().toISOString()};
+ if(eventId)safe.eventId=eventId;
  var list=q();
  if(!Array.isArray(list))return{success:false,reason:"QUEUE_STORAGE_CORRUPT",prototype:true};
- var duplicate=list.some(function(x){return x&&x.type===safe.type&&x.lessonId===safe.lessonId&&x.dayNumber===safe.dayNumber&&x.completed===safe.completed;});
- if(duplicate)return{success:true,queued:safe,duplicate:true,count:list.length,prototype:true};
+ if(eventId){
+  var priorEvent=list.find(function(x){return x&&x.eventId===eventId;});
+  if(priorEvent){
+   if(priorEvent.type!==safe.type||priorEvent.lessonId!==safe.lessonId||priorEvent.dayNumber!==safe.dayNumber||priorEvent.completed!==safe.completed)return{success:false,reason:"EVENT_ID_PAYLOAD_CONFLICT",prototype:true};
+   return{success:true,queued:priorEvent,duplicate:true,count:list.length,prototype:true};
+  }
+ }else{
+  var duplicate=list.some(function(x){return x&&!x.eventId&&x.type===safe.type&&x.lessonId===safe.lessonId&&x.dayNumber===safe.dayNumber&&x.completed===safe.completed;});
+  if(duplicate)return{success:true,queued:safe,duplicate:true,count:list.length,prototype:true};
+ }
  /* Each logical event gets its own immutable localStorage key. Distinct tabs
     therefore never read-modify-write the shared queue array and cannot erase
     one another's concurrent additions. A same-event race converges on one key. */
@@ -63,13 +74,13 @@ function queueProgress(item){
   var key=itemKey(safe),existing=localStorage.getItem(key);
   if(existing!=null){
    var prior=JSON.parse(existing);
-   if(prior.type!==safe.type||prior.lessonId!==safe.lessonId||prior.dayNumber!==safe.dayNumber||prior.completed!==safe.completed)
-    return{success:false,reason:"QUEUE_ITEM_KEY_CONFLICT",prototype:true};
+   if(prior.type!==safe.type||prior.lessonId!==safe.lessonId||prior.dayNumber!==safe.dayNumber||prior.completed!==safe.completed||String(prior.eventId||"")!==String(safe.eventId||""))
+    return{success:false,reason:eventId?"EVENT_ID_PAYLOAD_CONFLICT":"QUEUE_ITEM_KEY_CONFLICT",prototype:true};
    return{success:true,queued:prior,duplicate:true,count:list.length+1,prototype:true};
   }
   localStorage.setItem(key,JSON.stringify(safe));
   var verify=JSON.parse(localStorage.getItem(key)||"null");
-  if(!verify||verify.type!==safe.type||verify.lessonId!==safe.lessonId||verify.dayNumber!==safe.dayNumber||verify.completed!==safe.completed)
+  if(!verify||verify.type!==safe.type||verify.lessonId!==safe.lessonId||verify.dayNumber!==safe.dayNumber||verify.completed!==safe.completed||String(verify.eventId||"")!==String(safe.eventId||""))
    return{success:false,reason:"QUEUE_WRITE_UNVERIFIED",prototype:true};
   return{success:true,queued:safe,duplicate:false,count:list.length+1,prototype:true};
  }catch(e){return{success:false,reason:"QUEUE_WRITE_FAILED",prototype:true};}
