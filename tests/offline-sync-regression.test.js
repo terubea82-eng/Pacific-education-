@@ -243,3 +243,20 @@ test("missing server acknowledgement leaves queued progress untouched", () => {
   assert.equal(result.queuePreserved, true);
   assert.deepEqual(runtime.getQueueStatus().items, before);
 });
+
+
+test("dashboard lesson completion uses an accepted offline queue event type", () => {
+  const dashboardSource = fs.readFileSync("js/dashboards.js", "utf8");
+  const call = dashboardSource.match(/offlineRuntime\.queueProgress\(\s*\{\s*type:\s*"([^"]+)"/);
+  assert.ok(call, "dashboard must submit its lesson completion event to the offline queue");
+
+  const { window } = loadPrototype();
+  const result = window.PacificEducationOfflineRuntime.queueProgress({
+    type: call[1],
+    lessonId: "day-7",
+    dayNumber: 7,
+    completed: true
+  });
+  assert.equal(result.success, true, "dashboard event type must be accepted by the offline queue");
+  assert.equal(window.PacificEducationOfflineRuntime.getQueueStatus().count, 1);
+});
