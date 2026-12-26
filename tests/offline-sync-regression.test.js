@@ -260,3 +260,50 @@ test("dashboard lesson completion uses an accepted offline queue event type", ()
   assert.equal(result.success, true, "dashboard event type must be accepted by the offline queue");
   assert.equal(window.PacificEducationOfflineRuntime.getQueueStatus().count, 1);
 });
+
+
+test("distinct event IDs preserve separate attempts with identical lesson metadata", () => {
+  const { window } = loadPrototype();
+  const runtime = window.PacificEducationOfflineRuntime;
+  const first = runtime.queueProgress({ eventId: "attempt-001", type: "lesson_completion", lessonId: "day-4", dayNumber: 4, completed: true });
+  const second = runtime.queueProgress({ eventId: "attempt-002", type: "lesson_completion", lessonId: "day-4", dayNumber: 4, completed: true });
+  assert.equal(first.success, true);
+  assert.equal(second.success, true);
+  assert.equal(runtime.getQueueStatus().count, 2);
+  assert.deepEqual(runtime.getQueueStatus().items.map(item => item.eventId).sort(), ["attempt-001", "attempt-002"]);
+});
+
+test("retry with the same event ID is idempotent and retains the original record", () => {
+  const { window } = loadPrototype();
+  const runtime = window.PacificEducationOfflineRuntime;
+  const input = { eventId: "attempt-retry-001", type: "lesson_completion", lessonId: "day-5", dayNumber: 5, completed: true };
+  const first = runtime.queueProgress(input);
+  const retry = runtime.queueProgress(input);
+  assert.equal(first.success, true);
+  assert.equal(retry.success, true);
+  assert.equal(retry.duplicate, true);
+  assert.equal(retry.queued.eventId, "attempt-retry-001");
+  assert.equal(runtime.getQueueStatus().count, 1);
+});
+
+test("reusing an event ID with a different payload fails without overwriting", () => {
+  const { window, storage } = loadPrototype();
+  const runtime = window.PacificEducationOfflineRuntime;
+  const first = runtime.queueProgress({ eventId: "attempt-collision-001", type: "lesson_completion", lessonId: "day-6", dayNumber: 6, completed: true });
+  const before = runtime.getQueueStatus().items;
+  const collision = runtime.queueProgress({ eventId: "attempt-collision-001", type: "lesson_completion", lessonId: "day-7", dayNumber: 7, completed: true });
+  assert.equal(first.success, true);
+  assert.equal(collision.success, false);
+  assert.equal(collision.reason, "EVENT_ID_PAYLOAD_CONFLICT");
+  assert.deepEqual(runtime.getQueueStatus().items, before);
+  assert.equal(storage.has("pacificEducationOfflineProgressQueue:item:event:attempt-collision-001"), true);
+});
+
+test("sync batch reuses the persisted event ID rather than recomputing a payload hash", () => {
+  const { window } = loadPrototype();
+  const runtime = window.PacificEducationOfflineRuntime;
+  runtime.queueProgress({ eventId: "stable-server-id-001", type: "lesson_completion", lessonId: "day-8", dayNumber: 8, completed: true });
+  const batch = window.PacificEducationOfflineSyncController.buildSyncBatch();
+  assert.equal(batch.success, true);
+  assert.equal(batch.items[0].eventId, "stable-server-id-001");
+});
