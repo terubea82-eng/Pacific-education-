@@ -346,10 +346,10 @@
                 continue;
             }
 
-            return true;
+            return entry;
         }
 
-        return false;
+        return null;
     }
 
     /* =====================================================
@@ -1092,9 +1092,9 @@
         };
 
         try {
-            return !!core.recordLessonCompletion(
+            return core.recordLessonCompletion(
                 completionData
-            );
+            ) || false;
         } catch (error) {
             console.error(
                 "Pacific Education: Core lesson completion failed.",
@@ -1279,15 +1279,12 @@
         /*
          * Never create duplicate completion.
          */
-        let completionResult;
-
-        if (
+        let completionResult =
             currentLessonAlreadyCompleted(
                 currentDay
-            )
-        ) {
-            completionResult = true;
-        } else {
+            );
+
+        if (!completionResult) {
             completionResult =
                 recordCurrentLessonCompletion(
                     currentLesson
@@ -1353,16 +1350,27 @@
                 offlineRuntime &&
                 typeof offlineRuntime.queueProgress === "function"
             ) {
-                var queueResult = offlineRuntime.queueProgress({
-                    type: "lesson_completion",
-                    lessonId: "day-" + currentDay,
-                    dayNumber: currentDay,
-                    completed: true
-                });
-                if (!queueResult || queueResult.success !== true) {
+                if (
+                    completionResult &&
+                    typeof completionResult.completionId === "string" &&
+                    completionResult.completionId.trim()
+                ) {
+                    var queueResult = offlineRuntime.queueProgress({
+                        eventId: completionResult.completionId,
+                        type: "lesson_completion",
+                        lessonId: completionResult.lessonId || "day-" + currentDay,
+                        dayNumber: completionResult.day || currentDay,
+                        completed: true
+                    });
+                    if (!queueResult || queueResult.success !== true) {
+                        console.warn(
+                            "Pacific Education: offline lesson completion was not confirmed in the queue.",
+                            queueResult && queueResult.reason ? queueResult.reason : "QUEUE_WRITE_UNCONFIRMED"
+                        );
+                    }
+                } else {
                     console.warn(
-                        "Pacific Education: offline lesson completion was not confirmed in the queue.",
-                        queueResult && queueResult.reason ? queueResult.reason : "QUEUE_WRITE_UNCONFIRMED"
+                        "Pacific Education: stable Core completion ID unavailable; offline queue handoff skipped."
                     );
                 }
             }
