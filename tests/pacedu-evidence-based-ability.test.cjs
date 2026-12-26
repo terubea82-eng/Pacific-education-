@@ -187,3 +187,39 @@ test("teacher ability selector prefers the selected learner's marked-evidence re
   assert.equal(selectorWindow.PacificEducationCapabilitySelector.getCapability(), "advanced");
   assert.equal(evaluations, 1);
 });
+test("term mark history is never truncated and preserves all existing records", () => {
+  const { api, storage } = harness();
+  const prior = Array.from({ length: 2005 }, (_, i) => ({ id: "old-" + i }));
+  storage.setItem("pacificEducationTermExaminationMarksV1", JSON.stringify(prior));
+  const saved = api.recordTermMark({ studentId: "STU-001", classId: "CLASS-REF-1", term: "Term 1", subject: "English", mark: 30, maximum: 50 });
+  assert.equal(saved.success, true);
+  const after = JSON.parse(storage.getItem("pacificEducationTermExaminationMarksV1"));
+  assert.equal(after.length, 2006);
+  assert.equal(after[0].id, "old-0");
+});
+
+test("malformed term-mark history is preserved and blocks new writes", () => {
+  const { api, storage } = harness();
+  const corrupt = "{malformed-term-history";
+  storage.setItem("pacificEducationTermExaminationMarksV1", corrupt);
+  const result = api.recordTermMark({ studentId: "STU-001", classId: "CLASS-REF-1", term: "Term 1", subject: "English", mark: 30, maximum: 50 });
+  assert.equal(result.success, false);
+  assert.equal(storage.getItem("pacificEducationTermExaminationMarksV1"), corrupt);
+});
+
+test("malformed teacher-review history makes evaluation fail closed without replacing it", () => {
+  const { api, storage } = harness();
+  const corrupt = "{malformed-review-history";
+  storage.setItem("pacificEducationActivityResponses", JSON.stringify([
+    activity("STU-001", 1, "teacher-approved"),
+    activity("STU-001", 2, "teacher-approved"),
+    activity("STU-001", 3, "teacher-approved"),
+    activity("STU-001", 4, "teacher-approved"),
+    activity("STU-001", 5, "teacher-approved")
+  ]));
+  storage.setItem("pacificEducationTermExaminationMarksV1", JSON.stringify([{studentId:"STU-001",classId:"CLASS-REF-1",term:"Term 1",subject:"English",mark:45,maximum:50}]));
+  storage.setItem("pacificEducationAbilityReviewRecordsV1", corrupt);
+  const result = api.evaluate({ studentId: "STU-001", classId: "CLASS-REF-1", term: "Term 1", subject: "English" });
+  assert.equal(result.status, "evidence-storage-unavailable");
+  assert.equal(storage.getItem("pacificEducationAbilityReviewRecordsV1"), corrupt);
+});
