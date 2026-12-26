@@ -15,6 +15,7 @@ var lastTransitionAt=Date.now();
 var lastTransition=null;
 function runtime(){return window.PacificEducationOfflineRuntime||null;}
 function eventId(item){
+ if(item&&typeof item.eventId==="string"&&item.eventId.trim())return item.eventId;
  var s=[item&&item.type||"",item&&item.lessonId||"",item&&item.dayNumber||"",item&&item.completed?"1":"0"].join("|"),h=2166136261;
  for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}
  return "pe-"+(h>>>0).toString(16);
