@@ -247,7 +247,7 @@ test("missing server acknowledgement leaves queued progress untouched", () => {
 
 test("dashboard lesson completion uses an accepted offline queue event type", () => {
   const dashboardSource = fs.readFileSync("js/dashboards.js", "utf8");
-  const call = dashboardSource.match(/offlineRuntime\.queueProgress\(\s*\{\s*type:\s*"([^"]+)"/);
+  const call = dashboardSource.match(/offlineRuntime\\.queueProgress\\(\\s*\\{\\s*(?:eventId:\\s*[^,]+,\\s*)?type:\\s*"([^"]+)"/);
   assert.ok(call, "dashboard must submit its lesson completion event to the offline queue");
 
   const { window } = loadPrototype();
