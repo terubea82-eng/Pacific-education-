@@ -247,7 +247,7 @@ test("missing server acknowledgement leaves queued progress untouched", () => {
 
 test("dashboard lesson completion uses an accepted offline queue event type", () => {
   const dashboardSource = fs.readFileSync("js/dashboards.js", "utf8");
-  const call = dashboardSource.match(/offlineRuntime\.queueProgress\(\s*\{\s*type:\s*"([^"]+)"/);
+  const call = dashboardSource.match(/offlineRuntime\.queueProgress\(\s*\{\s*(?:eventId:\s*[^,]+,\s*)?type:\s*"([^"]+)"/);
   assert.ok(call, "dashboard must submit its lesson completion event to the offline queue");
 
   const { window } = loadPrototype();
@@ -306,4 +306,24 @@ test("sync batch reuses the persisted event ID rather than recomputing a payload
   const batch = window.PacificEducationOfflineSyncController.buildSyncBatch();
   assert.equal(batch.success, true);
   assert.equal(batch.items[0].eventId, "stable-server-id-001");
+});
+
+
+test("dashboard offline completion handoff uses the Core completion ID and reuses existing history records", () => {
+  const dashboardSource = fs.readFileSync("js/dashboards.js", "utf8");
+  const duplicateHelper = dashboardSource.match(/function currentLessonAlreadyCompleted\(day\) \{[\s\S]*?\n    \}/);
+  assert.ok(duplicateHelper, "existing Core completion lookup must remain present");
+  assert.match(duplicateHelper[0], /return entry;/);
+  assert.match(duplicateHelper[0], /return null;/);
+  assert.match(dashboardSource, /let completionResult =\s*currentLessonAlreadyCompleted\(\s*currentDay\s*\)/);
+  assert.match(dashboardSource, /eventId:\s*completionResult\.completionId/);
+  assert.match(dashboardSource, /typeof completionResult\.completionId === "string"/);
+  assert.match(dashboardSource, /stable Core completion ID unavailable; offline queue handoff skipped/);
+});
+
+test("dashboard completion helper preserves the Core completion record instead of reducing it to a boolean", () => {
+  const dashboardSource = fs.readFileSync("js/dashboards.js", "utf8");
+  const helper = dashboardSource.match(/function recordCurrentLessonCompletion\([\s\S]*?\n    \}\n\n    \/\* =====================================================\n       ADVANCE TO NEXT LESSON/);
+  assert.ok(helper, "Core completion adapter must remain present");
+  assert.match(helper[0], /return core\.recordLessonCompletion\(\s*completionData\s*\) \|\| false/);
 });
