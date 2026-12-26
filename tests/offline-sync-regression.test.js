@@ -270,7 +270,7 @@ test("distinct event IDs preserve separate attempts with identical lesson metada
   assert.equal(first.success, true);
   assert.equal(second.success, true);
   assert.equal(runtime.getQueueStatus().count, 2);
-  assert.deepEqual(runtime.getQueueStatus().items.map(item => item.eventId).sort(), ["attempt-001", "attempt-002"]);
+  assert.deepEqual(Array.from(runtime.getQueueStatus().items, item => item.eventId).sort(), ["attempt-001", "attempt-002"]);
 });
 
 test("retry with the same event ID is idempotent and retains the original record", () => {
