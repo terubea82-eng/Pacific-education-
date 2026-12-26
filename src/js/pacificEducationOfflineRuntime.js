@@ -36,7 +36,7 @@ function q(){
    if(!item||typeof item!=="object"||Array.isArray(item)||
       typeof item.type!=="string"||typeof item.lessonId!=="string"||
       !Number.isInteger(item.dayNumber)||typeof item.completed!=="boolean"||
-      typeof item.queuedAt!=="string")throw new Error("QUEUE_ITEM_CORRUPT");
+      typeof item.queuedAt!=="string"||\n      (item.eventId!=null&&(typeof item.eventId!=="string"||!item.eventId.trim())))throw new Error("QUEUE_ITEM_CORRUPT");
    result.push(item);
   });
  }catch(e){return null;}
@@ -69,7 +69,7 @@ function queueProgress(item){
   }
   localStorage.setItem(key,JSON.stringify(safe));
   var verify=JSON.parse(localStorage.getItem(key)||"null");
-  if(!verify||verify.type!==safe.type||verify.lessonId!==safe.lessonId||verify.dayNumber!==safe.dayNumber||verify.completed!==safe.completed)
+  if(!verify||verify.type!==safe.type||verify.lessonId!==safe.lessonId||verify.dayNumber!==safe.dayNumber||verify.completed!==safe.completed||String(verify.eventId||"")!==String(safe.eventId||""))
    return{success:false,reason:"QUEUE_WRITE_UNVERIFIED",prototype:true};
   return{success:true,queued:safe,duplicate:false,count:list.length+1,prototype:true};
  }catch(e){return{success:false,reason:"QUEUE_WRITE_FAILED",prototype:true};}
