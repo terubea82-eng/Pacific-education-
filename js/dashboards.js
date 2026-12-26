@@ -1353,12 +1353,18 @@
                 offlineRuntime &&
                 typeof offlineRuntime.queueProgress === "function"
             ) {
-                offlineRuntime.queueProgress({
-                    type: "lesson-completed",
+                var queueResult = offlineRuntime.queueProgress({
+                    type: "lesson_completion",
                     lessonId: "day-" + currentDay,
                     dayNumber: currentDay,
                     completed: true
                 });
+                if (!queueResult || queueResult.success !== true) {
+                    console.warn(
+                        "Pacific Education: offline lesson completion was not confirmed in the queue.",
+                        queueResult && queueResult.reason ? queueResult.reason : "QUEUE_WRITE_UNCONFIRMED"
+                    );
+                }
             }
         } catch (offlineError) {
             console.warn(
