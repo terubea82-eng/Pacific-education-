@@ -55,3 +55,54 @@ test("legacy 365-day lesson and learning history remain intact",()=>{
   assert.equal(runtime.adapter.getCurrent(),null);
   assert.equal(JSON.stringify(runtime.core.getState()),before);
 });
+
+
+test("teacher approval scope must match the exact learner as well as class and curriculum scope", () => {
+  const runtime = loadRuntime();
+  const contract = runtime.window.PacEdu115DayEventSourceContract;
+  const record = {
+    schemaVersion: 1,
+    calendarVersion: "pacedu-115-v1",
+    eventId: "evt-synthetic-approval-001",
+    academicYearId: "AY-synthetic-2027",
+    termId: "term-1",
+    dayOfTerm: 1,
+    instructionalDayNumber: 1,
+    classId: "class-synthetic-A",
+    studentId: "student-synthetic-A",
+    subjectId: "subject-synthetic-math",
+    activityId: "activity-synthetic-001",
+    occurredAt: "2026-12-20T00:00:00.000Z",
+    curriculumEvidence: {
+      sourceAuthority: "FIJI_MINISTRY_OF_EDUCATION",
+      verificationStatus: "SOURCE_VERIFIED",
+      sourceDocumentId: "doc-synthetic-001",
+      sourceTitle: "Synthetic curriculum source",
+      sourceEdition: "synthetic-edition",
+      indicatorId: "indicator-synthetic-001",
+      sourceUri: "https://example.invalid/source",
+      verifiedBy: "reviewer-synthetic",
+      verifiedAt: "2026-12-20T00:00:00.000Z",
+      userReviewStatus: "USER_REVIEWED",
+      reviewedBy: "teacher-synthetic",
+      reviewedAt: "2026-12-20T00:00:00.000Z"
+    },
+    teacherApproval: {
+      status: "APPROVED",
+      approvedBy: "teacher-synthetic",
+      approvedAt: "2026-12-20T00:00:00.000Z",
+      scope: {}
+    },
+    provenance: {
+      sourceSystem: "synthetic-test",
+      sourceRecordId: "record-synthetic-001",
+      recordedAt: "2026-12-20T00:00:00.000Z"
+    }
+  };
+  const scopeFields = ["academicYearId", "calendarVersion", "classId", "studentId", "subjectId", "termId", "dayOfTerm", "instructionalDayNumber", "activityId"];
+  for (const field of scopeFields) record.teacherApproval.scope[field] = record[field];
+  record.teacherApproval.scope.studentId = "student-synthetic-B";
+  assert.equal(contract.validateSourceRecord(record).reason, "TEACHER_APPROVAL_SCOPE_MISMATCH");
+  record.teacherApproval.scope.studentId = record.studentId;
+  assert.equal(contract.validateSourceRecord(record).valid, true);
+});
