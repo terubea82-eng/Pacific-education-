@@ -4,7 +4,7 @@ const assert=require("node:assert/strict");
 const contract=require("../src/js/pacedu115DayEventSourceContract.js");
 
 function validRecord(){
-  const scope={academicYearId:"AY-2027",calendarVersion:"pacedu-115-v1",classId:"CLASS-5A",subjectId:"MATHEMATICS",termId:"Term 2",dayOfTerm:1,instructionalDayNumber:46,activityId:"ACTIVITY-MATH-046"};
+  const scope={academicYearId:"AY-2027",calendarVersion:"pacedu-115-v1",classId:"CLASS-5A",studentId:"STUDENT-001",subjectId:"MATHEMATICS",termId:"Term 2",dayOfTerm:1,instructionalDayNumber:46,activityId:"ACTIVITY-MATH-046"};
   return {
     schemaVersion:1,calendarVersion:"pacedu-115-v1",eventId:"EVT-AY27-MATH-046-001",
     academicYearId:scope.academicYearId,classId:scope.classId,studentId:"STUDENT-001",
