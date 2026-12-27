@@ -65,7 +65,7 @@ test("teacher approval scope must match the exact learner as well as class and c
     calendarVersion: "pacedu-115-v1",
     eventId: "evt-synthetic-approval-001",
     academicYearId: "AY-synthetic-2027",
-    termId: "term-1",
+    termId: "Term 1",
     dayOfTerm: 1,
     instructionalDayNumber: 1,
     classId: "class-synthetic-A",
