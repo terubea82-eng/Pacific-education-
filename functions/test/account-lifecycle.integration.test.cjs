@@ -22,7 +22,11 @@ before(async () => {
     db,
     authAdmin: {
       getUser: async (uid) => {
-        if (!knownAuthUsers.has(uid)) throw new Error("auth user not found");
+        if (!knownAuthUsers.has(uid)) {
+          const error = new Error("auth user not found");
+          error.code = "auth/user-not-found";
+          throw error;
+        }
         return { uid };
       },
     },
