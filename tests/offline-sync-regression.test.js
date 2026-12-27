@@ -334,7 +334,7 @@ function syntheticIdentity(overrides = {}) {
     schemaVersion: 1,
     calendarVersion: "pacedu-115-v1",
     academicYearId: "AY-synthetic-2027",
-    termId: "term-1",
+    termId: "Term 1",
     dayOfTerm: 1,
     instructionalDayNumber: 1,
     classId: "class-synthetic-A",
