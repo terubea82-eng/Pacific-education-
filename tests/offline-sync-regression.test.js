@@ -327,3 +327,92 @@ test("dashboard completion helper preserves the Core completion record instead o
   assert.ok(helper, "Core completion adapter must remain present");
   assert.match(helper[0], /return core\.recordLessonCompletion\(\s*completionData\s*\) \|\| false/);
 });
+
+
+function syntheticIdentity(overrides = {}) {
+  return {
+    schemaVersion: 1,
+    calendarVersion: "pacedu-115-v1",
+    academicYearId: "AY-synthetic-2027",
+    termId: "term-1",
+    dayOfTerm: 1,
+    instructionalDayNumber: 1,
+    classId: "class-synthetic-A",
+    studentId: "student-synthetic-A",
+    subjectId: "subject-synthetic-math",
+    activityId: "activity-synthetic-001",
+    ...overrides
+  };
+}
+
+test("identity-scoped queue preserves the complete envelope in storage and sync batches", () => {
+  const { window } = loadPrototype();
+  const identity = syntheticIdentity();
+  const queued = window.PacificEducationOfflineRuntime.queueProgress({
+    eventId: "evt-synthetic-a",
+    type: "lesson_completion",
+    lessonId: "day-1",
+    dayNumber: 1,
+    completed: true,
+    ...identity
+  });
+  assert.equal(queued.success, true);
+  const batch = window.PacificEducationOfflineSyncController.buildSyncBatch();
+  assert.equal(batch.success, true);
+  for (const [key, value] of Object.entries(identity)) assert.equal(batch.items[0][key], value, key);
+});
+
+test("different learners with otherwise identical progress do not conflict or deduplicate", () => {
+  const { window } = loadPrototype();
+  const runtime = window.PacificEducationOfflineRuntime;
+  const a = runtime.queueProgress({
+    eventId: "evt-learner-a", type: "lesson_completion", lessonId: "day-1", dayNumber: 1, completed: true,
+    ...syntheticIdentity({ studentId: "student-synthetic-A" })
+  });
+  const b = runtime.queueProgress({
+    eventId: "evt-learner-b", type: "lesson_completion", lessonId: "day-1", dayNumber: 1, completed: false,
+    ...syntheticIdentity({ studentId: "student-synthetic-B" })
+  });
+  assert.equal(a.success, true);
+  assert.equal(b.success, true);
+  assert.equal(runtime.getQueueStatus().count, 2);
+  assert.equal(window.PacificEducationOfflineSyncController.conflictSummary().count, 0);
+});
+
+test("contradictory outcomes in the same complete learner scope require review", () => {
+  const { window } = loadPrototype();
+  const runtime = window.PacificEducationOfflineRuntime;
+  const identity = syntheticIdentity();
+  runtime.queueProgress({ eventId: "evt-scope-false", type: "lesson_completion", lessonId: "day-1", dayNumber: 1, completed: false, ...identity });
+  runtime.queueProgress({ eventId: "evt-scope-true", type: "lesson_completion", lessonId: "day-1", dayNumber: 1, completed: true, ...identity });
+  const summary = window.PacificEducationOfflineSyncController.conflictSummary();
+  assert.equal(summary.count, 1);
+  assert.equal(summary.pendingCount, 1);
+});
+
+test("partial identity envelopes fail closed without changing existing legacy entries", () => {
+  const { window, storage } = loadPrototype();
+  const runtime = window.PacificEducationOfflineRuntime;
+  const legacy = runtime.queueProgress({ type: "progress", lessonId: "legacy-day-1", dayNumber: 1, completed: true });
+  assert.equal(legacy.success, true);
+  const before = runtime.getQueueStatus().items;
+  const partial = runtime.queueProgress({
+    eventId: "evt-partial", type: "lesson_completion", lessonId: "day-1", dayNumber: 1, completed: true,
+    studentId: "student-synthetic-A", classId: "class-synthetic-A"
+  });
+  assert.equal(partial.success, false);
+  assert.equal(partial.reason, "INVALID_IDENTITY_ENVELOPE");
+  assert.deepEqual(runtime.getQueueStatus().items, before);
+  assert.equal(storage.size, 1);
+});
+
+test("legacy and identity-scoped records do not generate cross-scope conflicts", () => {
+  const { window } = loadPrototype();
+  const runtime = window.PacificEducationOfflineRuntime;
+  runtime.queueProgress({ type: "progress", lessonId: "day-1", dayNumber: 1, completed: false });
+  runtime.queueProgress({
+    eventId: "evt-scoped", type: "progress", lessonId: "day-1", dayNumber: 1, completed: true,
+    ...syntheticIdentity()
+  });
+  assert.equal(window.PacificEducationOfflineSyncController.conflictSummary().count, 0);
+});
