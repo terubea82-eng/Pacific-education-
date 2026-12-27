@@ -38,7 +38,9 @@
         try {
             var parsed = JSON.parse(raw);
             if (!Array.isArray(parsed) || parsed.some(function(item) {
-                return !item || typeof item !== "object" || Array.isArray(item);
+                return !item || typeof item !== "object" || Array.isArray(item) ||
+                    (item.classId !== undefined && item.classId !== null && typeof item.classId !== "string") ||
+                    (item.indicatorId !== undefined && item.indicatorId !== null && typeof item.indicatorId !== "string");
             })) {
                 return { status: "unreadable", error: "COVERAGE_STORAGE_INVALID_SHAPE", raw: raw, records: null };
             }
