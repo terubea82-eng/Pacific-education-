@@ -100,6 +100,10 @@ test("identical request IDs replay safely and conflicting reuse is rejected", as
   const replay = await handlers.provisionMembership(adminRequest(payload()));
   assert.equal(replay.replayed, true);
   await assert.rejects(
+    handlers.provisionMembership(adminRequest(payload(), "different-synthetic-admin")),
+    (error) => error instanceof HttpsError && error.code === "already-exists"
+  );
+  await assert.rejects(
     handlers.provisionMembership(adminRequest(payload({ role: "teacher" }))),
     (error) => error instanceof HttpsError && error.code === "already-exists"
   );
