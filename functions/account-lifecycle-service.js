@@ -101,8 +101,11 @@ function createAccountLifecycleHandlers({ db, authAdmin, HttpsError, serverTimes
 
     try {
       await authAdmin.getUser(data.targetUid);
-    } catch (_) {
-      fail(HttpsError, "not-found", "The target must be an existing Firebase Authentication user.");
+    } catch (error) {
+      if (error && error.code === "auth/user-not-found") {
+        fail(HttpsError, "not-found", "The target must be an existing Firebase Authentication user.");
+      }
+      fail(HttpsError, "internal", "Firebase Authentication could not verify the target identity.");
     }
 
     return commitOperation({
