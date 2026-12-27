@@ -10,7 +10,7 @@
 })(typeof window!=="undefined"?window:this,function(calendar){
   "use strict";
   var VERSION="pacedu-115-v1";
-  var SCOPE_FIELDS=["academicYearId","calendarVersion","classId","subjectId","termId","dayOfTerm","instructionalDayNumber","activityId"];
+  var SCOPE_FIELDS=["academicYearId","calendarVersion","classId","studentId","subjectId","termId","dayOfTerm","instructionalDayNumber","activityId"];
   function object(v){return !!v&&typeof v==="object"&&!Array.isArray(v);}
   function nonblank(v){return typeof v==="string"&&v.trim().length>0;}
   function isoDate(v){
