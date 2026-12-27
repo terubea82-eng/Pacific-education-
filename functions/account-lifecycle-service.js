@@ -51,7 +51,7 @@ function createAccountLifecycleHandlers({ db, authAdmin, HttpsError, serverTimes
   async function commitOperation({ actorUid, requestId, operation, targetUid, classId, payload, mutate }) {
     const operationRef = db.doc(`adminOperations/${requestId}`);
     const auditRef = db.doc(`securityAuditEvents/${requestId}`);
-    const fingerprint = JSON.stringify({ operation, targetUid, classId: classId || null, payload });
+    const fingerprint = JSON.stringify({ actorUid, operation, targetUid, classId: classId || null, payload });
     return db.runTransaction(async (transaction) => {
       const prior = await transaction.get(operationRef);
       if (prior.exists) {
