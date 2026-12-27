@@ -16,8 +16,11 @@ var lastTransition=null;
 function runtime(){return window.PacificEducationOfflineRuntime||null;}
 function eventId(item){
  if(item&&typeof item.eventId==="string"&&item.eventId.trim())return item.eventId;
- var identity=["academicYearId","calendarVersion","termId","dayOfTerm","instructionalDayNumber","classId","studentId","subjectId","activityId"].map(function(k){return item&&item[k]!==undefined?item[k]:"";}).join("|");
- var s=[identity,item&&item.type||"",item&&item.lessonId||"",item&&item.dayNumber||"",item&&item.completed?"1":"0"].join("|"),h=2166136261;
+ var identityFields=["academicYearId","calendarVersion","termId","dayOfTerm","instructionalDayNumber","classId","studentId","subjectId","activityId"];
+ var hasIdentity=identityFields.every(function(k){return item&&item[k]!==undefined;});
+ var identity=hasIdentity?identityFields.map(function(k){return item[k];}).join("|"):"";
+ var payload=[item&&item.type||"",item&&item.lessonId||"",item&&item.dayNumber||"",item&&item.completed?"1":"0"].join("|");
+ var s=hasIdentity?identity+"|"+payload:payload,h=2166136261;
  for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}
  return "pe-"+(h>>>0).toString(16);
 }
