@@ -44,9 +44,18 @@ function q(){
 }
 function safeString(v,max){if(typeof v!=="string")return null;var t=v.trim();if(!t||t.length>max||/[<>"'\`\r\n]/.test(t))return null;return t;}
 function safeDay(v){var n=Number(v);return Number.isInteger(n)&&n>=1&&n<=365?n:null;}
+function identityScopeKey(item){
+ var fields=["academicYearId","calendarVersion","termId","dayOfTerm","instructionalDayNumber","classId","studentId","subjectId","activityId"];
+ if(!item||!fields.every(function(field){return item[field]!==undefined;}))return "legacy";
+ return JSON.stringify(fields.map(function(field){return item[field];}));
+}
+function sameQueuePayload(a,b){
+ var fields=["type","lessonId","dayNumber","completed","eventId","schemaVersion","calendarVersion","academicYearId","termId","dayOfTerm","instructionalDayNumber","classId","studentId","subjectId","activityId"];
+ return fields.every(function(field){return (a&&a[field])===(b&&b[field]);});
+}
 function itemKey(item){
  if(item.eventId)return ITEM_PREFIX+"event:"+encodeURIComponent(item.eventId);
- return ITEM_PREFIX+encodeURIComponent(item.type)+"|"+encodeURIComponent(item.lessonId||"")+"|"+item.dayNumber+"|"+(item.completed?"1":"0");
+ return ITEM_PREFIX+encodeURIComponent(identityScopeKey(item))+"|"+encodeURIComponent(item.type)+"|"+encodeURIComponent(item.lessonId||"")+"|"+item.dayNumber+"|"+(item.completed?"1":"0");
 }
 function queueProgress(item){
  item=item&&typeof item==="object"?item:{};
@@ -55,16 +64,30 @@ function queueProgress(item){
  if(!ALLOWED_TYPES[type]||dayNumber===null||(item.eventId!=null&&!eventId))return{success:false,reason:"INVALID_PROTOTYPE_QUEUE_ITEM",prototype:true};
  var safe={type:type,lessonId:lessonId,dayNumber:dayNumber,completed:Boolean(item.completed),queuedAt:new Date().toISOString()};
  if(eventId)safe.eventId=eventId;
+ var identityFields=["schemaVersion","calendarVersion","academicYearId","termId","dayOfTerm","instructionalDayNumber","classId","studentId","subjectId","activityId"];
+ var hasIdentity=identityFields.some(function(field){return item[field]!==undefined;});
+ if(hasIdentity){
+  for(var i=0;i<identityFields.length;i++){
+   var field=identityFields[i],value=item[field];
+   if(field==="schemaVersion"||field==="dayOfTerm"||field==="instructionalDayNumber"){
+    if(!Number.isInteger(value)||value<1||(field==="instructionalDayNumber"&&value>115))return{success:false,reason:"INVALID_IDENTITY_ENVELOPE",prototype:true};
+   }else{
+    value=safeString(value,128);
+    if(!value)return{success:false,reason:"INVALID_IDENTITY_ENVELOPE",prototype:true};
+   }
+   safe[field]=value;
+  }
+ }
  var list=q();
  if(!Array.isArray(list))return{success:false,reason:"QUEUE_STORAGE_CORRUPT",prototype:true};
  if(eventId){
   var priorEvent=list.find(function(x){return x&&x.eventId===eventId;});
   if(priorEvent){
-   if(priorEvent.type!==safe.type||priorEvent.lessonId!==safe.lessonId||priorEvent.dayNumber!==safe.dayNumber||priorEvent.completed!==safe.completed)return{success:false,reason:"EVENT_ID_PAYLOAD_CONFLICT",prototype:true};
+   if(!sameQueuePayload(priorEvent,safe))return{success:false,reason:"EVENT_ID_PAYLOAD_CONFLICT",prototype:true};
    return{success:true,queued:priorEvent,duplicate:true,count:list.length,prototype:true};
   }
  }else{
-  var duplicate=list.some(function(x){return x&&!x.eventId&&x.type===safe.type&&x.lessonId===safe.lessonId&&x.dayNumber===safe.dayNumber&&x.completed===safe.completed;});
+  var duplicate=list.some(function(x){return x&&!x.eventId&&identityScopeKey(x)===identityScopeKey(safe)&&x.type===safe.type&&x.lessonId===safe.lessonId&&x.dayNumber===safe.dayNumber&&x.completed===safe.completed;});
   if(duplicate)return{success:true,queued:safe,duplicate:true,count:list.length,prototype:true};
  }
  /* Each logical event gets its own immutable localStorage key. Distinct tabs
@@ -74,13 +97,13 @@ function queueProgress(item){
   var key=itemKey(safe),existing=localStorage.getItem(key);
   if(existing!=null){
    var prior=JSON.parse(existing);
-   if(prior.type!==safe.type||prior.lessonId!==safe.lessonId||prior.dayNumber!==safe.dayNumber||prior.completed!==safe.completed||String(prior.eventId||"")!==String(safe.eventId||""))
+   if(!sameQueuePayload(prior,safe))
     return{success:false,reason:eventId?"EVENT_ID_PAYLOAD_CONFLICT":"QUEUE_ITEM_KEY_CONFLICT",prototype:true};
    return{success:true,queued:prior,duplicate:true,count:list.length+1,prototype:true};
   }
   localStorage.setItem(key,JSON.stringify(safe));
   var verify=JSON.parse(localStorage.getItem(key)||"null");
-  if(!verify||verify.type!==safe.type||verify.lessonId!==safe.lessonId||verify.dayNumber!==safe.dayNumber||verify.completed!==safe.completed||String(verify.eventId||"")!==String(safe.eventId||""))
+  if(!verify||!sameQueuePayload(verify,safe))
    return{success:false,reason:"QUEUE_WRITE_UNVERIFIED",prototype:true};
   return{success:true,queued:safe,duplicate:false,count:list.length+1,prototype:true};
  }catch(e){return{success:false,reason:"QUEUE_WRITE_FAILED",prototype:true};}
@@ -88,7 +111,7 @@ function queueProgress(item){
 function getQueueConflictCandidates(){
  var queue=getQueue(),seen={},duplicates=[];
  (queue.items||[]).forEach(function(item){
-  var key=[item&&item.type||"",item&&item.lessonId||"",item&&item.dayNumber==null?"":item.dayNumber].join("|");
+  var key=[identityScopeKey(item),item&&item.type||"",item&&item.lessonId||"",item&&item.dayNumber==null?"":item.dayNumber].join("|");
   if(seen[key]&&seen[key].completed!==item.completed)duplicates.push({key:key,requiresReview:true});
   else if(!seen[key])seen[key]=item;
  });
