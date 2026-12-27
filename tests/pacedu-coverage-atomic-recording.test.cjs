@@ -36,6 +36,23 @@ test("malformed coverage data is reported unreadable and preserved byte-for-byte
   assert.equal(writes(), 0);
 });
 
+
+test("coverage storage with invalid class or indicator identity types is rejected and preserved", () => {
+  for (const malformed of [
+    [{ classId: 42, indicatorId: "ind-1", status: "taught" }],
+    [{ classId: "class-1", indicatorId: { value: "ind-1" }, status: "taught" }]
+  ]) {
+    const raw = JSON.stringify(malformed);
+    const { engine, values, writes } = loadEngine({ pacificEducationCurriculumCoverage: raw });
+    assert.equal(engine.storageStatus().status, "unreadable");
+    assert.equal(engine.storageStatus().error, "COVERAGE_STORAGE_INVALID_SHAPE");
+    const result = engine.record({ indicatorId: "ind-2", classId: "class-1" });
+    assert.equal(result.success, false);
+    assert.equal(values.get("pacificEducationCurriculumCoverage"), raw);
+    assert.equal(writes(), 0);
+  }
+});
+
 test("empty coverage storage is distinct from unreadable storage", () => {
   const { engine } = loadEngine();
   assert.equal(engine.storageStatus().status, "empty");
