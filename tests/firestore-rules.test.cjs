@@ -618,3 +618,36 @@ test("suspended accounts cannot upload or read private learner photos", async ()
   await assertFails(getBytes(studentObject));
   await assertFails(getBytes(teacherObject));
 });
+
+
+test("missing account records fail closed for direct Firestore and Storage access", async () => {
+  const classId = "missing-account-class";
+  const studentUid = "missing-account-student";
+  await testEnv.withSecurityRulesDisabled(async (context) => {
+    // Deliberately create a legacy-style membership without accounts/{uid}.
+    await setDoc(doc(context.firestore(), "classes", classId, "members", studentUid), {
+      role: "student",
+      active: true,
+    });
+    await setDoc(doc(context.firestore(), "learnerSubmissions/missing-account-submission"), validPhotoSubmission({
+      studentUid,
+      classId,
+      storagePath: "learnerWork/missing-account-class/missing-account-student/missing-account-submission/photo.jpg",
+    }));
+  });
+
+  const db = testEnv.authenticatedContext(studentUid).firestore();
+  await assertFails(getDoc(doc(db, "learnerSubmissions/missing-account-submission")));
+  await assertFails(setDoc(doc(db, "learnerSubmissions/missing-account-create"), validPhotoSubmission({
+    studentUid,
+    classId,
+    storagePath: "learnerWork/missing-account-class/missing-account-student/missing-account-create/photo.jpg",
+  })));
+
+  const storage = testEnv.authenticatedContext(studentUid).storage();
+  await assertFails(uploadBytes(
+    ref(storage, "learnerWork/missing-account-class/missing-account-student/missing-account-upload/photo.jpg"),
+    new Uint8Array([255, 216, 255, 217]),
+    { contentType: "image/jpeg" },
+  ));
+});
