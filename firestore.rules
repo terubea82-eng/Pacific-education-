@@ -4,8 +4,14 @@ service cloud.firestore {
   match /databases/{database}/documents {
     // Class membership is provisioned by a trusted administrator/server.
     // Clients must never create or change their own role or active status.
+    function accountIsActive(uid) {
+      return exists(/databases/$(database)/documents/accounts/$(uid))
+        && get(/databases/$(database)/documents/accounts/$(uid)).data.status == 'ACTIVE';
+    }
+
     function hasClassRole(classId, expectedRole) {
       return request.auth != null
+        && accountIsActive(request.auth.uid)
         && exists(/databases/$(database)/documents/classes/$(classId)/members/$(request.auth.uid))
         && get(/databases/$(database)/documents/classes/$(classId)/members/$(request.auth.uid)).data.role == expectedRole
         && get(/databases/$(database)/documents/classes/$(classId)/members/$(request.auth.uid)).data.active == true;
@@ -163,7 +169,8 @@ service cloud.firestore {
         && request.resource.data.createdAt is timestamp;
 
       allow get, list: if request.auth != null
-        && (resource.data.studentUid == request.auth.uid
+        && ((resource.data.studentUid == request.auth.uid
+            && assignedStudent(resource.data.classId))
           || assignedTeacher(resource.data.classId));
 
       allow update: if request.auth != null
