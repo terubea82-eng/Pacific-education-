@@ -300,6 +300,7 @@ test("unlisted collections remain denied by default", async () => {
 
 async function seedClassMembership(classId, uid, role, active = true) {
   await testEnv.withSecurityRulesDisabled(async (context) => {
+    await setDoc(doc(context.firestore(), "accounts", uid), { status: "ACTIVE" });
     await setDoc(doc(context.firestore(), "classes", classId, "members", uid), {
       role,
       active,
@@ -559,4 +560,94 @@ test("learner photo evidence cannot be overwritten or deleted by the learner", a
   ));
   await assertFails(deleteObject(studentObject));
   assert.deepEqual(Array.from(new Uint8Array(await getBytes(studentObject))), Array.from(originalBytes));
+});
+
+
+test("suspended accounts cannot directly read or create learner submissions", async () => {
+  const classId = "suspended-account-class";
+  const studentUid = "suspended-account-student";
+  const teacherUid = "suspended-account-teacher";
+  await seedClassMembership(classId, studentUid, "student");
+  await seedClassMembership(classId, teacherUid, "teacher");
+  await testEnv.withSecurityRulesDisabled(async (context) => {
+    await setDoc(doc(context.firestore(), "learnerSubmissions/suspended-account-submission"), validPhotoSubmission({
+      studentUid,
+      classId,
+      storagePath: "learnerWork/suspended-account-class/suspended-account-student/suspended-account-submission/photo.jpg",
+    }));
+    await updateDoc(doc(context.firestore(), "accounts", studentUid), { status: "SUSPENDED" });
+    await updateDoc(doc(context.firestore(), "accounts", teacherUid), { status: "SUSPENDED" });
+  });
+
+  const studentDb = testEnv.authenticatedContext(studentUid).firestore();
+  const teacherDb = testEnv.authenticatedContext(teacherUid).firestore();
+  await assertFails(getDoc(doc(studentDb, "learnerSubmissions/suspended-account-submission")));
+  await assertFails(setDoc(doc(studentDb, "learnerSubmissions/suspended-create"), validPhotoSubmission({
+    studentUid,
+    classId,
+    storagePath: "learnerWork/suspended-account-class/suspended-account-student/suspended-create/photo.jpg",
+  })));
+  await assertFails(getDoc(doc(teacherDb, "learnerSubmissions/suspended-account-submission")));
+});
+
+
+test("suspended accounts cannot upload or read private learner photos", async () => {
+  const classId = "suspended-storage-class";
+  const studentUid = "suspended-storage-student";
+  const teacherUid = "suspended-storage-teacher";
+  await seedClassMembership(classId, studentUid, "student");
+  await seedClassMembership(classId, teacherUid, "teacher");
+  const objectPath = "learnerWork/suspended-storage-class/suspended-storage-student/suspended-photo/photo.jpg";
+  const studentStorage = testEnv.authenticatedContext(studentUid).storage();
+  const teacherStorage = testEnv.authenticatedContext(teacherUid).storage();
+  const studentObject = ref(studentStorage, objectPath);
+  const teacherObject = ref(teacherStorage, objectPath);
+  await assertSucceeds(uploadBytes(studentObject, new Uint8Array([255, 216, 255, 217]), { contentType: "image/jpeg" }));
+  await assertSucceeds(getBytes(teacherObject));
+
+  await testEnv.withSecurityRulesDisabled(async (context) => {
+    await updateDoc(doc(context.firestore(), "accounts", studentUid), { status: "SUSPENDED" });
+    await updateDoc(doc(context.firestore(), "accounts", teacherUid), { status: "SUSPENDED" });
+  });
+
+  await assertFails(uploadBytes(
+    ref(studentStorage, "learnerWork/suspended-storage-class/suspended-storage-student/blocked/photo.jpg"),
+    new Uint8Array([255, 216, 255, 217]),
+    { contentType: "image/jpeg" },
+  ));
+  await assertFails(getBytes(studentObject));
+  await assertFails(getBytes(teacherObject));
+});
+
+
+test("missing account records fail closed for direct Firestore and Storage access", async () => {
+  const classId = "missing-account-class";
+  const studentUid = "missing-account-student";
+  await testEnv.withSecurityRulesDisabled(async (context) => {
+    // Deliberately create a legacy-style membership without accounts/{uid}.
+    await setDoc(doc(context.firestore(), "classes", classId, "members", studentUid), {
+      role: "student",
+      active: true,
+    });
+    await setDoc(doc(context.firestore(), "learnerSubmissions/missing-account-submission"), validPhotoSubmission({
+      studentUid,
+      classId,
+      storagePath: "learnerWork/missing-account-class/missing-account-student/missing-account-submission/photo.jpg",
+    }));
+  });
+
+  const db = testEnv.authenticatedContext(studentUid).firestore();
+  await assertFails(getDoc(doc(db, "learnerSubmissions/missing-account-submission")));
+  await assertFails(setDoc(doc(db, "learnerSubmissions/missing-account-create"), validPhotoSubmission({
+    studentUid,
+    classId,
+    storagePath: "learnerWork/missing-account-class/missing-account-student/missing-account-create/photo.jpg",
+  })));
+
+  const storage = testEnv.authenticatedContext(studentUid).storage();
+  await assertFails(uploadBytes(
+    ref(storage, "learnerWork/missing-account-class/missing-account-student/missing-account-upload/photo.jpg"),
+    new Uint8Array([255, 216, 255, 217]),
+    { contentType: "image/jpeg" },
+  ));
 });

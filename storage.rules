@@ -2,8 +2,14 @@ rules_version = '2';
 
 service firebase.storage {
   match /b/{bucket}/o {
+    function accountIsActive(uid) {
+      return firestore.exists(/databases/(default)/documents/accounts/$(uid))
+        && firestore.get(/databases/(default)/documents/accounts/$(uid)).data.status == 'ACTIVE';
+    }
+
     function hasClassRole(classId, uid, expectedRole) {
       return request.auth != null
+        && accountIsActive(uid)
         && firestore.exists(/databases/(default)/documents/classes/$(classId)/members/$(uid))
         && firestore.get(/databases/(default)/documents/classes/$(classId)/members/$(uid)).data.role == expectedRole
         && firestore.get(/databases/(default)/documents/classes/$(classId)/members/$(uid)).data.active == true;
