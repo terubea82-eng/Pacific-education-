@@ -185,8 +185,9 @@ function createAccountLifecycleHandlers({ db, authAdmin, HttpsError, serverTimes
         if (accountSnapshot.exists) {
           fail(HttpsError, "already-exists", "An account record already exists; reconciliation is not applicable.");
         }
-        if (!membershipSnapshot.exists || membershipSnapshot.data().active !== true) {
-          fail(HttpsError, "failed-precondition", "An existing active server-managed class membership is required.");
+        if (!membershipSnapshot.exists || membershipSnapshot.data().active !== true ||
+            !ALLOWED_ROLES.has(membershipSnapshot.data().role)) {
+          fail(HttpsError, "failed-precondition", "An existing active server-managed student or teacher membership is required.");
         }
         const now = serverTimestamp();
         transaction.create(accountRef, {
