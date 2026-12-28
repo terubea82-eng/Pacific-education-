@@ -83,11 +83,12 @@
     });
   }
 
-  function openDatabase(indexedDBImpl) {
+  function openDatabase(indexedDBImpl, onVersionChange) {
     const idb = indexedDBImpl || (typeof indexedDB !== "undefined" ? indexedDB : null);
     if (!idb) return Promise.reject(fail("INDEXEDDB_UNAVAILABLE", "IndexedDB is unavailable."));
     return new Promise((resolve, reject) => {
       const request = idb.open(DB_NAME, DB_VERSION);
+      let settled = false;
       request.onupgradeneeded = () => {
         const db = request.result;
         if (!db.objectStoreNames.contains("evidenceRecords")) {
@@ -118,9 +119,29 @@
           reviews.createIndex("createdAt", "createdAt", { unique: false });
         }
       };
-      request.onsuccess = () => resolve(request.result);
-      request.onerror = () => reject(request.error || fail("OPEN_FAILED", "Could not open evidence database."));
-      request.onblocked = () => reject(fail("OPEN_BLOCKED", "Evidence database upgrade is blocked by another open tab."));
+      request.onsuccess = () => {
+        const db = request.result;
+        db.onversionchange = () => {
+          try { if (typeof onVersionChange === "function") onVersionChange(db); }
+          finally { db.close(); }
+        };
+        if (settled) {
+          db.close();
+          return;
+        }
+        settled = true;
+        resolve(db);
+      };
+      request.onerror = () => {
+        if (settled) return;
+        settled = true;
+        reject(request.error || fail("OPEN_FAILED", "Could not open evidence database."));
+      };
+      request.onblocked = () => {
+        if (settled) return;
+        settled = true;
+        reject(fail("OPEN_BLOCKED", "Evidence database upgrade is blocked by another open tab."));
+      };
     });
   }
 
@@ -148,9 +169,28 @@
   function create(options) {
     const settings = options || {};
     let dbPromise = null;
+    let dbConnection = null;
+    let connectionGeneration = 0;
     function database() {
-      if (!dbPromise) dbPromise = openDatabase(settings.indexedDB);
-      return dbPromise;
+      if (dbPromise) return dbPromise;
+      const generation = connectionGeneration;
+      let attempt;
+      attempt = openDatabase(settings.indexedDB, function (db) {
+        if (dbConnection === db) dbConnection = null;
+        if (dbPromise === attempt) dbPromise = null;
+      }).then(db => {
+        if (generation !== connectionGeneration || dbPromise !== attempt) {
+          db.close();
+          throw fail("STORE_CLOSED", "Evidence store was closed while its database connection was opening.");
+        }
+        dbConnection = db;
+        return db;
+      }).catch(error => {
+        if (dbPromise === attempt) dbPromise = null;
+        throw error;
+      });
+      dbPromise = attempt;
+      return attempt;
     }
 
     async function appendEvidence(record, media) {
@@ -517,8 +557,21 @@
     }
 
     function close() {
-      if (dbPromise) dbPromise.then(db => db.close()).catch(() => {});
+      connectionGeneration += 1;
+      const pending = dbPromise;
+      const connection = dbConnection;
       dbPromise = null;
+      dbConnection = null;
+      if (connection) {
+        try { connection.close(); } catch (_) {}
+      }
+      if (pending) {
+        pending.then(db => {
+          if (db !== connection) {
+            try { db.close(); } catch (_) {}
+          }
+        }).catch(() => {});
+      }
     }
 
     return Object.freeze({ appendEvidence, appendReviewEvent, appendEvidenceMedia, updateEvidence, getEvidence, listEvidence, listReviewEvents, getEvidenceMedia, quarantineLegacySource, openDatabase: database, close });
