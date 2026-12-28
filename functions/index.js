@@ -35,6 +35,11 @@ exports.provisionClassMembership = onCall(
   accountLifecycle.provisionMembership
 );
 
+exports.reconcileLegacyPacEduAccount = onCall(
+  { enforceAppCheck: true },
+  accountLifecycle.reconcileLegacyAccount
+);
+
 exports.setPacEduAccountStatus = onCall(
   { enforceAppCheck: true },
   accountLifecycle.setAccountStatus

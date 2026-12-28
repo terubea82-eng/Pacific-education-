@@ -16,6 +16,7 @@
 - Provision test-only account and class-membership documents through a trusted Admin SDK process in an emulator.
 - Add emulator integration tests for callable authentication, App Check, Firestore reads, audit writes and denial behavior.
 - Define and test authorized account provisioning, suspension, recovery and revocation workflows.
+- A reviewed, administrator-invoked, per-account legacy reconciliation callable now creates an ACTIVE account only when the target Firebase Authentication identity exists and the target already has an active server-managed class membership. It is audited and idempotent; it does not bulk-migrate accounts or alter memberships. Emulator integration tests cover eligible, missing, inactive, existing-account and unknown-auth cases.
 - Define MFA policy and verify identity-provider claims/session controls.
 - Establish audit retention, integrity, monitoring, alerting and restricted reviewer access. A Firestore collection with client writes denied is not by itself tamper-proof against privileged project administrators.
 - Configure and verify Firebase App Check providers for every supported client platform.

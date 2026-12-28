@@ -149,6 +149,60 @@ function createAccountLifecycleHandlers({ db, authAdmin, HttpsError, serverTimes
     });
   }
 
+  async function reconcileLegacyAccount(request) {
+    const actorUid = requireAdmin(request, HttpsError);
+    const data = request.data || {};
+    validateCommon(data, HttpsError);
+    validateTarget(data.targetUid, actorUid, HttpsError);
+    if (typeof data.classId !== "string" || data.classId.length === 0 ||
+        data.classId.length > 128 || data.classId.includes("/")) {
+      fail(HttpsError, "invalid-argument", "A valid classId is required.");
+    }
+
+    try {
+      await authAdmin.getUser(data.targetUid);
+    } catch (error) {
+      if (error && error.code === "auth/user-not-found") {
+        fail(HttpsError, "not-found", "The target must be an existing Firebase Authentication user.");
+      }
+      fail(HttpsError, "internal", "Firebase Authentication could not verify the target identity.");
+    }
+
+    return commitOperation({
+      actorUid,
+      requestId: data.requestId,
+      operation: "RECONCILE_LEGACY_ACCOUNT",
+      targetUid: data.targetUid,
+      classId: data.classId,
+      payload: { reason: data.reason },
+      mutate: async (transaction) => {
+        const accountRef = db.doc(`accounts/${data.targetUid}`);
+        const membershipRef = db.doc(`classes/${data.classId}/members/${data.targetUid}`);
+        const [accountSnapshot, membershipSnapshot] = await Promise.all([
+          transaction.get(accountRef),
+          transaction.get(membershipRef),
+        ]);
+        if (accountSnapshot.exists) {
+          fail(HttpsError, "already-exists", "An account record already exists; reconciliation is not applicable.");
+        }
+        if (!membershipSnapshot.exists || membershipSnapshot.data().active !== true ||
+            !ALLOWED_ROLES.has(membershipSnapshot.data().role)) {
+          fail(HttpsError, "failed-precondition", "An existing active server-managed student or teacher membership is required.");
+        }
+        const now = serverTimestamp();
+        transaction.create(accountRef, {
+          status: "ACTIVE",
+          createdBy: actorUid,
+          createdAt: now,
+          updatedAt: now,
+          reconciledFromLegacyMembership: true,
+          reconciliationClassId: data.classId,
+        });
+        return { targetUid: data.targetUid, classId: data.classId, status: "ACTIVE" };
+      },
+    });
+  }
+
   async function setAccountStatus(request) {
     const actorUid = requireAdmin(request, HttpsError);
     const data = request.data || {};
@@ -218,7 +272,7 @@ function createAccountLifecycleHandlers({ db, authAdmin, HttpsError, serverTimes
     });
   }
 
-  return { provisionMembership, setAccountStatus, revokeMembership };
+  return { provisionMembership, reconcileLegacyAccount, setAccountStatus, revokeMembership };
 }
 
 module.exports = { createAccountLifecycleHandlers };
