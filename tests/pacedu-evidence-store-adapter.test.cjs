@@ -805,3 +805,92 @@ test("competing teacher reviews cannot both commit against the same evidence rev
   expect(result.evidenceRevision).toBe(2);
   expect(result.reviewCount).toBe(1);
 });
+
+
+test("failed database open clears the cached attempt and allows a same-store retry", async ({ page }) => {
+  await resetDatabase(page);
+  const result = await page.evaluate(async () => {
+    let openCalls = 0;
+    const wrappedIndexedDB = {
+      open(name, version) {
+        openCalls += 1;
+        if (openCalls === 1) {
+          const request = {};
+          setTimeout(() => {
+            request.error = new DOMException("Injected first-open failure", "UnknownError");
+            if (request.onerror) request.onerror();
+          }, 0);
+          return request;
+        }
+        return indexedDB.open(name, version);
+      }
+    };
+    const store = window.PacificEducationEvidenceStore.create({ indexedDB: wrappedIndexedDB });
+    let firstError = null;
+    try { await store.openDatabase(); }
+    catch (error) { firstError = error.name; }
+    const db = await store.openDatabase();
+    const storesPresent = ["evidenceRecords", "evidenceMedia", "evidenceQuarantine",
+      "migrationRuns", "storeMetadata", "evidenceReviewEvents"]
+      .every(name => db.objectStoreNames.contains(name));
+    store.close();
+    return { openCalls, firstError, storesPresent };
+  });
+  expect(result.openCalls).toBe(2);
+  expect(result.firstError).toBe("UnknownError");
+  expect(result.storesPresent).toBe(true);
+});
+
+test("close during a pending open rejects the stale attempt and permits a fresh reopen", async ({ page }) => {
+  await resetDatabase(page);
+  const result = await page.evaluate(async () => {
+    const store = window.PacificEducationEvidenceStore.create();
+    const pending = store.openDatabase();
+    store.close();
+    let staleError = null;
+    try { await pending; }
+    catch (error) { staleError = error.code; }
+    const reopened = await store.openDatabase();
+    const usable = reopened.objectStoreNames.contains("evidenceRecords");
+    store.close();
+    return { staleError, usable };
+  });
+  expect(result).toEqual({ staleError: "STORE_CLOSED", usable: true });
+});
+
+test("simultaneous open calls share one connection attempt", async ({ page }) => {
+  await resetDatabase(page);
+  const result = await page.evaluate(async () => {
+    let openCalls = 0;
+    const wrappedIndexedDB = {
+      open(name, version) {
+        openCalls += 1;
+        return indexedDB.open(name, version);
+      }
+    };
+    const store = window.PacificEducationEvidenceStore.create({ indexedDB: wrappedIndexedDB });
+    const [first, second] = await Promise.all([store.openDatabase(), store.openDatabase()]);
+    const sameConnection = first === second;
+    store.close();
+    return { openCalls, sameConnection };
+  });
+  expect(result).toEqual({ openCalls: 1, sameConnection: true });
+});
+
+test("versionchange closes the old connection and clears its cached reference", async ({ page }) => {
+  await resetDatabase(page);
+  const result = await page.evaluate(async () => {
+    const store = window.PacificEducationEvidenceStore.create();
+    const oldConnection = await store.openDatabase();
+    if (typeof oldConnection.onversionchange !== "function") {
+      throw new Error("Evidence database did not register onversionchange");
+    }
+    oldConnection.onversionchange(new Event("versionchange"));
+    const reopened = await store.openDatabase();
+    const reopenedConnection = reopened !== oldConnection;
+    const usable = reopened.objectStoreNames.contains("evidenceRecords");
+    store.close();
+    return { reopenedConnection, usable };
+  });
+  expect(result).toEqual({ reopenedConnection: true, usable: true });
+});
