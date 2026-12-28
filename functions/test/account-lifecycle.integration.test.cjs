@@ -13,6 +13,7 @@ let app;
 let db;
 let handlers;
 const knownAuthUsers = new Set();
+let authFailure = null;
 
 before(async () => {
   assert.ok(process.env.FIRESTORE_EMULATOR_HOST, "Firestore emulator must be running; do not run this test against production.");
@@ -22,6 +23,7 @@ before(async () => {
     db,
     authAdmin: {
       getUser: async (uid) => {
+        if (authFailure) throw authFailure;
         if (!knownAuthUsers.has(uid)) {
           const error = new Error("auth user not found");
           error.code = "auth/user-not-found";
@@ -79,6 +81,27 @@ test("provisioning requires an existing Firebase Authentication identity", async
     (error) => error instanceof HttpsError && error.code === "not-found"
   );
   assert.equal((await db.doc("accounts/synthetic-learner").get()).exists, false);
+});
+
+test("transient Firebase Authentication failures return internal and create no records", async () => {
+  const targetUid = "synthetic-transient-learner";
+  const requestId = "request_transient_01";
+  const error = new Error("temporary Authentication service outage");
+  error.code = "auth/internal-error";
+  authFailure = error;
+
+  try {
+    await assert.rejects(
+      handlers.provisionMembership(adminRequest(payload({ targetUid, requestId }))),
+      (caught) => caught instanceof HttpsError && caught.code === "internal"
+    );
+    assert.equal((await db.doc(`accounts/${targetUid}`).get()).exists, false);
+    assert.equal((await db.doc(`classes/synthetic-class/members/${targetUid}`).get()).exists, false);
+    assert.equal((await db.doc(`adminOperations/${requestId}`).get()).exists, false);
+    assert.equal((await db.doc(`securityAuditEvents/${requestId}`).get()).exists, false);
+  } finally {
+    authFailure = null;
+  }
 });
 
 test("provisioning atomically creates active account, membership, idempotency record and audit event", async () => {
