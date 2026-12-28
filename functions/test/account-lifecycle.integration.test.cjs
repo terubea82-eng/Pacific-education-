@@ -111,6 +111,88 @@ test("identical request IDs replay safely and conflicting reuse is rejected", as
   assert.equal(audit.size, 1);
 });
 
+test("legacy reconciliation creates an account only for an existing authenticated user with active membership", async () => {
+  knownAuthUsers.add("synthetic-legacy-learner");
+  await db.doc("classes/synthetic-class/members/synthetic-legacy-learner").set({
+    role: "student",
+    active: true,
+    legacyRecord: true,
+  });
+
+  const result = await handlers.reconcileLegacyAccount(adminRequest(payload({
+    targetUid: "synthetic-legacy-learner",
+    requestId: "request_legacy_01",
+    reason: "Verified existing learner identity and active legacy membership.",
+  })));
+  assert.equal(result.success, true);
+  assert.equal(result.status, "ACTIVE");
+  const account = (await db.doc("accounts/synthetic-legacy-learner").get()).data();
+  assert.equal(account.status, "ACTIVE");
+  assert.equal(account.reconciledFromLegacyMembership, true);
+  assert.equal(account.reconciliationClassId, "synthetic-class");
+  const membership = (await db.doc("classes/synthetic-class/members/synthetic-legacy-learner").get()).data();
+  assert.equal(membership.active, true);
+  assert.equal(membership.role, "student");
+  const audit = (await db.doc("securityAuditEvents/request_legacy_01").get()).data();
+  assert.equal(audit.action, "RECONCILE_LEGACY_ACCOUNT");
+  assert.equal(audit.outcome, "SUCCESS");
+});
+
+test("legacy reconciliation rejects missing or inactive memberships without creating accounts", async () => {
+  knownAuthUsers.add("synthetic-no-membership");
+  await assert.rejects(
+    handlers.reconcileLegacyAccount(adminRequest(payload({
+      targetUid: "synthetic-no-membership",
+      requestId: "request_legacy_02",
+      reason: "Attempt to reconcile an account without a membership.",
+    }))),
+    (error) => error instanceof HttpsError && error.code === "failed-precondition"
+  );
+  assert.equal((await db.doc("accounts/synthetic-no-membership").get()).exists, false);
+
+  knownAuthUsers.add("synthetic-inactive-member");
+  await db.doc("classes/synthetic-class/members/synthetic-inactive-member").set({
+    role: "student",
+    active: false,
+  });
+  await assert.rejects(
+    handlers.reconcileLegacyAccount(adminRequest(payload({
+      targetUid: "synthetic-inactive-member",
+      requestId: "request_legacy_03",
+      reason: "Attempt to reconcile an inactive legacy membership.",
+    }))),
+    (error) => error instanceof HttpsError && error.code === "failed-precondition"
+  );
+  assert.equal((await db.doc("accounts/synthetic-inactive-member").get()).exists, false);
+});
+
+test("legacy reconciliation rejects existing accounts and unknown authentication identities", async () => {
+  await db.doc("accounts/synthetic-existing-account").set({ status: "ACTIVE" });
+  await db.doc("classes/synthetic-class/members/synthetic-existing-account").set({
+    role: "student",
+    active: true,
+  });
+  knownAuthUsers.add("synthetic-existing-account");
+  await assert.rejects(
+    handlers.reconcileLegacyAccount(adminRequest(payload({
+      targetUid: "synthetic-existing-account",
+      requestId: "request_legacy_04",
+      reason: "Attempt to reconcile an account that already exists.",
+    }))),
+    (error) => error instanceof HttpsError && error.code === "already-exists"
+  );
+
+  await assert.rejects(
+    handlers.reconcileLegacyAccount(adminRequest(payload({
+      targetUid: "synthetic-unknown-auth",
+      requestId: "request_legacy_05",
+      reason: "Attempt to reconcile an unknown authentication identity.",
+    }))),
+    (error) => error instanceof HttpsError && error.code === "not-found"
+  );
+  assert.equal((await db.doc("accounts/synthetic-unknown-auth").get()).exists, false);
+});
+
 test("account suspension and reactivation are audited and update server authority", async () => {
   const suspended = await handlers.setAccountStatus(adminRequest(payload({
     requestId: "request_suspend_01",
