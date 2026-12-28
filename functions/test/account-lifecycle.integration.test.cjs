@@ -138,6 +138,38 @@ test("legacy reconciliation creates an account only for an existing authenticate
   assert.equal(audit.outcome, "SUCCESS");
 });
 
+test("legacy reconciliation replays the same request idempotently and rejects conflicting reuse", async () => {
+  knownAuthUsers.add("synthetic-replay-learner");
+  await db.doc("classes/synthetic-class/members/synthetic-replay-learner").set({
+    role: "teacher",
+    active: true,
+    legacyRecord: true,
+  });
+  const request = adminRequest(payload({
+    targetUid: "synthetic-replay-learner",
+    requestId: "request_legacy_replay_01",
+    reason: "Approved reconciliation after manual identity verification.",
+  }));
+  const first = await handlers.reconcileLegacyAccount(request);
+  const replay = await handlers.reconcileLegacyAccount(request);
+  assert.equal(first.replayed, false);
+  assert.equal(replay.replayed, true);
+  assert.equal((await db.collection("securityAuditEvents").where("targetUid", "==", "synthetic-replay-learner").get()).size, 1);
+  assert.equal((await db.collection("adminOperations").where("targetUid", "==", "synthetic-replay-learner").get()).size, 1);
+  const account = (await db.doc("accounts/synthetic-replay-learner").get()).data();
+  assert.equal(account.status, "ACTIVE");
+  assert.equal(account.reconciliationClassId, "synthetic-class");
+  await assert.rejects(
+    handlers.reconcileLegacyAccount(adminRequest(payload({
+      targetUid: "synthetic-replay-learner",
+      requestId: "request_legacy_replay_01",
+      reason: "Conflicting reuse of the same operation identifier.",
+    }))),
+    (error) => error instanceof HttpsError && error.code === "already-exists"
+  );
+  assert.equal((await db.collection("securityAuditEvents").where("targetUid", "==", "synthetic-replay-learner").get()).size, 1);
+});
+
 test("legacy reconciliation rejects missing or inactive memberships without creating accounts", async () => {
   knownAuthUsers.add("synthetic-no-membership");
   await assert.rejects(
