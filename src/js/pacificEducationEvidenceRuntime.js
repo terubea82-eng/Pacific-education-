@@ -124,38 +124,44 @@
       if (error && error.code === "LEGACY_RECORD_TOO_LARGE") {
         return Promise.resolve({ sourceKey: key, status: "blocked", reason: error.code });
       }
+      var quarantineStore = null;
       return sha256(raw).then(function (fingerprint) {
         var id = "legacy-quarantine-" + fingerprint.slice(0, 32);
-        var store = window.PacificEducationEvidenceStore.create();
-        var migration = window.PacificEducationEvidenceMigration.create({ store: store });
-        return migration.quarantineMalformedSource(key, raw, error.code || "INVALID_SOURCE", id).then(function (result) {
-          store.close();
-          return { sourceKey: key, status: result.status, reason: error.code || "INVALID_SOURCE" };
-        }).catch(function (quarantineError) {
-          store.close();
-          return { sourceKey: key, status: "quarantine_refused", reason: quarantineError.code || "QUARANTINE_FAILED" };
-        });
+        quarantineStore = window.PacificEducationEvidenceStore.create();
+        var migration = window.PacificEducationEvidenceMigration.create({ store: quarantineStore });
+        return migration.quarantineMalformedSource(key, raw, error.code || "INVALID_SOURCE", id)
+          .then(function (result) {
+            return { sourceKey: key, status: result.status, reason: error.code || "INVALID_SOURCE" };
+          })
+          .catch(function (quarantineError) {
+            return { sourceKey: key, status: "quarantine_refused", reason: quarantineError.code || "QUARANTINE_FAILED" };
+          })
+          .finally(function () {
+            if (quarantineStore) quarantineStore.close();
+          });
       }).catch(function (hashError) {
+        if (quarantineStore) quarantineStore.close();
         return { sourceKey: key, status: "blocked", reason: hashError.code || "QUARANTINE_HASH_FAILED" };
       });
     }
 
+    var migrationStore = null;
     return sha256(raw).then(function (fingerprint) {
       var runId = "legacy-" + key.replace(/[^a-zA-Z0-9_-]/g, "-") + "-" + fingerprint.slice(0, 20);
-      var store = window.PacificEducationEvidenceStore.create();
-      var migration = window.PacificEducationEvidenceMigration.create({ store: store, batchSize: 25 });
-      function finish(result) {
-        store.close();
-        return Object.assign({ sourceKey: key }, result);
-      }
-      return migration.getRun(runId).then(function (existing) {
+      migrationStore = window.PacificEducationEvidenceStore.create();
+      var migration = window.PacificEducationEvidenceMigration.create({ store: migrationStore, batchSize: 25 });
+      return Promise.resolve().then(function () {
+        return migration.getRun(runId);
+      }).then(function (existing) {
         var prepared = existing ? Promise.resolve(existing) : migration.prepareMigration({
           runId: runId,
           sourceKey: key,
           rawPayload: raw
         }).then(function () { return migration.getRun(runId); });
         return prepared.then(function (run) {
-          if (run.status === "verified") return finish({ status: "already_verified", importedCount: run.importedCount, runId: runId });
+          if (run.status === "verified") {
+            return { sourceKey: key, status: "already_verified", importedCount: run.importedCount, runId: runId };
+          }
           function next() {
             var currentRaw;
             try { currentRaw = window.localStorage.getItem(key); }
@@ -167,13 +173,17 @@
             });
           }
           return next().then(function (verified) {
-            return finish({ status: verified.status, importedCount: verified.importedCount, runId: runId });
+            return { sourceKey: key, status: verified.status, importedCount: verified.importedCount, runId: runId };
           });
-        }).catch(function (error) {
-          store.close();
-          return { sourceKey: key, status: "blocked", reason: error.code || "MIGRATION_FAILED", diagnostic: error.message || String(error) };
         });
+      }).catch(function (error) {
+        return { sourceKey: key, status: "blocked", reason: error.code || "MIGRATION_FAILED", diagnostic: error.message || String(error) };
+      }).finally(function () {
+        if (migrationStore) migrationStore.close();
       });
+    }).catch(function (error) {
+      if (migrationStore) migrationStore.close();
+      return { sourceKey: key, status: "blocked", reason: error.code || "MIGRATION_FAILED", diagnostic: error.message || String(error) };
     });
   }
 
