@@ -25,6 +25,20 @@ test("Fiji pilot term schedule has nine weeks in Terms 1 and 2 and five in Term 
   assert.match(api.getTermPlan({term:"T1"}).note, /current authorised Fiji syllabus/i);
 });
 
+test("term plans expose the agreed Copper, Bronze, Silver and Gold labels", () => {
+  const api = load().PacEduTermLearningPlan;
+  const cases = [
+    ["support", "Copper"],
+    ["developing", "Bronze"],
+    ["expected", "Silver"],
+    ["extension", "Gold"]
+  ];
+  for (const [ability, label] of cases) {
+    assert.equal(api.abilityBands[ability].label, label);
+    assert.equal(api.getTermPlan({term:"T1", ability}).abilityLabel, label);
+  }
+});
+
 test("revision papers are subject-, class- and ability-specific practice papers", () => {
   const window = load();
   const subjects = ["English","Mathematics","Science","Social Studies","Healthy Living","Physical Education","Arts and Crafts","Music","Digital Literacy","iTaukei Language","Hindi"];
