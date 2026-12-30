@@ -4,7 +4,7 @@
     "test:coverage-atomic": "node --test tests/pacedu-coverage-atomic-recording.test.cjs"
   },
   "dependencies": {
-    "firebase": "^12.19.0"
+    "firebase": "^13.5.0"
   },
   "overrides": {
     "websocket-driver": "0.8.3"
