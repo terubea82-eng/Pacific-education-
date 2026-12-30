@@ -916,9 +916,9 @@
         transitionStyle=document.createElement("style");
         transitionStyle.id="pacedu-role-page-transition-style";
         transitionStyle.textContent=
-          "#peSequentialPage.pacedu-role-page-enter{animation:paceduRolePageEnter 190ms cubic-bezier(.2,.7,.2,1) both;}"+
-          "@keyframes paceduRolePageEnter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}"+
-          "@media(prefers-reduced-motion:reduce){#peSequentialPage.pacedu-role-page-enter{animation:none!important;transform:none!important;opacity:1!important}}";
+          "#peSequentialPage.pacedu-role-page-enter{animation:paceduRolePageEnter 160ms ease-out both;}"+
+          "@keyframes paceduRolePageEnter{from{opacity:.82}to{opacity:1}}"+
+          "@media(prefers-reduced-motion:reduce){#peSequentialPage.pacedu-role-page-enter{animation:none!important;opacity:1!important}}";
         (document.head||document.documentElement).appendChild(transitionStyle);
       }
       var item=sequence[index];

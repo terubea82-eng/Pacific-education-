@@ -15,7 +15,7 @@ test("registration shell is restored when guided flow ends for workspace handoff
 });
 
 test("handoff assets and offline cache are versioned", () => {
-  assert.match(index, /pacificEducationSequentialRoleWorkspaces\.js\?v=20261223-learner-scoped-progress-v6/);
+  assert.match(index, /pacificEducationSequentialRoleWorkspaces\.js\?v=20261225-opacity-only-no-layout-shift-v7/);
   assert.match(index, /pacificEducationMandatoryBoxSequence\.js\?v=20261018-registration-handoff-shell-release-v1/);
   assert.match(index, /pacificEducationPageIsolationRepair\.js\?v=20261018-workspace-handoff-shell-release-v1/);
   assert.match(serviceWorker, /const CACHE_NAME="pacific-education-shell-v\d+";/);
@@ -47,4 +47,12 @@ test("advanced blank-page fallback restores Registration instead of Welcome", ()
   assert.match(index, /target\.hidden = false/);
   assert.match(index, /target\.style\.setProperty\("display", "block", "important"\)/);
   assert.match(index, /body\.setAttribute\("data-pe-initial-entry-fallback", "advanced-destination-restored"\)/);
+});
+
+
+test("sequential workspace transitions do not move page content", () => {
+  const workspace = fs.readFileSync(path.join(root, "src/js/pacificEducationSequentialRoleWorkspaces.js"), "utf8");
+  assert.match(workspace, /@keyframes paceduRolePageEnter\{from\{opacity:\.82\}to\{opacity:1\}\}/);
+  assert.doesNotMatch(workspace, /@keyframes paceduRolePageEnter[^\"]*translateY/);
+  assert.match(workspace, /prefers-reduced-motion:reduce/);
 });
