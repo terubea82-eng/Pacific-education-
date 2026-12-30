@@ -21,6 +21,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "24.12.0"
       - name: Run PacEdu voice regression tests
         run: node --test tests/pacedu-voice-switch-every-page.test.cjs tests/pacedu-every-page-voice-regression.test.cjs tests/universal-button-voice-regression.test.js tests/speech-engine-runtime.test.js tests/controller-navigation-wiring.test.js

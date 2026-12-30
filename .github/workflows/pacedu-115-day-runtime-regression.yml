@@ -53,6 +53,6 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: "24.12.0"
       - name: Test 115-day compatibility and Fiji curriculum/syllabus register boundaries
         run: node --test tests/pacedu-115-day-*.test.cjs tests/pacedu-fiji-curriculum-source-registry.test.cjs tests/pacedu-fiji-syllabus-coverage-register.test.cjs tests/pacedu-fiji-syllabus-evidence-contract.test.cjs
