@@ -15,6 +15,7 @@ var REQUIRED=[
 "safeguarding-reviewed","accessibility-reviewed","pilot-tested","payments-verified",
 "release-authorized"
 ];
+var MAX_RECORDS=1000;
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||"[]");}catch(e){return [];}}
 function save(v){localStorage.setItem(KEY,JSON.stringify(v));}
 function list(){return load();}
@@ -22,8 +23,10 @@ function getForItem(itemId){return list().filter(function(x){return x.itemId===i
 function record(input){
 if(!input||!input.itemId||REQUIRED.indexOf(input.itemId)<0)return {ok:false,error:"valid-itemId-required"};
 if(!input.evidenceReference||!input.reviewerReference)return {ok:false,error:"evidence-and-reviewer-reference-required"};
+var v=load();
+if(v.length>=MAX_RECORDS)return {ok:false,error:"evidence-capacity-reached-export-required",productionEligible:false};
 var row={id:"PRE-"+Date.now(),itemId:String(input.itemId),evidenceReference:String(input.evidenceReference),reviewerReference:String(input.reviewerReference),status:input.status==="verified"?"verified":"pending",notes:String(input.notes||""),recordedAt:new Date().toISOString()};
-var v=load();v.push(row);if(v.length>1000)v=v.slice(-1000);save(v);
+v.push(row);save(v);
 document.dispatchEvent(new CustomEvent("pacificEducationProductionReleaseEvidenceChanged",{detail:row}));
 return {ok:true,record:row,productionEligible:false};
 }
