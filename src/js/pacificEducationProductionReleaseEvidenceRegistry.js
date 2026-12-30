@@ -51,6 +51,6 @@ function validate(){
 try{return {valid:list().every(function(x){return x&&x.id&&REQUIRED.indexOf(x.itemId)>=0&&x.evidenceReference&&x.reviewerReference;})&&evaluate().complete===true,prototype:true,productionEligible:false};}
 catch(e){return {valid:false,storageError:"evidence-storage-unreadable",prototype:true,productionEligible:false};}
 }
-function reset(){localStorage.removeItem(KEY);}
+function reset(){return {ok:false,error:"evidence-reset-disabled-export-required",productionEligible:false};}
 window.PacificEducationProductionReleaseEvidenceRegistry=Object.freeze({name:"PacificEducationProductionReleaseEvidenceRegistry",version:"1.0.0",required:REQUIRED.slice(),list:list,getForItem:getForItem,record:record,evaluate:evaluate,validate:validate,reset:reset,prototype:true,productionEligible:false});
 })(window);
