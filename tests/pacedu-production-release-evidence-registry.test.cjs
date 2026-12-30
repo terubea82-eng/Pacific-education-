@@ -109,3 +109,23 @@ test("non-array evidence storage is treated as unreadable and preserved", () => 
   assert.equal(rejected.error, "evidence-storage-unreadable");
   assert.equal(values.get("pacificEducationProductionReleaseEvidence"), original);
 });
+
+
+test("release evidence reset is disabled and preserves existing records", () => {
+  const { registry } = createRegistry();
+  const itemId = registry.required[0];
+  const saved = registry.record({
+    itemId,
+    evidenceReference: "synthetic://preserve-on-reset",
+    reviewerReference: "synthetic-reviewer",
+    status: "pending"
+  });
+  assert.equal(saved.ok, true);
+  const before = registry.list();
+  const reset = registry.reset();
+  const after = registry.list();
+  assert.equal(reset.ok, false);
+  assert.equal(reset.error, "evidence-reset-disabled-export-required");
+  assert.equal(after.length, before.length);
+  assert.equal(after[0].evidenceReference, "synthetic://preserve-on-reset");
+});
